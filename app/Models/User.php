@@ -2,15 +2,20 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class User extends Authenticatable
+class User extends Authenticatable implements HasMedia
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, InteractsWithMedia;
+
+    const BUYER_TYPE = 'buyer';
+    const SUPPLIER_TYPE = 'supplier';
+    const TYPES = [self::SUPPLIER_TYPE, self::BUYER_TYPE];
 
     /**
      * The attributes that are mass assignable.
@@ -18,8 +23,23 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'is_admin',
         'name',
         'email',
+        'phone',
+        'email_verified_at',
+        'country',
+        'city',
+        'state',
+        'address',
+        'description',
+        'website',
+        'user_type',
+        'stripe_customer_id',
+        'stripe_account_id',
+        'stripe_account_enabled',
+        'tax_id',
+        'vat_id',
         'password',
     ];
 
@@ -43,3 +63,4 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 }
+
