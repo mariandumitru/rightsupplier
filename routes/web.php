@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('home', ['products' => \App\Models\Product::all(), 'services' => \App\Models\Service::all()]);
 });
 
 Route::get('/dashboard', function () {
