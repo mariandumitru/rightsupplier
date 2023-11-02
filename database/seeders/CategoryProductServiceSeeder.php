@@ -14,8 +14,14 @@ class CategoryProductServiceSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (Category::NAMES as $categoryName) {
-            $category = Category::create(['name' => $categoryName]);
+        foreach (Category::NAMES_DESCRIPTIONS_MAP as $categoryName => $description) {
+            $category = Category::create(
+                [
+                    'name' => $categoryName,
+                    'description' => $description,
+                    'image_url' => Category::NAMES_IMAGES_MAP[$categoryName]
+                ]
+            );
 
             if (isset(Product::NAMES[$categoryName])) {
                 foreach (Product::NAMES[$categoryName] as $productName) {
