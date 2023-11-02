@@ -12,7 +12,7 @@ class PagesController extends Controller
 {
     public function renderHomepage(): View
     {
-        return view('pages.home.main', ['categories' => Category::all()]);
+        return view('pages.home.main');
     }
 
     public function renderDashboard(): View

@@ -7,7 +7,7 @@
 
         <link rel="icon" type="image/png" sizes="32x32" href="{{ url('/images/favicon-32x32.png') }}">
 
-        <title>CezAgora</title>
+        <title>HoreConnect</title>
 
         @vite(['resources/css/app.css','resources/js/app.js'])
         @livewireStyles

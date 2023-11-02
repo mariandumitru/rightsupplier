@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -16,7 +17,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-//pages
 Route::get('/', [PagesController::class, 'renderHomepage'])->name('pages.home');
 
 Route::middleware('auth')->group(function () {
@@ -30,6 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/users'], function () {
         Route::get('/edit', [UserController::class, 'edit'])->name('user.edit');
         Route::patch('/update', [UserController::class, 'update'])->name('user.update');
+    });
+
+    Route::group(['prefix' => '/categories'], function () {
+        Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
     });
 });
 
