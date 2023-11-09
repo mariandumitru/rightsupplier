@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
@@ -24,7 +25,7 @@ class Category extends Model
     ];
 
     public const NAMES_DESCRIPTIONS_MAP = [
-        'Construction & Infrastructure' => 'Discover suppliers providing state-of-the-art construction and infrastructure solutions, ideal for creating the ultimate guest experience in your establishment.',
+        'Construction & Infrastructure Products' => 'Discover suppliers providing state-of-the-art construction and infrastructure products.',
         'Furniture & Decor'             => 'Dive into a world of luxury with suppliers offering chic furniture and decor, ensuring your hotel or restaurant emanates style and comfort.',
         'Kitchen Equipment'             => 'Elevate your culinary game. Find suppliers who deliver top-notch kitchen equipment, ensuring efficiency and perfection for every dish served.',
         'Tableware'                     => 'Impress your guests with elegant tableware. From fine dining to casual settings, find suppliers that cater to all your dining presentation needs.',
@@ -34,6 +35,15 @@ class Category extends Model
         'Cleaning Supplies'             => ' Maintain impeccable cleanliness standards. Discover suppliers with top-tier cleaning products that ensure a pristine and hygienic environment.',
         'Professional Services'         => 'Elevate your operations. Engage with professional service suppliers who can offer expertise and solutions tailored to the unique demands of the hospitality industry.',
         'Miscellaneous Supplies'        => 'Every detail counts. Find suppliers that cater to those niche needs, ensuring your hotel or restaurant is always well-equipped and ready to serve.',
+        'Toiletries Supplies' => 'Toiletries Supplies',
+        'Food and Beverage Supplies' => 'For hotels with restaurants or room service, regular supply of food and beverage',
+
+
+        'Maintenance and Repair Services' => 'Regular maintenance of the building, rooms,plumbing, electrical work, painting, and more.',
+        'Transportation Services' => 'Offer pick and drop services for hotel guests',
+        'Interior Design Services'             => 'Dive into a world of luxury with suppliers offering chic furniture and decor, ensuring your hotel or restaurant emanates style and comfort.',
+        'Construction & Infrastructure Services' => 'Discover suppliers providing state-of-the-art construction and infrastructure solutions, ideal for creating the ultimate guest experience in your establishment.',
+        'Software Services' => 'software for managing bookings, customer service, and other digital operations',
     ];
 
     public const NAMES_IMAGES_MAP = [
@@ -62,5 +72,10 @@ class Category extends Model
     public function services(): HasMany
     {
         return $this->hasMany(Service::class);
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class);
     }
 }

@@ -12,6 +12,9 @@
                         @csrf
                         @method('PATCH')
                         <div class="mb-6">
+                            @include('user.forms._products_and_services_categories_checkboxes')
+                        </div>
+                        <div class="mb-6">
                             <x-text-input id="email" type="email" name="email" value="{{ $user->email }}" autofocus
                                           autocomplete="email"
                                           placeholder="email" />
