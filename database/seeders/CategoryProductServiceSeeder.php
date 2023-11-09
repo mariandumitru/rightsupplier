@@ -19,7 +19,7 @@ class CategoryProductServiceSeeder extends Seeder
                 [
                     'name' => $categoryName,
                     'description' => $description,
-                    'image_url' => Category::NAMES_IMAGES_MAP[$categoryName]
+                    'image_url' => Category::NAMES_IMAGES_MAP[$categoryName] ?? 'https://ivanmisner.com/wp-content/uploads/2010/11/Products-and-Services.png'
                 ]
             );
 

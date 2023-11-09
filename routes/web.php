@@ -22,6 +22,8 @@ Route::get('/', [PagesController::class, 'renderHomepage'])->name('pages.home');
 Route::middleware('auth')->group(function () {
     //pages
     Route::get('/dashboard', [PagesController::class, 'renderDashboard'])->name('pages.dashboard');
+    Route::get('/my-products-and-services', [PagesController::class, 'renderMyProductAndServices'])
+         ->name('my.products.services');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

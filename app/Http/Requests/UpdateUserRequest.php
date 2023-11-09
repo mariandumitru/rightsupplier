@@ -27,6 +27,7 @@ class UpdateUserRequest extends FormRequest
         /** @var User $user */
         $user = Auth::user();
         return [
+            'categories' => ['nullable', 'array'],
             'is_admin' => ['nullable', 'bool'],
             'name' => ['nullable', 'string', Rule::unique('users')->ignore($user)],
             'email' => ['nullable', 'email', Rule::unique('users', 'name')->ignore($user->email)],

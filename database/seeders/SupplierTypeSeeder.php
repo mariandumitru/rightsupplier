@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\SupplierCategory;
+use App\Models\SupplierType;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class SupplierCategorySeeder extends Seeder
+class SupplierTypeSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -27,7 +27,7 @@ class SupplierCategorySeeder extends Seeder
         ];
 
         foreach ($categories as $categoryName) {
-            SupplierCategory::create(['name' => $categoryName]);
+            SupplierType::create(['name' => $categoryName]);
         }
     }
 }

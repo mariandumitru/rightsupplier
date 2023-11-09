@@ -10,6 +10,13 @@
                         ]
                     )
 
+                @include(
+                    'cards.dashboard.my_products_and_services',
+                    [
+                        'imagePath' => 'https://t3.ftcdn.net/jpg/04/19/16/76/240_F_419167659_4na6PFgQFiWGI0DaipiwxE2mBctgZVEU.jpg',
+                        ]
+                    )
+
             </div>
         </div>
     </section>

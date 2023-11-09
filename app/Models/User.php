@@ -77,5 +77,10 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->belongsToMany(Service::class)->withPivot('price');
     }
+
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(Category::class);
+    }
 }
 
