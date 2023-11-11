@@ -11,11 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('supplier_types', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->timestamps();
+        Schema::create('supplier_category', function (Blueprint $table) {
+            $table->foreignId('company_id');
+            $table->foreignId('category_id');
         });
     }
 
@@ -24,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('supplier_categories');
+        Schema::dropIfExists('supplier_category');
     }
 };

@@ -5,12 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class CategoryService extends Model
+class ContactMessage extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'category_id',
-        'service_id'
+        'full_name',
+        'company',
+        'email',
+        'subject',
+        'message',
     ];
 }
