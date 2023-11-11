@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,25 +12,21 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->boolean('is_admin')->default(false);
-            $table->string('email')->unique();
-            $table->string('password');
-            $table->string('name');
-            $table->string('user_type');
-            $table->string('phone')->nullable();
-            $table->string('country')->nullable();
-            $table->string('city')->nullable();
-            $table->string('state')->nullable();
-            $table->string('address')->nullable();
-            $table->string('description')->nullable();
-            $table->string('website')->nullable();
+            $table->foreignId('company_id')
+                  ->nullable()
+                  ->default(null);
             $table->string('stripe_customer_id')->nullable();
+            $table->boolean('is_admin')->default(false);
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->string('email');
             $table->string('stripe_account_id')->nullable();
-            $table->string('stripe_account_enabled')->nullable();
-            $table->string('tax_id')->nullable();
-            $table->string('vat_id')->nullable();
-            $table->rememberToken();
+            $table->boolean('stripe_account_enabled')->default(false);
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->timestamp('deleted_at')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->rememberToken();
             $table->timestamps();
         });
     }

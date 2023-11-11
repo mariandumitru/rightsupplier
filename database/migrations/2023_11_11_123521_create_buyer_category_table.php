@@ -11,10 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('product_supplier', function (Blueprint $table) {
-            $table->foreignId('product_id');
-            $table->foreignId('user_id');
-            $table->unsignedBigInteger('price');
+        Schema::create('buyer_category', function (Blueprint $table) {
+            $table->foreignId('company_id');
+            $table->foreignId('category_id');
         });
     }
 
@@ -23,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('product_supplier');
+        Schema::dropIfExists('buyer_category');
     }
 };
