@@ -1,3 +1,3 @@
 <a href="/" class="flex items-center">
-    <img src="{{ url('/images/logo.png') }}" width="300" height="300" alt="HoreConnect Logo" />
+    <img src="{{ url('/images/logo.png') }}" width="150" height="150" alt="HoreConnect Logo" />
 </a>
