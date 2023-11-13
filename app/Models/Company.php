@@ -24,7 +24,8 @@ use Illuminate\Support\Collection;
  * @property Collection $categories
  * @property bool       $is_active
  * @property Address    $address
- * @property string    $type
+ * @property string     $type
+ * @property Collection      $offeredCategories
  */
 class Company extends Model
 {
@@ -40,7 +41,7 @@ class Company extends Model
         'email',
         'phone',
         'has_details_completed',
-        'description',
+        'product_description',
         'website',
         'tax_id',
         'vat_id',

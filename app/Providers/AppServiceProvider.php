@@ -2,8 +2,14 @@
 
 namespace App\Providers;
 
+use App\Services\Address\AddressService;
+use App\Services\Address\AddressServiceInterface;
 use App\Services\Category\CategoryService;
 use App\Services\Category\CategoryServiceInterface;
+use App\Services\Company\CompanyService;
+use App\Services\Company\CompanyServiceInterface;
+use App\Services\Pages\PagesService;
+use App\Services\Pages\PagesServiceInterface;
 use App\Services\Product\ProductService;
 use App\Services\Product\ProductServiceInterface;
 use Illuminate\Support\ServiceProvider;
@@ -17,6 +23,9 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(ProductServiceInterface::class, ProductService::class);
         $this->app->bind(CategoryServiceInterface::class, CategoryService::class);
+        $this->app->bind(AddressServiceInterface::class, AddressService::class);
+        $this->app->bind(CompanyServiceInterface::class, CompanyService::class);
+        $this->app->bind(PagesServiceInterface::class, PagesService::class);
     }
 
     /**

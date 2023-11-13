@@ -51,4 +51,6 @@ interface CategoryServiceInterface
         'Professional Services'         => 'https://t3.ftcdn.net/jpg/01/72/62/74/240_F_172627439_O2gWOxag5lsRtRg0Xn53px8q9RoH5pEK.jpg',
         'Miscellaneous Supplies'        => 'https://t3.ftcdn.net/jpg/01/62/50/42/240_F_162504223_M0WO1IVu54mSSFKHlUiVsmMNXkLPfqRs.jpg',
     ];
+
+    public function assignToSupplier(array $validated): void;
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -36,6 +37,16 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
+        Route::get('/add-to-supplier', [CategoryController::class, 'renderAddToSupplier'])->name('show.add_categories_to_supplier');
+        Route::post('/add-to-supplier', [CategoryController::class, 'addToSupplier'])->name('add_categories_to_supplier');
+    });
+
+    //companies
+    Route::group(['prefix' => '/companies'], function () {
+        Route::get('/', [CompanyController::class, 'index'])->name('companies');
+        Route::patch('/update', [CompanyController::class, 'update'])->name('company.update');
+        Route::post('/', [CompanyController::class, 'store'])->name('company.store');
+        Route::get('/{id}', [CompanyController::class, 'show'])->name('company.show');
     });
 });
 

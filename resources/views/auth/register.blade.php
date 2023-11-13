@@ -11,20 +11,16 @@
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('register') }}">
                         @csrf
                         <div>
-                            <select id="user_type" name="user_type"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                                <option selected>Choose your account type</option>
-                                @foreach(\App\Models\User::TYPES as $type)
-                                    <option value="{{ $type }}">{{ $type }}</option>
-                                @endforeach
-                            </select>
-                            <x-input-error :messages="$errors->get('user_type')" class="mt-2" />
+                            <x-input-label for="first_name" :value="__('First Name')" />
+                            <x-text-input id="first_name" type="text" name="first_name" :value="old('first_name')"
+                                          autofocus autocomplete="name" class="w-full" />
+                            <x-input-error :messages="$errors->get('first_name')" class="mt-2" />
                         </div>
                         <div>
-                            <x-input-label for="name" :value="__('Name')" />
-                            <x-text-input id="name" type="text" name="name" :value="old('name')"
-                                          autofocus autocomplete="name" class="w-full" />
-                            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                            <x-input-label for="last_name" :value="__('Last Name')" />
+                            <x-text-input id="last_name" type="text" name="last_name" :value="old('last_name')"
+                                          autofocus autocomplete="last_name" class="w-full" />
+                            <x-input-error :messages="$errors->get('last_name')" class="mt-2" />
                         </div>
                         <div>
                             <x-input-label for="email" :value="__('Email')" />
