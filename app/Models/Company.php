@@ -41,7 +41,7 @@ class Company extends Model
         'email',
         'phone',
         'has_details_completed',
-        'product_description',
+        'description',
         'website',
         'tax_id',
         'vat_id',

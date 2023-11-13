@@ -24,6 +24,7 @@ class Address extends Model
         'city',
         'continent',
         'region',
+        'address'
     ];
 
     public function company(): BelongsTo
