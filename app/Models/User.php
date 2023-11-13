@@ -31,8 +31,6 @@ class User extends Authenticatable implements HasMedia
 {
     use HasApiTokens, HasFactory, Notifiable, InteractsWithMedia;
 
-    public array $translatable = ['name'];
-
     /**
      * The attributes that are mass assignable.
      *
@@ -83,16 +81,9 @@ class User extends Authenticatable implements HasMedia
         return $this->belongsToMany(Category::class);
     }
 
-    protected function fullName(): Attribute
+    public function getFullName(): string
     {
-        return Attribute::make(
-            get: fn() => sprintf(
-                '%s %s',
-                $this->attributes['first_name'],
-                $this->attributes['last_name']
-            ),
-            set: fn(int $value) => $value
-        );
+        return sprintf('%s %s', $this->first_name, $this->last_name);
     }
 }
 

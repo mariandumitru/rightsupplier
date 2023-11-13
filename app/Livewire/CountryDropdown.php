@@ -2,8 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Nnjeim\World\Models\City;
 use Nnjeim\World\Models\Country;
@@ -16,46 +14,52 @@ class CountryDropdown extends Component
     public $cities;
 
     public $selectedCountry = null;
-    public $selectedState   = null;
-    public $selectedCity    = null;
+    public $selectedState = null;
+    public $selectedCity = null;
 
-    public function mount($selectedCity = null)
+    public function mount(): void
     {
-        $this->countries    = Country::where('region', 'Europe')->get();
-        $this->states       = collect();
-        $this->cities       = collect();
-        $this->selectedCity = $selectedCity;
+        $this->countries = Country::where('region', 'Europe')->get();
 
-        if (!is_null($selectedCity)) {
-            $city = City::with('state.country')->find($selectedCity);
-            if ($city) {
-                $this->cities          = City::where('state_id', $city->state_id)->get();
-                $this->states          = State::where('country_id', $city->state->country_id)->get();
-                $this->selectedCountry = $city->state->country_id;
-                $this->selectedState   = $city->state_id;
-            }
+        $address = auth()->user()->company->address ?? null;
+        if ($address) {
+            $this->selectedCountry = $address->country;
+            $this->states = State::whereHas('country', function ($query) use ($address) {
+                $query->where('name', $address->country);
+            })->get();
+
+            $this->selectedState = $address->state;
+            $this->cities = City::whereHas('state', function ($query) use ($address) {
+                $query->where('name', $address->state);
+            })->get();
+
+            $this->selectedCity = $address->city;
+        } else {
+            $this->states = collect();
+            $this->cities = collect();
         }
     }
 
     public function render()
     {
-        /** @var User $user */
-        $user = Auth::user();
-        return view('livewire.country-dropdown', ['user' => $user ]);
+        return view('livewire.country-dropdown');
     }
 
     public function updatedSelectedCountry($country)
     {
-        $countryId = Country::where('name', $country)->first()->id;
-        $this->states        = State::where('country_id', $countryId)->get();
+        $this->states = State::whereHas('country', function ($query) use ($country) {
+            $query->where('name', $country);
+        })->get();
         $this->selectedState = null;
+        $this->cities = collect();
+        $this->selectedCity = null;
     }
 
     public function updatedSelectedState($state)
     {
-        $stateId = State::where('name', $state)->first()->id;
-        if (!is_null($state)) {
-            $this->cities = City::where('state_id', $stateId)->get();
-        }
+        $this->cities = City::whereHas('state', function ($query) use ($state) {
+            $query->where('name', $state);
+        })->get();
+        $this->selectedCity = null;
     }
 }

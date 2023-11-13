@@ -86,7 +86,6 @@ class UserAndCompanySeeder extends Seeder
     {
         return Company::create(
             [
-                'type'                  => 'supplier',
                 'name'                  => 'Supplier',
                 'email'                 => 'supplier@gmail.com',
                 'phone'                 => '+40737014770',
@@ -105,7 +104,6 @@ class UserAndCompanySeeder extends Seeder
     {
         return Company::create(
             [
-                'type'                  => 'buyer',
                 'name'                  => 'Buyer',
                 'email'                 => 'buyer@gmail.com',
                 'phone'                 => '+40737014770',

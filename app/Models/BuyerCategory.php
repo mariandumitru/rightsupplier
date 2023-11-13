@@ -11,6 +11,8 @@ class BuyerCategory extends Pivot
 {
     use HasFactory;
 
+    public $timestamps = false;
+
     protected $fillable = ['category_id', 'company_id'];
 
     public function buyer(): BelongsTo
