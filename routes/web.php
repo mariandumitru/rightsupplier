@@ -22,9 +22,7 @@ Route::get('/', [PagesController::class, 'renderHomepage'])->name('pages.home');
 
 Route::middleware('auth')->group(function () {
     //pages
-    Route::get('/dashboard', [PagesController::class, 'renderDashboard'])->name('pages.dashboard');
-    Route::get('/my-products-and-services', [PagesController::class, 'renderMyProductAndServices'])
-         ->name('my.products.services');
+    Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -37,8 +35,14 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
-        Route::get('/add-to-supplier', [CategoryController::class, 'renderAddToSupplier'])->name('show.add_categories_to_supplier');
-        Route::post('/add-to-supplier', [CategoryController::class, 'addToSupplier'])->name('add_categories_to_supplier');
+
+        Route::get('/offered', [CategoryController::class, 'listMyOfferedCategories'])->name('categories.list.offered');
+        Route::get('/requested', [CategoryController::class, 'listMyRequestedCategories'])->name('categories.list.requested');
+
+        Route::get('/offer', [CategoryController::class, 'showOfferCategories'])->name('categories.show.offer');
+        Route::post('/offer', [CategoryController::class, 'offerCategories'])->name('categories.offer');
+        Route::get('/request', [CategoryController::class, 'showRequestCategories'])->name('categories.show.request');
+        Route::post('/request', [CategoryController::class, 'requestCategories'])->name('categories.request');
     });
 
     //companies
@@ -50,4 +54,4 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

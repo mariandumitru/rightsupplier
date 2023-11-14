@@ -25,7 +25,8 @@ use Illuminate\Support\Collection;
  * @property bool       $is_active
  * @property Address    $address
  * @property string     $type
- * @property Collection      $offeredCategories
+ * @property Collection $offeredCategories
+ * @property Collection $requestedCategories
  */
 class Company extends Model
 {
@@ -84,7 +85,7 @@ class Company extends Model
         return $this->belongsToMany(Category::class, 'supplier_category', 'company_id', 'category_id');
     }
 
-    public function neededCategories(): BelongsToMany
+    public function requestedCategories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'buyer_category', 'company_id', 'category_id');
     }
