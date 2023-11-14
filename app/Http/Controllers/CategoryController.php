@@ -18,27 +18,68 @@ class CategoryController extends Controller
         return view('categories.main', ['allCategories' => Category::all()]);
     }
 
-    public function renderAddToSupplier(): View
+    public function listMyOfferedCategories(): View
     {
-        $categories = Category::all();
+        $company    = $this->authUserCompany();
+        $categories = $company->offeredCategories;
+
+        return view('pages.offered_categories', ['categories' => $categories]);
+    }
+
+    public function listMyRequestedCategories(): View
+    {
+        $company    = $this->authUserCompany();
+        $categories = $company->requestedCategories;
+
+        return view('pages.requested_categories', ['categories' => $categories]);
+    }
+
+    public function showOfferCategories(): View
+    {
+        $categories           = Category::all();
         $currentCategoriesIds = $this->authUserCompany()->offeredCategories->pluck('id')->toArray();
 
         return view(
-            'categories.forms.add_to_supplier',
+            'categories.forms.offer',
             [
-                'allCategories' => $categories,
+                'allCategories'        => $categories,
                 'currentCategoriesIds' => $currentCategoriesIds,
             ]
         );
     }
 
-    public function addToSupplier(
+    public function offerCategories(
         AssignCategoriesToSupplierRequest $request,
         CategoryServiceInterface          $service
     ): RedirectResponse
     {
         $validated = $request->validated();
         $service->assignToSupplier($validated);
+
+        return redirect()->route('pages.dashboard');
+    }
+
+    public function showRequestCategories(): View
+    {
+        $categories           = Category::all();
+        $currentCategoriesIds = $this->authUserCompany()->requestedCategories()->pluck('id')->toArray();
+
+        return view(
+            'categories.forms.request',
+            [
+                'allCategories'        => $categories,
+                'currentCategoriesIds' => $currentCategoriesIds,
+            ]
+        );
+    }
+
+    public function requestCategories(
+        AssignCategoriesToSupplierRequest $request,
+        CategoryServiceInterface          $service
+    ): RedirectResponse
+    {
+        $validated = $request->validated();
+        $service->assignToBuyer($validated);
 
         return redirect()->route('pages.dashboard');
     }
