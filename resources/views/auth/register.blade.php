@@ -49,7 +49,7 @@
                                                         hover:underline"> Login here</a>
                         </p>
                         <p class="text-gray-500 text-sm">By clicking <span
-                                class="text-gray-700 font-bold">Create an account</span> you agree to the HoreConnect <a
+                                class="text-gray-700 font-bold">Create an account</span> you agree to the RightSupplier <a
                                 href="#" class=" font-medium text-indigo-500
                                                         hover:underline"> Terms and Conditions</a>, <a href="#" class=" font-medium text-indigo-500
                                                         hover:underline">Privacy Policy</a> and <a href="#" class=" font-medium text-indigo-500

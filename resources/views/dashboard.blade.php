@@ -8,7 +8,7 @@
                             'mccs' => $mccs,
                             'company' => $company,
                             'title' => $company->name ?? null,
-                            'imagePath' => 'https://picsum.photos/id/445/200',
+                            'imagePath' => 'https://t4.ftcdn.net/jpg/04/39/09/07/240_F_439090796_iVro0ZBHJOt2Q1hSdHkoUJzSygtmRVt0.jpg',
                             'email' => $company->email ?? null,
                             'phone' => $company->phone ?? null,
                             'admin' => $user->getFullName(),
@@ -20,7 +20,7 @@
                     'cards.dashboard.my_products_and_services',
                     [
                         'company' => $company,
-                        'imagePath' => 'https://t3.ftcdn.net/jpg/04/19/16/76/240_F_419167659_4na6PFgQFiWGI0DaipiwxE2mBctgZVEU.jpg',
+                        'imagePath' => 'https://t4.ftcdn.net/jpg/05/63/60/13/240_F_563601340_VYINZyJUj34CNwPRHmDmsYCTzf0IGtq6.jpg',
                         ]
                     )
 
