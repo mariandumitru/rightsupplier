@@ -2,6 +2,7 @@
 
 namespace App\Services\Category;
 
+use App\Events\BuyerRequestsAdded;
 use App\Models\BuyerCategory;
 use App\Models\SupplierCategory;
 use App\Traits\AuthUser;
@@ -37,5 +38,7 @@ class CategoryService implements CategoryServiceInterface
                 ]
             );
         }
+
+        event(new BuyerRequestsAdded($categories, $companyId));
     }
 }

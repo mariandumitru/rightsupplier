@@ -23,7 +23,7 @@
                             <x-input-error :messages="$errors->get('last_name')" class="mt-2" />
                         </div>
                         <div>
-                            <x-input-label for="email" :value="__('Email')" />
+                            <x-input-label for="email" :value="__('Company Email')" />
                             <x-text-input id="email" type="email" name="email" :value="old('email')" autofocus
                                           autocomplete="email" class="w-full" />
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
