@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>HoreConnect</title>
+        <title>RightSupplier</title>
         @include('styles.stripe-checkout')
     </head>
     <body>
