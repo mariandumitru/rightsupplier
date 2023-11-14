@@ -32,6 +32,14 @@
                         ]
                     )
 
+                @include(
+                    'cards.dashboard.opportunities',
+                    [
+                        'company' => $company,
+                        'imagePath' => 'https://t4.ftcdn.net/jpg/05/32/83/77/240_F_532837703_kfEnuK8XBr3DGDU6kDPFwxC10JRNWrHC.jpg',
+                        ]
+                    )
+
             </div>
         </div>
     </section>

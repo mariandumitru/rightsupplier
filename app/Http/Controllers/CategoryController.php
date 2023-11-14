@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AssignCategoriesToSupplierRequest;
+use App\Models\BuyerCategory;
 use App\Models\Category;
+use App\Models\Company;
 use App\Services\Category\CategoryServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
@@ -82,5 +84,17 @@ class CategoryController extends Controller
         $service->assignToBuyer($validated);
 
         return redirect()->route('pages.dashboard');
+    }
+
+    public function listMyOpportunities(): View
+    {
+        $company = $this->authUserCompany();
+        $offeredCategoryIds = $company->offeredCategories->pluck('id');
+
+        $buyers = Company::whereHas('requestedCategories', function ($query) use ($offeredCategoryIds) {
+            $query->whereIn('category_id', $offeredCategoryIds);
+        })->get();
+
+        return view('pages.my_opportunities', ['buyers' => $buyers]);
     }
 }

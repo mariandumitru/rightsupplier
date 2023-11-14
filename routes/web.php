@@ -39,6 +39,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/offered', [CategoryController::class, 'listMyOfferedCategories'])->name('categories.list.offered');
         Route::get('/requested', [CategoryController::class, 'listMyRequestedCategories'])->name('categories.list.requested');
 
+        Route::get('/opportunities', [CategoryController::class, 'listMyOpportunities'])->name('categories.list.opportunities');
+
         Route::get('/offer', [CategoryController::class, 'showOfferCategories'])->name('categories.show.offer');
         Route::post('/offer', [CategoryController::class, 'offerCategories'])->name('categories.offer');
         Route::get('/request', [CategoryController::class, 'showRequestCategories'])->name('categories.show.request');
