@@ -86,15 +86,18 @@ class CategoryController extends Controller
         return redirect()->route('pages.dashboard');
     }
 
-    public function listMyOpportunities(): View
+    public function listMyOpportunities(CategoryServiceInterface $service): View
     {
-        $company = $this->authUserCompany();
-        $offeredCategoryIds = $company->offeredCategories->pluck('id');
+        $company            = $this->authUserCompany();
+        $offeredCategoryIds = $company->offeredCategories->pluck('id')->toArray();
+        $buyers = $service->getOpportunities($offeredCategoryIds);
 
-        $buyers = Company::whereHas('requestedCategories', function ($query) use ($offeredCategoryIds) {
-            $query->whereIn('category_id', $offeredCategoryIds);
-        })->get();
-
-        return view('pages.my_opportunities', ['buyers' => $buyers]);
+        return view(
+            'pages.my_opportunities',
+            [
+                'buyers' => $buyers,
+                'offeredCategoryIds' => $offeredCategoryIds,
+            ]
+        );
     }
 }
