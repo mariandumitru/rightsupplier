@@ -11,8 +11,8 @@
             data-dropdown-placement="bottom">
         <span class="sr-only">Open user menu</span>
         @if(Auth::check())
-            <div class="relative inline-flex items-center justify-center w-10 h-10 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
-                <span class="font-medium text-gray-600 dark:text-gray-300">{{ $initials }}</span>
+            <div class="relative inline-flex items-center justify-center w-16 h-16 overflow-hidden bg-blue-300 rounded-full dark:bg-gray-600">
+                <span class="text-xl font-bold text-gray-600 dark:text-gray-300">{{ $initials }}</span>
             </div>
         @else
             <div class="relative w-10 h-10 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
