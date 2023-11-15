@@ -2,6 +2,8 @@
 
 namespace App\Services\Category;
 
+use Illuminate\Support\Collection;
+
 interface CategoryServiceInterface
 {
     public const NAMES = [
@@ -55,4 +57,6 @@ interface CategoryServiceInterface
     public function assignToSupplier(array $validated): void;
 
     public function assignToBuyer(array $validated): void;
+
+    public function getOpportunities(array $offeredCategoryIds): Collection;
 }
