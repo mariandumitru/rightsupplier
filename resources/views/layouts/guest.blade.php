@@ -7,7 +7,6 @@
 
         <title>RightSupplier</title>
         @vite(['resources/css/app.css','resources/js/app.js'])
-
         @livewireStyles
     </head>
     <body>
@@ -16,9 +15,6 @@
             {{ $slot }}
         </main>
         @include('layouts.footer')
-
         @livewireScripts
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.5/flowbite.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.6.0/dist/alpine.min.js" defer></script>
     </body>
 </html>
