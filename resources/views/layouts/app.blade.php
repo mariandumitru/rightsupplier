@@ -10,6 +10,7 @@
         <title>RightSupplier</title>
 
         @vite(['resources/css/app.css','resources/js/app.js'])
+
         @livewireStyles
     </head>
     <body>
@@ -18,6 +19,7 @@
             {{ $slot }}
         </main>
         @include('layouts.footer')
+
         @livewireScripts
     </body>
 </html>
