@@ -13,6 +13,7 @@ use App\Services\Pages\PagesService;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\Product\ProductService;
 use App\Services\Product\ProductServiceInterface;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Cashier\Cashier;
 
@@ -35,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        URL::forceScheme('https');
         Cashier::useCustomerModel(User::class);
         Cashier::calculateTaxes();
     }
