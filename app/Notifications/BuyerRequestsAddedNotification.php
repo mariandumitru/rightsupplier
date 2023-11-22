@@ -16,7 +16,7 @@ class BuyerRequestsAddedNotification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct(public array $companyOfferedCategoriesIds, public int $companyId)
+    public function __construct(public int $categoryId, public string $companyName)
     {
     }
 
@@ -35,34 +35,13 @@ class BuyerRequestsAddedNotification extends Notification
      */
     public function toMail(User $notifiable): MailMessage
     {
-        $buyer = Company::find($this->companyId);
-        $categoryNames = collect([]);
-        foreach ($this->companyOfferedCategoriesIds as $id) {
-            $category = Category::find($id);
-            if ($category) {
-                $categoryNames->push($category->name);
-            }
-        }
-
-        $companyName = $notifiable->company->name;
+        $categoryName = Category::find($this->categoryId)->name;
 
         return (new MailMessage)
-            ->subject("Opportunity for {$companyName}")
-            ->greeting("Hello {$companyName},")
-            ->line("We have identified potential buyer interest in several product categories that match your offerings.")
-            ->line("The categories in demand are: {$categoryNames->implode(', ')}.")
+            ->subject("Opportunity for {$this->companyName}")
+            ->greeting("Hello {$this->companyName},")
+            ->line(sprintf("We have identified a potential buyer interest in several products from %s category.", $categoryName))
             ->line("We encourage you to review these opportunities and engage with potential buyers at your earliest convenience.")
-            ->line(
-                sprintf(
-                    "These are the company details: %s, %s, %s, %s, %s, %s",
-                    $buyer->phone,
-                    $buyer->email,
-                    $buyer->address->country,
-                    $buyer->address->state,
-                    $buyer->address->city,
-                    $buyer->address->address,
-                )
-            )
             ->line('Thank you for using RightSupplier.');
     }
 

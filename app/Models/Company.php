@@ -75,11 +75,6 @@ class Company extends Model
         return $this->user->is_active;
     }
 
-    public function products(): HasMany
-    {
-        return $this->hasMany(Product::class);
-    }
-
     public function offeredCategories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'supplier_category', 'company_id', 'category_id');

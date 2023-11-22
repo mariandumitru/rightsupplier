@@ -1,0 +1,25 @@
+<x-app-layout>
+    <section class="bg-white dark:bg-gray-900">
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
+            <section class="bg-white dark:bg-gray-900">
+                <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
+                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">Update your needs: select or deselect categories</h2>
+                </div>
+            </section>
+                <div class="grid md:grid-cols-3 gap-8">
+                    @foreach($allCategories as $category)
+                        <div
+                            class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
+                            <a href="{{ route('category.show', ['id' => $category->id]) }}">
+                                <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
+                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
+                                    <img src="{{ $category->image_url }}">
+                                </div>
+                                <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+        </div>
+    </section>
+</x-app-layout>

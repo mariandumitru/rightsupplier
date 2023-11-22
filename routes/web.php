@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
+        Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
 
         Route::get('/offered', [CategoryController::class, 'listMyOfferedCategories'])->name('categories.list.offered');
         Route::get('/requested', [CategoryController::class, 'listMyRequestedCategories'])->name('categories.list.requested');

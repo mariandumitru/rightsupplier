@@ -11,20 +11,14 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'company_id',
         'category_id',
         'name',
         'description',
-        'price',
+        'image_url',
     ];
 
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
-    }
-
-    public function company(): BelongsTo
-    {
-        return $this->belongsTo(Company::class);
     }
 }

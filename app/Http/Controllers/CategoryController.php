@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AssignCategoriesToSupplierRequest;
+use App\Http\Requests\AssignNeedToBuyerRequest;
 use App\Models\BuyerCategory;
 use App\Models\Category;
 use App\Models\Company;
@@ -17,7 +18,14 @@ class CategoryController extends Controller
 
     public function index(): View
     {
-        return view('categories.main', ['allCategories' => Category::all()]);
+        return view('categories.index', ['allCategories' => Category::all()]);
+    }
+
+    public function show(int $id): View
+    {
+        $category = Category::find($id);
+
+        return view('categories.show', ['category' => $category]);
     }
 
     public function listMyOfferedCategories(): View
@@ -76,7 +84,7 @@ class CategoryController extends Controller
     }
 
     public function requestCategories(
-        AssignCategoriesToSupplierRequest $request,
+        AssignNeedToBuyerRequest $request,
         CategoryServiceInterface          $service
     ): RedirectResponse
     {

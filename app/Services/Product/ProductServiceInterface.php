@@ -3,7 +3,6 @@
 namespace App\Services\Product;
 
 use App\Models\Category;
-use App\Models\User;
 use Illuminate\Support\Collection;
 
 interface ProductServiceInterface

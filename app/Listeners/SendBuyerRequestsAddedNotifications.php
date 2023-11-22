@@ -25,21 +25,15 @@ class SendBuyerRequestsAddedNotifications
      */
     public function handle(BuyerRequestsAdded $event): void
     {
-        $categoriesIds = $event->categories;
-        $companyId     = $event->companyId;
+        $categoryId = $event->categoryId;
 
-        Company::whereHas('offeredCategories', function ($query) use ($categoriesIds) {
-            $query->whereIn('id', $categoriesIds);
+        Company::whereHas('offeredCategories', function ($query) use ($categoryId) {
+            $query->where('id', $categoryId);
         })->with(['user', 'offeredCategories'])
-               ->chunk(self::MAX_COMPANIES_LIMIt, function ($companies) use ($categoriesIds, $companyId) {
+               ->chunk(self::MAX_COMPANIES_LIMIt, function ($companies) use ($categoryId) {
                    foreach ($companies as $company) {
-                       $companyOfferedCategoriesIds = $company->offeredCategories
-                           ->pluck('id')
-                           ->intersect($categoriesIds)
-                           ->all();
-
-                       if ($company->user && !empty($companyOfferedCategoriesIds)) {
-                           $company->user->notify(new BuyerRequestsAddedNotification($companyOfferedCategoriesIds, $companyId));
+                       if ($company->user) {
+                           $company->user->notify(new BuyerRequestsAddedNotification($categoryId, $company->name));
                        }
                    }
                });

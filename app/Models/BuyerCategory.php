@@ -13,7 +13,12 @@ class BuyerCategory extends Pivot
 
     public $timestamps = false;
 
-    protected $fillable = ['category_id', 'company_id'];
+    protected $fillable = [
+        'category_id',
+        'company_id',
+        'description',
+        'establishment_status',
+    ];
 
     public function buyer(): BelongsTo
     {

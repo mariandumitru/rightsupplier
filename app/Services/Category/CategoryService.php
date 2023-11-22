@@ -31,18 +31,15 @@ class CategoryService implements CategoryServiceInterface
     public function assignToBuyer(array $validated): void
     {
         $companyId  = $this->authUserCompany()->id;
-        $categories = $validated['categories'];
+        $categoryId = $validated['category_id'];
+        $data = array_merge(['company_id' => $companyId], $validated);
+        $need = BuyerCategory::create($data);
 
-        foreach ($categories as $categoryId) {
-            BuyerCategory::create(
-                [
-                    'category_id' => $categoryId,
-                    'company_id'  => $companyId,
-                ]
-            );
+        if ($need instanceof BuyerCategory) {
+            event(new BuyerRequestsAdded($categoryId));
+        } else {
+            throw new \Exception(sprintf('Unable to assign category with id #%d to buyer with id #%d', $categoryId, $companyId));
         }
-
-        event(new BuyerRequestsAdded($categories, $companyId));
     }
 
     public function getOpportunities(array $offeredCategoryIds): Collection
