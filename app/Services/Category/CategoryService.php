@@ -7,6 +7,7 @@ use App\Models\BuyerCategory;
 use App\Models\Company;
 use App\Models\SupplierCategory;
 use App\Traits\AuthUser;
+use Exception;
 use Illuminate\Support\Collection;
 
 class CategoryService implements CategoryServiceInterface
@@ -28,17 +29,30 @@ class CategoryService implements CategoryServiceInterface
         }
     }
 
-    public function assignToBuyer(array $validated): void
+    /**
+     * @throws Exception
+     */
+    public function createDemand(array $validated): void
     {
         $companyId  = $this->authUserCompany()->id;
         $categoryId = $validated['category_id'];
-        $data = array_merge(['company_id' => $companyId], $validated);
+        $description = $validated['description'];
+        $products = implode(', ', $validated['products']);
+        $description .= sprintf(' Needed products: %s', $products);
+
+        $data = [
+            'category_id' => $categoryId,
+            'company_id' => $companyId,
+            'establishment_status' => $validated['establishment_status'],
+            'description' => $description,
+        ];
+
         $need = BuyerCategory::create($data);
 
         if ($need instanceof BuyerCategory) {
             event(new BuyerRequestsAdded($categoryId));
         } else {
-            throw new \Exception(sprintf('Unable to assign category with id #%d to buyer with id #%d', $categoryId, $companyId));
+            throw new Exception(sprintf('Unable to assign category with id #%d to buyer with id #%d', $categoryId, $companyId));
         }
     }
 

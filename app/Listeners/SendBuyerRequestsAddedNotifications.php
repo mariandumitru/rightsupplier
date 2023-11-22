@@ -5,8 +5,6 @@ namespace App\Listeners;
 use App\Events\BuyerRequestsAdded;
 use App\Models\Company;
 use App\Notifications\BuyerRequestsAddedNotification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
 
 class SendBuyerRequestsAddedNotifications
 {

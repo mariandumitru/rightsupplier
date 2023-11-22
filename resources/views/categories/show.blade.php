@@ -8,9 +8,9 @@
             </section>
 
             <form action="{{ route('categories.request') }}" method="POST">
-                <input type="hidden" value="{{ $category->id }}">
+                @csrf
+                <input type="hidden" name="category_id" value="{{ $category->id }}">
                 <div class="grid md:grid-cols-3 gap-8">
-                    @csrf
                     @foreach($category->products as $product)
                         <div
                             class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
@@ -22,6 +22,7 @@
                             <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $product->description }}</p>
                         </div>
                     @endforeach
+                        <x-input-error :messages="$errors->get('products')" class="mt-2" />
                 </div>
                 <div class="mb-6">
                     <x-input-label for="description" :value="__('Description')" />
@@ -35,6 +36,7 @@
                         <option value="{{ $key }}">{{ $label }}</option>
                     @endforeach
                 </select>
+                <x-input-error :messages="$errors->get('establishment_status')" class="mt-2" />
                 <button type="submit" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded w-3/5">Submit</button>
             </form>
         </div>

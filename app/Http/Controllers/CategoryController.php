@@ -89,7 +89,7 @@ class CategoryController extends Controller
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $service->assignToBuyer($validated);
+        $service->createDemand($validated);
 
         return redirect()->route('pages.dashboard');
     }

@@ -35,7 +35,6 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
-        Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
 
         Route::get('/offered', [CategoryController::class, 'listMyOfferedCategories'])->name('categories.list.offered');
         Route::get('/requested', [CategoryController::class, 'listMyRequestedCategories'])->name('categories.list.requested');
@@ -46,6 +45,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/offer', [CategoryController::class, 'offerCategories'])->name('categories.offer');
         Route::get('/request', [CategoryController::class, 'showRequestCategories'])->name('categories.show.request');
         Route::post('/request', [CategoryController::class, 'requestCategories'])->name('categories.request');
+
+        Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
     });
 
     //companies
