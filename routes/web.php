@@ -45,6 +45,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/offer', [CategoryController::class, 'offerCategories'])->name('categories.offer');
         Route::get('/request', [CategoryController::class, 'showRequestCategories'])->name('categories.show.request');
         Route::post('/request', [CategoryController::class, 'requestCategories'])->name('categories.request');
+
+        Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
     });
 
     //companies

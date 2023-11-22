@@ -13,11 +13,10 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('company_id');
             $table->foreignId('category_id');
             $table->string('name');
             $table->text('description')->nullable();
-            $table->unsignedBigInteger('price');
+            $table->string('image_url');
             $table->timestamps();
         });
     }

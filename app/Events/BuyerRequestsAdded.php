@@ -15,7 +15,7 @@ class BuyerRequestsAdded
     /**
      * Create a new event instance.
      */
-    public function __construct(public array $categories, public int $companyId)
+    public function __construct(public int $categoryId)
     {
     }
 

@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('buyer_category', function (Blueprint $table) {
             $table->foreignId('company_id');
             $table->foreignId('category_id');
+            $table->text('description');
+            $table->string('establishment_status');
         });
     }
 
