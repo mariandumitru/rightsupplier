@@ -26,7 +26,7 @@
                     )
 
                 @include(
-                    'cards.dashboard.offered_categories',
+                    'cards.dashboard.offerings',
                     [
                         'company' => $company,
                         'imagePath' => 'https://t4.ftcdn.net/jpg/05/42/82/29/240_F_542822957_OD6f7AGzx8eQ0mv3lvsvWHmHOR4ZDU7m.jpg',
@@ -34,7 +34,7 @@
                     )
 
                 @include(
-                    'cards.dashboard.requested_categories',
+                    'cards.dashboard.demands',
                     [
                         'company' => $company,
                         'imagePath' => 'https://t3.ftcdn.net/jpg/02/38/24/72/240_F_238247257_niBD3SDBCgoH8QT6SXq1YK7zxUjc8krm.jpg',

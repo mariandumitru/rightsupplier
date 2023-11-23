@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Lead\LeadsServiceInterface;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -11,11 +12,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('buyer_category', function (Blueprint $table) {
+        Schema::create('leads', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('company_id');
-            $table->foreignId('category_id');
-            $table->text('description');
-            $table->string('establishment_status');
+            $table->foreignId('demand_id');
+            $table->string('status')->default(LeadsServiceInterface::STATUS_LEAD_LOCKED);
+            $table->timestamps();
         });
     }
 
@@ -24,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('buyer_category');
+        Schema::dropIfExists('leads');
     }
 };

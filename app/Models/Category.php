@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ */
 class Category extends Model
 {
     use HasFactory;
@@ -22,13 +25,14 @@ class Category extends Model
         return $this->hasMany(Product::class);
     }
 
-    public function suppliers(): BelongsToMany
+    public function offerings(): BelongsToMany
     {
-        return $this->belongsToMany(Company::class, 'supplier_category', 'category_id', 'company_id');
+        return $this->belongsToMany(Company::class, 'offerings', 'category_id', 'company_id')
+                    ->using(Offering::class);
     }
 
-    public function buyers(): BelongsToMany
+    public function demands(): HasMany
     {
-        return $this->belongsToMany(Company::class, 'buyer_category', 'category_id', 'company_id');
+        return $this->hasMany(Demand::class);
     }
 }

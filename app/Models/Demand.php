@@ -3,17 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int $category_id
+ * @property Category $category
+ * @property Company  $company
+ * @property int    $id
  */
-class BuyerCategory extends Pivot
+class Demand extends Model
 {
     use HasFactory;
-
-    public       $timestamps = false;
 
     protected $fillable = [
         'category_id',
@@ -24,11 +25,16 @@ class BuyerCategory extends Pivot
 
     public function buyer(): BelongsTo
     {
-        return $this->belongsTo(Company::class);
+        return $this->belongsTo(Company::class, 'company_id');
     }
 
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function leads(): HasMany
+    {
+        return $this->hasMany(Lead::class);
     }
 }
