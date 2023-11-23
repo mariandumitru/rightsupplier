@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\BuyerRequestsAdded;
 use App\Http\Requests\AssignCategoriesToSupplierRequest;
 use App\Http\Requests\AssignNeedToBuyerRequest;
-use App\Models\BuyerCategory;
 use App\Models\Category;
-use App\Models\Company;
 use App\Services\Category\CategoryServiceInterface;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -60,11 +60,11 @@ class CategoryController extends Controller
 
     public function offerCategories(
         AssignCategoriesToSupplierRequest $request,
-        CategoryServiceInterface          $service
+        LeadsServiceInterface $leadsService,
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $service->assignToSupplier($validated);
+        $leadsService->createOffering($validated);
 
         return redirect()->route('pages.dashboard');
     }
@@ -89,23 +89,10 @@ class CategoryController extends Controller
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $service->createDemand($validated);
+        $newDemand = $service->createDemand($validated);
+
+        event(new BuyerRequestsAdded($newDemand->category_id));
 
         return redirect()->route('pages.dashboard');
-    }
-
-    public function listMyOpportunities(CategoryServiceInterface $service): View
-    {
-        $company            = $this->authUserCompany();
-        $offeredCategoryIds = $company->offeredCategories->pluck('id')->toArray();
-        $buyers = $service->getOpportunities($offeredCategoryIds);
-
-        return view(
-            'pages.my_opportunities',
-            [
-                'buyers' => $buyers,
-                'offeredCategoryIds' => $offeredCategoryIds,
-            ]
-        );
     }
 }

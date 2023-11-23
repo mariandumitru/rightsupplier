@@ -41,7 +41,7 @@ class BuyerRequestsAddedNotification extends Notification
             ->subject("Opportunity for {$this->companyName}")
             ->greeting("Hello {$this->companyName},")
             ->line(sprintf("We have identified a potential buyer interest in several products from %s category.", $categoryName))
-            ->line("We encourage you to review these opportunities and engage with potential buyers at your earliest convenience.")
+            ->line("We encourage you to review these leads opportunities and engage with potential buyers at your earliest convenience.")
             ->line('Thank you for using RightSupplier.');
     }
 
