@@ -9,6 +9,12 @@ use App\Services\Category\CategoryService;
 use App\Services\Category\CategoryServiceInterface;
 use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
+use App\Services\Demand\DemandService;
+use App\Services\Demand\DemandServiceInterface;
+use App\Services\Lead\LeadsService;
+use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Offerings\OfferingsService;
+use App\Services\Offerings\OfferingsServiceInterface;
 use App\Services\Pages\PagesService;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\Product\ProductService;
@@ -25,10 +31,12 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(ProductServiceInterface::class, ProductService::class);
-        $this->app->bind(CategoryServiceInterface::class, CategoryService::class);
         $this->app->bind(AddressServiceInterface::class, AddressService::class);
         $this->app->bind(CompanyServiceInterface::class, CompanyService::class);
         $this->app->bind(PagesServiceInterface::class, PagesService::class);
+        $this->app->bind(LeadsServiceInterface::class, LeadsService::class);
+        $this->app->bind(DemandServiceInterface::class, DemandService::class);
+        $this->app->bind(OfferingsServiceInterface::class, OfferingsService::class);
     }
 
     /**

@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Services\Lead;
+
+use App\Models\Company;
+use App\Models\Demand;
+use App\Models\Lead;
+use App\Models\Offering;
+use App\Traits\AuthUser;
+use Illuminate\Support\Collection;
+
+class LeadsService implements LeadsServiceInterface
+{
+    use AuthUser;
+
+    public function getLeads(array $offeringsIds): Collection
+    {
+        return Company::whereHas('demands', function ($query) use ($offeringsIds) {
+            $query->whereIn('category_id', $offeringsIds);
+        })->get();
+    }
+
+    public function create(int $supplierId, int $demandId): void
+    {
+        Lead::create(
+            [
+                'company_id' => $supplierId,
+                'demand_id'  => $demandId,
+                'status'     => LeadsServiceInterface::STATUS_LEAD_LOCKED,
+            ]
+        );
+    }
+
+    public function bulkCreateFromDemand(Demand $demand): void
+    {
+        $categoryId = $demand->category->id;
+        $demandId   = $demand->id;
+        Company::whereHas('offerings', function ($query) use ($categoryId) {
+            $query->where('id', $categoryId);
+        })->with(['offerings'])
+               ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($categoryId, $demandId) {
+                   foreach ($suppliers as $supplier) {
+                       $this->create($supplier->id, $demandId);
+                   }
+               });
+    }
+
+    public function bulkCreateFromOffering(Offering $offering): void
+    {
+        $companyId = $offering->company->id;
+        $demands   = Demand::where('category_id', $offering->category->id)
+                           ->get();
+
+        if (is_null($demands)) {
+            return;
+        }
+
+        foreach ($demands as $demand) {
+            if (!is_null(
+                Lead::where('company_id', $companyId)
+                    ->where('demand_id', $demand->id)
+                    ->first()
+            )) {
+                continue;
+            }
+
+            $this->create($companyId, $demand->id);
+        }
+    }
+}

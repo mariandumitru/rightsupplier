@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
 
@@ -25,19 +24,15 @@ use Illuminate\Support\Collection;
  * @property bool       $is_active
  * @property Address    $address
  * @property string     $type
- * @property Collection $offeredCategories
- * @property Collection $requestedCategories
+ * @property Collection $offerings
+ * @property Collection $demands
+ * @property Collection $leads
  */
 class Company extends Model
 {
     use HasFactory;
 
-    const BUYER_TYPE    = 'buyer';
-    const SUPPLIER_TYPE = 'supplier';
-    const TYPES         = [self::SUPPLIER_TYPE, self::BUYER_TYPE];
-
     protected $fillable = [
-        'type', //buyer, supplier
         'name',
         'email',
         'phone',
@@ -75,18 +70,19 @@ class Company extends Model
         return $this->user->is_active;
     }
 
-    public function products(): HasMany
+    public function offerings(): BelongsToMany
     {
-        return $this->hasMany(Product::class);
+        return $this->belongsToMany(Category::class, 'offerings', 'company_id', 'category_id')
+                    ->using(Offering::class);
     }
 
-    public function offeredCategories(): BelongsToMany
+    public function demands(): HasMany
     {
-        return $this->belongsToMany(Category::class, 'supplier_category', 'company_id', 'category_id');
+        return $this->hasMany(Demand::class);
     }
 
-    public function requestedCategories(): BelongsToMany
+    public function leads(): HasMany
     {
-        return $this->belongsToMany(Category::class, 'buyer_category', 'company_id', 'category_id');
+        return $this->hasMany(Lead::class);
     }
 }

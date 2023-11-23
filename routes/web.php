@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\DemandController;
+use App\Http\Controllers\LeadController;
+use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -35,16 +38,22 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
+        Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
+    });
 
-        Route::get('/offered', [CategoryController::class, 'listMyOfferedCategories'])->name('categories.list.offered');
-        Route::get('/requested', [CategoryController::class, 'listMyRequestedCategories'])->name('categories.list.requested');
+    Route::group(['prefix' => '/leads'], function () {
+        Route::get('/', [LeadController::class, 'index'])->name('leads.index');
+    });
 
-        Route::get('/opportunities', [CategoryController::class, 'listMyOpportunities'])->name('categories.list.opportunities');
+    Route::group(['prefix' => '/demands'], function () {
+        Route::get('/', [DemandController::class, 'index'])->name('demands.index');
+        Route::post('/', [DemandController::class, 'store'])->name('demand.store');
+    });
 
-        Route::get('/offer', [CategoryController::class, 'showOfferCategories'])->name('categories.show.offer');
-        Route::post('/offer', [CategoryController::class, 'offerCategories'])->name('categories.offer');
-        Route::get('/request', [CategoryController::class, 'showRequestCategories'])->name('categories.show.request');
-        Route::post('/request', [CategoryController::class, 'requestCategories'])->name('categories.request');
+    Route::group(['prefix' => '/offerings'], function () {
+        Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
+        Route::get('/create', [OfferingController::class, 'create'])->name('offerings.create');
+        Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
     });
 
     //companies
