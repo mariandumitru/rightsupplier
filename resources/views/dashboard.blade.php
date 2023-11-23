@@ -2,6 +2,15 @@
     <section class="bg-white dark:bg-gray-900">
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6 ">
 
+            @if(!empty($error))
+                <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
+                    <section class="bg-white dark:bg-gray-900">
+                        <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
+                            <h2 class="mb-4 text-3xl tracking-tight font-bold text-danger">{{ $error }}</h2>
+                        </div>
+                    </section>
+                </div>
+            @endif
             <div class="grid gap-8 mb-6 lg:mb-16 md:grid-cols-2">
                 @include('cards.dashboard.company',
                         [
@@ -33,7 +42,7 @@
                     )
 
                 @include(
-                    'cards.dashboard.opportunities',
+                    'cards.dashboard.leads',
                     [
                         'company' => $company,
                         'imagePath' => 'https://t4.ftcdn.net/jpg/05/32/83/77/240_F_532837703_kfEnuK8XBr3DGDU6kDPFwxC10JRNWrHC.jpg',

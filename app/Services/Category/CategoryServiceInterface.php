@@ -2,13 +2,10 @@
 
 namespace App\Services\Category;
 
+use App\Models\BuyerCategory;
 use Illuminate\Support\Collection;
 
 interface CategoryServiceInterface
 {
-    public function assignToSupplier(array $validated): void;
-
-    public function createDemand(array $validated): void;
-
-    public function getOpportunities(array $offeredCategoryIds): Collection;
+    public function createDemand(array $validated): BuyerCategory;
 }

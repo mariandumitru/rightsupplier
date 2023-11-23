@@ -3,15 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
+/**
+ * @property int $category_id
+ */
 class BuyerCategory extends Pivot
 {
     use HasFactory;
 
-    public $timestamps = false;
+    public       $timestamps = false;
 
     protected $fillable = [
         'category_id',
