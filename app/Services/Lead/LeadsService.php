@@ -67,4 +67,25 @@ class LeadsService implements LeadsServiceInterface
             $this->create($companyId, $demand->id);
         }
     }
+
+    public function getLeadsGroupedByCompany(): Collection
+    {
+        $company = $this->authUserCompany();
+        $leads   = $company->leads()->with('demand.buyer', 'demand.category')->get();
+
+        return $leads->groupBy(function ($lead) {
+            return $lead->demand->buyer->id;
+        })->map(function ($groupedLeads, $buyerId) use($company) {
+            $buyer = Company::find($buyerId);
+            $isUnlocked = $groupedLeads->contains(function ($lead) {
+                return $lead->status === self::STATUS_LEAD_UNLOCKED;
+            });
+
+            return [
+                'buyer' => $buyer,
+                'categories' => $groupedLeads->pluck('demand.category')->unique('id'),
+                'isUnlocked' => $isUnlocked,
+            ];
+        });
+    }
 }
