@@ -7,7 +7,7 @@
                 </div>
             </section>
 
-            <form action="{{ route('categories.offer') }}" method="POST">
+            <form action="{{ route('offerings.store') }}" method="POST">
                 <div class="grid md:grid-cols-3 gap-8">
                     @csrf
                     @foreach($allCategories as $category)
@@ -15,7 +15,7 @@
                             class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
                             <input type="checkbox" name="categories[]"
                                    value="{{ $category->id }}"
-                                   {{ in_array($category->id, $currentCategoriesIds) ? 'checked' : '' }} class="rounded mb-2">
+                                   {{ in_array($category->id, $currentOfferingsIds) ? 'checked' : '' }} class="rounded mb-2">
                             <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
                             <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
                                 <img src="{{ $category->image_url }}">

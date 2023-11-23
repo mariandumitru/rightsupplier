@@ -3,11 +3,12 @@
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">Update your needs: select or deselect products or service from {{ $category->name }}</h2>
+                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->name }}</h2>
+                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description }}</h2>
                 </div>
             </section>
 
-            <form action="{{ route('categories.request') }}" method="POST">
+            <form action="{{ route('demand.store') }}" method="POST">
                 @csrf
                 <input type="hidden" name="category_id" value="{{ $category->id }}">
                 <div class="grid md:grid-cols-3 gap-8">

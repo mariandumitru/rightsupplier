@@ -1,22 +1,23 @@
 <?php
 
-namespace App\Services\Category;
+namespace App\Services\Demand;
 
-use App\Models\BuyerCategory;
+use App\Models\Demand;
 use App\Traits\AuthUser;
 use Exception;
 
-class CategoryService implements CategoryServiceInterface
+class DemandService implements DemandServiceInterface
 {
     use AuthUser;
 
     /**
      * @throws Exception
      */
-    public function createDemand(array $validated): BuyerCategory
+    public function createDemand(array $validated): Demand
     {
         $data = $this->getDemandData($validated);
-        return BuyerCategory::create($data);
+
+        return Demand::create($data);
     }
 
     private function getDemandData(array $validated): array
@@ -25,7 +26,7 @@ class CategoryService implements CategoryServiceInterface
         $categoryId = $validated['category_id'];
         $description = $validated['description'];
         $products = implode(', ', $validated['products']);
-        $description .= sprintf(' Needed products: %s', $products);
+        $description .= sprintf(' | Needed products: %s', $products);
 
         return [
             'category_id' => $categoryId,

@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
-use App\Events\BuyerRequestsAdded;
-use App\Listeners\SendBuyerRequestsAddedNotifications;
+use App\Events\DemandCreatedEvent;
+use App\Events\OfferingCreatedEvent;
+use App\Listeners\CreateLeadFromDemandListener;
+use App\Listeners\CreateLeadFromOfferingListener;
+use App\Listeners\SendDemandCreatedNotificationListener;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -19,9 +22,13 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
-        BuyerRequestsAdded::class => [
-          SendBuyerRequestsAddedNotifications::class,
+        DemandCreatedEvent::class => [
+            SendDemandCreatedNotificationListener::class,
+            CreateLeadFromDemandListener::class,
         ],
+        OfferingCreatedEvent::class => [
+            CreateLeadFromOfferingListener::class,
+        ]
     ];
 
     /**

@@ -2,11 +2,11 @@
 
 namespace App\Listeners;
 
-use App\Events\BuyerRequestsAdded;
+use App\Events\DemandCreatedEvent;
 use App\Models\Company;
-use App\Notifications\BuyerRequestsAddedNotification;
+use App\Notifications\LeadNotification;
 
-class SendBuyerRequestsAddedNotifications
+class SendDemandCreatedNotificationListener
 {
     private const MAX_COMPANIES_LIMIt = 500;
 
@@ -21,17 +21,17 @@ class SendBuyerRequestsAddedNotifications
     /**
      * Handle the event.
      */
-    public function handle(BuyerRequestsAdded $event): void
+    public function handle(DemandCreatedEvent $event): void
     {
-        $categoryId = $event->categoryId;
+        $categoryId = $event->demand->category->id;
 
-        Company::whereHas('offeredCategories', function ($query) use ($categoryId) {
+        Company::whereHas('offerings', function ($query) use ($categoryId) {
             $query->where('id', $categoryId);
-        })->with(['user', 'offeredCategories'])
+        })->with(['user', 'offerings'])
                ->chunk(self::MAX_COMPANIES_LIMIt, function ($companies) use ($categoryId) {
                    foreach ($companies as $company) {
                        if ($company->user) {
-                           $company->user->notify(new BuyerRequestsAddedNotification($categoryId, $company->name));
+                           $company->user->notify(new LeadNotification($categoryId, $company->name));
                        }
                    }
                });
