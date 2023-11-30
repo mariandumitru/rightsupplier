@@ -23,4 +23,6 @@ interface LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void;
 
     public function getLeadsGroupedByCompany(): Collection;
+
+    public function updateStatus(array $leadsIds): void;
 }

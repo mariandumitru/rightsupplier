@@ -17,6 +17,8 @@ use App\Services\Offerings\OfferingsService;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Services\Pages\PagesService;
 use App\Services\Pages\PagesServiceInterface;
+use App\Services\Payment\PaymentService;
+use App\Services\Payment\PaymentServiceInterface;
 use App\Services\Product\ProductService;
 use App\Services\Product\ProductServiceInterface;
 use Illuminate\Support\Facades\URL;
@@ -37,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(LeadsServiceInterface::class, LeadsService::class);
         $this->app->bind(DemandServiceInterface::class, DemandService::class);
         $this->app->bind(OfferingsServiceInterface::class, OfferingsService::class);
+        $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
     }
 
     /**
