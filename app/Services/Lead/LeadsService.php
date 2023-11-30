@@ -91,6 +91,14 @@ class LeadsService implements LeadsServiceInterface
         });
     }
 
+    public function updateStatus(array $leadsIds): void
+    {
+        foreach ($leadsIds as $leadId) {
+            $lead = Lead::find($leadId);
+            $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
+        }
+    }
+
     private function isLocked(Collection $groupedLeads): bool
     {
         return $groupedLeads->every(function (Lead $lead) {
