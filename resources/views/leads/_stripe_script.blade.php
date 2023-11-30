@@ -10,8 +10,10 @@
         modal.classList.add('hidden');
     }
 
-    let stripe   = Stripe("{{ env('STRIPE_KEY') }}");
+    let stripePublicKey = "{{ config('stripe.publishable') }}";
+    let stripe          = Stripe(stripePublicKey);
     let elements = stripe.elements();
+
     let style    = {
         base    : {
             color           : '#32325d',

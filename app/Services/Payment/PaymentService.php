@@ -17,7 +17,7 @@ class PaymentService implements PaymentServiceInterface
      */
     public function createPaymentIntent(array $validated): PaymentIntent
     {
-        $stripeClient  = new StripeClient(env('STRIPE_SECRET'));
+        $stripeClient  = new StripeClient(config('stripe.secret'));
         $user          = $this->authUser();
         $paymentMethod = $validated['payment_method'];
 
