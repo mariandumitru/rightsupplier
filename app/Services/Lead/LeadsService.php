@@ -73,21 +73,28 @@ class LeadsService implements LeadsServiceInterface
         $company = $this->authUserCompany();
         $leads   = $company->leads()->with('demand.buyer', 'demand.category')->get();
 
-        return $leads->groupBy(function ($lead) {
+        return $leads->groupBy(function (Lead $lead) {
             return $lead->demand->buyer->id;
-        })->map(function ($groupedLeads, $buyerId) {
+        })->map(function (Collection$groupedLeads, int $buyerId) {
             $buyer      = Company::find($buyerId);
-            $isUnlocked = $groupedLeads->contains(fn($lead) => $lead->status === 'unlocked');
 
             $demands = $groupedLeads->map(function ($lead) {
                 return $lead->demand;
             })->unique('id');
 
             return [
+                'leads' => $groupedLeads,
                 'buyer'      => $buyer,
                 'demands'    => $demands,
-                'isUnlocked' => $isUnlocked,
+                'isUnlocked' => $this->isLocked($groupedLeads),
             ];
+        });
+    }
+
+    private function isLocked(Collection $groupedLeads): bool
+    {
+        return $groupedLeads->every(function (Lead $lead) {
+            return $lead->status === self::STATUS_LEAD_UNLOCKED;
         });
     }
 }
