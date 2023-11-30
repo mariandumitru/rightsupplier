@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property Category $category
  * @property Company  $company
- * @property int    $id
+ * @property int      $id
+ * @property Company  $buyer
  */
 class Demand extends Model
 {

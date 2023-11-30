@@ -6,6 +6,7 @@ use App\Http\Controllers\DemandController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -63,6 +64,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [CompanyController::class, 'store'])->name('company.store');
         Route::get('/{id}', [CompanyController::class, 'show'])->name('company.show');
     });
+
+    Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process-payment');
+    Route::get('/fail', [PaymentController::class, 'showFailPage'])->name('process-payment.fail');
+
 });
 
 require __DIR__ . '/auth.php';

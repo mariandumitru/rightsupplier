@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -26,11 +25,12 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property Company|null $company
  * @property string       $fullName
  * @property bool         $is_active
+ * @property string $stripe_id
  * @method static create(array $validated)
  */
 class User extends Authenticatable implements HasMedia
 {
-    use HasApiTokens, HasFactory, Notifiable, InteractsWithMedia, Billable;
+    use HasApiTokens, HasFactory, Notifiable, InteractsWithMedia;
 
     /**
      * The attributes that are mass assignable.
@@ -41,10 +41,8 @@ class User extends Authenticatable implements HasMedia
         'first_name',
         'last_name',
         'company_id',
+        'stripe_id',
         'email',
-        'stripe_account_id',
-        'stripe_customer_id',
-        'stripe_account_enabled',
         'password',
         'is_admin',
         'deleted_at',
