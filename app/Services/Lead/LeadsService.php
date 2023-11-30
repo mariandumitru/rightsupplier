@@ -83,7 +83,7 @@ class LeadsService implements LeadsServiceInterface
             })->unique('id');
 
             return [
-                'leads' => $groupedLeads,
+                'leads' => $groupedLeads->pluck('id'),
                 'buyer'      => $buyer,
                 'demands'    => $demands,
                 'isUnlocked' => $this->isLocked($groupedLeads),

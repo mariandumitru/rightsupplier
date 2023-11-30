@@ -50,31 +50,31 @@
                         @endforeach
                     </div>
                 </div>
+
+                <div id="paymentModal" class="hidden fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <form id="paymentForm" method="POST" action="{{ route('process-payment') }}" class="card-form space-y-4">
+                            @csrf
+                            <input type="hidden" name="payment_method" class="payment-method">
+                            <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads']) }}">
+                            <div class="flex flex-col">
+                                <label for="card_holder_name" class="text-lg font-medium">Card holder name</label>
+                                <input id="card_holder_name" type="text" name="card_holder_name" placeholder="Card holder name"
+                                       required class="StripeElement p-2 border rounded m-3">
+                            </div>
+                            <div id="card-element" class="p-2 border rounded"></div>
+                            <div id="card-errors" role="alert" class="text-red-500 mt-2"></div>
+                            <button type="submit"
+                                    class="inline-flex items-center justify-center w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md text-lg">
+                                Purchase
+                            </button>
+                        </form>
+                    </div>
+                </div>
             @endforeach
 
         </div>
     @endif
-
-    <div id="paymentModal" class="hidden fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center">
-        <div class="bg-white p-8 rounded-lg shadow-lg">
-            <form id="paymentForm" method="POST" action="{{ route('process-payment') }}" class="card-form space-y-4">
-                @csrf
-                <input type="hidden" name="payment_method" class="payment-method">
-                <input type="hidden" name="leads[]" value="{{ $data['leads'] }}">
-                <div class="flex flex-col">
-                    <label for="card_holder_name" class="text-lg font-medium">Card holder name</label>
-                    <input id="card_holder_name" type="text" name="card_holder_name" placeholder="Card holder name"
-                           required class="StripeElement p-2 border rounded m-3">
-                </div>
-                <div id="card-element" class="p-2 border rounded"></div>
-                <div id="card-errors" role="alert" class="text-red-500 mt-2"></div>
-                <button type="submit"
-                        class="inline-flex items-center justify-center w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md text-lg">
-                    Purchase
-                </button>
-            </form>
-        </div>
-    </div>
 
     <!-- Stripe Script -->
     <script src="https://js.stripe.com/v3/"></script>
