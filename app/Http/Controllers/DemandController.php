@@ -31,7 +31,7 @@ class DemandController extends Controller
 
         event(new DemandCreatedEvent($newDemand));
 
-        return redirect()->route('pages.dashboard');
+        return redirect()->route('categories.index');
     }
 
     public function delete(int $id, LeadsServiceInterface $leadsService): RedirectResponse
@@ -40,7 +40,7 @@ class DemandController extends Controller
         $demand = Demand::find($id);
         $leads = $demand->leads;
         $demand->delete();
-        $leadsService->deleteOrphanedLeads($demand->leads);
+        $leadsService->deleteOrphanedLeads($leads);
 
         return redirect()->route('demands.index');
     }
