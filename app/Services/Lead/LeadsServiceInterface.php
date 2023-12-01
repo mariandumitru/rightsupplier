@@ -25,4 +25,6 @@ interface LeadsServiceInterface
     public function getLeadsGroupedByCompany(): Collection;
 
     public function updateStatus(array $leadsIds): void;
+
+    public function deleteOrphanedLeads(Collection $leads): void;
 }
