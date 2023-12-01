@@ -75,15 +75,15 @@ class LeadsService implements LeadsServiceInterface
 
         return $leads->groupBy(function (Lead $lead) {
             return $lead->demand->buyer->id;
-        })->map(function (Collection$groupedLeads, int $buyerId) {
-            $buyer      = Company::find($buyerId);
+        })->map(function (Collection $groupedLeads, int $buyerId) {
+            $buyer = Company::find($buyerId);
 
             $demands = $groupedLeads->map(function ($lead) {
                 return $lead->demand;
             })->unique('id');
 
             return [
-                'leads' => $groupedLeads->pluck('id'),
+                'leads'      => $groupedLeads->pluck('id'),
                 'buyer'      => $buyer,
                 'demands'    => $demands,
                 'isUnlocked' => $this->isLocked($groupedLeads),
@@ -96,6 +96,16 @@ class LeadsService implements LeadsServiceInterface
         foreach ($leadsIds as $leadId) {
             $lead = Lead::find($leadId);
             $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
+        }
+    }
+
+    public function deleteOrphanedLeads(Collection $leads): void
+    {
+        if ($leads->count() > 0) {
+            /** @var Lead $lead */
+            foreach ($leads as $lead) {
+                $lead->delete();
+            }
         }
     }
 
