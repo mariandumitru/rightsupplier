@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 /**
  * @property Category $category
  * @property Company  $company
  * @property int      $id
  * @property Company  $buyer
+ * @property Collection    $leads
  */
 class Demand extends Model
 {
