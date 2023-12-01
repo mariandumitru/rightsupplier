@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOfferingRequest;
 use App\Models\Category;
+use App\Models\Lead;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
@@ -43,6 +45,19 @@ class OfferingController extends Controller
         $validated = $request->validated();
         $service->createOffering($validated);
 
-        return redirect()->route('pages.dashboard');
+        return redirect()->route('offerings.index');
+    }
+
+        public function delete(int $categoryId, LeadsServiceInterface $leadsService): RedirectResponse
+    {
+        $company = $this->authUserCompany();
+        $company->offerings()->detach($categoryId);
+        $orphanedLeads = Lead::whereHas('demand', function ($query) use ($categoryId) {
+            $query->where('category_id', $categoryId);
+        })->where('company_id', $company->id)->get();
+
+        $leadsService->deleteOrphanedLeads($orphanedLeads);
+
+        return redirect()->route('offerings.index');
     }
 }

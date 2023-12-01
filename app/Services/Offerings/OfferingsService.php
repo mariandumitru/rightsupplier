@@ -16,15 +16,17 @@ class OfferingsService implements OfferingsServiceInterface
         $categories = $validated['categories'];
 
         foreach ($categories as $categoryId) {
-            $offering = Offering::create(
-                [
-                    'category_id' => $categoryId,
-                    'company_id'  => $companyId,
-                ]
-            );
+            $existingOffering = Offering::where(['company_id' => $companyId, 'category_id' => $categoryId])->first();
+            if (is_null($existingOffering)) {
+                $offering = Offering::create(
+                    [
+                        'category_id' => $categoryId,
+                        'company_id'  => $companyId,
+                    ]
+                );
 
-            event(new OfferingCreatedEvent($offering));
+                event(new OfferingCreatedEvent($offering));
+            }
         }
-
     }
 }

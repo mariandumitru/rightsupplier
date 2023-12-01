@@ -25,7 +25,11 @@
                                class="text-blue-500 font-bold">Click here</a> to create more demands</p>
                     </div>
                 </section>
-                @include('demands._single')
+                <div class="grid md:grid-cols-3 gap-8">
+                    @foreach($demands as $demand)
+                        @include('demands._single')
+                    @endforeach
+                </div>
             @endif
         </div>
     </section>
