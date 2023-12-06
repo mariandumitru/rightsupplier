@@ -6,10 +6,11 @@
     @else
 
         <button data-modal-target="paymentModal" data-modal-toggle="paymentModal"
-                class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                 type="button">
-            Purchase lead for eur 20
+            Purchase lead for eur {{ $data['price'] }}
         </button>
+        @include('leads._prices_help')
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: *****, Phone: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: *****</h2>

@@ -23,6 +23,7 @@ class PaymentRequest extends FormRequest
         return [
             'leads_ids'      => ['required', 'json'],
             'payment_method' => ['required', 'string'],
+            'price'          => ['required', 'integer'],
         ];
     }
 }
