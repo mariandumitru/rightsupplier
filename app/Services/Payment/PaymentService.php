@@ -23,7 +23,7 @@ class PaymentService implements PaymentServiceInterface
 
         $stripeCustomer = $this->createStripeCustomer($user, $stripeClient);
 
-        return $this->createIntent($stripeClient, $stripeCustomer, $paymentMethod);
+        return $this->createIntent($stripeClient, $stripeCustomer, $validated);
     }
 
     /**
@@ -51,15 +51,15 @@ class PaymentService implements PaymentServiceInterface
     /**
      * @throws ApiErrorException
      */
-    private function createIntent(StripeClient $stripeClient, User $stripeCustomer, string $paymentMethod): PaymentIntent
+    private function createIntent(StripeClient $stripeClient, User $stripeCustomer, array $validated): PaymentIntent
     {
         return $stripeClient->paymentIntents
             ->create(
                 [
                     'customer'            => $stripeCustomer->stripe_id,
-                    'amount'              => 2000,
+                    'amount'              => $validated['price'] * 100, //in cents
                     'currency'            => 'eur',
-                    'payment_method'      => $paymentMethod,
+                    'payment_method'      => $validated['payment_method'],
                     'confirmation_method' => 'manual',
                     'confirm'             => true,
                     'return_url'          => route('leads.index'),
