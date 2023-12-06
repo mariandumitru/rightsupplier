@@ -23,13 +23,13 @@ class PaymentController extends Controller
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
             if ($paymentIntent->status === 'succeeded') {
-                $leadsIds      = json_decode($validated['leads_ids'], true);
+                $leadsIds = json_decode($validated['leads_ids'], true);
                 $leadsService->updateStatus($leadsIds);
             }
 
             return redirect()->route('leads.index');
         } catch (\Exception $e) {
-            return redirect()->route('process-payment.fail', ['error' => $e->getMessage()]);
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
 

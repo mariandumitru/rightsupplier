@@ -87,6 +87,7 @@ class LeadsService implements LeadsServiceInterface
                 'buyer'      => $buyer,
                 'demands'    => $demands,
                 'isUnlocked' => $this->isLocked($groupedLeads),
+                'price'      => $this->getPricePerTier($demands->count()),
             ];
         });
     }
@@ -114,5 +115,16 @@ class LeadsService implements LeadsServiceInterface
         return $groupedLeads->every(function (Lead $lead) {
             return $lead->status === self::STATUS_LEAD_UNLOCKED;
         });
+    }
+
+    private function getPricePerTier(int $categoriesCount): int
+    {
+        return match (true) {
+            $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
+            $categoriesCount >= 4 && $categoriesCount <= 6 => 18,
+            $categoriesCount >= 7 && $categoriesCount <= 10 => 25,
+            $categoriesCount > 10 => 30,
+            default => 0,
+        };
     }
 }
