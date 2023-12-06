@@ -10,7 +10,6 @@ interface LeadsServiceInterface
 {
     public const STATUS_LEAD_UNLOCKED = 'unlocked';
     public const STATUS_LEAD_LOCKED   = 'locked';
-    public const LEAD_STATUSES        = [self::STATUS_LEAD_LOCKED, self::STATUS_LEAD_UNLOCKED];
 
     const MAX_COMPANIES_LIMIT = 500;
 
