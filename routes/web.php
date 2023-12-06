@@ -22,7 +22,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [PagesController::class, 'renderHomepage'])->name('pages.home');
+Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
+Route::get('/pricing', [PagesController::class, 'showPricing'])->name('pages.pricing');
 
 Route::middleware('auth')->group(function () {
     //pages

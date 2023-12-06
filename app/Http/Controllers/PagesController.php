@@ -10,13 +10,18 @@ class PagesController extends Controller
 {
     use AuthUser;
 
-    public function renderHomepage(): View
+    public function showDashboard(PagesServiceInterface $service): View
+    {
+        return view('dashboard', $service->getDashboardData());
+    }
+
+    public function showHomepage(): View
     {
         return view('pages.home.main');
     }
 
-    public function showDashboard(PagesServiceInterface $service): View
+    public function showPricing(): View
     {
-        return view('dashboard', $service->getDashboardData());
+        return view('pages.pricing');
     }
 }
