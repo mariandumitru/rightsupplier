@@ -22,6 +22,7 @@ use Illuminate\Support\Collection;
  * @property string     $vat_id
  * @property Collection $categories
  * @property bool       $is_active
+ * @property int        $credits
  * @property Address    $address
  * @property string     $type
  * @property Collection $offerings
@@ -43,6 +44,7 @@ class Company extends Model
         'vat_id',
         'mcc',
         'is_active',
+        'credits',
     ];
 
     public function user(): HasOne

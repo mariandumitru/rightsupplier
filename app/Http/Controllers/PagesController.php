@@ -24,4 +24,9 @@ class PagesController extends Controller
     {
         return view('pages.pricing');
     }
+
+    public function showCredits(): View
+    {
+        return view('credits.index');
+    }
 }
