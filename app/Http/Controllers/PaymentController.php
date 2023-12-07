@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\PaymentRequest;
+use App\Http\Requests\PayPerLeadRequest;
+use App\Http\Requests\PurchaseCreditsRequest;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Payment\PaymentServiceInterface;
 use App\Traits\AuthUser;
@@ -13,8 +14,8 @@ class PaymentController extends Controller
 {
     use AuthUser;
 
-    public function processPayment(
-        PaymentRequest          $request,
+    public function purchaseLead(
+        PayPerLeadRequest       $request,
         PaymentServiceInterface $paymentService,
         LeadsServiceInterface   $leadsService
     ): RedirectResponse
@@ -22,7 +23,7 @@ class PaymentController extends Controller
         $validated = $request->validated();
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
-            if ($paymentIntent->status === 'succeeded') {
+            if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_STATUS_SUCCEEDED) {
                 $leadsIds = json_decode($validated['leads_ids'], true);
                 $leadsService->updateStatus($leadsIds);
             }
@@ -31,6 +32,28 @@ class PaymentController extends Controller
         } catch (\Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
+    }
+
+    public function purchaseCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService)
+    {
+        $company = $this->authUserCompany();
+        $validated = $request->validated();
+        try {
+            $paymentIntent = $paymentService->createPaymentIntent($validated);
+            if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_STATUS_SUCCEEDED) {
+                $amount = $paymentService->getCreditsAmount($validated['price']);
+                $paymentService->addCredits($company, $amount);
+            }
+
+            return redirect()->route('leads.index');
+        } catch (\Exception $e) {
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function showCreditsCheckout(): View
+    {
+        return view('credits.checkout');
     }
 
     public function showFailPage(): View

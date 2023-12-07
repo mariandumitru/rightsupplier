@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
 Route::get('/pricing', [PagesController::class, 'showPricing'])->name('pages.pricing');
+Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.credits');
 
 Route::middleware('auth')->group(function () {
     //pages
@@ -68,7 +69,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/{id}', [CompanyController::class, 'show'])->name('company.show');
     });
 
-    Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process-payment');
+    Route::get('/credits-checkout', [PaymentController::class, 'showCreditsCheckout'])->name('credits.checkout');
+    Route::post('/process-pay-per-lead', [PaymentController::class, 'purchaseLead'])->name('process-payment');
+    Route::post('/process-payment', [PaymentController::class, 'purchaseCredits'])->name('process-credits-payment');
     Route::get('/fail', [PaymentController::class, 'showFailPage'])->name('process-payment.fail');
 
 });

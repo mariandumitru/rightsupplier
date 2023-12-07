@@ -2,6 +2,7 @@
 
 namespace App\Services\Payment;
 
+use App\Models\Company;
 use App\Models\User;
 use App\Traits\AuthUser;
 use Stripe\Exception\ApiErrorException;
@@ -19,11 +20,20 @@ class PaymentService implements PaymentServiceInterface
     {
         $stripeClient  = new StripeClient(config('stripe.secret'));
         $user          = $this->authUser();
-        $paymentMethod = $validated['payment_method'];
 
         $stripeCustomer = $this->createStripeCustomer($user, $stripeClient);
 
         return $this->createIntent($stripeClient, $stripeCustomer, $validated);
+    }
+
+    public function addCredits(Company $company, int $amount): void
+    {
+        $company->update(['credits' => $company->credits + $amount]);
+    }
+
+    public function getCreditsAmount(int $price): int
+    {
+        return self::PRICE_CREDITS_MAP[$price];
     }
 
     /**
