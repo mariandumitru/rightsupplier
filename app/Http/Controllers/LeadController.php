@@ -14,6 +14,12 @@ class LeadController extends Controller
     {
         $leadsGroupedByCompany = $service->getLeadsGroupedByCompany();
 
-        return view('leads.index', ['companiesWithCategories' => $leadsGroupedByCompany]);
+        return view(
+            'leads.index',
+            [
+                'company' => $this->authUserCompany(),
+                'companiesWithCategories' => $leadsGroupedByCompany
+            ]
+        );
     }
 }

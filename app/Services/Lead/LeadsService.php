@@ -88,6 +88,7 @@ class LeadsService implements LeadsServiceInterface
                 'demands'    => $demands,
                 'isUnlocked' => $this->isLocked($groupedLeads),
                 'price'      => $this->getPricePerTier($demands->count()),
+                'creditsCost' => $this->getPricePerTier($demands->count()) * 2,
             ];
         });
     }
@@ -121,8 +122,8 @@ class LeadsService implements LeadsServiceInterface
     {
         return match (true) {
             $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
-            $categoriesCount >= 4 && $categoriesCount <= 6 => 18,
-            $categoriesCount >= 7 && $categoriesCount <= 10 => 25,
+            $categoriesCount >= 4 && $categoriesCount <= 6 => 15,
+            $categoriesCount >= 7 && $categoriesCount <= 10 => 20,
             $categoriesCount > 10 => 30,
             default => 0,
         };

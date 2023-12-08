@@ -72,6 +72,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/credits-checkout', [PaymentController::class, 'showCreditsCheckout'])->name('credits.checkout');
     Route::post('/process-pay-per-lead', [PaymentController::class, 'purchaseLead'])->name('process-payment');
     Route::post('/process-payment', [PaymentController::class, 'purchaseCredits'])->name('process-credits-payment');
+    Route::post('/pay-with-credits', [PaymentController::class, 'payWithCredits'])->name('pay_with_credits');
     Route::get('/fail', [PaymentController::class, 'showFailPage'])->name('process-payment.fail');
 
 });
