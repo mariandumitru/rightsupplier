@@ -21,6 +21,8 @@ interface CompanyServiceInterface
         self::STATUS_ESTABLISHED     => 'Established',
     ];
 
+    public const SIGNUP_BONUS_CREDITS = 100;
+
     public function create(array $validated): Company;
 
     public function update(array $validated): void;

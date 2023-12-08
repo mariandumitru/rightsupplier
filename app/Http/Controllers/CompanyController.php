@@ -4,23 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
+use App\Models\Company;
+use App\Notifications\SendSignupBonusReceivedNotification;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
+use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 
 class CompanyController extends Controller
 {
+    use AuthUser;
+
     public function store(
         StoreCompanyRequest     $request,
         CompanyServiceInterface $companyService,
         AddressServiceInterface $addressService
     ): RedirectResponse
     {
+        $user = $this->authUser();
         $validated = $request->validated();
-
         $company = $companyService->create($validated);
         $addressService->create($validated, $company->id);
-        $company->update(['has_details_completed' => true]);
+        $user->notify(new SendSignupBonusReceivedNotification());
 
         return redirect()->route('pages.dashboard');
     }
