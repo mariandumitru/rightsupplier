@@ -48,6 +48,13 @@
                         'imagePath' => 'https://t4.ftcdn.net/jpg/05/32/83/77/240_F_532837703_kfEnuK8XBr3DGDU6kDPFwxC10JRNWrHC.jpg',
                         ]
                     )
+                @include(
+                    'cards.dashboard.add_credits',
+                    [
+                        'company' => $company,
+                        'imagePath' => 'https://t3.ftcdn.net/jpg/05/98/59/38/240_F_598593879_SNPdqN2JRxyKrlJNWUGbz3yIQxc6BdqZ.jpg',
+                        ]
+                    )
 
             </div>
         </div>

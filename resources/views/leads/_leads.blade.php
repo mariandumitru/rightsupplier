@@ -5,11 +5,28 @@
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: {{ $data['buyer']->address->country }}, {{ $data['buyer']->address->state }}, {{ $data['buyer']->address->city }}, {{ $data['buyer']->address->address }}</h2>
     @else
 
-        <button data-modal-target="paymentModal" data-modal-toggle="paymentModal"
-                class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                type="button">
-            Purchase lead for eur {{ $data['price'] }}
-        </button>
+        <div class="flex">
+            <button data-modal-target="paymentModal" data-modal-toggle="paymentModal"
+                    class="block mr-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
+                    type="button">
+                Purchase lead for eur {{ $data['price'] }}
+            </button>
+            <button data-modal-target="purchaseWithCreditsModal" data-modal-toggle="purchaseWithCreditsModal"
+                    class="block ml-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
+                    type="button">
+                Purchase lead for {{ $data['creditsCost'] }} credits
+            </button>
+        </div>
+
+
+
+
+{{--    todo make modal with confirmation for purchase with credits. form with patch update company credits subtract from available credits the price in credits of the lead and then unlock lead--}}
+
+
+
+
+
         @include('leads._prices_help')
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: *****, Phone: *****</h2>
