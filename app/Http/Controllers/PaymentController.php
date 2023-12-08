@@ -57,6 +57,9 @@ class PaymentController extends Controller
         $validated = $request->validated();
         try {
                 $company = $this->authUserCompany();
+                if ($company->credits < $validated['credits_amount']) {
+                    throw new \Exception("You don't have enough credits to unlock this lead." );
+                }
                 $company->update(['credits' => $company->credits - $validated['credits_amount']]);
                 $leadsIds = json_decode($validated['leads_ids'], true);
                 $leadsService->updateStatus($leadsIds);
