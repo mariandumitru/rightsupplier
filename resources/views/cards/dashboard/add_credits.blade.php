@@ -9,7 +9,7 @@
                         Top up your credits
                     </h3>
                 </a>
-                <p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Available credits:</span> {{ $company->credits }}</p>
+                <p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Available credits:</span> {{ $company ? $company->credits : 'add your company details and get your 100 credits signup bonus'}}</p>
             </div>
         </div>
     </a>

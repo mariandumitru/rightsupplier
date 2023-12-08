@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use App\Notifications\WelcomeEmail;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -24,13 +25,22 @@ class RegisteredUserController extends Controller
     public function store(
         RegisterRequest $request,
     ): RedirectResponse {
-        $validated = $request->validated();
-        $user = User::create($validated);
 
-        event(new Registered($user));
+        try {
+            $validated = $request->validated();
 
-        Auth::login($user);
+            /** @var User $user */
+            $user = User::create($validated);
 
-        return redirect(RouteServiceProvider::HOME);
+            event(new Registered($user));
+
+            Auth::login($user);
+
+            $user->notify(new WelcomeEmail());
+
+            return redirect(RouteServiceProvider::DASHBOARD);
+        } catch (\Exception $e) {
+            return redirect()->route('register.error', ['error' => $e->getMessage()]);
+        }
     }
 }

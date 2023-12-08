@@ -20,7 +20,6 @@ class UpdateCompanyRequest extends FormRequest
         $company = $user->company;
 
         return [
-            'company_id'  => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'name'        => ['nullable', 'string', Rule::unique('companies')->ignore($company)],
             'email'       => ['nullable', 'email', Rule::unique('companies', 'name')->ignore($company->email)],
             'phone'       => ['nullable', 'regex:/^([0-9\s\-\+\(\)]*)$/', 'min:10'],
