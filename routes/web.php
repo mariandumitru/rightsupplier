@@ -26,6 +26,10 @@ Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
 Route::get('/pricing', [PagesController::class, 'showPricing'])->name('pages.pricing');
 Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.credits');
 
+Route::group(['prefix' => '/errors'], function () {
+    Route::get('/register', [PagesController::class, 'showRegisterError'])->name('register.error');
+});
+
 Route::middleware('auth')->group(function () {
     //pages
     Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');

@@ -29,4 +29,9 @@ class PagesController extends Controller
     {
         return view('credits.index');
     }
+
+    public function showRegisterError(): View
+    {
+        return view('errors.register');
+    }
 }

@@ -3,11 +3,11 @@
 namespace App\Services\Company;
 
 use App\Models\Company;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
+use App\Traits\AuthUser;
 
 class CompanyService implements CompanyServiceInterface
 {
+    use AuthUser;
     public function create(array $validated): Company
     {
         $company = Company::create(
@@ -25,13 +25,19 @@ class CompanyService implements CompanyServiceInterface
 
         $this->assignCompanyToAuthUser($company->id);
 
+        $company->update(
+            [
+                'has_details_completed' => true,
+                'credits' => self::SIGNUP_BONUS_CREDITS,
+            ]
+        );
+
         return $company;
     }
 
     public function update(array $validated): void
     {
-        /** @var Company $company */
-        $company = Company::find($validated['company_id']);
+        $company = $this->authUserCompany();
 
         if (array_key_exists('mcc', $validated) && $validated['mcc'] === 'Select your merchant category code') {
             $validated['mcc'] = null;
@@ -43,8 +49,7 @@ class CompanyService implements CompanyServiceInterface
 
     private function assignCompanyToAuthUser(int $companyId): void
     {
-        /** @var User $user */
-        $user = Auth::user();
+        $user = $this->authUser();
         $user->update(['company_id' => $companyId]);
     }
 }
