@@ -15,6 +15,7 @@
             @foreach($companiesWithCategories as $data)
                 @include('leads._leads')
                 @include('leads._payment_modal')
+                @include('leads._purchase_with_credits_modal')
             @endforeach
         </div>
     @endif
