@@ -87,4 +87,9 @@ class Company extends Model
     {
         return $this->hasMany(Lead::class);
     }
+
+    public function purchases(): HasMany
+    {
+        return $this->hasMany(Purchase::class);
+    }
 }

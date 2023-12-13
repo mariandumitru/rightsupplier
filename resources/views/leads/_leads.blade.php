@@ -18,15 +18,6 @@
             </button>
         </div>
 
-
-
-
-{{--    todo make modal with confirmation for purchase with credits. form with patch update company credits subtract from available credits the price in credits of the lead and then unlock lead--}}
-
-
-
-
-
         @include('leads._prices_help')
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: *****, Phone: *****</h2>

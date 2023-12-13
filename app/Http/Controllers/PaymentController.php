@@ -7,7 +7,9 @@ use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PurchaseCreditsRequest;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Payment\PaymentServiceInterface;
+use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
+use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -22,6 +24,7 @@ class PaymentController extends Controller
     ): RedirectResponse
     {
         $validated = $request->validated();
+
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
             if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_INTENT_STATUS_SUCCEEDED) {
@@ -30,14 +33,14 @@ class PaymentController extends Controller
             }
 
             return redirect()->route('leads.index');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
 
     public function purchaseCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
-        $company = $this->authUserCompany();
+        $company   = $this->authUserCompany();
         $validated = $request->validated();
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
@@ -47,26 +50,34 @@ class PaymentController extends Controller
             }
 
             return redirect()->route('leads.index');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
 
-    public function payWithCredits(PayWithCreditsRequest $request, LeadsServiceInterface $leadsService): RedirectResponse
+    public function payWithCredits(
+        PayWithCreditsRequest    $request,
+        LeadsServiceInterface    $leadsService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse
     {
         $validated = $request->validated();
+
         try {
-                $company = $this->authUserCompany();
-                if ($company->credits < $validated['credits_amount']) {
-                    throw new \Exception("You don't have enough credits to unlock this lead." );
-                }
-                $company->update(['credits' => $company->credits - $validated['credits_amount']]);
-                $leadsIds = json_decode($validated['leads_ids'], true);
-                $leadsService->updateStatus($leadsIds);
+            $company = $this->authUserCompany();
+
+            if ($company->credits < $validated['sum']) {
+                throw new Exception("You don't have enough credits to unlock this lead.");
+            }
+            $company->update(['credits' => $company->credits - $validated['sum']]);
+            $leadsIds = json_decode($validated['leads_ids'], true);
+            $leadsService->updateStatus($leadsIds);
+
+            $purchaseService->createFromCredit($validated);
 
             return redirect()->route('leads.index');
-        } catch (\Exception $e) {
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
+        } catch (Exception $e) {
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
         }
     }
 
