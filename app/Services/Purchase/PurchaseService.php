@@ -12,7 +12,7 @@ class PurchaseService implements PurchaseServiceInterface
 {
     use AuthUser;
 
-    public function createFromCredit(array $data): void
+    public function create(array $data): void
     {
         $categoriesIds   = json_decode($data['categories_ids'], true);
         $categories      = Category::whereIn('id', $categoriesIds);
@@ -23,9 +23,9 @@ class PurchaseService implements PurchaseServiceInterface
                 'company_id'   => $this->authUserCompany()->id,
                 'lead'         => Company::find($data['buyer_id'])->name,
                 'categories'   => $categoriesNames,
-                'sum'          => $data['sum'],
+                'sum'          => $data['sum'] ?? $data['price'],
                 'unit'         => $data['unit'],
-                'purchased_at' => Carbon::now()->format('Y-m-d'),
+                'purchased_at' => Carbon::now(),
             ]
         );
     }

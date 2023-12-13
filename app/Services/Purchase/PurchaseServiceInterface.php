@@ -10,5 +10,5 @@ interface PurchaseServiceInterface
     public const CREDIT_UNIT = 'credit';
     public const UNIT_TYPES  = [self::CREDIT_UNIT, self::EURO_UNIT];
 
-    public function createFromCredit(array $data): void;
+    public function create(array $data): void;
 }

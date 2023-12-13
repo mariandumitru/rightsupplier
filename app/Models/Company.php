@@ -28,6 +28,7 @@ use Illuminate\Support\Collection;
  * @property Collection $offerings
  * @property Collection $demands
  * @property Collection $leads
+ * @property Collection $purchases
  */
 class Company extends Model
 {

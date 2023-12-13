@@ -20,7 +20,8 @@ class PaymentController extends Controller
     public function purchaseLead(
         PayPerLeadRequest       $request,
         PaymentServiceInterface $paymentService,
-        LeadsServiceInterface   $leadsService
+        LeadsServiceInterface   $leadsService,
+        PurchaseServiceInterface $purchaseService
     ): RedirectResponse
     {
         $validated = $request->validated();
@@ -31,6 +32,8 @@ class PaymentController extends Controller
                 $leadsIds = json_decode($validated['leads_ids'], true);
                 $leadsService->updateStatus($leadsIds);
             }
+
+            $purchaseService->create($validated);
 
             return redirect()->route('leads.index');
         } catch (Exception $e) {
@@ -73,7 +76,7 @@ class PaymentController extends Controller
             $leadsIds = json_decode($validated['leads_ids'], true);
             $leadsService->updateStatus($leadsIds);
 
-            $purchaseService->createFromCredit($validated);
+            $purchaseService->create($validated);
 
             return redirect()->route('leads.index');
         } catch (Exception $e) {
