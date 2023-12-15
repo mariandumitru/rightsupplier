@@ -28,6 +28,7 @@ use Illuminate\Support\Collection;
  * @property Collection $offerings
  * @property Collection $demands
  * @property Collection $leads
+ * @property Collection $purchases
  */
 class Company extends Model
 {
@@ -86,5 +87,10 @@ class Company extends Model
     public function leads(): HasMany
     {
         return $this->hasMany(Lead::class);
+    }
+
+    public function purchases(): HasMany
+    {
+        return $this->hasMany(Purchase::class);
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -78,6 +79,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/process-payment', [PaymentController::class, 'purchaseCredits'])->name('process-credits-payment');
     Route::post('/pay-with-credits', [PaymentController::class, 'payWithCredits'])->name('pay_with_credits');
     Route::get('/fail', [PaymentController::class, 'showFailPage'])->name('process-payment.fail');
+
+    //purchases
+    Route::group(['prefix' => '/purchases'], function () {
+        Route::get('/', [PurchaseController::class, 'index'])->name('purchases.index');
+    });
 
 });
 

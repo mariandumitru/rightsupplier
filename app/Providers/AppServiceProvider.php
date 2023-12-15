@@ -2,11 +2,8 @@
 
 namespace App\Providers;
 
-use App\Models\User;
 use App\Services\Address\AddressService;
 use App\Services\Address\AddressServiceInterface;
-use App\Services\Category\CategoryService;
-use App\Services\Category\CategoryServiceInterface;
 use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandService;
@@ -19,11 +16,12 @@ use App\Services\Pages\PagesService;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\Payment\PaymentService;
 use App\Services\Payment\PaymentServiceInterface;
+use App\Services\Purchase\PurchaseService;
+use App\Services\Purchase\PurchaseServiceInterface;
 use App\Services\Product\ProductService;
 use App\Services\Product\ProductServiceInterface;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Cashier\Cashier;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -40,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(DemandServiceInterface::class, DemandService::class);
         $this->app->bind(OfferingsServiceInterface::class, OfferingsService::class);
         $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
+        $this->app->bind(PurchaseServiceInterface::class, PurchaseService::class);
     }
 
     /**

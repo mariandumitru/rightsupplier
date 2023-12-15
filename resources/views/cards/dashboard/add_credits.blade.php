@@ -6,7 +6,7 @@
             <div class="p-5">
                 <a href="{{ route('pages.credits') }}">
                     <h3 class="text-xl font-bold tracking-tight text-indigo-500">
-                        Top up your credits
+                        Top up your credit
                     </h3>
                 </a>
                 <p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Available credits:</span> {{ $company ? $company->credits : 'add your company details and get your 100 credits signup bonus'}}</p>

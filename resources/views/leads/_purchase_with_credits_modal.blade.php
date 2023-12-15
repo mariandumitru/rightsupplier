@@ -27,7 +27,8 @@
                 @if($company->credits < $data['creditsCost'])
                     <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">You don't have enough credits to unlock this lead.</h3>
                     <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                        <a href="{{ route('pages.credits') }}" class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                        <a href="{{ route('pages.credits') }}"
+                           class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
                             Click here to add more credits
                         </a>
                     </h3>
@@ -37,7 +38,13 @@
                     <form action="{{ route('pay_with_credits') }}" method="POST">
                         @csrf
                         <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads']) }}">
-                        <input type="hidden" name="credits_amount" value="{{ $data['creditsCost'] }}">
+                        <input type="hidden" name="buyer_id" value="{{ $data['buyer']->id }}">
+                        <input type="hidden" name="sum" value="{{ $data['creditsCost'] }}">
+                        <input type="hidden" name="categories_ids"
+                               value="{{ json_encode($data['categories_ids']) }}">
+
+                        <input type="hidden" name="unit"
+                               value="{{ \App\Services\Purchase\PurchaseServiceInterface::CREDIT_UNIT }}">
                         <button type="submit" data-modal-hide="purchaseWithCreditsModal"
                                 class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
                             Confirm
