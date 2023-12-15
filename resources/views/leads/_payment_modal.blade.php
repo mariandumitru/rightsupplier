@@ -28,6 +28,12 @@
                     <input type="hidden" name="payment_method" class="payment-method">
                     <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads']) }}">
                     <input type="hidden" name="price" value="{{ $data['price'] }}">
+                    <input type="hidden" name="buyer_id" value="{{ $data['buyer']->id }}">
+                    <input type="hidden" name="categories_ids"
+                           value="{{ json_encode($data['categories_ids']) }}">
+
+                    <input type="hidden" name="unit"
+                           value="{{ \App\Services\Purchase\PurchaseServiceInterface::EURO_UNIT }}">
                     <div>
                         <input id="card_holder_name" type="text" name="card_holder_name"
                                placeholder="Card holder name"

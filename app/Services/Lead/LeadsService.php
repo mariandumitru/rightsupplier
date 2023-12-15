@@ -83,12 +83,13 @@ class LeadsService implements LeadsServiceInterface
             })->unique('id');
 
             return [
-                'leads'      => $groupedLeads->pluck('id'),
-                'buyer'      => $buyer,
-                'demands'    => $demands,
-                'isUnlocked' => $this->isLocked($groupedLeads),
-                'price'      => $this->getPricePerTier($demands->count()),
-                'creditsCost' => $this->getPricePerTier($demands->count()) * 2,
+                'leads'          => $groupedLeads->pluck('id'),
+                'buyer'          => $buyer,
+                'demands'        => $demands,
+                'categories_ids' => $demands->pluck('category_id')->toArray(),
+                'isUnlocked'     => $this->isLocked($groupedLeads),
+                'price'          => $this->getPricePerTier($demands->count()),
+                'creditsCost'    => $this->getPricePerTier($demands->count()) * 2,
             ];
         });
     }

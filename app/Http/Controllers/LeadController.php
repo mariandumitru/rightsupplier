@@ -18,7 +18,7 @@ class LeadController extends Controller
             'leads.index',
             [
                 'company' => $this->authUserCompany(),
-                'companiesWithCategories' => $leadsGroupedByCompany
+                'companiesWithCategories' => $leadsGroupedByCompany,
             ]
         );
     }
