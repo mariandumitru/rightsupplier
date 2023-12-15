@@ -32,5 +32,8 @@
                 Help
             </a>
         </li>
+        <li>
+            @include('components.language-switcher')
+        </li>
     </ul>
 </div>
