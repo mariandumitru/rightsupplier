@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DemandController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
@@ -30,6 +31,8 @@ Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.cre
 Route::group(['prefix' => '/errors'], function () {
     Route::get('/register', [PagesController::class, 'showRegisterError'])->name('register.error');
 });
+
+Route::post('/language-switch', [LanguageController::class, 'switchLanguage'])->name('language.switch');
 
 Route::middleware('auth')->group(function () {
     //pages
