@@ -22,7 +22,7 @@
         <!-- Features Section -->
         <section class="py-16 bg-white">
             <div class="container mx-auto text-center">
-                <h2 class="text-3xl font-bold mb-10">Why Choose Our Platform?</h2>
+                <h2 class="text-3xl font-bold mb-10">{{ __('messages.why_choose_platform') }}?</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                     <div class="p-6">
                         <img
@@ -35,7 +35,7 @@
                         <img
                             src="https://t3.ftcdn.net/jpg/04/52/15/64/240_F_452156472_UaG5j7urqThgJTFGu1ykyh5Dh9BpCVfn.jpg"
                             alt="Feature 2" class="mb-6">
-                        <h3 class="text-xl font-bold mb-4">Diverse Network</h3>
+                        <h3 class="text-xl font-bold mb-4">{{ __('messages.diverse_network') }}</h3>
                         <p>Access a vast network of suppliers spanning across various categories tailored for HoReCa.</p>
                     </div>
                     <div class="p-6">
