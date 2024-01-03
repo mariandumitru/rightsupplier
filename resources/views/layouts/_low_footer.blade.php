@@ -1,5 +1,5 @@
 <div class="px-4 py-6 bg-gray-100 dark:bg-gray-700 md:flex md:items-center md:justify-between">
-    <span class="text-sm text-gray-500 dark:text-gray-300 sm:text-center">© {{\Carbon\Carbon::now()->year}} <a href="{{ route('pages.home') }}"><span class="text-blue-400">RightSupplier™</span></a>. All Rights Reserved.
+    <span class="text-sm text-gray-500 dark:text-gray-300 sm:text-center">© {{\Carbon\Carbon::now()->year}} <a href="{{ route('pages.home') }}"><span class="text-blue-400">RightSupplier™</span></a>.{{ __('messages.rights_reserved') }}.
     </span>
     <div class="flex mt-4 space-x-5 sm:justify-center md:mt-0">
         <a role="link" aria-disabled="true" class="text-gray-400 hover:text-gray-900 dark:hover:text-white">
