@@ -3,7 +3,8 @@
 return [
     "why_choose_platform"                  => "De ce să alegi RightSupplier",
     "diverse_network"                      => "Rețea Diversă",
-    "ultimate_matchmaker"                  => "Intermediarul Suprem de Furnizori pentru HoReCa",
+    "connect_business_with_suppliers"      => "Conectați-va business-ul cu furnizori dedicați.",
+    "list_demands"                         => "Listați necesitățile afacerii dvs HoReCa, lăsați cele mai bune oferte să vă găsească.",
     "discover_suppliers"                   => "Descoperă, conectează-te și colaborează cu cei mai buni furnizori, personalizați pentru nevoile tale unice.",
     "get_started"                          => "Începe Acum",
     "why_rightsupplier"                    => "De ce să alegi RightSupplier",

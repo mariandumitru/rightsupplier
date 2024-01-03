@@ -3,7 +3,8 @@
 return [
     "why_choose_platform"                  => "Why choose RightSupplier",
     "diverse_network"                      => "Diverse Network",
-    "ultimate_matchmaker"                  => "The Ultimate Supplier Matchmaker for HoReCa",
+    "connect_business_with_suppliers"      => "Connect your HORECA business with dedicated suppliers.",
+    "list_needs"                           => "List your needs, let the best offers find you.",
     "discover_suppliers"                   => "Discover, connect, and collaborate with the best suppliers tailored to your unique needs.",
     "get_started"                          => "Get Started",
     "efficient_matchmaking"                => "Efficient Matchmaking",

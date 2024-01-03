@@ -11,7 +11,8 @@
                 <div x-show="slide === 2" class="absolute w-full h-full bg-cover bg-center" style="background-image: url('https://t4.ftcdn.net/jpg/04/60/08/95/240_F_460089564_PvQe4Z8cLJTQzpHbYrlFOH0zsUr0r6ZO.jpg');"></div>
                 <div class="absolute inset-0 bg-black opacity-50"></div>
                 <div class="relative z-10 text-white text-center p-10">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-6">{{ __('messages.ultimate_matchmaker') }}</h1>
+                    <h1 class="text-3xl md:text-6xl font-bold mb-6">{{ __('messages.connect_business_with_suppliers') }}</h1>
+                    <p class="text-lg md:text-xl mb-8">{{ __('messages.list_demands') }}</p>
                     <p class="text-lg md:text-xl mb-8">{{ __('messages.discover_suppliers') }}</p>
                     <a href="{{ route('register') }}"
                        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">{{ __('messages.get_started') }}</a>
