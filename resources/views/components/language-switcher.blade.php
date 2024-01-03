@@ -1,20 +1,20 @@
 @php
     $codeToFlagMap = [
                 'en' => \Nnjeim\World\Models\Country::where('iso2', 'GB')->first()->emoji,
-                'pl' => \Nnjeim\World\Models\Country::where('iso2', 'PL')->first()->emoji,
+                //'pl' => \Nnjeim\World\Models\Country::where('iso2', 'PL')->first()->emoji,
                 'ro' => \Nnjeim\World\Models\Country::where('iso2', 'RO')->first()->emoji,
-                'de' => \Nnjeim\World\Models\Country::where('iso2', 'DE')->first()->emoji,
-                'fr' => \Nnjeim\World\Models\Country::where('iso2', 'FR')->first()->emoji,
-                'es' => \Nnjeim\World\Models\Country::where('iso2', 'ES')->first()->emoji,
+                //'de' => \Nnjeim\World\Models\Country::where('iso2', 'DE')->first()->emoji,
+                //'fr' => \Nnjeim\World\Models\Country::where('iso2', 'FR')->first()->emoji,
+                //'es' => \Nnjeim\World\Models\Country::where('iso2', 'ES')->first()->emoji,
             ];
 
             $codeToLanguageMap = [
                 'en' => 'English',
                 'ro' => 'Română',
-                'pl' => 'Polski',
-                'de' => 'Deutsch',
-                'fr' => 'Français',
-                'es' => 'Español',
+                //'pl' => 'Polski',
+                //'de' => 'Deutsch',
+                //'fr' => 'Français',
+                //'es' => 'Español',
             ];
 
             $flags = [];
