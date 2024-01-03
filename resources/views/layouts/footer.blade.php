@@ -6,21 +6,18 @@
                 <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Company</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
-                        <a href="#" class=" hover:underline">About</a>
+                        <a href="#" class=" hover:underline">{{ __('messages.about') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Careers</a>
+                        <a role="link" aria-disabled="true" class="hover:underline">{{ __('messages.brand_center') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Brand Center</a>
-                    </li>
-                    <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Blog</a>
+                        <a role="link" aria-disabled="true" class="hover:underline">{{ __('messages.blog') }}</a>
                     </li>
                 </ul>
             </div>
             <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Help center</h2>
+                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('messages.help_center') }}r</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
                         <a role="link" aria-disabled="true" class="hover:underline">Twitter</a>
@@ -34,33 +31,33 @@
                 </ul>
             </div>
             <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
+                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('messages.legal') }}</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">Advertising Policy</a>
+                        <a href="#" class="hover:underline">{{ __('messages.advertising') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">Brand Policy</a>
+                        <a href="#" class="hover:underline">{{ __('messages.brand') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">Cookie Policy</a>
+                        <a href="#" class="hover:underline">{{ __('messages.cookie') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">Copyright Policy</a>
+                        <a href="#" class="hover:underline">{{ __('messages.copyright') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">General Policies</a>
+                        <a href="#" class="hover:underline">{{ __('messages.general') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">Privacy Policy</a>
+                        <a href="#" class="hover:underline">{{ __('messages.privacy') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a href="#" class="hover:underline">Terms &amp; Conditions</a>
+                        <a href="#" class="hover:underline">{{ __('messages.terms_and_conditions') }}</a>
                     </li>
                 </ul>
             </div>
             <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Resources</h2>
+                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('messages.resources') }}</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
                         <a href="https://single-market-economy.ec.europa.eu/sectors/cosmetics/legislation_en" class="hover:underline" target="_blank">EU Legislation</a>

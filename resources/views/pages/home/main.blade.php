@@ -11,13 +11,13 @@
                 <div x-show="slide === 2" class="absolute w-full h-full bg-cover bg-center" style="background-image: url('https://t4.ftcdn.net/jpg/04/60/08/95/240_F_460089564_PvQe4Z8cLJTQzpHbYrlFOH0zsUr0r6ZO.jpg');"></div>
                 <div class="absolute inset-0 bg-black opacity-50"></div>
                 <div class="relative z-10 text-white text-center p-10">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-6">The Ultimate Supplier Matchmaker for HoReCa</h1>
-                    <p class="text-lg md:text-xl mb-8">Discover, connect, and collaborate with the best suppliers tailored to your unique needs.</p>
-                    <a href="{{ route('register') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">Get Started Today</a>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">{{ __('messages.ultimate_matchmaker') }}</h1>
+                    <p class="text-lg md:text-xl mb-8">{{ __('messages.discover_suppliers') }}</p>
+                    <a href="{{ route('register') }}"
+                       class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">{{ __('messages.get_started') }}</a>
                 </div>
             </div>
         </section>
-
 
         <!-- Features Section -->
         <section class="py-16 bg-white">
@@ -28,22 +28,22 @@
                         <img
                             src="https://t4.ftcdn.net/jpg/03/33/59/87/240_F_333598711_MuYX5QoMOiEqJKSko4tFyckzad7d0LCC.jpg"
                             alt="Feature 1" class="mb-6">
-                        <h3 class="text-xl font-bold mb-4">Efficient Matchmaking</h3>
-                        <p>Our algorithms ensure that you connect with suppliers who match your exact requirements.</p>
+                        <h3 class="text-xl font-bold mb-4">{{ __('messages.efficient_matchmaking') }}</h3>
+                        <p>{{ __('messages.algorithms_connect_suppliers') }}</p>
                     </div>
                     <div class="p-6">
                         <img
                             src="https://t3.ftcdn.net/jpg/04/52/15/64/240_F_452156472_UaG5j7urqThgJTFGu1ykyh5Dh9BpCVfn.jpg"
                             alt="Feature 2" class="mb-6">
                         <h3 class="text-xl font-bold mb-4">{{ __('messages.diverse_network') }}</h3>
-                        <p>Access a vast network of suppliers spanning across various categories tailored for HoReCa.</p>
+                        <p>{{ __('messages.access_network') }}</p>
                     </div>
                     <div class="p-6">
                         <img
                             src="https://t4.ftcdn.net/jpg/03/13/64/05/240_F_313640522_b1M7VSVBTfmqUOhfPwV5TYSk4GzQWL8y.jpg"
                             alt="Feature 3" class="mb-6">
-                        <h3 class="text-xl font-bold mb-4">Streamlined Collaboration</h3>
-                        <p>Seamless communication tools ensure smooth collaboration with your chosen suppliers.</p>
+                        <h3 class="text-xl font-bold mb-4">{{ __('messages.streamlined_collaboration') }}</h3>
+                        <p>{{ __('messages.seamless_communication') }}</p>
                     </div>
                 </div>
             </div>
@@ -52,10 +52,10 @@
         <!-- CTA Section -->
         <section class="py-16 bg-blue-600 text-white">
             <div class="container mx-auto text-center">
-                <h2 class="text-3xl font-bold mb-10">Ready to transform your HoReCa business?</h2>
-                <p class="text-xl mb-8">Join our platform and connect with the perfect suppliers today.</p>
+                <h2 class="text-3xl font-bold mb-10">{{__('messages.transform_horeca_business')}}?</h2>
+                <p class="text-xl mb-8">{{ __('messages.join_our_platform') }}</p>
                 <a href="{{ route('register') }}"
-                   class="bg-white hover:bg-gray-200 text-blue-600 font-bold py-2 px-4 rounded-full">Get Started</a>
+                   class="bg-white hover:bg-gray-200 text-blue-600 font-bold py-2 px-4 rounded-full">{{ __('messages.get_started') }}</a>
             </div>
         </section>
     </div>
