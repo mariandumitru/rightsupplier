@@ -12,6 +12,7 @@ use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use Stripe\PaymentIntent;
 
 class PaymentController extends Controller
 {
@@ -22,13 +23,22 @@ class PaymentController extends Controller
         PaymentServiceInterface $paymentService,
         LeadsServiceInterface   $leadsService,
         PurchaseServiceInterface $purchaseService
-    ): RedirectResponse
+    ): RedirectResponse|View
     {
         $validated = $request->validated();
-
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
-            if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_INTENT_STATUS_SUCCEEDED) {
+            $paymentMethodId = $validated['payment_method'];
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_REQUIRES_ACTION) {
+                return view('stripe.authenticate', ['clientSecret' => $paymentIntent->client_secret]);
+            }
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_REQUIRES_CONFIRMATION) {
+                $paymentIntent = $paymentService->confirmPaymentIntent($paymentIntent->id, $paymentMethodId);
+            }
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
                 $leadsIds = json_decode($validated['leads_ids'], true);
                 $leadsService->updateStatus($leadsIds);
             }
