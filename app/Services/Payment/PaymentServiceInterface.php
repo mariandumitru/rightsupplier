@@ -3,6 +3,7 @@
 namespace App\Services\Payment;
 
 use App\Models\Company;
+use Stripe\PaymentIntent;
 
 interface PaymentServiceInterface
 {
@@ -34,6 +35,8 @@ interface PaymentServiceInterface
     ];
 
     public function createPaymentIntent(array $validated);
+
+    public function retrievePaymentIntent(string $intentId): PaymentIntent;
 
     public function addCredits(Company $company, int $amount): void;
 

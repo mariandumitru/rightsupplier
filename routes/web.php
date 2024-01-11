@@ -86,6 +86,7 @@ Route::middleware('auth')->group(function () {
     //purchases
     Route::group(['prefix' => '/purchases'], function () {
         Route::get('/', [PurchaseController::class, 'index'])->name('purchases.index');
+        Route::get('/payment/complete', [PaymentController::class, 'completePayment'])->name('payment.complete');
     });
 
 });

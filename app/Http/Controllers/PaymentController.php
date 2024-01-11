@@ -11,6 +11,7 @@ use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Stripe\PaymentIntent;
 
@@ -27,24 +28,10 @@ class PaymentController extends Controller
     {
         $validated = $request->validated();
         try {
-            $paymentIntent = $paymentService->createPaymentIntent($validated);
-
-            switch ($paymentIntent->status) {
-                case PaymentIntent::STATUS_REQUIRES_ACTION:
-                    session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
-
-                    return redirect()->route('leads.index');
-
-                case PaymentIntent::STATUS_SUCCEEDED:
-                    $leadsIds = json_decode($validated['leads_ids'], true);
-                    $leadsService->updateStatus($leadsIds);
-
-                    return redirect()->route('leads.index');
-                default:
-                    return redirect()->route('payment.failed');
-            }
+            return $this->purchase($paymentService, $leadsService, $purchaseService, $validated, 'leads');
         } catch (Exception $e) {
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
+            return redirect()->route('process-payment.fail')
+                             ->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -91,6 +78,26 @@ class PaymentController extends Controller
         }
     }
 
+    public function completePayment(Request $request, PaymentServiceInterface $paymentService, LeadsServiceInterface $leadsService, PurchaseServiceInterface $purchaseService): RedirectResponse
+    {
+        try {
+            $paymentIntentId = $request->query('payment_intent');
+            $paymentIntent = $paymentService->retrievePaymentIntent($paymentIntentId);
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
+                $leadsIds = json_decode($request->query('leads_ids'), true);
+                $leadsService->updateStatus($leadsIds);
+
+                return redirect()->route('leads.index')->with('success', 'Payment successful and leads updated.');
+            } else {
+                return redirect()->route('leads.index')->with('error', 'Payment failed or requires additional action.');
+            }
+        } catch (Exception $e) {
+            return redirect()->route('leads.index')->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+
     public function showCreditsCheckout(): View
     {
         return view('credits.checkout');
@@ -99,5 +106,38 @@ class PaymentController extends Controller
     public function showFailPage(): View
     {
         return view('stripe.fail');
+    }
+
+    private function purchase(
+        PaymentServiceInterface  $paymentService,
+        LeadsServiceInterface    $leadsService,
+        PurchaseServiceInterface $purchaseService,
+        array                    $validated,
+        string                   $purchaseType
+    ): RedirectResponse
+    {
+        $paymentIntent = $paymentService->createPaymentIntent($validated);
+
+        switch ($paymentIntent->status) {
+            case PaymentIntent::STATUS_REQUIRES_ACTION:
+                session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
+
+                return redirect()->route('leads.index');
+            case PaymentIntent::STATUS_SUCCEEDED:
+                if ($purchaseType === 'leads') {
+                    $leadsIds = json_decode($validated['leads_ids'], true);
+                    $leadsService->updateStatus($leadsIds);
+                    $purchaseService->create($validated);
+                }
+
+                if ($purchaseType === 'credits') {
+                    $amount = $paymentService->getCreditsAmount($validated['price']);
+                    $paymentService->addCredits($this->authUserCompany(), $amount);
+                }
+
+                return redirect()->route('leads.index');
+            default:
+                return redirect()->route('payment.failed');
+        }
     }
 }

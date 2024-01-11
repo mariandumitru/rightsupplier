@@ -38,6 +38,15 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     /**
      * @throws ApiErrorException
      */
+    public function retrievePaymentIntent(string $intentId): PaymentIntent
+    {
+        return $this->stripeClient->paymentIntents->retrieve($intentId);
+    }
+
+
+    /**
+     * @throws ApiErrorException
+     */
     private function createStripeCustomer(User $user, StripeClient $stripeClient): User
     {
         if (!$user->stripe_id) {
@@ -70,7 +79,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 'payment_method'      => $validated['payment_method'],
                 'confirm'             => true,
                 'confirmation_method' => 'automatic',
-                'return_url'     => route('leads.index'),
+                'return_url' => route('payment.complete'), // Ensure this route is defined in your routes file
             ]
         );
     }
