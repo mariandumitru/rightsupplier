@@ -19,33 +19,30 @@ class PaymentController extends Controller
     use AuthUser;
 
     public function purchaseLead(
-        PayPerLeadRequest       $request,
-        PaymentServiceInterface $paymentService,
-        LeadsServiceInterface   $leadsService,
+        PayPerLeadRequest        $request,
+        PaymentServiceInterface  $paymentService,
+        LeadsServiceInterface    $leadsService,
         PurchaseServiceInterface $purchaseService
     ): RedirectResponse|View
     {
         $validated = $request->validated();
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
-            $paymentMethodId = $validated['payment_method'];
 
-            if ($paymentIntent->status === PaymentIntent::STATUS_REQUIRES_ACTION) {
-                return view('stripe.authenticate', ['clientSecret' => $paymentIntent->client_secret]);
+            switch ($paymentIntent->status) {
+                case PaymentIntent::STATUS_REQUIRES_ACTION:
+                    session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
+
+                    return redirect()->route('leads.index');
+
+                case PaymentIntent::STATUS_SUCCEEDED:
+                    $leadsIds = json_decode($validated['leads_ids'], true);
+                    $leadsService->updateStatus($leadsIds);
+
+                    return redirect()->route('leads.index');
+                default:
+                    return redirect()->route('payment.failed');
             }
-
-            if ($paymentIntent->status === PaymentIntent::STATUS_REQUIRES_CONFIRMATION) {
-                $paymentIntent = $paymentService->confirmPaymentIntent($paymentIntent->id, $paymentMethodId);
-            }
-
-            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
-                $leadsIds = json_decode($validated['leads_ids'], true);
-                $leadsService->updateStatus($leadsIds);
-            }
-
-            $purchaseService->create($validated);
-
-            return redirect()->route('leads.index');
         } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }

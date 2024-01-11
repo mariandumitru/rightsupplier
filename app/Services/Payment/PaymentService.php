@@ -25,21 +25,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         return $this->createIntent($stripeCustomer, $validated);
     }
 
-    /**
-     * @throws ApiErrorException
-     */
-    public function confirmPaymentIntent(string $intentId, string $paymentMethodId): PaymentIntent
-    {
-        $this->stripeClient->paymentIntents->confirm(
-            $intentId,
-            [
-                'payment_method' => $paymentMethodId,
-            ]
-        );
-
-        return $this->stripeClient->paymentIntents->retrieve($intentId);
-    }
-
     public function addCredits(Company $company, int $amount): void
     {
         $company->update(['credits' => $company->credits + $amount]);
@@ -77,18 +62,16 @@ class PaymentService extends StripeService implements PaymentServiceInterface
      */
     private function createIntent(User $stripeCustomer, array $validated): PaymentIntent
     {
-        return $this->stripeClient->paymentIntents
-            ->create(
-                [
-                    'customer'                  => $stripeCustomer->stripe_id,
-                    'amount'                    => $validated['price'] * 100, //in cents
-                    'currency'                  => 'eur',
-                    'payment_method'            => $validated['payment_method'],
-                    'automatic_payment_methods' => [
-                        'enabled'         => true,
-                        'allow_redirects' => 'never',
-                    ],
-                ]
-            );
+        return $this->stripeClient->paymentIntents->create(
+            [
+                'customer'            => $stripeCustomer->stripe_id,
+                'amount'              => $validated['price'] * 100, // in cents
+                'currency'            => 'eur',
+                'payment_method'      => $validated['payment_method'],
+                'confirm'             => true,
+                'confirmation_method' => 'automatic',
+                'return_url'     => route('leads.index'),
+            ]
+        );
     }
 }
