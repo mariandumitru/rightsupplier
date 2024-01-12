@@ -4,12 +4,13 @@ namespace App\Services\Payment;
 
 use App\Models\Company;
 use App\Models\User;
+use App\Services\Stripe\StripeService;
 use App\Traits\AuthUser;
 use Stripe\Exception\ApiErrorException;
 use Stripe\PaymentIntent;
 use Stripe\StripeClient;
 
-class PaymentService implements PaymentServiceInterface
+class PaymentService extends StripeService implements PaymentServiceInterface
 {
     use AuthUser;
 
@@ -18,12 +19,10 @@ class PaymentService implements PaymentServiceInterface
      */
     public function createPaymentIntent(array $validated): PaymentIntent
     {
-        $stripeClient  = new StripeClient(config('stripe.secret'));
-        $user          = $this->authUser();
+        $user           = $this->authUser();
+        $stripeCustomer = $this->createStripeCustomer($user, $this->stripeClient);
 
-        $stripeCustomer = $this->createStripeCustomer($user, $stripeClient);
-
-        return $this->createIntent($stripeClient, $stripeCustomer, $validated);
+        return $this->createIntent($stripeCustomer, $validated);
     }
 
     public function addCredits(Company $company, int $amount): void
@@ -35,6 +34,15 @@ class PaymentService implements PaymentServiceInterface
     {
         return self::PRICE_CREDITS_MAP[$price];
     }
+
+    /**
+     * @throws ApiErrorException
+     */
+    public function retrievePaymentIntent(string $intentId): PaymentIntent
+    {
+        return $this->stripeClient->paymentIntents->retrieve($intentId);
+    }
+
 
     /**
      * @throws ApiErrorException
@@ -61,19 +69,18 @@ class PaymentService implements PaymentServiceInterface
     /**
      * @throws ApiErrorException
      */
-    private function createIntent(StripeClient $stripeClient, User $stripeCustomer, array $validated): PaymentIntent
+    private function createIntent(User $stripeCustomer, array $validated): PaymentIntent
     {
-        return $stripeClient->paymentIntents
-            ->create(
-                [
-                    'customer'            => $stripeCustomer->stripe_id,
-                    'amount'              => $validated['price'] * 100, //in cents
-                    'currency'            => 'eur',
-                    'payment_method'      => $validated['payment_method'],
-                    'confirmation_method' => 'manual',
-                    'confirm'             => true,
-                    'return_url'          => route('leads.index'),
-                ]
-            );
+        return $this->stripeClient->paymentIntents->create(
+            [
+                'customer'            => $stripeCustomer->stripe_id,
+                'amount'              => $validated['price'] * 100, // in cents
+                'currency'            => 'eur',
+                'payment_method'      => $validated['payment_method'],
+                'confirm'             => true,
+                'confirmation_method' => 'automatic',
+                'return_url' => route('payment.complete'), // Ensure this route is defined in your routes file
+            ]
+        );
     }
 }
