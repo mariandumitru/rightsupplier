@@ -21,7 +21,7 @@
                     </div>
                     <button class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                             type="button">
-                        <a href="{{ route('credits.checkout', ['price' => 10]) }}">Get 20 credits for 10 eur</a>
+                        <a href="{{ route('credits.checkout-10') }}">Get 20 credits for 10 eur</a>
                     </button>
                 </div>
                 <!-- Pricing Card -->
@@ -37,9 +37,10 @@
                         <span class="mr-2 text-5xl font-extrabold">Є20</span>
                         <span class="text-gray-500 dark:text-gray-400">/50 credits</span>
                     </div>
-                    <button class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                            type="button">
-                        <a href="{{ route('credits.checkout', ['price' => 20]) }}">Get 50 credits for 20 eur</a>
+                    <button
+                        class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
+                        type="button">
+                        <a href="{{ route('credits.checkout-20') }}">Get 50 credits for 20 eur</a>
                     </button>
                 </div>
                 <!-- Pricing Card -->
@@ -55,9 +56,10 @@
                         <span class="mr-2 text-5xl font-extrabold">Є50</span>
                         <span class="text-gray-500 dark:text-gray-400">/200 credits</span>
                     </div>
-                    <button class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                            type="button">
-                        <a href="{{ route('credits.checkout', ['price' => 50]) }}">Get 200 credits for 50 eur</a>
+                    <button
+                        class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
+                        type="button">
+                        <a href="{{ route('credits.checkout-50') }}">Get 200 credits for 50 eur</a>
                     </button>
                 </div>
             </div>

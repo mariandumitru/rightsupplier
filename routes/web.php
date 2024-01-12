@@ -77,7 +77,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/{id}', [CompanyController::class, 'show'])->name('company.show');
     });
 
-    Route::get('/credits-checkout', [PaymentController::class, 'showCreditsCheckout'])->name('credits.checkout');
+    Route::get('/credits-checkout-10', [PaymentController::class, 'showCreditsCheckout10'])->name('credits.checkout-10');
+    Route::get('/credits-checkout-20', [PaymentController::class, 'showCreditsCheckout20'])->name('credits.checkout-20');
+    Route::get('/credits-checkout-50', [PaymentController::class, 'showCreditsCheckout50'])->name('credits.checkout-50');
     Route::post('/process-pay-per-lead', [PaymentController::class, 'purchaseLead'])->name('process-payment');
     Route::post('/process-payment', [PaymentController::class, 'purchaseCredits'])->name('process-credits-payment');
     Route::post('/pay-with-credits', [PaymentController::class, 'payWithCredits'])->name('pay_with_credits');
@@ -88,6 +90,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [PurchaseController::class, 'index'])->name('purchases.index');
         Route::get('/payment/complete', [PaymentController::class, 'completePayment'])->name('payment.complete');
     });
+
+    Route::get('/credits/complete/{price}', [PaymentController::class, 'completeCreditPurchase'])->name('credits.complete');
 
 });
 

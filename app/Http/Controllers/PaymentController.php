@@ -39,18 +39,27 @@ class PaymentController extends Controller
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
+        $price = $validated['price'];
         try {
             $paymentIntent = $paymentService->createPaymentIntent($validated);
-            if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_INTENT_STATUS_SUCCEEDED) {
-                $amount = $paymentService->getCreditsAmount($validated['price']);
-                $paymentService->addCredits($company, $amount);
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_REQUIRES_ACTION) {
+                session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
+                return redirect()->route(sprintf('credits.checkout-%s', $price))->with(['price' => $price]);
             }
 
-            return redirect()->route('leads.index');
+            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
+                $amount = $paymentService->getCreditsAmount($price);
+                $paymentService->addCredits($company, $amount);
+                return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
+            }
+
+            return redirect()->route('payment.failed');
         } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
+
 
     public function payWithCredits(
         PayWithCreditsRequest    $request,
@@ -97,10 +106,43 @@ class PaymentController extends Controller
         }
     }
 
+    public function completeCreditPurchase(Request $request, PaymentServiceInterface $paymentService, int $price): RedirectResponse {
+        try {
+            $paymentIntentId = $request->query('payment_intent');
 
-    public function showCreditsCheckout(): View
+            if (!$price) {
+                //return redirect()->route('credits.checkout')->with('error', 'Invalid price value.');
+                return redirect()->route('pages.dashboard');
+            }
+
+            $paymentIntent = $paymentService->retrievePaymentIntent($paymentIntentId);
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
+                $company = $this->authUserCompany();
+                $amount = $paymentService->getCreditsAmount((int) $price);
+                $paymentService->addCredits($company, $amount);
+                return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
+            } else {
+                return redirect()->route('credits.checkout')->with('error', 'Payment failed or requires additional action.');
+            }
+        } catch (Exception $e) {
+            return redirect()->route('credits.checkout')->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function showCreditsCheckout10(): View
     {
-        return view('credits.checkout');
+        return view('credits.checkout_10');
+    }
+
+    public function showCreditsCheckout20(): View
+    {
+        return view('credits.checkout_20');
+    }
+
+    public function showCreditsCheckout50(): View
+    {
+        return view('credits.checkout_50');
     }
 
     public function showFailPage(): View
