@@ -35,26 +35,18 @@ class PaymentController extends Controller
         }
     }
 
-    public function purchaseCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function purchaseCredits(
+        PurchaseCreditsRequest   $request,
+        PaymentServiceInterface  $paymentService,
+        LeadsServiceInterface    $leadsService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
-        $price = $validated['price'];
+        $price     = $validated['price'];
         try {
-            $paymentIntent = $paymentService->createPaymentIntent($validated);
-
-            if ($paymentIntent->status === PaymentIntent::STATUS_REQUIRES_ACTION) {
-                session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
-                return redirect()->route(sprintf('credits.checkout-%s', $price))->with(['price' => $price]);
-            }
-
-            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
-                $amount = $paymentService->getCreditsAmount($price);
-                $paymentService->addCredits($company, $amount);
-                return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
-            }
-
-            return redirect()->route('payment.failed');
+            return $this->purchase($paymentService, $leadsService, $purchaseService, $validated, 'credits');
         } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
@@ -91,7 +83,7 @@ class PaymentController extends Controller
     {
         try {
             $paymentIntentId = $request->query('payment_intent');
-            $paymentIntent = $paymentService->retrievePaymentIntent($paymentIntentId);
+            $paymentIntent   = $paymentService->retrievePaymentIntent($paymentIntentId);
 
             if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
                 $leadsIds = json_decode($request->query('leads_ids'), true);
@@ -106,21 +98,22 @@ class PaymentController extends Controller
         }
     }
 
-    public function completeCreditPurchase(Request $request, PaymentServiceInterface $paymentService, int $price): RedirectResponse {
+    public function completeCreditPurchase(Request $request, PaymentServiceInterface $paymentService, int $price): RedirectResponse
+    {
         try {
             $paymentIntentId = $request->query('payment_intent');
 
             if (!$price) {
-                //return redirect()->route('credits.checkout')->with('error', 'Invalid price value.');
-                return redirect()->route('pages.dashboard');
+                return redirect()->route(sprintf('credits.checkout-%s', $price))->with('error', 'Invalid price value.');
             }
 
             $paymentIntent = $paymentService->retrievePaymentIntent($paymentIntentId);
 
             if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
                 $company = $this->authUserCompany();
-                $amount = $paymentService->getCreditsAmount((int) $price);
+                $amount  = $paymentService->getCreditsAmount((int) $price);
                 $paymentService->addCredits($company, $amount);
+
                 return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
             } else {
                 return redirect()->route('credits.checkout')->with('error', 'Payment failed or requires additional action.');
@@ -164,7 +157,14 @@ class PaymentController extends Controller
             case PaymentIntent::STATUS_REQUIRES_ACTION:
                 session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
 
-                return redirect()->route('leads.index');
+                if ($purchaseType === 'leads') {
+                    return redirect()->route('leads.index');
+                }
+
+                if ($purchaseType === 'credits') {
+                    $price = $validated['price'];
+                    return redirect()->route(sprintf('credits.checkout-%s', $price))->with(['price' => $price]);
+                }
             case PaymentIntent::STATUS_SUCCEEDED:
                 if ($purchaseType === 'leads') {
                     $leadsIds = json_decode($validated['leads_ids'], true);
@@ -173,8 +173,11 @@ class PaymentController extends Controller
                 }
 
                 if ($purchaseType === 'credits') {
-                    $amount = $paymentService->getCreditsAmount($validated['price']);
+                    $price  = $validated['price'];
+                    $amount = $paymentService->getCreditsAmount($price);
                     $paymentService->addCredits($this->authUserCompany(), $amount);
+
+                    return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
                 }
 
                 return redirect()->route('leads.index');
