@@ -11,52 +11,47 @@ use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Stripe\PaymentIntent;
 
 class PaymentController extends Controller
 {
     use AuthUser;
 
     public function purchaseLead(
-        PayPerLeadRequest       $request,
-        PaymentServiceInterface $paymentService,
-        LeadsServiceInterface   $leadsService,
+        PayPerLeadRequest        $request,
+        PaymentServiceInterface  $paymentService,
+        LeadsServiceInterface    $leadsService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse|View
+    {
+        $validated = $request->validated();
+        try {
+            return $this->purchase($paymentService, $leadsService, $purchaseService, $validated, 'leads');
+        } catch (Exception $e) {
+            return redirect()->route('process-payment.fail')
+                             ->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function purchaseCredits(
+        PurchaseCreditsRequest   $request,
+        PaymentServiceInterface  $paymentService,
+        LeadsServiceInterface    $leadsService,
         PurchaseServiceInterface $purchaseService
     ): RedirectResponse
     {
-        $validated = $request->validated();
-
-        try {
-            $paymentIntent = $paymentService->createPaymentIntent($validated);
-            if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_INTENT_STATUS_SUCCEEDED) {
-                $leadsIds = json_decode($validated['leads_ids'], true);
-                $leadsService->updateStatus($leadsIds);
-            }
-
-            $purchaseService->create($validated);
-
-            return redirect()->route('leads.index');
-        } catch (Exception $e) {
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
-        }
-    }
-
-    public function purchaseCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
-    {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
+        $price     = $validated['price'];
         try {
-            $paymentIntent = $paymentService->createPaymentIntent($validated);
-            if ($paymentIntent->status === PaymentServiceInterface::PAYMENT_INTENT_STATUS_SUCCEEDED) {
-                $amount = $paymentService->getCreditsAmount($validated['price']);
-                $paymentService->addCredits($company, $amount);
-            }
-
-            return redirect()->route('leads.index');
+            return $this->purchase($paymentService, $leadsService, $purchaseService, $validated, 'credits');
         } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
+
 
     public function payWithCredits(
         PayWithCreditsRequest    $request,
@@ -84,13 +79,110 @@ class PaymentController extends Controller
         }
     }
 
-    public function showCreditsCheckout(): View
+    public function completePayment(Request $request, PaymentServiceInterface $paymentService, LeadsServiceInterface $leadsService, PurchaseServiceInterface $purchaseService): RedirectResponse
     {
-        return view('credits.checkout');
+        try {
+            $paymentIntentId = $request->query('payment_intent');
+            $paymentIntent   = $paymentService->retrievePaymentIntent($paymentIntentId);
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
+                $leadsIds = json_decode($request->query('leads_ids'), true);
+                $leadsService->updateStatus($leadsIds);
+
+                return redirect()->route('leads.index')->with('success', 'Payment successful and leads updated.');
+            } else {
+                return redirect()->route('leads.index')->with('error', 'Payment failed or requires additional action.');
+            }
+        } catch (Exception $e) {
+            return redirect()->route('leads.index')->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function completeCreditPurchase(Request $request, PaymentServiceInterface $paymentService, int $price): RedirectResponse
+    {
+        try {
+            $paymentIntentId = $request->query('payment_intent');
+
+            if (!$price) {
+                return redirect()->route(sprintf('credits.checkout-%s', $price))->with('error', 'Invalid price value.');
+            }
+
+            $paymentIntent = $paymentService->retrievePaymentIntent($paymentIntentId);
+
+            if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
+                $company = $this->authUserCompany();
+                $amount  = $paymentService->getCreditsAmount((int) $price);
+                $paymentService->addCredits($company, $amount);
+
+                return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
+            } else {
+                return redirect()->route('credits.checkout')->with('error', 'Payment failed or requires additional action.');
+            }
+        } catch (Exception $e) {
+            return redirect()->route('credits.checkout')->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function showCreditsCheckout10(): View
+    {
+        return view('credits.checkout_10');
+    }
+
+    public function showCreditsCheckout20(): View
+    {
+        return view('credits.checkout_20');
+    }
+
+    public function showCreditsCheckout50(): View
+    {
+        return view('credits.checkout_50');
     }
 
     public function showFailPage(): View
     {
         return view('stripe.fail');
+    }
+
+    private function purchase(
+        PaymentServiceInterface  $paymentService,
+        LeadsServiceInterface    $leadsService,
+        PurchaseServiceInterface $purchaseService,
+        array                    $validated,
+        string                   $purchaseType
+    ): RedirectResponse
+    {
+        $paymentIntent = $paymentService->createPaymentIntent($validated);
+
+        switch ($paymentIntent->status) {
+            case PaymentIntent::STATUS_REQUIRES_ACTION:
+                session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
+
+                if ($purchaseType === 'leads') {
+                    return redirect()->route('leads.index');
+                }
+
+                if ($purchaseType === 'credits') {
+                    $price = $validated['price'];
+                    return redirect()->route(sprintf('credits.checkout-%s', $price))->with(['price' => $price]);
+                }
+            case PaymentIntent::STATUS_SUCCEEDED:
+                if ($purchaseType === 'leads') {
+                    $leadsIds = json_decode($validated['leads_ids'], true);
+                    $leadsService->updateStatus($leadsIds);
+                    $purchaseService->create($validated);
+                }
+
+                if ($purchaseType === 'credits') {
+                    $price  = $validated['price'];
+                    $amount = $paymentService->getCreditsAmount($price);
+                    $paymentService->addCredits($this->authUserCompany(), $amount);
+
+                    return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
+                }
+
+                return redirect()->route('leads.index');
+            default:
+                return redirect()->route('payment.failed');
+        }
     }
 }

@@ -20,5 +20,18 @@
             @endforeach
         </div>
     @endif
+
+    <div id="3d-secure-modal" class="hidden">
+        <!-- Modal content -->
+        <div class="p-4 w-full max-w-md">
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-4">
+                    <p>Please complete the additional authentication required to finalize your payment.</p>
+                    <div id="3d-secure-errors" role="alert" class="text-red-500 mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     @include('leads._stripe_script')
 </x-app-layout>
