@@ -19,6 +19,12 @@ class CategoryController extends Controller
     {
         $category = Category::find($id);
 
-        return view('categories.show', ['category' => $category]);
+        return view(
+            'categories.show',
+            [
+                'company' => $this->authUserCompany(),
+                'category' => $category
+            ]
+        );
     }
 }

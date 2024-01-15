@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
- * @property Category $category
- * @property Company    $company
+ * @property Company     $company
+ * @property Subcategory $subcategory
  */
 class Offering extends Pivot
 {
@@ -16,16 +16,16 @@ class Offering extends Pivot
 
     public $timestamps = false;
 
-    protected $table = 'offerings';
-    protected $fillable = ['category_id', 'company_id'];
+    protected $table    = 'offerings';
+    protected $fillable = ['subcategory_id', 'company_id'];
 
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class, 'company_id');
     }
 
-    public function category(): BelongsTo
+    public function subcategory(): BelongsTo
     {
-        return $this->belongsTo(Category::class, 'category_id', 'id');
+        return $this->belongsTo(Subcategory::class, 'subcategory_id', 'id');
     }
 }

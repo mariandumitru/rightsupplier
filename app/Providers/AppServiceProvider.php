@@ -18,8 +18,8 @@ use App\Services\Payment\PaymentService;
 use App\Services\Payment\PaymentServiceInterface;
 use App\Services\Purchase\PurchaseService;
 use App\Services\Purchase\PurchaseServiceInterface;
-use App\Services\Product\ProductService;
-use App\Services\Product\ProductServiceInterface;
+use App\Services\Subcategory\SubcategoryService;
+use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(ProductServiceInterface::class, ProductService::class);
+        $this->app->bind(SubcategoryServiceInterface::class, SubcategoryService::class);
         $this->app->bind(AddressServiceInterface::class, AddressService::class);
         $this->app->bind(CompanyServiceInterface::class, CompanyService::class);
         $this->app->bind(PagesServiceInterface::class, PagesService::class);

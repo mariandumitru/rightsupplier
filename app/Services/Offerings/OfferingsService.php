@@ -13,14 +13,14 @@ class OfferingsService implements OfferingsServiceInterface
     public function createOffering(array $validated): void
     {
         $companyId  = $this->authUserCompany()->id;
-        $categories = $validated['categories'];
+        $categories = $validated['subcategories_ids'];
 
         foreach ($categories as $categoryId) {
-            $existingOffering = Offering::where(['company_id' => $companyId, 'category_id' => $categoryId])->first();
+            $existingOffering = Offering::where(['company_id' => $companyId, 'subcategory_id' => $categoryId])->first();
             if (is_null($existingOffering)) {
                 $offering = Offering::create(
                     [
-                        'category_id' => $categoryId,
+                        'subcategory_id' => $categoryId,
                         'company_id'  => $companyId,
                     ]
                 );

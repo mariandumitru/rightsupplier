@@ -75,7 +75,7 @@ class Company extends Model
 
     public function offerings(): BelongsToMany
     {
-        return $this->belongsToMany(Category::class, 'offerings', 'company_id', 'category_id')
+        return $this->belongsToMany(Category::class, 'offerings', 'company_id', 'subcategory_id')
                     ->using(Offering::class);
     }
 

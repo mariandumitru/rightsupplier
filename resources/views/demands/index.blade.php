@@ -13,7 +13,7 @@
                         <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">Your demands list is empty.</p>
                         <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
                             <a href="{{ route('categories.index') }}"
-                               class="text-blue-500 font-bold">Click here</a> and select all the products and services that you need.
+                               class="text-blue-500 font-bold">Click here</a> and select all the products and services subcategories that you need.
                         </p>
                     </div>
                 </section>
@@ -21,7 +21,7 @@
                 <section class="bg-white dark:bg-gray-900">
                     <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
                         <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 md:text-xl lg:text-xl sm:text-xl">
-                            <a href="{{ route('categories.index') }}"
+                            <a href="{{ route('categories.index', ['is_demand' => true]) }}"
                                class="text-blue-500 font-bold">Click here</a> to create more demands</p>
                     </div>
                 </section>

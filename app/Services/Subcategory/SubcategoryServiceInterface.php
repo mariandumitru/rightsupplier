@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Services\Product;
+namespace App\Services\Subcategory;
 
 use App\Models\Category;
 use Illuminate\Support\Collection;
 
-interface ProductServiceInterface
+interface SubcategoryServiceInterface
 {
     public const NAMES = [
         'Construction & Infrastructure Supplier' => ['Building Materials', 'Windows & Doors'],
@@ -21,7 +21,7 @@ interface ProductServiceInterface
         'Professional Services' => ['Accounting & Bookkeeping', 'Legal Services', 'Marketing & Advertising', 'HR & Staffing', 'IT & Software Services']
     ];
 
-    public function getProductsByCategory(Category $category): Collection;
-    public function createProduct(array $data): void;
-    public function updateProduct(int $id, array $data): void;
+    public function getByCategory(Category $category): Collection;
+    public function create(array $data): void;
+    public function update(int $id, array $data): void;
 }
