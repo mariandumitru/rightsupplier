@@ -5,8 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class Product extends Model
+/**
+ * @property int $id
+ */
+class Subcategory extends Model
 {
     use HasFactory;
 
@@ -20,5 +24,11 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function offerings(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class, 'offerings', 'subcategory_id', 'company_id')
+                    ->using(Offering::class);
     }
 }

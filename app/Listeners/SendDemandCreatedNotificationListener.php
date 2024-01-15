@@ -23,15 +23,15 @@ class SendDemandCreatedNotificationListener
      */
     public function handle(DemandCreatedEvent $event): void
     {
-        $categoryId = $event->demand->category->id;
+        $subcategoryId = $event->demand->subcategory->id;
 
-        Company::whereHas('offerings', function ($query) use ($categoryId) {
-            $query->where('id', $categoryId);
+        Company::whereHas('offerings', function ($query) use ($subcategoryId) {
+            $query->where('id', $subcategoryId);
         })->with(['user', 'offerings'])
-               ->chunk(self::MAX_COMPANIES_LIMIt, function ($companies) use ($categoryId) {
+               ->chunk(self::MAX_COMPANIES_LIMIt, function ($companies) use ($subcategoryId) {
                    foreach ($companies as $company) {
                        if ($company->user) {
-                           $company->user->notify(new LeadNotification($categoryId, $company->name));
+                           $company->user->notify(new LeadNotification($company->name));
                        }
                    }
                });

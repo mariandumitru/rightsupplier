@@ -13,26 +13,22 @@ class DemandService implements DemandServiceInterface
     /**
      * @throws Exception
      */
-    public function createDemand(array $validated): Demand
+    public function createDemands(array $validated): array
     {
-        $data = $this->getDemandData($validated);
+        $demands = [];
+        foreach ($validated['subcategories_ids'] as $id) {
+            $demands[] = Demand::create(
+                [
+                    'subcategory_id'       => $id,
+                    'company_id'           => $this->authUserCompany()->id,
+                    'description'          => $validated['description'],
+                    'quantity'             => $validated['quantity'] ?? null,
+                    'establishment_status' => $validated['establishment_status'],
+                ]
+            );
+        }
 
-        return Demand::create($data);
+        return $demands;
     }
 
-    private function getDemandData(array $validated): array
-    {
-        $companyId  = $this->authUserCompany()->id;
-        $categoryId = $validated['category_id'];
-        $description = $validated['description'];
-        $products = implode(', ', $validated['products']);
-        $description .= sprintf(' | Needed products: %s', $products);
-
-        return [
-            'category_id' => $categoryId,
-            'company_id' => $companyId,
-            'establishment_status' => $validated['establishment_status'],
-            'description' => $description,
-        ];
-    }
 }

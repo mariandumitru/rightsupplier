@@ -3,6 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Models\Category;
+use App\Models\Company;
+use App\Models\Subcategory;
+use App\Services\Company\CompanyServiceInterface;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -17,8 +20,8 @@ class StoreOfferingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'categories' => ['required', 'array'],
-            'categories.*' => ['required', 'integer',  Rule::exists(Category::class, 'id')]
+            'subcategories_ids'    => ['required', 'array'],
+            'subcategories.*'      => ['required_with:subcategories', 'integer', Rule::exists(Subcategory::class, 'id')],
         ];
     }
 }

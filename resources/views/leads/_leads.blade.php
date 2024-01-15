@@ -21,7 +21,7 @@
         @include('leads._prices_help')
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: *****, Phone: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: {{ $data['buyer']->address->country }}, {{ $data['buyer']->address->state }}, *****</h2>
     @endif
     <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
         @foreach($data['demands'] as $demand)
@@ -29,14 +29,14 @@
                 <div
                     class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
                     <img
-                        src="{{ $demand->category->image_url }}"
+                        src="{{ $demand->subcategory->image_url }}"
                         alt="Front of men&#039;s Basic Tee in black."
                         class="h-full w-full object-cover object-center lg:h-full lg:w-full">
                 </div>
                 <div class="mt-4 flex justify-between">
                     <div>
                         <h3 class="font-bold text-gray-700">
-                            {{ $demand->category->name }}
+                            {{ $demand->subcategory->name }}
                         </h3>
                         <p class="mt-1 text-sm text-gray-500">{{ $demand->description }}</p>
                     </div>

@@ -33,7 +33,7 @@ class LeadsService implements LeadsServiceInterface
 
     public function bulkCreateFromDemand(Demand $demand): void
     {
-        $categoryId = $demand->category->id;
+        $categoryId = $demand->subcategory->id;
         $demandId   = $demand->id;
         Company::whereHas('offerings', function ($query) use ($categoryId) {
             $query->where('id', $categoryId);
@@ -48,7 +48,7 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void
     {
         $companyId = $offering->company->id;
-        $demands   = Demand::where('category_id', $offering->category->id)
+        $demands   = Demand::where('subcategory_id', $offering->subcategory->id)
                            ->get();
 
         if (is_null($demands)) {
@@ -71,7 +71,7 @@ class LeadsService implements LeadsServiceInterface
     public function getLeadsGroupedByCompany(): Collection
     {
         $company = $this->authUserCompany();
-        $leads   = $company->leads()->with('demand.buyer', 'demand.category')->get();
+        $leads   = $company->leads()->with('demand.buyer', 'demand.subcategory')->get();
 
         return $leads->groupBy(function (Lead $lead) {
             return $lead->demand->buyer->id;
@@ -86,7 +86,7 @@ class LeadsService implements LeadsServiceInterface
                 'leads'          => $groupedLeads->pluck('id'),
                 'buyer'          => $buyer,
                 'demands'        => $demands,
-                'categories_ids' => $demands->pluck('category_id')->toArray(),
+                'categories_ids' => $demands->pluck('subcategory_id')->toArray(),
                 'isUnlocked'     => $this->isLocked($groupedLeads),
                 'price'          => $this->getPricePerTier($demands->count()),
                 'creditsCost'    => $this->getPricePerTier($demands->count()) * 2,

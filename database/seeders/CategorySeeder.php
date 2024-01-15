@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
-use App\Models\Product;
+use App\Models\Subcategory;
 use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
@@ -25,7 +25,7 @@ class CategorySeeder extends Seeder
             );
 
             foreach ($category['products'] as $product) {
-                Product::create(
+                Subcategory::create(
                     [
                         'category_id' => $newCategory->id,
                         'name' => $product['name'],

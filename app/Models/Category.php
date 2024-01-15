@@ -20,15 +20,9 @@ class Category extends Model
         'image_url',
     ];
 
-    public function products(): HasMany
+    public function subcategories(): HasMany
     {
-        return $this->hasMany(Product::class);
-    }
-
-    public function offerings(): BelongsToMany
-    {
-        return $this->belongsToMany(Company::class, 'offerings', 'category_id', 'company_id')
-                    ->using(Offering::class);
+        return $this->hasMany(Subcategory::class);
     }
 
     public function demands(): HasMany

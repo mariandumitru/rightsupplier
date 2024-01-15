@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\Product;
+use App\Models\Subcategory;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class ProductFactory extends Factory
+class SubcategoryFactory extends Factory
 {
-    protected $model = Product::class;
+    protected $model = Subcategory::class;
 
     public function definition()
     {

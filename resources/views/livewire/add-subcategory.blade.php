@@ -1,8 +1,8 @@
 <x-app-layout>
     <div class="container mx-auto mt-4">
-        <form wire:submit.prevent="addProduct">
+        <form wire:submit.prevent="addSubcategory">
             <div>
-                <label for="name">Product Name:</label>
+                <label for="name">Subcategory Name:</label>
                 <input type="text" wire:model="name">
                 @error('name') <span>{{ $message }}</span> @enderror
             </div>
@@ -30,7 +30,7 @@
                 @error('categoryId') <span>{{ $message }}</span> @enderror
             </div>
 
-            <button type="submit">Add Product</button>
+            <button type="submit">Add Subcategory</button>
         </form>
     </div>
 </x-app-layout>
