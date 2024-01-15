@@ -5,6 +5,6 @@
         <img src="{{ $demand->subcategory->image_url }}">
     </div>
     <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">Description: {{ $demand->description }}</p>
-    <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">Quantity: {{ $demand->quantity }}</p>
+    <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">Quantity: {{ $demand->quantity ?? null }}</p>
     @include('demands._delete_modal')
 </div>
