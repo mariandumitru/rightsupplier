@@ -29,9 +29,7 @@ class UpdateCompanyRequest extends FormRequest
             'address'     => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
             'website'     => ['nullable', 'url'],
-            'tax_id'      => ['nullable', 'string', 'min:8', 'max:10'],
-            'vat_id'      => ['nullable', 'string'],
-            'mcc'         => ['nullable', 'string'],
+            'locations'     => ['nullable', 'string'],
         ];
     }
 }
