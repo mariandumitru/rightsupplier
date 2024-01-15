@@ -26,9 +26,7 @@ class StoreCompanyRequest extends FormRequest
             'address'     => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
             'website'     => ['nullable', 'url'],
-            'tax_id'      => ['required', 'string', 'min:8', 'max:10'],
-            'vat_id'      => ['required', 'string'],
-            'mcc'         => ['required', 'string'],
+            'locations'     => ['nullable', 'string'],
         ];
     }
 

@@ -27,8 +27,10 @@
                         class="end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
                         data-modal-hide="edit-company"
                 >
-                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
                     </svg>
                     <span class="sr-only">Close modal</span>
                 </button>
@@ -40,39 +42,46 @@
                     @method('PATCH')
                     @csrf
                     <input type="hidden" name="company_id" value="{{ Auth::user()->company->id }}" />
-                    <div class="mb-6 mt-6">
-                        <x-text-input id="email" type="email" name="email" value="{{ $company->email }}" autofocus
+                    <div class="mb-6">
+                        <x-input-label for="email" :value="__('Company Email')" />
+                        <x-text-input id="email" type="email" name="email"
+                                      value="{{ \Illuminate\Support\Facades\Auth::user()->email }}" autofocus
                                       autocomplete="email"
-                                      placeholder="email" />
+                                      placeholder="you@company.com" />
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
                     <div class="mb-6">
+                        <x-input-label for="name" :value="__('Company Name')" />
                         <x-text-input id="name" type="text" name="name" value="{{ $company->name }}" autofocus
                                       autocomplete="name"
-                                      placeholder="name" />
+                                      placeholder="Your company name" />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
                     <div class="mb-6">
+                        <x-input-label for="phone" :value="__('Company Phone')" />
                         <x-text-input id="phone" type="text" name="phone" value="{{ $company->phone }}" autofocus
                                       autocomplete="phone"
                                       placeholder="phone" />
                         <x-input-error :messages="$errors->get('phone')" class="mt-2" />
                     </div>
-                    <div class="mb-6">
-                        <x-input-label for="mcc" :value="__('Choose your Merchant Category Code')" />
-                        <select id="mcc" name="mcc"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                            @foreach($mccs as $mcc)
-                                <option value="{{ $mcc->code }}" {{ $company->mcc == $mcc->code ? 'selected' : '' }}>{{ $mcc->code }} - {{ $mcc->description }}</option>
-                            @endforeach
-                        </select>
-                        <x-input-error :messages="$errors->get('mcc')" class="mt-2" />
-                    </div>
-                    <div class="mb-6">
-                        <x-text-input id="description" type="text" name="description"
-                                      value="{{ $company->description }}" autofocus autocomplete="description"
-                                      placeholder="Short description of your products or services" />
+
+                    <div class="mb-6 max-w-sm mx-auto">
+                        <x-input-label for="description" :value="__('Short description (optional)')" />
+                        <textarea id="description" rows="4"
+                                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                            {{ $company->description }}
+                        </textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                    </div>
+
+                    <div class="mb-6 max-w-sm mx-auto">
+                        <x-input-label for="locations" :value="__('Add your locations names (optional)')" />
+                        <textarea id="locations" rows="4"
+                                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                  placeholder="Location A, Location B ...">
+                            {{ $company->locations }}
+                        </textarea>
+                        <x-input-error :messages="$errors->get('locations')" class="mt-2" />
                     </div>
                     <div class="mb-6">
                         <x-input-label for="website" :value="__('Add your website including https://www')" />
@@ -80,19 +89,10 @@
                                       autocomplete="website" placeholder="Website or social media page URL" />
                         <x-input-error :messages="$errors->get('website')" class="mt-2" />
                     </div>
-                    <div class="mb-6">
-                        <x-text-input id="tax_id" type="text" name="tax_id" value="{{ $company->tax_id }}" autofocus
-                                      autocomplete="tax_id" placeholder="Tax ID" />
-                        <x-input-error :messages="$errors->get('tax_id')" class="mt-2" />
-                    </div>
-                    <div class="mb-6">
-                        <x-text-input id="vat_id" type="text" name="vat_id" value="{{ $company->vat_id }}" autofocus
-                                      autocomplete="vat_id" placeholder="VAT ID" />
-                        <x-input-error :messages="$errors->get('vat_id')" class="mt-2" />
-                    </div>
                     <livewire:country-dropdown />
                     <div class="mb-6">
-                        <x-text-input id="address" type="text" name="address" value="{{ $company->address->address }}" autofocus
+                        <x-text-input id="address" type="text" name="address" value="{{ $company->address->address }}"
+                                      autofocus
                                       autocomplete="address" placeholder="Address" />
                         <x-input-error :messages="$errors->get('v')" class="mt-2" />
                     </div>

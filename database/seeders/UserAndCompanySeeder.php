@@ -92,10 +92,8 @@ class UserAndCompanySeeder extends Seeder
                 'has_details_completed' => true,
                 'description'           => 'Providing supplies for restaurants and hotels',
                 'website'               => 'https://www.supp.com',
-                'tax_id'                => 'RO83373837',
-                'vat_id'                => 'RO83373837',
-                'mcc'                   => '5169',
                 'is_active'             => true,
+                'locations' => 'Location A, Location B'
             ]
         );
     }
@@ -110,10 +108,8 @@ class UserAndCompanySeeder extends Seeder
                 'has_details_completed' => true,
                 'description'           => 'Buying supplies for restaurants and hotels',
                 'website'               => 'https://www.buyer.com',
-                'tax_id'                => 'RO83993837',
-                'vat_id'                => 'RO83993837',
-                'mcc'                   => '5172',
                 'is_active'             => true,
+                'locations' => 'Location A, Location B'
             ]
         );
     }

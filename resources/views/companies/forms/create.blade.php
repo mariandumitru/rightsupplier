@@ -41,55 +41,43 @@
                 <form method="POST" action="{{ route('company.store') }}" class="w-4/5 ">
                     @csrf
                     <div class="mb-6">
+                        <x-input-label for="email" :value="__('Company Email')" />
                         <x-text-input id="email" type="email" name="email" value="{{ \Illuminate\Support\Facades\Auth::user()->email }}" autofocus
                                       autocomplete="email"
-                                      placeholder="email" />
+                                      placeholder="you@company.com" />
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
                     <div class="mb-6">
+                        <x-input-label for="name" :value="__('Company Name')" />
                         <x-text-input id="name" type="text" name="name" :value="old('name')" autofocus
                                       autocomplete="name"
-                                      placeholder="name" />
+                                      placeholder="Your company name" />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
                     <div class="mb-6">
+                        <x-input-label for="phone" :value="__('Company Phone')" />
                         <x-text-input id="phone" type="text" name="phone" :value="old('phone')" autofocus
                                       autocomplete="phone"
                                       placeholder="phone" />
                         <x-input-error :messages="$errors->get('phone')" class="mt-2" />
                     </div>
-                    <div class="mb-6">
-                        <x-input-label for="mcc" :value="__('Choose your Merchant Category Code')" />
-                        <select id="mcc" name="mcc"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                            <option selected>Select your merchant category code</option>
-                            @foreach($mccs as $mcc)
-                                <option value="{{ $mcc->code }}">{{ $mcc->code }} - {{ $mcc->description }}</option>
-                            @endforeach
-                        </select>
-                        <x-input-error :messages="$errors->get('mcc')" class="mt-2" />
-                    </div>
-                    <div class="mb-6">
-                        <x-text-input id="description" type="text" name="description"
-                                      :value="old('description')" autofocus autocomplete="mcc"
-                                      placeholder="Short description of your products or services" />
+
+                    <div class="mb-6 max-w-sm mx-auto">
+                        <x-input-label for="description" :value="__('Short description (optional)')" />
+                        <textarea id="description" name="description" rows="4" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"></textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                    </div>
+
+                    <div class="mb-6 max-w-sm mx-auto">
+                        <x-input-label for="locations" :value="__('Add your locations names (optional)')" />
+                        <textarea id="locations" name="locations" rows="4" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Location A, Location B ..."></textarea>
+                        <x-input-error :messages="$errors->get('locations')" class="mt-2" />
                     </div>
                     <div class="mb-6">
                         <x-input-label for="website" :value="__('Add your website including https://www')" />
                         <x-text-input id="website" type="text" name="website" :value="old('website')" autofocus
                                       autocomplete="website" placeholder="Website or social media page URL" />
                         <x-input-error :messages="$errors->get('website')" class="mt-2" />
-                    </div>
-                    <div class="mb-6">
-                        <x-text-input id="tax_id" type="text" name="tax_id" :value="old('tax_id')" autofocus
-                                      autocomplete="tax_id" placeholder="Tax ID" />
-                        <x-input-error :messages="$errors->get('tax_id')" class="mt-2" />
-                    </div>
-                    <div class="mb-6">
-                        <x-text-input id="vat_id" type="text" name="vat_id" :value="old('vat_id')" autofocus
-                                      autocomplete="vat_id" placeholder="VAT ID" />
-                        <x-input-error :messages="$errors->get('vat_id')" class="mt-2" />
                     </div>
                     <livewire:country-dropdown />
                     <div class="mb-6">
