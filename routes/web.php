@@ -42,11 +42,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::group(['prefix' => '/users'], function () {
-        Route::get('/edit', [UserController::class, 'edit'])->name('user.edit');
-        Route::patch('/update', [UserController::class, 'update'])->name('user.update');
-    });
-
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
         Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');

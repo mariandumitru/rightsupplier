@@ -18,9 +18,6 @@ use Illuminate\Support\Collection;
  * @property string     $description
  * @property string     $phone
  * @property string     $website
- * @property string     $tax_id
- * @property string     $vat_id
- * @property Collection $categories
  * @property bool       $is_active
  * @property int        $credits
  * @property Address    $address
@@ -41,10 +38,8 @@ class Company extends Model
         'has_details_completed',
         'description',
         'website',
-        'tax_id',
-        'vat_id',
-        'mcc',
         'is_active',
+        'locations',
         'credits',
     ];
 
