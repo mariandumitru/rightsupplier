@@ -59,7 +59,6 @@
                     'cards.dashboard.purchases',
                     [
                         'company' => $company,
-                        'imagePath' => 'https://t3.ftcdn.net/jpg/05/98/59/38/240_F_598593879_SNPdqN2JRxyKrlJNWUGbz3yIQxc6BdqZ.jpg',
                         ]
                     )
 
