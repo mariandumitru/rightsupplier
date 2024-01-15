@@ -1,16 +1,30 @@
-<div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700">
-    <a href="{{ route('pages.credits') }}">
-        <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src="{{ $imagePath}}"
-             alt="my products and services image" />
-        <div class="p-5">
-            <div class="p-5">
+<div
+    class="items-center rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700 {{ is_null($company) ? 'bg-gray-100' : 'bg-gray-50' }}">
+    @if(is_null($company))
+        <a role="link" aria-disabled="true">
+            @else
                 <a href="{{ route('pages.credits') }}">
-                    <h3 class="text-xl font-bold tracking-tight text-indigo-500">
-                        Top up your credit
-                    </h3>
+                    @endif
+                    <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src="{{ $imagePath}}"
+                         alt="my products and services image" />
+                    <div class="p-5">
+                        <div class="p-5">
+                            @if(is_null($company))
+                                <a role="link" aria-disabled="true">
+                                    @else
+                                        <a href="{{ route('pages.credits') }}">
+                                            @endif
+                                            <h3 class="text-xl font-bold tracking-tight {{ is_null($company) ? 'text-gray-400' : 'text-indigo-500' }}">
+                                                Top up your credit
+                                            </h3>
+                                        </a>
+                                        <p class="text-gray-500 dark:text-gray-400 mb-6"><span
+                                                class="font-bold">Available credits:</span> {{ $company ? $company->credits : 'add your company details and get your 100 credits signup bonus'}}
+                                        </p>
+                                        @if(is_null($company))
+                                            <p class="tracking-tight text-gray-500">You will be able to top up your credit once you add your company details</p>
+                            @endif
+                        </div>
+                    </div>
                 </a>
-                <p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Available credits:</span> {{ $company ? $company->credits : 'add your company details and get your 100 credits signup bonus'}}</p>
-            </div>
-        </div>
-    </a>
 </div>
