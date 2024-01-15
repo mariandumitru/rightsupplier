@@ -30,5 +30,4 @@ class DemandService implements DemandServiceInterface
 
         return $demands;
     }
-
 }
