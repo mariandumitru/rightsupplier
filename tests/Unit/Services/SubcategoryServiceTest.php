@@ -3,29 +3,29 @@
 namespace Tests\Unit\Services;
 
 use App\Models\Category;
-use App\Models\Product;
-use App\Services\Product\ProductServiceInterface;
+use App\Models\Subcategory;
+use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ProductServiceTest extends TestCase
+class SubcategoryServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected ProductServiceInterface $productService;
+    protected SubcategoryServiceInterface $subcategoryService;
 
     public function setUp(): void
     {
         parent::setUp();
-        $this->productService = $this->app->make(ProductServiceInterface::class);
+        $this->subcategoryService = $this->app->make(SubcategoryServiceInterface::class);
     }
 
     public function testCanRetrieveProductsByCategory()
     {
         $category = Category::factory()->create();
-        $products = Product::factory()->count(3)->create(['category_id' => $category->id]);
+        $products = Subcategory::factory()->count(3)->create(['category_id' => $category->id]);
 
-        $retrievedProducts = $this->productService->getProductsByCategory($category);
+        $retrievedProducts = $this->subcategoryService->getByCategory($category);
 
         $this->assertEquals($products->pluck('id'), $retrievedProducts->pluck('id'));
     }
@@ -39,27 +39,27 @@ class ProductServiceTest extends TestCase
             'price' => 100.50
         ];
 
-        $this->productService->createProduct($data);
+        $this->subcategoryService->create($data);
 
         $this->assertDatabaseHas('products', ['name' => 'Sample Product']);
     }
 
     public function testCanUpdateProduct()
     {
-        $product = Product::factory()->create(['name' => 'Old Name']);
+        $product = Subcategory::factory()->create(['name' => 'Old Name']);
 
         $updatedData = ['name' => 'New Name'];
 
-        $this->productService->updateProduct($product, $updatedData);
+        $this->subcategoryService->update($product, $updatedData);
 
         $this->assertDatabaseHas('products', ['name' => 'New Name']);
     }
 
     public function testCanDeleteProduct()
     {
-        $product = Product::factory()->create();
+        $product = Subcategory::factory()->create();
 
-        $this->productService->deleteProduct($product);
+        $this->subcategoryService->deleteProduct($product);
 
         $this->assertDatabaseMissing('products', ['id' => $product->id]);
     }

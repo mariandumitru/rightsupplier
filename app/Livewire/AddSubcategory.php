@@ -4,9 +4,9 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\Category;
-use App\Services\Product\ProductServiceInterface;
+use App\Services\Subcategory\SubcategoryServiceInterface;
 
-class AddProduct extends Component
+class AddSubcategory extends Component
 {
     public string $name = '';
     public string $description = '';
@@ -19,7 +19,7 @@ class AddProduct extends Component
         $this->categories = Category::all();
     }
 
-    public function addProduct(ProductServiceInterface $productService)
+    public function addSubcategory(SubcategoryServiceInterface $productService): void
     {
         $validatedData = $this->validate([
                                              'name' => 'required|string|max:255',
@@ -28,13 +28,13 @@ class AddProduct extends Component
                                              'categoryId' => 'nullable|exists:categories,id',
                                          ]);
 
-        $productService->createProduct($validatedData);
+        $productService->create($validatedData);
 
-        session()->flash('message', 'Product added successfully!');
+        session()->flash('message', 'Subcategory added successfully!');
     }
 
     public function render()
     {
-        return view('livewire.products.add-product');
+        return view('livewire.add-subcategory');
     }
 }

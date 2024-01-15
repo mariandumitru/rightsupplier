@@ -27,9 +27,11 @@ class DemandController extends Controller
     public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse
     {
         $validated = $request->validated();
-        $newDemand = $service->createDemand($validated);
+        $newDemands = $service->createDemands($validated);
 
-        event(new DemandCreatedEvent($newDemand));
+        foreach ($newDemands as $newDemand) {
+            event(new DemandCreatedEvent($newDemand));
+        }
 
         return redirect()->route('categories.index');
     }
@@ -38,7 +40,7 @@ class DemandController extends Controller
     {
         /** @var Demand $demand */
         $demand = Demand::find($id);
-        $leads = $demand->leads;
+        $leads  = $demand->leads;
         $demand->delete();
         $leadsService->deleteOrphanedLeads($leads);
 

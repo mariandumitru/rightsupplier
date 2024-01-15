@@ -9,7 +9,7 @@ use Livewire\Component;
 class CategoryCard extends Component
 {
     public $category;
-    public $isProductCategory; // This will determine whether the category is for products or services
+    public $isProductCategory;
 
     protected $listeners = ['handleCategoryClick' => 'handleClick'];
 

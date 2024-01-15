@@ -9,20 +9,22 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 /**
- * @property Category $category
- * @property Company  $company
- * @property int      $id
- * @property Company  $buyer
- * @property Collection    $leads
+ * @property Category    $category
+ * @property Company     $company
+ * @property int         $id
+ * @property Company     $buyer
+ * @property Collection  $leads
+ * @property Subcategory $subcategory
  */
 class Demand extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'category_id',
         'company_id',
+        'subcategory_id',
         'description',
+        'quantity',
         'establishment_status',
     ];
 
@@ -31,9 +33,9 @@ class Demand extends Model
         return $this->belongsTo(Company::class, 'company_id');
     }
 
-    public function category(): BelongsTo
+    public function subcategory(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Subcategory::class);
     }
 
     public function leads(): HasMany
