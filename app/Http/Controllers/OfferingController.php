@@ -53,7 +53,7 @@ class OfferingController extends Controller
         $company = $this->authUserCompany();
         $company->offerings()->detach($categoryId);
         $orphanedLeads = Lead::whereHas('demand', function ($query) use ($categoryId) {
-            $query->where('category_id', $categoryId);
+            $query->where('subcategory_id', $categoryId);
         })->where('company_id', $company->id)->get();
 
         $leadsService->deleteOrphanedLeads($orphanedLeads);

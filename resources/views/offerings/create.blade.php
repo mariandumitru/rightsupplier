@@ -13,7 +13,7 @@
                     @foreach($allCategories as $category)
                         <div
                             class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
-                            <input type="checkbox" name="categories[]"
+                            <input type="checkbox" name="subcategories[]"
                                    value="{{ $category->id }}"
                                    {{ in_array($category->id, $currentOfferingsIds) ? 'checked' : '' }} class="rounded mb-2">
                             <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>

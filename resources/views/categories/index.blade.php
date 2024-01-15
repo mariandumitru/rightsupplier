@@ -4,13 +4,22 @@
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
                     <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">Update your needs:</h2>
-                    <h3 class="mb-4 text-2xl tracking-tight font-bold text-gray-900 dark:text-white">Click on any category and select product or services that you need.</h3>
+                    <h3 class="mb-4 text-2xl tracking-tight font-bold text-gray-900 dark:text-white">Click on any category and select product or services subcategories that you need.</h3>
                 </div>
             </section>
-                <div class="grid md:grid-cols-3 gap-8">
-                    @foreach($allCategories as $category)
-                        <div
-                            class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                @foreach($allCategories as $category)
+                    <div
+                        class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
+                        @if(request('is_demand') == 1)
+                            <a href="{{ sprintf('/categories/%d?is_demand=1',$category->id ) }}">
+                                <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
+                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
+                                    <img src="{{ $category->image_url }}">
+                                </div>
+                                <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
+                            </a>
+                        @else
                             <a href="{{ route('category.show', ['id' => $category->id]) }}">
                                 <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
                                 <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
@@ -18,9 +27,10 @@
                                 </div>
                                 <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
                             </a>
-                        </div>
-                    @endforeach
-                </div>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
         </div>
     </section>
 </x-app-layout>
