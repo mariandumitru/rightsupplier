@@ -22,7 +22,7 @@ class DemandService implements DemandServiceInterface
                     'subcategory_id'       => $id,
                     'company_id'           => $this->authUserCompany()->id,
                     'description'          => $validated['description'],
-                    'quantity'             => $validated['quantity'],
+                    'quantity'             => $validated['quantity'] ?? null,
                     'establishment_status' => $validated['establishment_status'],
                 ]
             );
@@ -30,5 +30,4 @@ class DemandService implements DemandServiceInterface
 
         return $demands;
     }
-
 }
