@@ -89,7 +89,7 @@ class LeadsService implements LeadsServiceInterface
                 'categories_ids' => $demands->pluck('subcategory_id')->toArray(),
                 'isUnlocked'     => $this->isLocked($groupedLeads),
                 'price'          => $this->getPricePerTier($demands->count()),
-                'creditsCost'    => $this->getPricePerTier($demands->count()) * 2,
+                'creditsCost'    => $this->getPricePerTier($demands->count()),
             ];
         });
     }
@@ -122,10 +122,9 @@ class LeadsService implements LeadsServiceInterface
     private function getPricePerTier(int $categoriesCount): int
     {
         return match (true) {
-            $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
-            $categoriesCount >= 4 && $categoriesCount <= 6 => 15,
-            $categoriesCount >= 7 && $categoriesCount <= 10 => 20,
-            $categoriesCount > 10 => 30,
+            $categoriesCount >= 1 && $categoriesCount <= 2 => 10,
+            $categoriesCount >= 3 && $categoriesCount <= 5 => 20,
+            $categoriesCount >= 6 => 30,
             default => 0,
         };
     }

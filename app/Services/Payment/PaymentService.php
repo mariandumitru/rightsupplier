@@ -79,7 +79,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 'payment_method'      => $validated['payment_method'],
                 'confirm'             => true,
                 'confirmation_method' => 'automatic',
-                'return_url' => route('payment.complete'), // Ensure this route is defined in your routes file
+                'return_url' => route('payment.complete'),
             ]
         );
     }

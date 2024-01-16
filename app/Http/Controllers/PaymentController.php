@@ -163,6 +163,7 @@ class PaymentController extends Controller
 
                 if ($purchaseType === 'credits') {
                     $price = $validated['price'];
+
                     return redirect()->route(sprintf('credits.checkout-%s', $price))->with(['price' => $price]);
                 }
             case PaymentIntent::STATUS_SUCCEEDED:

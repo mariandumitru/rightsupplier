@@ -74,7 +74,7 @@
             });
 
             @if(session('trigger_3d_secure'))
-                open3DSecureModalForCredits("{{ session('trigger_3d_secure') }}");
+            open3DSecureModalForCredits("{{ session('trigger_3d_secure') }}");
             @endif
 
             function open3DSecureModalForCredits(clientSecret) {
@@ -83,7 +83,7 @@
                         document.getElementById('card-errors').textContent = result.error.message;
                     } else {
                         if ( result.paymentIntent.status === 'succeeded' ) {
-                            let price = sessionStorage.getItem('purchasePrice')
+                            let price            = sessionStorage.getItem('purchasePrice')
                             window.location.href = "/credits/complete/350?payment_intent=" + result.paymentIntent.id;
                         }
                     }

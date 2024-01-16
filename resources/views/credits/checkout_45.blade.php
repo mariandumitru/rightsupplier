@@ -74,7 +74,7 @@
             });
 
             @if(session('trigger_3d_secure'))
-                open3DSecureModalForCredits("{{ session('trigger_3d_secure') }}");
+            open3DSecureModalForCredits("{{ session('trigger_3d_secure') }}");
             @endif
 
             function open3DSecureModalForCredits(clientSecret) {
