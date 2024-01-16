@@ -22,7 +22,7 @@ class PagesController extends Controller
 
     public function showPricing(): View
     {
-        return view('pages.pricing');
+        return view('credits.index');
     }
 
     public function showCredits(): View

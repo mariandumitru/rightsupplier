@@ -12,16 +12,15 @@
                     <h3 class="mb-2 text-2xl font-semibold">Starter Pack</h3>
                     <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Get started with our Starter Pack – ideal for small-scale engagements.</p>
                     <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Invest <span
-                            class="font-bold">€10</span> and receive <span
-                            class="font-bold">20 credits</span> to begin your lead acquisition journey. An economical option for emerging businesses looking to make initial connections.
+                            class="font-bold">€45</span> and receive <span
+                            class="font-bold">50 credits</span> to begin your lead acquisition journey. An economical option for emerging businesses looking to make initial connections.
                     </p>
                     <div class="flex justify-center items-baseline my-8">
-                        <span class="mr-2 text-5xl font-extrabold">Є10</span>
-                        <span class="text-xl text-gray-500 dark:text-gray-400">/20 credits</span>
+                        <span class="text-2xl font-extrabold dark:text-gray-400">Є45 / 50 credits</span>
                     </div>
                     <button class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                             type="button">
-                        <a href="{{ route('credits.checkout-10') }}">Get 20 credits for 10 eur</a>
+                        <a href="{{ route('credits.checkout-45') }}">Get 50 credits for 45 eur</a>
                     </button>
                 </div>
                 <!-- Pricing Card -->
@@ -30,17 +29,16 @@
                     <h3 class="mb-2 text-2xl font-semibold">Growth Pack</h3>
                     <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Scale up your outreach with our Growth Pack.</p>
                     <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">For just <span
-                            class="font-bold">€20</span>, you'll gain <span
-                            class="font-bold">50 credits</span>, giving your business the boost it needs and explore new opportunities. Perfect for growing businesses aiming to increase their market presence.
+                            class="font-bold">€80</span>, you'll gain <span
+                            class="font-bold">100 credits</span>, giving your business the boost it needs and explore new opportunities. Perfect for growing businesses aiming to increase their market presence.
                     </p>
                     <div class="flex justify-center items-baseline my-8">
-                        <span class="mr-2 text-5xl font-extrabold">Є20</span>
-                        <span class="text-gray-500 dark:text-gray-400">/50 credits</span>
+                        <span class="text-2xl font-extrabold dark:text-gray-400">Є80 / 100 credits</span>
                     </div>
                     <button
                         class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                         type="button">
-                        <a href="{{ route('credits.checkout-20') }}">Get 50 credits for 20 eur</a>
+                        <a href="{{ route('credits.checkout-80') }}">Get 100 credits for 80 eur</a>
                     </button>
                 </div>
                 <!-- Pricing Card -->
@@ -49,17 +47,16 @@
                     <h3 class="mb-2 text-2xl font-semibold">Pro Pack</h3>
                     <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Unleash the full potential of your network with our Pro Pack.</p>
                     <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">With an investment of <span
-                            class="font-bold">€50</span>, you'll secure <span
-                            class="font-bold">200 credits</span>, maximizing your ability to engage with a diverse range of leads. Designed for the proactive business ready to dominate the market.
+                            class="font-bold">€350</span>, you'll secure <span
+                            class="font-bold">500 credits</span>, maximizing your ability to engage with a diverse range of leads. Designed for the proactive business ready to dominate the market.
                     </p>
                     <div class="flex justify-center items-baseline my-8">
-                        <span class="mr-2 text-5xl font-extrabold">Є50</span>
-                        <span class="text-gray-500 dark:text-gray-400">/200 credits</span>
+                        <span class="text-2xl font-extrabold dark:text-gray-400">Є350 / 500 credits</span>
                     </div>
                     <button
                         class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                         type="button">
-                        <a href="{{ route('credits.checkout-50') }}">Get 200 credits for 50 eur</a>
+                        <a href="{{ route('credits.checkout-350') }}">Get 500 credits for 350 eur</a>
                     </button>
                 </div>
             </div>
