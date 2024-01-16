@@ -123,19 +123,19 @@ class PaymentController extends Controller
         }
     }
 
-    public function showCreditsCheckout10(): View
+    public function showCreditsCheckout45(): View
     {
-        return view('credits.checkout_10');
+        return view('credits.checkout_45');
     }
 
-    public function showCreditsCheckout20(): View
+    public function showCreditsCheckout80(): View
     {
-        return view('credits.checkout_20');
+        return view('credits.checkout_80');
     }
 
-    public function showCreditsCheckout50(): View
+    public function showCreditsCheckout350(): View
     {
-        return view('credits.checkout_50');
+        return view('credits.checkout_350');
     }
 
     public function showFailPage(): View
@@ -163,6 +163,7 @@ class PaymentController extends Controller
 
                 if ($purchaseType === 'credits') {
                     $price = $validated['price'];
+
                     return redirect()->route(sprintf('credits.checkout-%s', $price))->with(['price' => $price]);
                 }
             case PaymentIntent::STATUS_SUCCEEDED:

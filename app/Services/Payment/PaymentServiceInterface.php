@@ -7,13 +7,13 @@ use Stripe\PaymentIntent;
 
 interface PaymentServiceInterface
 {
-    public const CREDITS_PRICE_10  = 10;
-    public const CREDITS_PRICE_20  = 20;
-    public const CREDITS_PRICE_50  = 50;
+    public const CREDITS_PRICE_45  = 45;
+    public const CREDITS_PRICE_80  = 80;
+    public const CREDITS_PRICE_350 = 350;
     public const PRICE_CREDITS_MAP = [
-        self::CREDITS_PRICE_10 => 20,
-        self::CREDITS_PRICE_20 => 50,
-        self::CREDITS_PRICE_50 => 200,
+        self::CREDITS_PRICE_45  => 50,
+        self::CREDITS_PRICE_80  => 100,
+        self::CREDITS_PRICE_350 => 500,
     ];
 
     public const PAYMENT_INTENT_STATUS_REQUIRES_PAYMENT_METHOD = 'requires_payment_method';

@@ -6,7 +6,7 @@
             <!-- Order Items (Left Part) -->
             <div class="flex-1 bg-white p-6 rounded-lg shadow-md">
                 <h2 class="text-lg font-medium mb-4">Your Order</h2>
-                <h2 class="text-lg font-medium mb-4">Buy credits for 20 eur</h2>
+                <h2 class="text-lg font-medium mb-4">Buy 50 credits for 45 eur</h2>
             </div>
 
             <!-- Payment Form (Right Part) -->
@@ -20,7 +20,7 @@
                                placeholder="Card holder name"
                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white">
                     </div>
-                    <input type="hidden" name="price" value="20">
+                    <input type="hidden" name="price" value="45">
                     <input type="hidden" name="payment_method" class="payment-method">
                     <!-- Card Payment Input -->
                     <div class="mb-4">
@@ -29,7 +29,7 @@
                     </div>
 
                     <x-primary-button class="w-full mt-6">
-                        Buy now for 20 eur
+                        Buy now for 45 eur
                     </x-primary-button>
                 </form>
             </div>
@@ -74,7 +74,7 @@
             });
 
             @if(session('trigger_3d_secure'))
-                open3DSecureModalForCredits("{{ session('trigger_3d_secure') }}");
+            open3DSecureModalForCredits("{{ session('trigger_3d_secure') }}");
             @endif
 
             function open3DSecureModalForCredits(clientSecret) {
@@ -83,7 +83,7 @@
                         document.getElementById('card-errors').textContent = result.error.message;
                     } else {
                         if ( result.paymentIntent.status === 'succeeded' ) {
-                            window.location.href = "/credits/complete/20?payment_intent=" + result.paymentIntent.id;
+                            window.location.href = "/credits/complete/45?payment_intent=" + result.paymentIntent.id;
                         }
                     }
                 });
