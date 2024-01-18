@@ -10,7 +10,6 @@ use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -45,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
         Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
+        Route::post('/', [CategoryController::class, 'storeSubcategory'])->name('subcategory.store');
     });
 
     Route::group(['prefix' => '/leads'], function () {

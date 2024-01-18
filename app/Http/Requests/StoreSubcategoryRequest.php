@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\Category;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
+class StoreSubcategoryRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return Auth::check();
+    }
+
+    public function rules(): array
+    {
+        return [
+            'category_id' => ['required', 'integer', Rule::exists(Category::class, 'id')],
+            'name'        => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name')],
+            'description' => ['nullable', 'string'],
+            'image_url'   => ['nullable', 'string'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.unique' => 'The name has already been taken.',
+        ];
+    }
+}
