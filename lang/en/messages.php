@@ -4,7 +4,7 @@ return [
     "why_choose_platform"                  => "Why choose RightSupplier",
     "diverse_network"                      => "Diverse Network",
     "connect_business_with_suppliers"      => "Connect your HORECA business with dedicated suppliers.",
-    "list_demands"                           => "List your needs, let the best offers find you.",
+    "list_demands"                         => "List your needs, let the best offers find you.",
     "discover_suppliers"                   => "Discover, connect, and collaborate with the best suppliers tailored to your unique needs.",
     "get_started"                          => "Get Started",
     "efficient_matchmaking"                => "Efficient Matchmaking",
@@ -72,4 +72,8 @@ return [
     "dont_have_account"                    => "Don't have an account",
     "forgot_password"                      => "Forgot your password",
     "reset"                                => "Reset",
+    'create_new_subcategory'               => "Didn't find what you need? Create a new subcategory and we will make sure to match you with the right supplier.",
+    'name'                                 => 'Name',
+    'create'                               => 'Create',
+    'description'                          => 'Description (optional)',
 ];

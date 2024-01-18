@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOfferingRequest;
 use App\Models\Category;
 use App\Models\Lead;
+use App\Models\Offering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
@@ -21,6 +22,17 @@ class OfferingController extends Controller
         $offerings = $company->offerings;
 
         return view('offerings.index', ['offerings' => $offerings]);
+    }
+
+    public function show(int $id): View
+    {
+        $offering = Offering::find($id);
+
+        if (is_null($offering)) {
+            throw new \Exception('There is no category with this id');
+        }
+
+        return view('offerings.show', ['offering' => $offering]);
     }
 
     public function create(): View

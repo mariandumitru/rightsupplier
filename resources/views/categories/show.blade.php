@@ -64,4 +64,5 @@
                         </form>
         </div>
     </section>
+    @include('categories._create_subcategory')
 </x-app-layout>
