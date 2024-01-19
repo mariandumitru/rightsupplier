@@ -31,4 +31,15 @@ class Subcategory extends Model
         return $this->belongsToMany(Company::class, 'offerings', 'subcategory_id', 'company_id')
                     ->using(Offering::class);
     }
+
+    public function scopeSearch($query, $keyword)
+    {
+        return $query->where('name', 'LIKE', "%{$keyword}%")
+                     ->orWhere('description', 'LIKE', "%{$keyword}%")
+                     ->orWhereHas('category', function ($query) use ($keyword) {
+                         $query->where('name', 'LIKE', "%{$keyword}%")
+                               ->orWhere('description', 'LIKE', "%{$keyword}%");
+                     })
+                     ->with('category');
+    }
 }

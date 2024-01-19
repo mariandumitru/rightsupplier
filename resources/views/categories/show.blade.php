@@ -7,6 +7,12 @@
                     <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description }}</h2>
                 </div>
             </section>
+            <section class="bg-white dark:bg-gray-900">
+                <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
+                    <p class="text-2xl text-blue-500"><a href="{{ route('categories.index') }}">Go to all categories</a></p>
+                </div>
+            </section>
+
 
             @if(request('is_demand') == 1)
                 <form action="{{ route('demand.store') }}" method="POST">

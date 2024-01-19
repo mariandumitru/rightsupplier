@@ -10,6 +10,7 @@ use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -89,6 +90,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/credits/complete/{price}', [PaymentController::class, 'completeCreditPurchase'])->name('credits.complete');
 
+    Route::group(['prefix' => '/search'], function () {
+        Route::post('/', [SearchController::class, 'globalSearch'])->name('search.global');
+    });
 });
 
 require __DIR__ . '/auth.php';
