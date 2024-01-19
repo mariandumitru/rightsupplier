@@ -18,12 +18,12 @@ use App\Services\Payment\PaymentService;
 use App\Services\Payment\PaymentServiceInterface;
 use App\Services\Purchase\PurchaseService;
 use App\Services\Purchase\PurchaseServiceInterface;
+use App\Services\Search\SearchService;
+use App\Services\Search\SearchServiceInterface;
 use App\Services\Subcategory\SubcategoryService;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use Nnjeim\World\Models\Country;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(OfferingsServiceInterface::class, OfferingsService::class);
         $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
         $this->app->bind(PurchaseServiceInterface::class, PurchaseService::class);
+        $this->app->bind(SearchServiceInterface::class, SearchService::class);
     }
 
     /**

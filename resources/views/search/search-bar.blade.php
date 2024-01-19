@@ -1,6 +1,5 @@
 <div class="relative hidden md:block">
-{{--    <form action="{{ route('search.global') }}" method="POST">--}}
-    <form action="#" method="POST">
+    <form action="{{ route('search.global') }}" method="POST">
         @csrf
         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <svg class="w-5 h-5 text-gray-500" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
