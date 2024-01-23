@@ -12,12 +12,12 @@
                     <input type="hidden" name="category_id" value="{{ $category->id }}">
                     <div>
                         <x-input-label for="name" value="{{ __('messages.name') }}" />
-                        <x-text-input id="name" type="text" name="name" :value="old('name')" autofocus autocomplete="name" />
+                        <x-text-input id="name" type="text" name="name" :value="old('name')" autocomplete="name" />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
                     <div>
                         <x-input-label for="description" value="{{ __('messages.description') }}" />
-                        <x-text-input id="description" type="text" name="description" :value="old('description')" autofocus autocomplete="description" />
+                        <x-text-input id="description" type="text" name="description" :value="old('description')" autocomplete="description" />
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
                     <x-primary-button class="ml-4">

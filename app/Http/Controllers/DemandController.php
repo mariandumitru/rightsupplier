@@ -33,7 +33,7 @@ class DemandController extends Controller
             event(new DemandCreatedEvent($newDemand));
         }
 
-        return redirect()->route('categories.index');
+        return redirect()->route('demands.index');
     }
 
     public function delete(int $id, LeadsServiceInterface $leadsService): RedirectResponse
