@@ -20,20 +20,25 @@ class CategoryController extends Controller
 
     public function show(int $id): View
     {
-        $category = Category::find($id);
+        $category                  = Category::find($id);
+        $company                   = $this->authUserCompany();
+        $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
+        $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
 
         return view(
             'categories.show',
             [
-                'company' => $this->authUserCompany(),
-                'category' => $category
+                'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
+                'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
+                'company'                   => $company,
+                'category'                  => $category,
             ]
         );
     }
 
     public function storeSubcategory(StoreSubcategoryRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
+        $validated              = $request->validated();
         $validated['image_url'] = $validated['image_url'] ?? 'https://t3.ftcdn.net/jpg/03/93/62/70/240_F_393627094_dXnC5nK40Oh0XlFTujQ48FnCikXeskAL.jpg';
 
         Subcategory::create($validated);
