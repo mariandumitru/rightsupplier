@@ -8,17 +8,12 @@
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->name }}</h2>
-                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description }}</h2>
+                    <h1 class="mb-4 text-3xl text-center tracking-tight font-extrabold text-gray-900 dark:text-white">{{ $category->name }}</h1>
+                    <h3 class="mb-8 text-xl text-center tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description }}</h3>
+                    <a href="{{ route('categories.index') }}"
+                       class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Go to all categories</a>
                 </div>
             </section>
-            <section class="bg-white dark:bg-gray-900">
-                <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-                    <p class="text-2xl text-blue-500"><a href="{{ route('categories.index') }}">Go to all categories</a>
-                    </p>
-                </div>
-            </section>
-
             <form action="{{ route($route) }}" method="POST">
                 @csrf
                 <div class="grid md:grid-cols-3 gap-8">
@@ -36,7 +31,7 @@
                             @endif
                             <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $subcategory->name }}</h2>
                             <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
-                                <img src="{{ $subcategory->image_url }}">
+                                <img src="{{ url($subcategory->image_url) }}">
                             </div>
                             <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description }}</p>
                         </div>
