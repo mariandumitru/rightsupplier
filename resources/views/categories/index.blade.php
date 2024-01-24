@@ -7,25 +7,20 @@
                     <h3 class="mb-4 text-2xl tracking-tight font-bold text-gray-900 dark:text-white">Click on any category and select product or services subcategories that you need.</h3>
                 </div>
             </section>
-            <div class="grid md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                 @foreach($allCategories as $category)
-                    <div
-                        class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
+                    <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         @if(request('is_demand') == 1)
                             <a href="{{ sprintf('/categories/%d?is_demand=1',$category->id ) }}">
-                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold mb-2">{{ $category->name }}</h1>
-                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex mb-2">
-                                    <img src="{{ url($category->image_url) }}">
-                                </div>
-                                <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
+                                <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ $category->name }}</h1>
+                                <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}">
+                                <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">{{ $category->description }}</p>
                             </a>
                         @else
                             <a href="{{ route('category.show', ['id' => $category->id]) }}">
-                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold mb-2">{{ $category->name }}</h1>
-                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex mb-2">
-                                    <img src="{{ $category->image_url }}">
-                                </div>
-                                <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
+                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold m-2">{{ $category->name }}</h1>
+                                <img class="w-full h-auto object-cover" src="{{ $category->image_url }}">
+                                <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">{{ $category->description }}</p>
                             </a>
                         @endif
                     </div>

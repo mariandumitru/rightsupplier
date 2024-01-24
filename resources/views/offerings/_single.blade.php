@@ -1,9 +1,10 @@
-<div
-    class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
-    <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
-    <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
-        <img src="{{ $category->image_url }}">
+<div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+    <div class="p-4">
+        <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold mb-2">{{ $category->name }}</h1>
+            <img class="w-full h-auto object-cover" src="{{ $category->image_url }}" alt="Category Image">
     </div>
-    <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">{{ $category->description }}</p>
-    @include('offerings._delete_modal')
+    <p class="hidden md:block text-sm font-normal text-gray-500 dark:text-gray-400 mb-4">{{ $category->description }}</p>
+    <div class="p-4">
+        <button class="bg-red-500 text-white rounded px-4 py-2">Delete</button>
+    </div>
 </div>
