@@ -16,10 +16,9 @@
             </section>
             <form action="{{ route($route) }}" method="POST">
                 @csrf
-                <div class="grid md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                     @foreach($category->subcategories as $subcategory)
-                        <div
-                            class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
+                        <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                             @if($isDemand === true)
                                 <input type="checkbox" name="subcategories_ids[]"
                                        {{ in_array($subcategory->id, $demandsSubcategoriesIds) ? 'checked' : '' }} value="{{ $subcategory->id }}"
@@ -30,10 +29,8 @@
                                        class="rounded mb-2" />
                             @endif
                             <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $subcategory->name }}</h2>
-                            <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
-                                <img src="{{ url($subcategory->image_url) }}">
-                            </div>
-                            <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description }}</p>
+                                <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
+                            <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description }}</p>
                         </div>
                     @endforeach
                     <x-input-error :messages="$errors->get('subcategories')" class="mt-2" />

@@ -25,7 +25,7 @@
                                class="text-blue-500 font-bold">Click here</a> to add more offerings</p>
                     </div>
                 </section>
-                <div class="grid md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                     @foreach($offerings as $category)
                         @include('offerings._single')
                     @endforeach
