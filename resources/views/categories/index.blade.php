@@ -13,16 +13,16 @@
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 md:p-12">
                         @if(request('is_demand') == 1)
                             <a href="{{ sprintf('/categories/%d?is_demand=1',$category->id ) }}">
-                                <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
-                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
-                                    <img src="{{ $category->image_url }}">
+                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold mb-2">{{ $category->name }}</h1>
+                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex mb-2">
+                                    <img src="{{ url($category->image_url) }}">
                                 </div>
                                 <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
                             </a>
                         @else
                             <a href="{{ route('category.show', ['id' => $category->id]) }}">
-                                <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $category->name }}</h2>
-                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
+                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold mb-2">{{ $category->name }}</h1>
+                                <div class="hidden lg:mt-0 lg:col-span-5 lg:flex mb-2">
                                     <img src="{{ $category->image_url }}">
                                 </div>
                                 <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $category->description }}</p>
