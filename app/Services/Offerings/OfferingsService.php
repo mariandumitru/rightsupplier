@@ -3,30 +3,47 @@
 namespace App\Services\Offerings;
 
 use App\Events\OfferingCreatedEvent;
+use App\Models\Lead;
 use App\Models\Offering;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 
 class OfferingsService implements OfferingsServiceInterface
 {
     use AuthUser;
 
-    public function createOffering(array $validated): void
+    public function createOffering(LeadsServiceInterface $leadsService, array $validated): void
     {
-        $companyId  = $this->authUserCompany()->id;
-        $categories = $validated['subcategories_ids'];
+        $company          = $this->authUserCompany();
+        $subCategoriesIds = $validated['subcategories_ids'];
 
-        foreach ($categories as $categoryId) {
-            $existingOffering = Offering::where(['company_id' => $companyId, 'subcategory_id' => $categoryId])->first();
-            if (is_null($existingOffering)) {
-                $offering = Offering::create(
-                    [
-                        'subcategory_id' => $categoryId,
-                        'company_id'  => $companyId,
-                    ]
-                );
+        foreach ($subCategoriesIds as $subCategoriesId) {
+            $offering = Offering::firstOrCreate(
+                [
+                    'subcategory_id' => $subCategoriesId,
+                    'company_id'     => $company->id,
+                ]
+            );
 
-                event(new OfferingCreatedEvent($offering));
-            }
+            event(new OfferingCreatedEvent($offering));
         }
+
+        $existingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
+        $subcategoriesIdsToDetach = array_diff($existingSubcategoriesIds, $subCategoriesIds);
+
+        foreach ($subcategoriesIdsToDetach as $subcategoryId) {
+            $this->delete($leadsService, $subcategoryId);
+        }
+    }
+
+    public function delete(LeadsServiceInterface $leadsService, int $subCategoryId): void
+    {
+        $company = $this->authUserCompany();
+        $company->offerings()->detach($subCategoryId);
+        $orphanedLeads = Lead::whereHas('demand', function ($query) use ($subCategoryId) {
+            $query->where('subcategory_id', $subCategoryId);
+        })->where('company_id', $company->id)->get();
+
+        $leadsService->deleteOrphanedLeads($orphanedLeads);
     }
 }
