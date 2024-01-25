@@ -18,7 +18,7 @@ class OfferingController extends Controller
 
     public function index(): View
     {
-        $company    = $this->authUserCompany();
+        $company   = $this->authUserCompany();
         $offerings = $company->offerings;
 
         return view('offerings.index', ['offerings' => $offerings]);
@@ -37,38 +37,37 @@ class OfferingController extends Controller
 
     public function create(): View
     {
-        $categories           = Category::all();
+        $categories          = Category::all();
         $currentOfferingsIds = $this->authUserCompany()->offerings->pluck('id')->toArray();
 
         return view(
             'offerings.create',
             [
-                'allCategories'        => $categories,
+                'allCategories'       => $categories,
                 'currentOfferingsIds' => $currentOfferingsIds,
             ]
         );
     }
 
     public function store(
-        StoreOfferingRequest  $request,
+        StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
+        LeadsServiceInterface $leadsService
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $service->createOffering($validated);
+        $service->createOffering($leadsService, $validated);
 
         return redirect()->route('offerings.index');
     }
 
-        public function delete(int $categoryId, LeadsServiceInterface $leadsService): RedirectResponse
+    public function delete(
+        OfferingsServiceInterface $service,
+        LeadsServiceInterface     $leadsService,
+        int                       $subCategoryId
+    ): RedirectResponse
     {
-        $company = $this->authUserCompany();
-        $company->offerings()->detach($categoryId);
-        $orphanedLeads = Lead::whereHas('demand', function ($query) use ($categoryId) {
-            $query->where('subcategory_id', $categoryId);
-        })->where('company_id', $company->id)->get();
-
-        $leadsService->deleteOrphanedLeads($orphanedLeads);
+        $service->delete($leadsService, $subCategoryId);
 
         return redirect()->route('offerings.index');
     }
