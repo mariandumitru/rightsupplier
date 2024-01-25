@@ -24,10 +24,14 @@ class DemandController extends Controller
         );
     }
 
-    public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse
+    public function store(
+        StoreDemandRequest $request,
+        DemandServiceInterface $service,
+        LeadsServiceInterface $leadsService
+    ): RedirectResponse
     {
         $validated = $request->validated();
-        $service->createDemands($validated);
+        $service->createDemands($leadsService, $validated);
 
         return redirect()->route('demands.index');
     }
