@@ -2,7 +2,9 @@
 
 namespace App\Services\Demand;
 
+use App\Events\DemandCreatedEvent;
 use App\Models\Demand;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 
@@ -13,21 +15,46 @@ class DemandService implements DemandServiceInterface
     /**
      * @throws Exception
      */
-    public function createDemands(array $validated): array
+    public function createDemands(LeadsServiceInterface $leadsService, array $validated): void
     {
-        $demands = [];
-        foreach ($validated['subcategories_ids'] as $id) {
-            $demands[] = Demand::create(
-                [
-                    'subcategory_id'       => $id,
-                    'company_id'           => $this->authUserCompany()->id,
-                    'description'          => $validated['description'],
-                    'quantity'             => $validated['quantity'] ?? null,
-                    'establishment_status' => $validated['establishment_status'],
-                ]
-            );
+        $company          = $this->authUserCompany();
+        $subCategoriesIds = $validated['subcategories_ids'];
+
+        foreach ($subCategoriesIds as $subCategoryId) {
+            $existingDemand = Demand::where(['company_id' => $company->id, 'subcategory_id' => $subCategoryId])->first();
+
+            if (is_null($existingDemand)) {
+                $demand = Demand::firstOrCreate(
+                    [
+                        'subcategory_id'       => $subCategoryId,
+                        'company_id'           => $company->id,
+                        'description'          => $validated['description'],
+                        'quantity'             => $validated['quantity'] ?? null,
+                        'establishment_status' => $validated['establishment_status'],
+                    ]
+                );
+
+                event(new DemandCreatedEvent($demand));
+            }
         }
 
-        return $demands;
+        $existingSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+        $subcategoriesIdsToDetach = array_diff($existingSubcategoriesIds, $subCategoriesIds);
+
+        foreach ($subcategoriesIdsToDetach as $subcategoryId) {
+            $demandToDelete = Demand::where(['company_id' => $company->id, 'subcategory_id' => $subcategoryId])->first();
+
+            if (!is_null($demandToDelete)) {
+                $this->delete($leadsService, $demandToDelete);
+            }
+        }
+
+    }
+
+    public function delete(LeadsServiceInterface $leadsService, Demand $demand): void
+    {
+        $leads = $demand->leads;
+        $demand->delete();
+        $leadsService->deleteOrphanedLeads($leads);
     }
 }

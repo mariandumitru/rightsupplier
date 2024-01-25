@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOfferingRequest;
 use App\Models\Category;
-use App\Models\Lead;
 use App\Models\Offering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
