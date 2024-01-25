@@ -6,5 +6,5 @@ use App\Models\Demand;
 
 interface DemandServiceInterface
 {
-    public function createDemands(array $validated): array;
+    public function createDemands(array $validated): void;
 }

@@ -26,7 +26,7 @@
                     </div>
                 </section>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
-                    @foreach($offerings as $category)
+                    @foreach($offerings as $offering)
                         @include('offerings._single')
                     @endforeach
                 </div>

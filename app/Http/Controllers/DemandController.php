@@ -27,11 +27,7 @@ class DemandController extends Controller
     public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse
     {
         $validated = $request->validated();
-        $newDemands = $service->createDemands($validated);
-
-        foreach ($newDemands as $newDemand) {
-            event(new DemandCreatedEvent($newDemand));
-        }
+        $service->createDemands($validated);
 
         return redirect()->route('demands.index');
     }
