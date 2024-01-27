@@ -8,6 +8,7 @@ use App\Models\Offering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
+use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -23,12 +24,15 @@ class OfferingController extends Controller
         return view('offerings.index', ['offerings' => $offerings]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function show(int $id): View
     {
         $offering = Offering::find($id);
 
         if (is_null($offering)) {
-            throw new \Exception('There is no category with this id');
+            throw new Exception('There is no category with this id');
         }
 
         return view('offerings.show', ['offering' => $offering]);
