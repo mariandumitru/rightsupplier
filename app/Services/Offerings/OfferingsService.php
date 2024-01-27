@@ -5,6 +5,7 @@ namespace App\Services\Offerings;
 use App\Events\OfferingCreatedEvent;
 use App\Models\Lead;
 use App\Models\Offering;
+use App\Models\Subcategory;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 
@@ -16,6 +17,7 @@ class OfferingsService implements OfferingsServiceInterface
     {
         $company          = $this->authUserCompany();
         $subCategoriesIds = $validated['subcategories_ids'];
+        $categoryId = $validated['category_id'];
 
         foreach ($subCategoriesIds as $subCategoriesId) {
             $offering = Offering::firstOrCreate(
@@ -32,6 +34,11 @@ class OfferingsService implements OfferingsServiceInterface
         $subcategoriesIdsToDetach = array_diff($existingSubcategoriesIds, $subCategoriesIds);
 
         foreach ($subcategoriesIdsToDetach as $subcategoryId) {
+            $category = Subcategory::find($subcategoryId)->category;
+            if ($category->id !== $categoryId) {
+                continue;
+            }
+
             $this->delete($leadsService, $subcategoryId);
         }
     }

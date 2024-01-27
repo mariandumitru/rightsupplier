@@ -34,13 +34,16 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromDemand(Demand $demand): void
     {
         $categoryId = $demand->subcategory->id;
-        $demandId   = $demand->id;
         Company::whereHas('offerings', function ($query) use ($categoryId) {
             $query->where('id', $categoryId);
         })->with(['offerings'])
-               ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($categoryId, $demandId) {
+               ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($categoryId, $demand) {
                    foreach ($suppliers as $supplier) {
-                       $this->create($supplier->id, $demandId);
+                       if ($supplier->id === $demand->buyer->id) {
+                           continue;
+                       }
+
+                       $this->create($supplier->id, $demand->id);
                    }
                });
     }
@@ -56,6 +59,10 @@ class LeadsService implements LeadsServiceInterface
         }
 
         foreach ($demands as $demand) {
+            if ($demand->company->id === $companyId) {
+                continue;
+            }
+
             if (!is_null(
                 Lead::where('company_id', $companyId)
                     ->where('demand_id', $demand->id)

@@ -20,6 +20,7 @@ class StoreDemandRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'category_id'          => ['required', 'integer', Rule::exists(Category::class, 'id')],
             'subcategories_ids'    => ['required', 'array'],
             'subcategories.*'      => ['required_with:subcategories', 'integer', Rule::exists(Subcategory::class, 'id')],
             'description'          => ['required', 'string'],

@@ -16,6 +16,7 @@
             </section>
             <form action="{{ route($route) }}" method="POST">
                 @csrf
+                <input type="hidden" name="category_id" value="{{ $category->id }}" />
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                     @foreach($category->subcategories as $subcategory)
                         <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
