@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/offerings'], function () {
         Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
-        Route::get('/create', [OfferingController::class, 'create'])->name('offerings.create');
+        Route::get('/create/{categoryId}', [OfferingController::class, 'create'])->name('offerings.create');
         Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
         Route::delete('/{subCategoryId}', [OfferingController::class, 'delete'])->name('offering.delete');
     });
