@@ -15,9 +15,9 @@ class OfferingsService implements OfferingsServiceInterface
 
     public function createOffering(LeadsServiceInterface $leadsService, array $validated): void
     {
-        $company          = $this->authUserCompany();
-        $subCategoriesIds = $validated['subcategories_ids'] ?? null;
-        $categoryId = $validated['category_id'];
+        $company                  = $this->authUserCompany();
+        $subCategoriesIds         = $validated['subcategories_ids'] ?? null;
+        $categoryId               = $validated['category_id'];
         $existingSubcategoriesIds = $company->offerings()->where('category_id', $categoryId)->pluck('subcategory_id')->toArray();
 
         if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
@@ -40,11 +40,11 @@ class OfferingsService implements OfferingsServiceInterface
         }
 
         $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
-        $subcategoriesIdsToDetach = array_diff($updatedExistingSubcategoriesIds, $subCategoriesIds);
+        $subcategoriesIdsToDetach        = array_diff($updatedExistingSubcategoriesIds, $subCategoriesIds);
 
-        foreach ($subcategoriesIdsToDetach as $subcategoryId) {
+        foreach ($subcategoriesIdsToDetach as $key => $subcategoryId) {
             $category = Subcategory::find($subcategoryId)->category;
-            if ($category->id !== $categoryId) {
+            if ((int) $category->id !== (int) $categoryId) {
                 continue;
             }
 

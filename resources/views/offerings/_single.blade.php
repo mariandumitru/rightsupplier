@@ -4,5 +4,7 @@
         <img class="w-full h-auto object-cover" src="{{ $offering->image_url }}" alt="Category Image">
     </div>
     <p class="hidden md:block text-sm font-normal text-gray-500 dark:text-gray-400 mb-4">{{ $offering->description }}</p>
-    @include('offerings._delete_modal')
+    <div class="m-6">
+        @include('offerings._delete_modal')
+    </div>
 </div>

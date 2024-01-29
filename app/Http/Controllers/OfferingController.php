@@ -38,16 +38,20 @@ class OfferingController extends Controller
         return view('offerings.show', ['offering' => $offering]);
     }
 
-    public function create(): View
+    public function create(int $categoryId): View
     {
-        $categories          = Category::all();
-        $currentOfferingsIds = $this->authUserCompany()->offerings->pluck('id')->toArray();
+        $category                  = Category::find($categoryId);
+        $company                   = $this->authUserCompany();
+        $categories                = Category::all();
+        $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
 
         return view(
             'offerings.create',
             [
-                'allCategories'       => $categories,
-                'currentOfferingsIds' => $currentOfferingsIds,
+                'allCategories'             => $categories,
+                'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
+                'company'                   => $company,
+                'category'                  => $category,
             ]
         );
     }
@@ -55,7 +59,7 @@ class OfferingController extends Controller
     public function store(
         StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
-        LeadsServiceInterface $leadsService
+        LeadsServiceInterface     $leadsService
     ): RedirectResponse
     {
         $validated = $request->validated();
