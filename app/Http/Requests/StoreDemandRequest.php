@@ -21,8 +21,8 @@ class StoreDemandRequest extends FormRequest
     {
         return [
             'category_id'          => ['required', 'integer', Rule::exists(Category::class, 'id')],
-            'subcategories_ids'    => ['required', 'array'],
-            'subcategories.*'      => ['required_with:subcategories', 'integer', Rule::exists(Subcategory::class, 'id')],
+            'company_id'          => ['required', 'integer', Rule::exists(Company::class, 'id')],
+            'subcategory_id'       => ['required', 'integer', Rule::exists(Subcategory::class, 'id')],
             'description'          => ['required', 'string'],
             'quantity'             => ['nullable', 'integer'],
             'establishment_status' => ['string', Rule::in(CompanyServiceInterface::ESTABLISHMENT_STATUSES)],

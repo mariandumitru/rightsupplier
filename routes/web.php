@@ -54,6 +54,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/demands'], function () {
         Route::get('/', [DemandController::class, 'index'])->name('demands.index');
+        Route::get('/create/{categoryId}', [DemandController::class, 'create'])->name('demands.create');
         Route::post('/', [DemandController::class, 'store'])->name('demand.store');
         Route::delete('/{id}', [DemandController::class, 'delete'])->name('demand.delete');
     });
