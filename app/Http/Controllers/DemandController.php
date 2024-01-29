@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Search\SearchServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -44,11 +45,31 @@ class DemandController extends Controller
     public function store(
         StoreDemandRequest $request,
         DemandServiceInterface $service,
-        LeadsServiceInterface $leadsService
-    ): RedirectResponse
+        LeadsServiceInterface $leadsService,
+        SearchServiceInterface $searchService
+    ): RedirectResponse|View
     {
         $validated = $request->validated();
         $service->createDemand($leadsService, $validated);
+        $company = $this->authUserCompany();
+
+        if (isset($validated['keyword'])) {
+            $keyword   = $validated['keyword'];
+            $groupedSubcategories = $searchService->globalSearch($keyword);
+            $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
+            $offeringsSubcategoriesIds   = $company->offerings()->pluck('subcategory_id')->toArray();
+
+            return view(
+                'search.results',
+                [
+                    'company' => $this->authUserCompany(),
+                    'groupedSubcategories' => $groupedSubcategories,
+                    'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
+                    'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
+                    'keyword' => $keyword,
+                ]
+            );
+        }
 
         return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
     }

@@ -18,17 +18,26 @@ class DemandService implements DemandServiceInterface
      */
     public function createDemand(LeadsServiceInterface $leadsService, array $validated): void
     {
-        $demand = Demand::create(
+        $existingDemand = Demand::where(
             [
-                'company_id'           => $validated['company_id'],
-                'subcategory_id'       => $validated['subcategory_id'],
-                'description'          => $validated['description'],
-                'quantity'             => $validated['quantity'],
-                'establishment_status' => $validated['establishment_status'],
+                'company_id'     => $validated['company_id'],
+                'subcategory_id' => $validated['subcategory_id'],
             ]
-        );
+        )->first();
 
-        event(new DemandCreatedEvent($demand));
+        if (is_null($existingDemand)) {
+            $demand = Demand::create(
+                [
+                    'company_id'           => $validated['company_id'],
+                    'subcategory_id'       => $validated['subcategory_id'],
+                    'description'          => $validated['description'],
+                    'quantity'             => $validated['quantity'],
+                    'establishment_status' => $validated['establishment_status'],
+                ]
+            );
+
+            event(new DemandCreatedEvent($demand));
+        }
     }
 
     public function delete(LeadsServiceInterface $leadsService, Demand $demand): void
