@@ -54,12 +54,12 @@ class LeadsService implements LeadsServiceInterface
         $demands   = Demand::where('subcategory_id', $offering->subcategory->id)
                            ->get();
 
-        if (is_null($demands)) {
+        if ($demands->count() === 0) {
             return;
         }
 
         foreach ($demands as $demand) {
-            if ($demand->company->id === $companyId) {
+            if ($demand->buyer->id === $companyId) {
                 continue;
             }
 

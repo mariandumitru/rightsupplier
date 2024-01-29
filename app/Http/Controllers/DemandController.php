@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\DemandCreatedEvent;
 use App\Http\Requests\StoreDemandRequest;
+use App\Models\Category;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
@@ -24,6 +25,22 @@ class DemandController extends Controller
         );
     }
 
+    public function create(int $categoryId): View
+    {
+        $category                  = Category::find($categoryId);
+        $company                   = $this->authUserCompany();
+        $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
+
+        return view(
+            'demands.create',
+            [
+                'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
+                'company'                   => $company,
+                'category'                  => $category,
+            ]
+        );
+    }
+
     public function store(
         StoreDemandRequest $request,
         DemandServiceInterface $service,
@@ -31,9 +48,9 @@ class DemandController extends Controller
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $service->createDemands($leadsService, $validated);
+        $service->createDemand($leadsService, $validated);
 
-        return redirect()->route('demands.index');
+        return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
     }
 
     public function delete(int $id, LeadsServiceInterface $leadsService): RedirectResponse

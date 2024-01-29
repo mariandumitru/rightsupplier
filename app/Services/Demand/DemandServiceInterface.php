@@ -7,7 +7,7 @@ use App\Services\Lead\LeadsServiceInterface;
 
 interface DemandServiceInterface
 {
-    public function createDemands(LeadsServiceInterface $leadsService, array $validated): void;
+    public function createDemand(LeadsServiceInterface $leadsService, array $validated): void;
 
     public function delete(LeadsServiceInterface $leadsService, Demand $demand): void;
 }
