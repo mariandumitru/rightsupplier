@@ -16,6 +16,7 @@
                         <input type="hidden" name="company_id" value="{{ $company->id }}" />
                         <input type="hidden" name="category_id" value="{{ $category->id }}" />
                         <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}" />
+                        <input type="hidden" name="keyword" value="{{ $keyword ?? null}}" />
                         <div class="mb-6">
                             <x-input-label for="description" :value="__('Short description')" />
                             <x-text-input id="description" type="text" name="description"

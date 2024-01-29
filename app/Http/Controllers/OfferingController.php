@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Offering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
+use App\Services\Search\SearchServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -59,11 +60,31 @@ class OfferingController extends Controller
     public function store(
         StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
-        LeadsServiceInterface     $leadsService
-    ): RedirectResponse
+        LeadsServiceInterface     $leadsService,
+        SearchServiceInterface $searchService
+    ): RedirectResponse|View
     {
+        $company = $this->authUserCompany();
         $validated = $request->validated();
         $service->createOffering($leadsService, $validated);
+
+        if (isset($validated['keyword'])) {
+            $keyword   = $validated['keyword'];
+            $groupedSubcategories = $searchService->globalSearch($keyword);
+            $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
+            $offeringsSubcategoriesIds   = $company->offerings()->pluck('subcategory_id')->toArray();
+
+            return view(
+                'search.results',
+                [
+                    'company' => $this->authUserCompany(),
+                    'groupedSubcategories' => $groupedSubcategories,
+                    'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
+                    'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
+                    'keyword' => $keyword,
+                ]
+            );
+        }
 
         return redirect()->route('offerings.index');
     }

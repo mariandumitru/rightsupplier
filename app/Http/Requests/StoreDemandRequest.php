@@ -20,12 +20,13 @@ class StoreDemandRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'company_id'           => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'category_id'          => ['required', 'integer', Rule::exists(Category::class, 'id')],
-            'company_id'          => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'subcategory_id'       => ['required', 'integer', Rule::exists(Subcategory::class, 'id')],
             'description'          => ['required', 'string'],
             'quantity'             => ['nullable', 'integer'],
             'establishment_status' => ['string', Rule::in(CompanyServiceInterface::ESTABLISHMENT_STATUSES)],
+            'keyword'              => ['nullable', 'string'],
         ];
     }
 }
