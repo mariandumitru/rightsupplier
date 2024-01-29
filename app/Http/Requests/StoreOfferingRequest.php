@@ -21,7 +21,7 @@ class StoreOfferingRequest extends FormRequest
     {
         return [
             'category_id'       => ['required', 'integer', Rule::exists(Category::class, 'id')],
-            'subcategories_ids' => ['required', 'array'],
+            'subcategories_ids' => ['nullable', 'array'],
             'subcategories.*'   => ['required_with:subcategories', 'integer', Rule::exists(Subcategory::class, 'id')],
         ];
     }

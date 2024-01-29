@@ -20,46 +20,12 @@
                         </div>
                     @else
                         <div
-                            class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                            class="text-center bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                             <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $subcategory->name }}</h2>
                             <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
                             <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description }}</p>
-                            <div
-                                class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
-                                <form class="space-y-4 md:space-y-6" action="{{ route('demand.store') }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="company_id" value="{{ $company->id }}" />
-                                    <input type="hidden" name="category_id" value="{{ $category->id }}" />
-                                    <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}" />
-                                    <div class="mb-6">
-                                        <x-input-label for="description" :value="__('Description')" />
-                                        <x-text-input id="description" type="text" name="description"
-                                                      :value="old('description')"
-                                                      class="w-full" />
-                                        <x-input-error :messages="$errors->get('description')" class="mt-2" />
-                                    </div>
-                                    <div class="mb-6">
-                                        <x-input-label for="quantity" :value="__('Quantity (optional)')" />
-                                        <x-text-input type="number" id="quantity" name="quantity"
-                                                      value="old('quantity')"
-                                                      class="w-full" />
-                                        <x-input-error :messages="$errors->get('quantity')" class="mt-2" />
-                                    </div>
-
-                                    <div>
-                                        <select name="establishment_status"
-                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                                            <option>Select the status of your establishment</option>
-                                            @foreach(\App\Services\Company\CompanyServiceInterface::ESTABLISHMENT_STATUSES_LABELS_MAP as $key => $label)
-                                                <option value="{{ $key }}">{{ $label }}</option>
-                                            @endforeach
-                                        </select>
-                                        <x-input-error :messages="$errors->get('establishment_status')" class="mt-2" />
-                                    </div>
-                                    <button type="submit"
-                                            class="mt-4 px-4 py-2 bg-blue-500 text-white rounded w-3/5">Add {{ $subcategory->name }}
-                                    </button>
-                                </form>
+                            <div class="m-6">
+                                @include('demands._create_modal', ['subcategory' => $subcategory])
                             </div>
                         </div>
                     @endif
