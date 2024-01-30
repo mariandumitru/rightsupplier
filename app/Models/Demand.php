@@ -25,7 +25,6 @@ class Demand extends Model
         'subcategory_id',
         'description',
         'quantity',
-        'establishment_status',
     ];
 
     public function buyer(): BelongsTo
