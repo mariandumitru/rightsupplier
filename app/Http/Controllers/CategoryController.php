@@ -43,6 +43,6 @@ class CategoryController extends Controller
 
         Subcategory::create($validated);
 
-        return redirect()->route('category.show', ['id' => $validated['category_id']]);
+        return redirect()->route('offerings.create', ['categoryId' => $validated['category_id']]);
     }
 }
