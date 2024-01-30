@@ -32,7 +32,6 @@ class DemandService implements DemandServiceInterface
                     'subcategory_id'       => $validated['subcategory_id'],
                     'description'          => $validated['description'],
                     'quantity'             => $validated['quantity'],
-                    'establishment_status' => $validated['establishment_status'],
                 ]
             );
 
