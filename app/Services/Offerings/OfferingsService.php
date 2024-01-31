@@ -8,6 +8,7 @@ use App\Models\Offering;
 use App\Models\Subcategory;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Support\Collection;
 
 class OfferingsService implements OfferingsServiceInterface
 {
@@ -74,6 +75,18 @@ class OfferingsService implements OfferingsServiceInterface
 
         $offering->delete();
         $leadsService->deleteOrphanedLeads($orphanedLeads);
+    }
+
+    public function getOfferingsGroupedByCategory(): Collection
+    {
+        $company = $this->authUserCompany();
+
+        return $company->offerings
+            ->mapToGroups(function ($offering) {
+                $categoryId = $offering->subcategory->category->id;
+
+                return [$categoryId => $offering];
+            });
     }
 
     private function getOfferingBySubcategory(int $subcategoryId, int $companyId): ?Offering
