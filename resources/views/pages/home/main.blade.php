@@ -14,8 +14,18 @@
                     <h1 class="text-3xl md:text-6xl font-bold mb-6">{{ __('messages.connect_business_with_suppliers') }}</h1>
                     <p class="text-lg md:text-xl mb-8">{{ __('messages.list_demands') }}</p>
                     <p class="text-lg md:text-xl mb-8">{{ __('messages.discover_suppliers') }}</p>
-                    <a href="{{ route('register') }}"
-                       class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">{{ __('messages.get_started') }}</a>
+
+                    @if(\Illuminate\Support\Facades\Auth::check())
+                        <a href="{{ route('pages.dashboard') }}"
+                           class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
+                            Go to your dashboard
+                        </a>
+                    @else
+                        <a href="{{ route('register') }}"
+                           class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
+                            {{ __('messages.get_started') }}
+                        </a>
+                    @endif
                 </div>
             </div>
         </section>
@@ -55,8 +65,17 @@
             <div class="container mx-auto text-center">
                 <h2 class="text-3xl font-bold mb-10">{{__('messages.transform_horeca_business')}}?</h2>
                 <p class="text-xl mb-8">{{ __('messages.join_our_platform') }}</p>
-                <a href="{{ route('register') }}"
-                   class="bg-white hover:bg-gray-200 text-blue-600 font-bold py-2 px-4 rounded-full">{{ __('messages.get_started') }}</a>
+                @if(\Illuminate\Support\Facades\Auth::check())
+                    <a href="{{ route('pages.dashboard') }}"
+                       class="bg-white hover:bg-gray-200 text-blue-600 font-bold py-2 px-4 rounded-full">
+                        Go to your dashboard
+                    </a>
+                @else
+                    <a href="{{ route('register') }}"
+                       class="bg-white hover:bg-gray-200 text-blue-600 font-bold py-2 px-4 rounded-full">
+                        {{ __('messages.get_started') }}
+                    </a>
+                @endif
             </div>
         </section>
     </div>
