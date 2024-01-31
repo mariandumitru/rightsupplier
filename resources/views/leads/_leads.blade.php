@@ -38,7 +38,8 @@
                         <h3 class="font-bold text-gray-700">
                             {{ $demand->subcategory->name }}
                         </h3>
-                        <p class="mt-1 text-sm text-gray-500">{{ $demand->description }}</p>
+                        <p class="mt-1 text-sm text-gray-500">Comment: <span class="italic">{{ $demand->description }}</span></p>
+                        <p class="mt-1 text-sm text-gray-500">{{ $demand->quantity ? 'Minimum needed quantity: ' . $demand->quantity : '' }}</p>
                     </div>
                 </div>
             </div>
