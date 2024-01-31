@@ -52,14 +52,15 @@ class OfferingsService implements OfferingsServiceInterface
         }
     }
 
-    public function delete(LeadsServiceInterface $leadsService, int $subCategoryId): void
+    public function delete(LeadsServiceInterface $leadsService, Offering $offering): void
     {
         $company = $this->authUserCompany();
-        $company->offerings()->detach($subCategoryId);
+        $subCategoryId = $offering->subcategory_id;
         $orphanedLeads = Lead::whereHas('demand', function ($query) use ($subCategoryId) {
             $query->where('subcategory_id', $subCategoryId);
         })->where('company_id', $company->id)->get();
 
+        $offering->delete();
         $leadsService->deleteOrphanedLeads($orphanedLeads);
     }
 }

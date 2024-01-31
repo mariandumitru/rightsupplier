@@ -45,8 +45,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
         $this->app->bind(PurchaseServiceInterface::class, PurchaseService::class);
         $this->app->bind(SearchServiceInterface::class, SearchService::class);
-        $this->app->bind(VasileServiceInterface::class, VasileService::class);
-        $this->app->bind(SearchServiceInterface::class, VasilescoviciService::class);
     }
 
     /**
