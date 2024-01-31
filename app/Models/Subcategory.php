@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -26,10 +26,14 @@ class Subcategory extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function offerings(): BelongsToMany
+    public function offerings(): HasMany
     {
-        return $this->belongsToMany(Company::class, 'offerings', 'subcategory_id', 'company_id')
-                    ->using(Offering::class);
+        return $this->hasMany(Offering::class);
+    }
+
+    public function demands(): HasMany
+    {
+        return $this->hasMany(Demand::class);
     }
 
     public function scopeSearch($query, $keyword)

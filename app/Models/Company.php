@@ -68,10 +68,9 @@ class Company extends Model
         return $this->user->is_active;
     }
 
-    public function offerings(): BelongsToMany
+    public function offerings(): HasMany
     {
-        return $this->belongsToMany(Subcategory::class, 'offerings', 'company_id', 'subcategory_id')
-                    ->using(Offering::class);
+        return $this->hasMany(Offering::class);
     }
 
     public function demands(): HasMany

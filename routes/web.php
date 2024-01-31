@@ -64,7 +64,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
         Route::get('/create/{categoryId}', [OfferingController::class, 'create'])->name('offerings.create');
         Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
-        Route::delete('/{subCategoryId}', [OfferingController::class, 'delete'])->name('offering.delete');
+        Route::delete('/{id}', [OfferingController::class, 'delete'])->name('offering.delete');
     });
 
     //companies

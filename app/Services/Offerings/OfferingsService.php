@@ -15,10 +15,13 @@ class OfferingsService implements OfferingsServiceInterface
 
     public function createOffering(LeadsServiceInterface $leadsService, array $validated): void
     {
-        $company                  = $this->authUserCompany();
-        $subCategoriesIds         = $validated['subcategories_ids'] ?? null;
-        $categoryId               = $validated['category_id'];
-        $existingSubcategoriesIds = $company->offerings()->where('category_id', $categoryId)->pluck('subcategory_id')->toArray();
+        $company          = $this->authUserCompany();
+        $subCategoriesIds = $validated['subcategories_ids'] ?? null;
+        $categoryId       = $validated['category_id'];
+
+        $existingSubcategoriesIds = Offering::whereHas('subcategory', function ($query) use ($categoryId) {
+            $query->where('category_id', $categoryId);
+        })->where('company_id', $company->id)->pluck('subcategory_id')->toArray();
 
         if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
             foreach ($existingSubcategoriesIds as $subcategoryId) {
@@ -29,14 +32,23 @@ class OfferingsService implements OfferingsServiceInterface
         }
 
         foreach ($subCategoriesIds as $subCategoriesId) {
-            $offering = Offering::firstOrCreate(
+            $existingOffering = Offering::where(
                 [
                     'subcategory_id' => $subCategoriesId,
                     'company_id'     => $company->id,
                 ]
-            );
+            )->first();
 
-            event(new OfferingCreatedEvent($offering));
+            if (is_null($existingOffering)) {
+                $offering = Offering::create(
+                    [
+                        'subcategory_id' => $subCategoriesId,
+                        'company_id'     => $company->id,
+                    ]
+                );
+
+                event(new OfferingCreatedEvent($offering));
+            }
         }
 
         $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
@@ -52,14 +64,15 @@ class OfferingsService implements OfferingsServiceInterface
         }
     }
 
-    public function delete(LeadsServiceInterface $leadsService, int $subCategoryId): void
+    public function delete(LeadsServiceInterface $leadsService, Offering $offering): void
     {
-        $company = $this->authUserCompany();
-        $company->offerings()->detach($subCategoryId);
+        $company       = $this->authUserCompany();
+        $subCategoryId = $offering->subcategory_id;
         $orphanedLeads = Lead::whereHas('demand', function ($query) use ($subCategoryId) {
             $query->where('subcategory_id', $subCategoryId);
         })->where('company_id', $company->id)->get();
 
+        $offering->delete();
         $leadsService->deleteOrphanedLeads($orphanedLeads);
     }
 }
