@@ -32,6 +32,10 @@ class AuthenticatedSessionController extends Controller
         /** @var User $user */
         $user = $request->user();
 
+        if ($user->is_admin) {
+            return redirect()->route('admin.index');
+        }
+
         return redirect()->intended(RouteServiceProvider::DASHBOARD);
     }
 
