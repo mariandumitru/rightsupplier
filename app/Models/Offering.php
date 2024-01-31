@@ -3,20 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
  * @property Company     $company
  * @property Subcategory $subcategory
+ * @property int         $subcategory_id
  */
-class Offering extends Pivot
+class Offering extends Model
 {
     use HasFactory;
 
-    public $timestamps = false;
-
-    protected $table    = 'offerings';
     protected $fillable = ['subcategory_id', 'company_id'];
 
     public function company(): BelongsTo

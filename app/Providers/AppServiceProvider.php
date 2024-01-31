@@ -22,9 +22,6 @@ use App\Services\Search\SearchService;
 use App\Services\Search\SearchServiceInterface;
 use App\Services\Subcategory\SubcategoryService;
 use App\Services\Subcategory\SubcategoryServiceInterface;
-use App\Services\VasilescoviciService;
-use App\Services\VasileService;
-use App\Services\VasileServiceInterface;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -45,8 +42,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
         $this->app->bind(PurchaseServiceInterface::class, PurchaseService::class);
         $this->app->bind(SearchServiceInterface::class, SearchService::class);
-        $this->app->bind(VasileServiceInterface::class, VasileService::class);
-        $this->app->bind(SearchServiceInterface::class, VasilescoviciService::class);
     }
 
     /**
