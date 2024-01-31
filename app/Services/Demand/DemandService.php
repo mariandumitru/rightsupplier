@@ -8,6 +8,7 @@ use App\Models\Subcategory;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
+use Illuminate\Support\Collection;
 
 class DemandService implements DemandServiceInterface
 {
@@ -44,5 +45,17 @@ class DemandService implements DemandServiceInterface
         $leads = $demand->leads;
         $demand->delete();
         $leadsService->deleteOrphanedLeads($leads);
+    }
+
+    public function getDemandsGroupedByCategory(): Collection
+    {
+        $company = $this->authUserCompany();
+
+        return $company->demands
+            ->mapToGroups(function ($demand) {
+                $categoryId = $demand->subcategory->category->id;
+
+                return [$categoryId => $demand];
+            });
     }
 }

@@ -21,8 +21,7 @@ class OfferingController extends Controller
     {
         $groupedOfferings = $service->getOfferingsGroupedByCategory();
 
-        return view('offerings.index', ['offerings' => $groupedOfferings]
-        );
+        return view('offerings.index', ['offerings' => $groupedOfferings]);
     }
 
     /**
