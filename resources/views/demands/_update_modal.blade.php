@@ -31,7 +31,7 @@
                         <button type="submit"
                                 data-modal-hide="update-demand-modal-{{ $demand->name }}-{{ $demand->id }}"
                                 class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
-                            Add {{ $demand->name }}
+                            Edit {{ $demand->name }}
                         </button>
                         <button data-modal-hide="update-demand-modal-{{ $demand->name }}-{{ $demand->id }}"
                                 type="button"

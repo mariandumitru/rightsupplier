@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('offerings', function (Blueprint $table) {
             $table->id()->first();
+            $table->timestamps();
         });
     }
 
