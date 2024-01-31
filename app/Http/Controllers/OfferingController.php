@@ -69,21 +69,7 @@ class OfferingController extends Controller
         $service->createOffering($leadsService, $validated);
 
         if (isset($validated['keyword'])) {
-            $keyword                   = $validated['keyword'];
-            $groupedSubcategories      = $searchService->globalSearch($keyword);
-            $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
-            $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
-
-            return view(
-                'search.results',
-                [
-                    'company'                   => $this->authUserCompany(),
-                    'groupedSubcategories'      => $groupedSubcategories,
-                    'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
-                    'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
-                    'keyword'                   => $keyword,
-                ]
-            );
+            return redirect()->route('search.results', ['keyword' => $validated['keyword']]);
         }
 
         return redirect()->route('offerings.index');
