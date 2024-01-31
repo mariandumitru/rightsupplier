@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\DemandCreatedEvent;
 use App\Http\Requests\StoreDemandRequest;
+use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
@@ -72,6 +73,15 @@ class DemandController extends Controller
         }
 
         return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
+    }
+
+    public function update(UpdateDemandRequest $request, int $id): RedirectResponse
+    {
+        $validated = $request->validated();
+        $demand = Demand::find($id);
+        $demand->update($validated);
+
+        return redirect()->route('demands.index');
     }
 
     public function delete(int $id, LeadsServiceInterface $leadsService): RedirectResponse
