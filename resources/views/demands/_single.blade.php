@@ -5,6 +5,13 @@
         <img class="w-full h-auto object-cover" src="{{ $demand->subcategory->image_url }}">
     </div>
     <p class="hidden md:block text-sm font-normal text-gray-500 dark:text-gray-400 mb-4">Description: {{ $demand->description }}</p>
-    <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">Quantity: {{ $demand->quantity ?? null }}</p>
-    @include('demands._delete_modal')
+    <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4"> {{ $demand->quantity ? 'Quantity:' . $demand->quantity : '' }}</p>
+    <div class="flex">
+        <div class="m-3">
+            @include('demands._update_modal')
+        </div>
+        <div class="m-3">
+            @include('demands._delete_modal')
+        </div>
+    </div>
 </div>
