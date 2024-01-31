@@ -17,12 +17,12 @@ class OfferingController extends Controller
 {
     use AuthUser;
 
-    public function index(): View
+    public function index(OfferingsServiceInterface $service): View
     {
-        $company   = $this->authUserCompany();
-        $offerings = $company->offerings;
+        $groupedOfferings = $service->getOfferingsGroupedByCategory();
 
-        return view('offerings.index', ['offerings' => $offerings]);
+        return view('offerings.index', ['offerings' => $groupedOfferings]
+        );
     }
 
     /**
