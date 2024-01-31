@@ -93,6 +93,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/credits/complete/{price}', [PaymentController::class, 'completeCreditPurchase'])->name('credits.complete');
 
     Route::group(['prefix' => '/search'], function () {
+        Route::get('/results', [SearchController::class, 'showResults'])->name('search.results');
         Route::post('/', [SearchController::class, 'globalSearch'])->name('search.global');
     });
 });
