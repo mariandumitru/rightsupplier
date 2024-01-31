@@ -18,12 +18,12 @@ class DemandController extends Controller
 {
     use AuthUser;
 
-    public function index(): View
+    public function index(DemandServiceInterface $service): View
     {
-        $existingDemands = $this->authUserCompany()->demands;
+        $demands = $service->getDemandsGroupedByCategory();
 
         return view(
-            'demands.index', ['demands' => $existingDemands]
+            'demands.index_new', ['demandsGrouped' => $demands]
         );
     }
 
