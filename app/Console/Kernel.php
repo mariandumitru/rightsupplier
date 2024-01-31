@@ -2,17 +2,28 @@
 
 namespace App\Console;
 
+use App\Console\Commands\SendMembershipInvitationsCommand;
+use App\Services\Notification\NotificationServiceInterface;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
 class Kernel extends ConsoleKernel
 {
+    protected $commands = [
+        SendMembershipInvitationsCommand::class,
+    ];
+
     /**
      * Define the application's command schedule.
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->command('send:membership-invitations')
+                 ->everyTenMinutes()
+                 ->timezone('Europe/Bucharest')
+                 ->when(function () {
+                     return now()->hour >= NotificationServiceInterface::MEMBERSHIP_INVITATION_START_HOUR;
+                 });
     }
 
     /**

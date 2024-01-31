@@ -4,12 +4,16 @@ namespace App\Providers;
 
 use App\Services\Address\AddressService;
 use App\Services\Address\AddressServiceInterface;
+use App\Services\Campaign\CampaignService;
+use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandService;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsService;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Notification\NotificationService;
+use App\Services\Notification\NotificationServiceInterface;
 use App\Services\Offerings\OfferingsService;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Services\Pages\PagesService;
@@ -42,6 +46,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
         $this->app->bind(PurchaseServiceInterface::class, PurchaseService::class);
         $this->app->bind(SearchServiceInterface::class, SearchService::class);
+        $this->app->bind(NotificationServiceInterface::class, NotificationService::class);
+        $this->app->bind(CampaignServiceInterface::class, CampaignService::class);
     }
 
     /**

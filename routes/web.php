@@ -1,16 +1,20 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DemandController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SearchController;
+use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -96,6 +100,53 @@ Route::middleware('auth')->group(function () {
         Route::get('/results', [SearchController::class, 'showResults'])->name('search.results');
         Route::post('/', [SearchController::class, 'globalSearch'])->name('search.global');
     });
+
+    //ADMIN
+    Route::group(
+        [
+            'prefix'     => '/admin',
+            'middleware' => RedirectIfUserNotAdmin::class,
+        ],
+        function () {
+            Route::get('/', [AdminController::class, 'showAdminPage'])->name('admin.index');
+
+            Route::group(
+                [
+                    'prefix' => '/campaigns',
+                ],
+                function () {
+                    Route::get('/', [CampaignController::class, 'index'])->name('campaigns.index');
+                    Route::get('/create', [CampaignController::class, 'create'])->name('campaign.create');
+                    Route::post('/', [CampaignController::class, 'store'])->name('campaign.store');
+                }
+            );
+
+            //email previews
+            Route::get('preview/{emailName}', [AdminController::class, 'previewEmail'])->name('preview.email');
+            Route::get('send/invitation', [AdminController::class, 'testEmail'])->name('invitation.email');
+
+            Route::group(
+                [
+                    'prefix' => '/emails',
+                ],
+                function () {
+                    Route::get('/', [AdminController::class, 'adminEmailsIndex'])->name('admin.emails.index');
+
+                    Route::group(
+                        [
+                            'prefix' => '/invitations',
+                        ],
+                        function () {
+                            Route::get('/create', [NotificationController::class, 'createMembershipInvitation'])->name('membership_invitation.create');
+                            Route::post('/', [NotificationController::class, 'storeMembershipInvitation'])->name('membership_invitation.store');
+                        }
+                    );
+                }
+            );
+
+            Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
+        }
+    );
 });
 
 require __DIR__ . '/auth.php';

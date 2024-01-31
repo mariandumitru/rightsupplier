@@ -87,4 +87,12 @@ class Company extends Model
     {
         return $this->hasMany(Purchase::class);
     }
+
+    /**
+     * only searches without results
+     */
+    public function searches(): HasMany
+    {
+        return $this->hasMany(Search::class);
+    }
 }

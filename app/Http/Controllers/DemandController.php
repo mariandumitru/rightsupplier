@@ -23,7 +23,7 @@ class DemandController extends Controller
         $demands = $service->getDemandsGroupedByCategory();
 
         return view(
-            'demands.index_new', ['demandsGrouped' => $demands]
+            'demands.index', ['demandsGrouped' => $demands]
         );
     }
 
