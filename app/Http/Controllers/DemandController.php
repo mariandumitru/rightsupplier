@@ -29,24 +29,24 @@ class DemandController extends Controller
 
     public function create(int $categoryId): View
     {
-        $category                  = Category::find($categoryId);
-        $company                   = $this->authUserCompany();
-        $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
+        $category                = Category::find($categoryId);
+        $company                 = $this->authUserCompany();
+        $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
 
         return view(
             'demands.create',
             [
-                'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
-                'company'                   => $company,
-                'category'                  => $category,
+                'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
+                'company'                 => $company,
+                'category'                => $category,
             ]
         );
     }
 
     public function store(
-        StoreDemandRequest $request,
+        StoreDemandRequest     $request,
         DemandServiceInterface $service,
-        LeadsServiceInterface $leadsService,
+        LeadsServiceInterface  $leadsService,
         SearchServiceInterface $searchService
     ): RedirectResponse|View
     {
@@ -55,21 +55,7 @@ class DemandController extends Controller
         $company = $this->authUserCompany();
 
         if (isset($validated['keyword'])) {
-            $keyword   = $validated['keyword'];
-            $groupedSubcategories = $searchService->globalSearch($keyword);
-            $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
-            $offeringsSubcategoriesIds   = $company->offerings()->pluck('subcategory_id')->toArray();
-
-            return view(
-                'search.results',
-                [
-                    'company' => $this->authUserCompany(),
-                    'groupedSubcategories' => $groupedSubcategories,
-                    'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
-                    'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
-                    'keyword' => $keyword,
-                ]
-            );
+            return redirect()->route('search.results', ['keyword' => $validated['keyword']]);
         }
 
         return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
@@ -78,7 +64,7 @@ class DemandController extends Controller
     public function update(UpdateDemandRequest $request, int $id): RedirectResponse
     {
         $validated = $request->validated();
-        $demand = Demand::find($id);
+        $demand    = Demand::find($id);
         $demand->update($validated);
 
         return redirect()->route('demands.index');

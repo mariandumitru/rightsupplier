@@ -25,24 +25,21 @@ class OfferingsService implements OfferingsServiceInterface
 
         if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
             foreach ($existingSubcategoriesIds as $subcategoryId) {
-                $this->delete($leadsService, $subcategoryId);
+                $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
+
+                $this->delete($leadsService, $offering);
             }
 
             return;
         }
 
-        foreach ($subCategoriesIds as $subCategoriesId) {
-            $existingOffering = Offering::where(
-                [
-                    'subcategory_id' => $subCategoriesId,
-                    'company_id'     => $company->id,
-                ]
-            )->first();
+        foreach ($subCategoriesIds as $subcategoryId) {
+            $existingOffering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
 
             if (is_null($existingOffering)) {
                 $offering = Offering::create(
                     [
-                        'subcategory_id' => $subCategoriesId,
+                        'subcategory_id' => $subcategoryId,
                         'company_id'     => $company->id,
                     ]
                 );
@@ -60,7 +57,10 @@ class OfferingsService implements OfferingsServiceInterface
                 continue;
             }
 
-            $this->delete($leadsService, $subcategoryId);
+            $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
+
+
+            $this->delete($leadsService, $offering);
         }
     }
 
@@ -74,5 +74,15 @@ class OfferingsService implements OfferingsServiceInterface
 
         $offering->delete();
         $leadsService->deleteOrphanedLeads($orphanedLeads);
+    }
+
+    private function getOfferingBySubcategory(int $subcategoryId, int $companyId): ?Offering
+    {
+        return Offering::where(
+            [
+                'subcategory_id' => $subcategoryId,
+                'company_id'     => $companyId,
+            ]
+        )->first();
     }
 }
