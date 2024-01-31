@@ -3,15 +3,38 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SearchRequest;
+use App\Models\Search;
 use App\Services\Search\SearchServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class SearchController extends Controller
 {
     use AuthUser;
+
+    public function index(): View
+    {
+        //searched keywords with no results
+        $searches    = Search::orderBy('count', 'desc')->paginate(50);
+        $topKeywords = Search::query()
+                             ->select('keyword', \Illuminate\Support\Facades\DB::raw('SUM(count) as total_count'))
+                             ->groupBy('keyword')
+                             ->orderBy('total_count', 'desc')
+                             ->take(10)
+                             ->get();
+
+        return view(
+            'admin.search.index',
+            [
+                'searches'    => $searches,
+                'topKeywords' => $topKeywords,
+            ]
+        );
+    }
 
     public function globalSearch(SearchRequest $request, SearchServiceInterface $service): RedirectResponse
     {
@@ -23,19 +46,24 @@ class SearchController extends Controller
 
     public function showResults(Request $request, SearchServiceInterface $service): View
     {
-        $keyword = $request->query('keyword');
+        $keyword              = $request->query('keyword');
         $groupedSubcategories = $service->globalSearch($keyword);
-        $company = $this->authUserCompany();
+        $company              = $this->authUserCompany();
+
+        if ($groupedSubcategories->count() === 0) {
+            $service->create($keyword, $company->id);
+        }
+
         $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
-        $offeringsSubcategoriesIds   = $company->offerings()->pluck('subcategory_id')->toArray();
+        $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
 
         return view(
             'search.results',
             [
-                'company' => $this->authUserCompany(),
-                'groupedSubcategories' => $groupedSubcategories,
-                'keyword' => $keyword,
-                'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
+                'company'                   => $this->authUserCompany(),
+                'groupedSubcategories'      => $groupedSubcategories,
+                'keyword'                   => $keyword,
+                'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
                 'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
             ]
         );
