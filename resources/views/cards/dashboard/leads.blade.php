@@ -4,7 +4,7 @@
             @else
     <a href="{{ route('leads.index') }}">
         @endif
-        <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src="{{ $imagePath}}"
+        <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src='https://t4.ftcdn.net/jpg/05/32/83/77/240_F_532837703_kfEnuK8XBr3DGDU6kDPFwxC10JRNWrHC.jpg'
              alt="my products and services image" />
         <div class="p-5">
             <div class="p-5">

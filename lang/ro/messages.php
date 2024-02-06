@@ -260,4 +260,5 @@ return [
     'quantity' => 'Cantitate',
     'add' => 'Adauga',
     'is_already_added' => 'se afla deja in lista',
+    "add_company_details" => "Adauga datele companiei tale",
 ];

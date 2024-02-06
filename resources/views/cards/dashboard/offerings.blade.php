@@ -2,12 +2,12 @@
     class="items-center rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700 {{ is_null($company) ? 'bg-gray-100' : 'bg-gray-50' }}">
     @if(is_null($company))
         <a role="link" aria-disabled="true">
-            <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src="{{ $imagePath}}"
+            <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src='https://t4.ftcdn.net/jpg/05/42/82/29/240_F_542822957_OD6f7AGzx8eQ0mv3lvsvWHmHOR4ZDU7m.jpg'
                  alt="my products and services image" />
         </a>
     @else
         <a href="{{ route('offerings.index') }}">
-            <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src="{{ $imagePath}}"
+            <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src='https://t4.ftcdn.net/jpg/05/42/82/29/240_F_542822957_OD6f7AGzx8eQ0mv3lvsvWHmHOR4ZDU7m.jpg'
                  alt="my products and services image" />
         </a>
     @endif

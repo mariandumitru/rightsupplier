@@ -7,10 +7,12 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use App\Notifications\WelcomeEmail;
 use App\Providers\RouteServiceProvider;
+use App\Services\User\UserServiceInterface;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -19,18 +21,23 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        $roles = [UserServiceInterface::ROLE_SELLER, UserServiceInterface::ROLE_BUYER];
+
+        return view('auth.register', ['roles' => $roles]);
     }
 
     public function store(
         RegisterRequest $request,
-    ): RedirectResponse {
+    ): RedirectResponse
+    {
 
         try {
             $validated = $request->validated();
 
             /** @var User $user */
             $user = User::create($validated);
+            $role = Role::firstOrCreate(['name' => $validated['role']]);
+            $user->assignRole($role);
 
             event(new Registered($user));
 
