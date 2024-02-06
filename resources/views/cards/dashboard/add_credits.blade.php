@@ -5,7 +5,7 @@
             @else
                 <a href="{{ route('pages.credits') }}">
                     @endif
-                    <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src="{{ $imagePath}}"
+                    <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg" src='https://t3.ftcdn.net/jpg/05/98/59/38/240_F_598593879_SNPdqN2JRxyKrlJNWUGbz3yIQxc6BdqZ.jpg'
                          alt="my products and services image" />
                     <div class="p-5">
                         <div class="p-5">

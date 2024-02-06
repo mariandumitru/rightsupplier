@@ -5,6 +5,7 @@ namespace App\Http\Requests\Auth;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Spatie\Permission\Models\Role;
 
 class RegisterRequest extends FormRequest
 {
@@ -24,6 +25,7 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'role'       => ['required', 'string', Rule::exists(Role::class, 'name')],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name'  => ['required', 'string', 'max:255'],
             'email'      => ['required', 'email', 'unique:users'],
