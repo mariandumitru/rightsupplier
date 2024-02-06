@@ -253,7 +253,11 @@ return [
     "cancel" => "Anuleaza",
     "click_here" => "Apasa aici",
     "and_add_more" => "si adauga mai multe",
-    "demands_list_empty." => "Lista ta de cereri este goala.",
+    "demands_list_empty" => "Lista ta de cereri este goala.",
     "view_your_categories" => "Vizualizeaza-ti intreaga lista de produse si servicii",
     "offerings_list_empty" => "Lista ta de oferte este goala.",
+    'short_description' => 'Scurta descriere',
+    'quantity' => 'Cantitate',
+    'add' => 'Adauga',
+    'is_already_added' => 'se afla deja in lista',
 ];

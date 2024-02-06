@@ -16,20 +16,20 @@
             @php $category = \App\Models\Category::find($categoryId); @endphp
             <div class="bg-white">
                 <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
-                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-center">{{ $category->name }}</h1>
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-center">{{ __('messages.' . $category->name) }}</h1>
                     <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                         @foreach($subcategories as $subcategory)
                             <div class="mb-6">
                                 <div class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
-                                    <img src="{{ url($subcategory->image_url) }}" alt="{{ $subcategory->name }} image"
+                                    <img src="{{ url($subcategory->image_url) }}" alt="{{ __('messages.' . $subcategory->name) }} image"
                                          class="h-full w-full object-cover object-center lg:h-full lg:w-full">
                                 </div>
                                 <div class="mt-4 flex justify-between">
                                     <div>
                                         <h3 class="text-md font-bold text-gray-700">
-                                            {{ $subcategory->name }}
+                                            {{ __('messages.' . $subcategory->name) }}
                                         </h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ $subcategory->description }}</p>
+                                        <p class="mt-1 text-sm text-gray-500">{{ $subcategory->description ?  __('messages.' . $subcategory->description) : '' }}</p>
                                     </div>
                                 </div>
                                 <div class="flex mt-3">
