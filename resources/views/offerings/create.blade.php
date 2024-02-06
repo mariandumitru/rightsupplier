@@ -19,9 +19,9 @@
                             <input type="checkbox" name="subcategories_ids[]" value="{{ $subcategory->id }}"
                                    {{ in_array($subcategory->id, $offeringsSubcategoriesIds) ? 'checked' : '' }}
                                    class="rounded mb-2" />
-                            <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ $subcategory->name }}</h2>
+                            <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ __('messages.' . $subcategory->name) }}</h2>
                             <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
-                            <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description }}</p>
+                            <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ? __('messages.' . $subcategory->description) : '' }}</p>
                         </div>
                     @endforeach
                     <x-input-error :messages="$errors->get('subcategories')" class="mt-2" />
