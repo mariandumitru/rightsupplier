@@ -259,4 +259,5 @@ return [
     'quantity' => 'Quantity',
     'add' => 'Add',
     'is_already_added' => 'is already added',
+    "add_company_details" => "Add your company's details",
 ];
