@@ -13,16 +13,16 @@
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         @if(request('is_demand') == 1)
                             <a href="{{ route('demands.create', ['categoryId' => $category->id]) }}">
-                                <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ $category->name }}</h1>
+                                <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ __('messages.' .$category->name) }}</h1>
                                 <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
-                                     alt="image for {{ $category->name }}">
+                                     alt="image for {{ __('messages.' . $category->name) }}">
                                 <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">{{ $category->description }}</p>
                             </a>
                         @else
                             <a href="{{ route('offerings.create', ['categoryId' => $category->id]) }}">
-                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold m-2">{{ $category->name }}</h1>
+                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold m-2">{{ __('messages.' .$category->name) }}</h1>
                                 <img class="w-full h-auto object-cover" src="{{ $category->image_url }}"
-                                     alt="image for {{ $category->name }}" />
+                                     alt="image for {{ __('messages.' . $category->name) }}" />
                                 <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">{{ $category->description }}</p>
                             </a>
                         @endif
