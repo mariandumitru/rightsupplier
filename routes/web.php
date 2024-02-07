@@ -14,6 +14,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -46,6 +47,12 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    //users
+    Route::group(['prefix' => '/users'], function () {
+        Route::post('/upload-profile-image', [UserController::class, 'uploadProfileImage'])->name('profile-image.store');
+        Route::post('/toggle-role', [UserController::class, 'toggleRole'])->name('user.toggle-role');
+    });
+
     Route::group(['prefix' => '/categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
         Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
@@ -76,6 +83,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [CompanyController::class, 'index'])->name('companies');
         Route::patch('/update', [CompanyController::class, 'update'])->name('company.update');
         Route::post('/', [CompanyController::class, 'store'])->name('company.store');
+        Route::post('/upload-logo-image', [CompanyController::class, 'uploadLogo'])->name('logo-image.store');
         Route::get('/{id}', [CompanyController::class, 'show'])->name('company.show');
     });
 
