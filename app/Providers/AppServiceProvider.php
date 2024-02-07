@@ -10,6 +10,8 @@ use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandService;
 use App\Services\Demand\DemandServiceInterface;
+use App\Services\File\FileService;
+use App\Services\File\FileServiceInterface;
 use App\Services\Lead\LeadsService;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Notification\NotificationService;
@@ -51,6 +53,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(NotificationServiceInterface::class, NotificationService::class);
         $this->app->bind(CampaignServiceInterface::class, CampaignService::class);
         $this->app->bind(UserServiceInterface::class, UserService::class);
+        $this->app->bind(FileServiceInterface::class, FileService::class);
     }
 
     /**
