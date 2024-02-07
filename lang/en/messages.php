@@ -255,6 +255,7 @@ return [
     "demands_list_empty." => "Your demands list is empty.",
     "view_your_categories" => "View all your products and services categories",
     "offerings_list_empty" => "Your offerings list is empty",
+    "demands_list_empty" => "Your demands list is empty",
     'short_description' => 'Short description',
     'quantity' => 'Quantity',
     'add' => 'Add',
