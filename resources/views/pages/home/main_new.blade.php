@@ -11,7 +11,7 @@
             </div>
         </section>
 
-        <section class="py-16 bg-blue-600 text-white">
+        <section class="py-16 bg-blue-600 text-white rounded-lg mt-10">
             <div class="container mx-auto text-center">
                 <h2 class="text-3xl font-bold mb-10">{{__('messages.transform_horeca_business')}}?</h2>
                 <p class="text-xl mb-8">{{ __('messages.join_our_platform') }}</p>
