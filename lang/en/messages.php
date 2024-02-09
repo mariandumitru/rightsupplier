@@ -261,4 +261,5 @@ return [
     'add' => 'Add',
     'is_already_added' => 'is already added',
     "add_company_details" => "Add your company's details",
+    "rightsupplier_connects" => "RightSupplier connects hotels, restaurants and cafes with their right suppliers",
 ];

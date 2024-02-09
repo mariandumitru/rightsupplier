@@ -17,7 +17,7 @@ class PagesController extends Controller
 
     public function showHomepage(): View
     {
-        return view('pages.home.main');
+        return view('pages.home.main_new');
     }
 
     public function showPricing(): View
@@ -33,5 +33,20 @@ class PagesController extends Controller
     public function showRegisterError(): View
     {
         return view('errors.register');
+    }
+
+    public function showHowItWorks(): View
+    {
+        return view('pages.how_it_works.index');
+    }
+
+    public function showHowItWorksForSellers(): View
+    {
+        return view('pages.how_it_works.index');
+    }
+
+    public function showHowItWorksForBuyers(): View
+    {
+        return view('pages.how_it_works.index');
     }
 }
