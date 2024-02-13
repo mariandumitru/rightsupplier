@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DemandController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
@@ -35,6 +36,10 @@ Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.cre
 Route::get('/how-it-works', [PagesController::class, 'showHowItWorks'])->name('pages.how_it_works');
 Route::get('/how-it-works/sellers', [PagesController::class, 'showHowItWorks'])->name('pages.how_it_works.sellers');
 Route::get('/how-it-works/buyers', [PagesController::class, 'showHowItWorks'])->name('pages.how_it_works.buyers');
+
+Route::get('/contact', [ContactMessageController::class, 'index'])->name('contact.index');
+Route::get('/contact-message-sent', [ContactMessageController::class, 'showMessageSent'])->name('contact.message.sent');
+Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact-message.store');
 
 Route::group(['prefix' => '/errors'], function () {
     Route::get('/register', [PagesController::class, 'showRegisterError'])->name('register.error');

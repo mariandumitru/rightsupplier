@@ -17,7 +17,7 @@ class PagesController extends Controller
 
     public function showHomepage(): View
     {
-        return view('pages.home.main_new');
+        return view('pages.home.main');
     }
 
     public function showPricing(): View
