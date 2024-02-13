@@ -46,7 +46,7 @@
                              alt="email image" />
                         <div class="p-5">
                             <div class="p-5">
-                                <a href="{{ route('campaigns.index') }}">
+                                <a href="{{ route('contact.messages.admin.index') }}">
                                     <h3 class="text-xl font-bold tracking-tight text-indigo-500">
                                         Received messages
                                     </h3>
@@ -58,7 +58,7 @@
                 <div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700">
                     <a href="{{ route('searches.index') }}">
                         <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg"
-                             src="{{ url('/images/admin/search.png') }}"
+                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/admin/search.png"
                              alt="email image" />
                         <div class="p-5">
                             <div class="p-5">
