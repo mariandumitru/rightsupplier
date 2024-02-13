@@ -6,12 +6,20 @@ use App\Http\Requests\StoreContactMessageRequest;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use Nette\Schema\Message;
 
 class ContactMessageController extends Controller
 {
     public function index(): View
     {
         return view('pages.contact');
+    }
+
+    public function adminIndex(): View
+    {
+        $messages = ContactMessage::orderBy('created_at', 'desc')->paginate(50);
+
+        return view('admin.contact_messages.index', ['messages' => $messages]);
     }
 
     public function showMessageSent(): \Illuminate\Contracts\View\View

@@ -161,6 +161,7 @@ Route::middleware('auth')->group(function () {
             );
 
             Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
+            Route::get('messages', [ContactMessageController::class, 'adminIndex'])->name('contact.messages.admin.index');
         }
     );
 });
