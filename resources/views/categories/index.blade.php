@@ -7,7 +7,7 @@
                     <h3 class="mb-4 text-2xl tracking-tight font-bold text-gray-900 dark:text-white">Click on any category and select product or services subcategories that you offer.</h3>
                 </div>
             </section>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap- md:gap-8">
                 @foreach($allCategories as $category)
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
