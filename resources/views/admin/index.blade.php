@@ -40,17 +40,15 @@
                     </a>
                 </div>
                 <div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700">
-                    <a href="{{ route('campaigns.index') }}">
+                    <a href="{{ route('contact.messages.admin.index') }}">
                         <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg"
                              src="https://t4.ftcdn.net/jpg/05/60/00/99/240_F_560009939_ntsxgLst4pLARJOnmsUJ6kxpUEOm4XvW.jpg"
                              alt="email image" />
                         <div class="p-5">
                             <div class="p-5">
-                                <a href="{{ route('contact.messages.admin.index') }}">
                                     <h3 class="text-xl font-bold tracking-tight text-indigo-500">
                                         Received messages
                                     </h3>
-                                </a>
                             </div>
                         </div>
                     </a>
