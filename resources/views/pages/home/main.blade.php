@@ -11,7 +11,7 @@
                 <div x-show="slide === 2" class="absolute w-full h-full bg-cover bg-center" style="background-image: url('https://t4.ftcdn.net/jpg/04/60/08/95/240_F_460089564_PvQe4Z8cLJTQzpHbYrlFOH0zsUr0r6ZO.jpg');"></div>
                 <div class="absolute inset-0 bg-black opacity-50"></div>
                 <div class="relative z-10 text-white text-center p-10">
-                    <h1 class="text-3xl md:text-6xl font-bold mb-6">{{ __('messages.connect_business_with_suppliers') }}</h1>
+                    <h1 class="text-3xl md:text-6xl font-bold mb-6">{{ __('messages.rightsupplier_connects') }}</h1>
                     <p class="text-lg md:text-xl mb-8">{{ __('messages.list_demands') }}</p>
                     <p class="text-lg md:text-xl mb-8">{{ __('messages.discover_suppliers') }}</p>
 
@@ -34,27 +34,47 @@
         <section class="py-16 bg-white">
             <div class="container mx-auto text-center">
                 <h2 class="text-3xl font-bold mb-10">{{ __('messages.why_choose_platform') }}?</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                     <div class="p-6">
                         <img
-                            src="https://t4.ftcdn.net/jpg/03/33/59/87/240_F_333598711_MuYX5QoMOiEqJKSko4tFyckzad7d0LCC.jpg"
+                            src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/homepage/buyers.webp"
                             alt="Feature 1" class="mb-6">
-                        <h3 class="text-xl font-bold mb-4">{{ __('messages.efficient_matchmaking') }}</h3>
-                        <p>{{ __('messages.algorithms_connect_suppliers') }}</p>
+                        <h3 class="text-xl font-bold mb-4 text-left ml-4">{{ __('messages.hospitality_owners') }}</h3>
+                                        <ul role="list" class="mt-8 leading-6 text-gray-600">
+                                            <li class="flex gap-x-3 py-2 text-left">
+                                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                                </svg>
+                                                {{ __('messages.save_time') }}
+                                            </li>
+                                            <li class="flex gap-x-3 py-2 text-left">
+                                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                                </svg>
+                                                {{ __('messages.details_remain_private') }}
+                                            </li>
+                                        </ul>
+
                     </div>
                     <div class="p-6">
                         <img
-                            src="https://t3.ftcdn.net/jpg/04/52/15/64/240_F_452156472_UaG5j7urqThgJTFGu1ykyh5Dh9BpCVfn.jpg"
-                            alt="Feature 2" class="mb-6">
-                        <h3 class="text-xl font-bold mb-4">{{ __('messages.diverse_network') }}</h3>
-                        <p>{{ __('messages.access_network') }}</p>
-                    </div>
-                    <div class="p-6">
-                        <img
-                            src="https://t4.ftcdn.net/jpg/03/13/64/05/240_F_313640522_b1M7VSVBTfmqUOhfPwV5TYSk4GzQWL8y.jpg"
+                            src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/homepage/homepage_supply.webp"
                             alt="Feature 3" class="mb-6">
-                        <h3 class="text-xl font-bold mb-4">{{ __('messages.streamlined_collaboration') }}</h3>
-                        <p>{{ __('messages.seamless_communication') }}</p>
+                        <h3 class="text-xl font-bold mb-4 text-left ml-4">{{ __('messages.suppliers') }}</h3>
+                        <ul role="list" class="mt-8 leading-6 text-gray-600">
+                            <li class="flex gap-x-3 py-2 text-left">
+                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                </svg>
+                                {{ __('messages.access_to_leads') }}
+                            </li>
+                            <li class="flex gap-x-3 py-2 text-left">
+                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                </svg>
+                                {{ __('messages.spend_less_time') }}
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
