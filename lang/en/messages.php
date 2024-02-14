@@ -261,24 +261,24 @@ return [
     'add'                    => 'Add',
     'is_already_added'       => 'is already added',
     "add_company_details"    => "Add your company's details",
-    "rightsupplier_connects" => "RightSupplier: Connecting Hospitality to Suppliers",
-    "perfect_match" => "Find the perfect match for your business needs, effortlessly.",
+    "rightsupplier_connects" => "RightSupplier connects hospitality entrepreneurs with the right suppliers",
+    "perfect_match"          => "Find the perfect match for your business needs, effortlessly.",
 
     "hospitality_owners" => "Hospitality business owners",
-    "suppliers" => "Suppliers",
+    "suppliers"          => "Suppliers",
 
-    "access_to_leads"                      => "Gain Direct Access to Targeted Hospitality Leads",
+    "access_to_leads"                      => "Unlock targeted hospitality leads that match your offers. Eliminate uncertainty and increase your conversion potential",
     "products_services_matched"            => "Your products and Services, Matched with Precision to Hospitality Businesses",
     "leads_precisely_matched_to_offerings" => "Receive leads that are precisely matched to your offerings, eliminating the guesswork and increasing your conversion potential.",
     "access_contact_details"               => "Access contact details of interested hospitality businesses by unlocking leads, opening the door to direct and meaningful engagements.",
     "focus_efforts"                        => "Focus your efforts where they count, with a streamlined approach to expanding your customer base within the hospitality sector.",
-    "spend_less_time" => "Spend less time on prospecting and more on fulfilling the needs of your matched businesses, boosting your sales cycle efficiency.",
+    "spend_less_time"                      => "Reduce the time of searching for customers and pay more attention to existing partners, thus improving the efficiency of the sales cycle.",
 
     "be_matched"               => "Be Matched with Your Perfect Suppliers, Effortlessly",
     "let_suppliers_find_you"   => "Sit Back and Let the Ideal Suppliers Find You",
     "ease_of_being_discovered" => "Enjoy the ease of being discovered by suppliers who exactly match your product and service needs. No effort required on your part.",
     "advanced_algorithm"       => "Our advanced algorithm quietly works in the background to align your needs with suppliers’ offerings, ensuring a perfect fit.",
-    "details_remain_private"   => "Your details remain private until a match is made, guaranteeing a discreet and selective connection process.",
-    "save_time"                => "Save time and resources by eliminating the need to search for suppliers. We bring them directly to you.",
+    "details_remain_private"   => "Benefit from a discreet and selective matching process. Your details remain private until a match is made.",
+    "save_time"                => "Save time and resources by eliminating the need to search for suppliers. Our advanced algorithm aligns your needs with suppliers' offers.",
 
 ];
