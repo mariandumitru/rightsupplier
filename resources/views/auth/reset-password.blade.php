@@ -5,7 +5,7 @@
                 class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
                 <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
                     <x-auth-session-status class="mb-4" :status="session('status')" />
-                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('password.email') }}">
+                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('password.store') }}">
                         @csrf
                         <input type="hidden" name="token" value="{{ $request->route('token') }}">
                         <div>
