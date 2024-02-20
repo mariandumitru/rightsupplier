@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
-Route::get('/pricing', [PagesController::class, 'showPricing'])->name('pages.pricing');
+Route::get('/pricing', [PagesController::class, 'showLeadCost'])->name('pages.lead.cost');
 Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.credits');
 Route::get('/how-it-works', [PagesController::class, 'showHowItWorks'])->name('pages.how_it_works');
 Route::get('/how-it-works/sellers', [PagesController::class, 'showHowItWorks'])->name('pages.how_it_works.sellers');
