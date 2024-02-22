@@ -1,114 +1,172 @@
 <x-guest-layout>
-    <section class="bg-white dark:bg-gray-900">
-        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
-            <div class="mx-auto max-w-screen-md text-center mb-8 lg:mb-12">
-                <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('messages.maximize_reach_with_flexible_credits') }}</h2>
-                <p class="mb-5 font-light text-gray-500 sm:text-xl dark:text-gray-400">{{ __('messages.invest_in_credits') }}</p>
+    <!-- component -->
+    <div class="flex items-center justify-center">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
+            <!-- 1 card -->
+            <div class="relative bg-white py-6 px-6 rounded-3xl w-64 my-4 shadow-xl">
+                <div class="mt-8">
+                    <p class="text-xl font-semibold my-2">1 - 3 matches</p>
+                    <div class="flex space-x-2 text-gray-400 text-sm">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <p>Marketing Team</p>
+                    </div>
+                    <div class="flex space-x-2 text-gray-400 text-sm my-3">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p>1 Weeks Left</p>
+                    </div>
+                    <div class="border-t-2"></div>
+
+                    <div class="flex justify-between">
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Team Member</p>
+                            <div class="flex space-x-2">
+                                <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                                     class="w-6 h-6 rounded-full"/>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Woman_7.jpg"
+                                     class="w-6 h-6 rounded-full"/>
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxSqK0tVELGWDYAiUY1oRrfnGJCKSKv95OGUtm9eKG9HQLn769YDujQi1QFat32xl-BiY&usqp=CAU"
+                                     class="w-6 h-6 rounded-full"/>
+                            </div>
+                        </div>
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Progress</p>
+                            <div class="text-base text-gray-400 font-semibold">
+                                <p>34%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="space-y-8 lg:grid lg:grid-cols-4 sm:gap-6 xl:gap-10 lg:space-y-0">
-                <div
-                    class="flex flex-col p-6 mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
-                    <h3 class="mb-2 text-2xl font-semibold">{{ __('messages.starter_pack') }}</h3>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">{{ __('messages.starter_pack_description') }}</p>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">{{ __('invest') }} <span
-                            class="font-bold">€45</span> {{ __('messages.and_receive') }} <span
-                            class="font-bold">50 {{ __('credits') }} </span> {{ __('messages.begin_acquisition_journey') }}
-                    </p>
-                    <p class="text-gray-500 font-bold my-4">
-                        {{ __('messages.starter_pack_example') }}
-                    </p>
-                    <div class="flex justify-center items-baseline my-4">
-                        <span class="text-2xl font-extrabold dark:text-gray-400">Є45 / 50 {{ __('credits') }}</span>
+
+            <!-- 2 card -->
+            <div class="relative bg-white py-6 px-6 rounded-3xl w-64 my-4 shadow-xl">
+                <div class="mt-8">
+                    <p class="text-xl font-semibold my-2">4 - 6 matches</p>
+                    <div class="flex space-x-2 text-gray-400 text-sm">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <p>Core UI Team</p>
                     </div>
-                    <button
-                        class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                        type="button"
-                    >
-                        @if(\Illuminate\Support\Facades\Auth::check())
-                            <a href="{{ route('credits.checkout-45') }}">Get 50 {{ __('credits') }} for 45 eur</a>
-                        @else
-                            <a href="{{ route('register') }}">{{ __('messages.register_get_bonus') }}</a>
-                        @endif
-                    </button>
+                    <div class="flex space-x-2 text-gray-400 text-sm my-3">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p>3 Weeks Left</p>
+                    </div>
+                    <div class="border-t-2 "></div>
+
+                    <div class="flex justify-between">
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Team Member</p>
+                            <div class="flex space-x-2">
+                                <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                                     class="w-6 h-6 rounded-full"/>
+                            </div>
+                        </div>
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Progress</p>
+                            <div class="text-base text-gray-400 font-semibold">
+                                <p>76%</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <!-- Pricing Card -->
-                <div
-                    class="flex flex-col p-6 mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
-                    <h3 class="mb-2 text-2xl font-semibold">Growth Pack</h3>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Scale up your outreach with our Growth Pack.</p>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">For just <span
-                            class="font-bold">€80</span>, you'll gain <span
-                            class="font-bold">100 credits</span> and explore new opportunities.
-                    </p>
-                    <p class="text-gray-500 font-bold my-4">
-                        Buy leads for 20% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є16
-                    </p>
-                    <div class="flex justify-center items-baseline my-4">
-                        <span class="text-2xl font-extrabold dark:text-gray-400">Є80 / 100 credits</span>
+            </div>
+
+            <!-- 3 card -->
+            <div class="relative bg-white py-6 px-6 rounded-3xl w-64 my-4 shadow-xl">
+                <div class="mt-8">
+                    <p class="text-xl font-semibold my-2">7 - 10 matches</p>
+                    <div class="flex space-x-2 text-gray-400 text-sm">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <p>Marketing Team</p>
                     </div>
-                    <button
-                        class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                        type="button"
-                    >
-                        @if(\Illuminate\Support\Facades\Auth::check())
-                            <a href="{{ route('credits.checkout-80') }}">Get 100 credits for 80 eur</a>
-                        @else
-                            <a href="{{ route('register') }}">{{ __('messages.register_get_bonus') }}</a>
-                        @endif
-                    </button>
+                    <div class="flex space-x-2 text-gray-400 text-sm my-3">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p>2 Days Left</p>
+                    </div>
+                    <div class="border-t-2 "></div>
+
+                    <div class="flex justify-between">
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Team Member</p>
+                            <div class="flex space-x-2">
+                                <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                                     class="w-6 h-6 rounded-full"/>
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxSqK0tVELGWDYAiUY1oRrfnGJCKSKv95OGUtm9eKG9HQLn769YDujQi1QFat32xl-BiY&usqp=CAU"
+                                     class="w-6 h-6 rounded-full"/>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Woman_7.jpg"
+                                     class="w-6 h-6 rounded-full"/>
+                            </div>
+                        </div>
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Progress</p>
+                            <div class="text-base text-gray-400 font-semibold">
+                                <p>4%</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <!-- Pricing Card -->
-                <div
-                    class="flex flex-col p-6 mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
-                    <h3 class="mb-2 text-2xl font-semibold">Pro Pack</h3>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Unleash the full potential of your network with our Pro Pack.</p>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">For<span
-                            class="font-bold">€350</span>, you'll secure <span
-                            class="font-bold">500 credits</span> and engage with a diverse range of leads.
-                    </p>
-                    <p class="text-gray-500 font-bold my-2">
-                        Buy leads for 30% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є14
-                    </p>
-                    <div class="flex justify-center items-baseline my-3">
-                        <span class="text-2xl font-extrabold dark:text-gray-400">Є350 / 500 credits</span>
+            </div>
+
+            <!-- 4 card -->
+            <div class="relative bg-white py-6 px-6 rounded-3xl w-64 my-4 shadow-xl">
+                <div class="mt-8">
+                    <p class="text-xl font-semibold my-2">More than 10 matches</p>
+                    <div class="flex space-x-2 text-gray-400 text-sm">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <p>Marketing Team</p>
                     </div>
-                    <button
-                        class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                        type="button"
-                    >
-                        @if(\Illuminate\Support\Facades\Auth::check())
-                            <a href="{{ route('credits.checkout-350') }}">Get 500 credits for 350 eur</a>
-                        @else
-                            <a href="{{ route('register') }}">{{ __('messages.register_get_bonus') }}</a>
-                        @endif
-                    </button>
-                </div>
-                <div
-                    class="flex flex-col p-6 mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
-                    <h3 class="mb-2 text-2xl font-semibold">Pro Pack</h3>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">Unleash the full potential of your network with our Pro Pack.</p>
-                    <p class="font-light text-gray-500 sm:text-lg dark:text-gray-400">For<span
-                            class="font-bold">€350</span>, you'll secure <span
-                            class="font-bold">500 credits</span> and engage with a diverse range of leads.
-                    </p>
-                    <p class="text-gray-500 font-bold my-2">
-                        Buy leads for 30% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є14
-                    </p>
-                    <div class="flex justify-center items-baseline my-3">
-                        <span class="text-2xl font-extrabold dark:text-gray-400">Є350 / 500 credits</span>
+                    <div class="flex space-x-2 text-gray-400 text-sm my-3">
+                        <!-- svg  -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p>1 Month Left</p>
                     </div>
-                    <button
-                        class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                        type="button"
-                    >
-                        @if(\Illuminate\Support\Facades\Auth::check())
-                            <a href="{{ route('credits.checkout-350') }}">Get 500 credits for 350 eur</a>
-                        @else
-                            <a href="{{ route('register') }}">{{ __('messages.register_get_bonus') }}</a>
-                        @endif
-                    </button>
+                    <div class="border-t-2 "></div>
+
+                    <div class="flex justify-between">
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Team Member</p>
+                            <div class="flex space-x-2">
+                                <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                                     class="w-6 h-6 rounded-full"/>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Woman_7.jpg"
+                                     class="w-6 h-6 rounded-full"/>
+                            </div>
+                        </div>
+                        <div class="my-2">
+                            <p class="font-semibold text-base mb-2">Progress</p>
+                            <div class="text-base text-gray-400 font-semibold">
+                                <p>90%</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 </x-guest-layout>
