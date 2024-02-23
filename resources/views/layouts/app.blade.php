@@ -13,7 +13,7 @@
         @livewireStyles
     </head>
     <body>
-        @include('layouts.navigation')
+        @include('layouts.navigation.index')
         <main>
             {{ $slot }}
         </main>

@@ -6,9 +6,12 @@
             <div x-data="{ slide: 0, slides: 3, interval: 5000 }"
                  x-init="setInterval(() => slide = (slide + 1) % slides, interval)"
                  class="relative h-full">
-                <div x-show="slide === 0" class="absolute w-full h-full bg-cover bg-center" style="background-image: url('https://t4.ftcdn.net/jpg/04/88/18/13/240_F_488181320_BEwfft7Sqj1z0PS103Yd3nOex7HgQrE9.jpg');"></div>
-                <div x-show="slide === 1" class="absolute w-full h-full bg-cover bg-center" style="background-image: url('https://t4.ftcdn.net/jpg/00/82/18/35/240_F_82183529_6K56lrJflxV6mw5Y26Lju8f1ry72I6dE.jpg');"></div>
-                <div x-show="slide === 2" class="absolute w-full h-full bg-cover bg-center" style="background-image: url('https://t4.ftcdn.net/jpg/04/60/08/95/240_F_460089564_PvQe4Z8cLJTQzpHbYrlFOH0zsUr0r6ZO.jpg');"></div>
+                <div x-show="slide === 0" class="absolute w-full h-full bg-cover bg-center"
+                     style="background-image: url('https://t4.ftcdn.net/jpg/04/88/18/13/240_F_488181320_BEwfft7Sqj1z0PS103Yd3nOex7HgQrE9.jpg');"></div>
+                <div x-show="slide === 1" class="absolute w-full h-full bg-cover bg-center"
+                     style="background-image: url('https://t4.ftcdn.net/jpg/00/82/18/35/240_F_82183529_6K56lrJflxV6mw5Y26Lju8f1ry72I6dE.jpg');"></div>
+                <div x-show="slide === 2" class="absolute w-full h-full bg-cover bg-center"
+                     style="background-image: url('https://t4.ftcdn.net/jpg/04/60/08/95/240_F_460089564_PvQe4Z8cLJTQzpHbYrlFOH0zsUr0r6ZO.jpg');"></div>
                 <div class="absolute inset-0 bg-black opacity-50"></div>
                 <div class="relative z-10 text-white text-center p-10">
                     <h1 class="text-3xl md:text-6xl font-bold mb-6">{{ __('messages.rightsupplier_connects') }}</h1>
@@ -40,20 +43,26 @@
                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/homepage/buyers.webp"
                             alt="Feature 1" class="mb-6">
                         <h3 class="text-xl font-bold mb-4 text-left ml-4">{{ __('messages.hospitality_owners') }}</h3>
-                                        <ul role="list" class="mt-8 leading-6 text-gray-600">
-                                            <li class="flex gap-x-3 py-2 text-left">
-                                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
-                                                </svg>
-                                                {{ __('messages.save_time') }}
-                                            </li>
-                                            <li class="flex gap-x-3 py-2 text-left">
-                                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
-                                                </svg>
-                                                {{ __('messages.details_remain_private') }}
-                                            </li>
-                                        </ul>
+                        <ul role="list" class="mt-8 leading-6 text-gray-600">
+                            <li class="flex gap-x-3 py-2 text-left">
+                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor"
+                                     aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                          clip-rule="evenodd" />
+                                </svg>
+                                {{ __('messages.save_time') }}
+                            </li>
+                            <li class="flex gap-x-3 py-2 text-left">
+                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor"
+                                     aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                          clip-rule="evenodd" />
+                                </svg>
+                                {{ __('messages.details_remain_private') }}
+                            </li>
+                        </ul>
 
                     </div>
                     <div class="p-6">
@@ -63,14 +72,20 @@
                         <h3 class="text-xl font-bold mb-4 text-left ml-4">{{ __('messages.suppliers') }}</h3>
                         <ul role="list" class="mt-8 leading-6 text-gray-600">
                             <li class="flex gap-x-3 py-2 text-left">
-                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor"
+                                     aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                          clip-rule="evenodd" />
                                 </svg>
                                 {{ __('messages.access_to_leads') }}
                             </li>
                             <li class="flex gap-x-3 py-2 text-left">
-                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                                <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20" fill="currentColor"
+                                     aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                          clip-rule="evenodd" />
                                 </svg>
                                 {{ __('messages.spend_less_time') }}
                             </li>
