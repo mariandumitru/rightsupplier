@@ -313,8 +313,8 @@ return [
 
     "unlock_leads" => "Deblocheaza lead-uri",
 
-    "how_to_unlock_leads" => "Pentru a putea accesa datele de contact și informațiile lead-ului care are o solicitare compatibilă cu oferta ta, va fi nevoie sa deblochezi lead platind contravaloarea acestuia.
-Plata unui lead  se poate efectura prin doua modalitati: prin plata directa cu cardul bancar sau cu credite disponibile. Pentru a intra in posesia creditelor, este necesara achizitionarea unuia dintre pachetele noastre.",
+    "how_to_unlock_leads" => "Pentru a putea accesa datele de contact și informațiile lead-ului care are o solicitare compatibilă cu oferta ta, va fi nevoie sa deblochezi lead-ul platind contravaloarea acestuia.
+Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul bancar sau cu credite disponibile. Pentru a intra in posesia creditelor, este necesara achizitionarea unuia dintre pachetele noastre.",
 
     "credits_and_pricing_details" => "Pentru a debloca lead-uri la preturi avantajoase, recomandarea noastra este sa achizitionezi unul dintre pachetele de credite si sa achiti lead-urile cu credit existent.",
 ];
