@@ -26,9 +26,6 @@
 
                         <div class="my-2">
                             <p class="font-semibold text-base mb-2">18 eur</p>
-                            <div class="text-base text-gray-400 font-semibold">
-                                <p>34%</p>
-                            </div>
                         </div>
                 </div>
             </div>
