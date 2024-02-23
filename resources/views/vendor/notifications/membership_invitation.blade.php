@@ -65,7 +65,7 @@
             </div>
             <div class="email-content">
                 <h1>You're invited to join RightSupplier,</h1>
-                <h3>Your dedicated B2B marketplace tailored for the cosmetic industry!</h3>
+                <h3>Your dedicated B2B platform tailored for the cosmetic industry!</h3>
                 <p><b>Dear Esteemed {{ $companyName }}</b>,</p>
                 <p>As a valued member of our community, you will discover and sell raw materials, ingredients, services and more in one place and you'll get the chance to connect with a wide network of suppliers and cosmetics manufacturers.</p>
                 <p class="special-offer"><b>Special Offer:</b> To celebrate your arrival, we are thrilled to offer

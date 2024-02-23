@@ -37,6 +37,7 @@ Route::get('/how-it-works', [PagesController::class, 'showHowItWorks'])->name('h
 Route::get('/how-it-works/sellers', [PagesController::class, 'showHowItWorksForSuppliers'])->name('how_it_works.sellers');
 Route::get('/how-it-works/buyers', [PagesController::class, 'showHowItWorksForOwners'])->name('how_it_works.buyers');
 
+Route::get('/about', [PagesController::class, 'showAbout'])->name('about');
 Route::get('/contact', [ContactMessageController::class, 'index'])->name('contact.index');
 Route::get('/contact-message-sent', [ContactMessageController::class, 'showMessageSent'])->name('contact.message.sent');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact-message.store');
@@ -46,6 +47,15 @@ Route::group(['prefix' => '/errors'], function () {
 });
 
 Route::post('/language-switch', [LanguageController::class, 'switchLanguage'])->name('language.switch');
+
+Route::get('/advertising-policy', [PagesController::class, 'showAdvertising'])->name('advertising');
+Route::get('/terms-conditions', [PagesController::class, 'showTermsAndConditions'])->name('terms.conditions');
+Route::get('/cookie-policy', [PagesController::class, 'showCookie'])->name('cookie');
+Route::get('/copyright-policy', [PagesController::class, 'showCopyright'])->name('copyright');
+Route::get('/branding-policy', [PagesController::class, 'showBranding'])->name('branding');
+Route::get('/general-policies', [PagesController::class, 'showGeneralPolicies'])->name('general.policies');
+Route::get('/privacy-policy', [PagesController::class, 'showPrivacy'])->name('privacy');
+Route::get('/policies', [PagesController::class, 'showPolicies'])->name('policies');
 
 Route::middleware('auth')->group(function () {
     //pages
