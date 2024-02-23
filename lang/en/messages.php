@@ -290,7 +290,7 @@ return [
     "contact"      => "Contact",
     "help"         => "Help",
 
-    "register_get_bonus" => "Register now and get 100 credits for free",
+    "register_get_bonus" => "Register now and get 20 credits for free",
 
     "explore_opportunities" => "Explore your opportunities",
     "available_credits"     => "Available credits",
