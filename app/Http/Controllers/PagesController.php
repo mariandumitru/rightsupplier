@@ -20,11 +20,6 @@ class PagesController extends Controller
         return view('pages.home.main');
     }
 
-    public function showPricing(): View
-    {
-        return view('credits.index');
-    }
-
     public function showCredits(): View
     {
         return view('credits.index');
@@ -48,5 +43,10 @@ class PagesController extends Controller
     public function showHowItWorksForBuyers(): View
     {
         return view('pages.how_it_works.index');
+    }
+
+    public function showLeadCost(): View
+    {
+        return view('pages.lead_cost');
     }
 }
