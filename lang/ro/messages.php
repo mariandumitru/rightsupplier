@@ -290,12 +290,12 @@ return [
     "contact"      => "Contact",
     "help"         => "Ajutor",
 
-    "register_get_bonus" => "Inregistrati-va acum si obtineti 100 credite gratuit",
+    "register_get_bonus" => "Inregistrati-va acum si obtineti 20 de credite gratuit",
 
     "explore_opportunities" => "Exploreaza-ti oportunitatile",
     "available_credits"     => "Credite disponibile",
     "no_opportunities"      => "Momentan nu exista oportunitati.",
-    "lead_cost"             => "Cat cost un lead",
+    "lead_cost"             => "Cat costa un lead",
 
     "simple_register" => 'Inregistrarea este complet gratuita si foarte simpla. Pentru a crea un cont de furnizor, este suficient sa adaugi nume, prenume, adresa de email si sa creezi o parola.',
 
