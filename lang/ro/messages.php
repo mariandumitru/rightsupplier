@@ -262,7 +262,7 @@ return [
     'quantity'               => 'Cantitate',
     'add'                    => 'Adauga',
     'is_already_added'       => 'se afla deja in lista',
-    "add_company_details"    => "Adauga datele companiei tale",
+    "add_company_details"    => "Adauga datele companiei",
     "rightsupplier_connects" => "Conectăm antreprenorii din industria ospitalitatii cu furnizorii potriviti",
     "perfect_match"          => "Obtineti potrivirea perfectă pentru nevoile afacerii dvs fără efort",
 
@@ -286,14 +286,35 @@ return [
     "home"         => "Acasa",
     "how_it_works" => "Cum functioneaza",
     "about"        => "Despre noi",
-    "buy_credits"      => "Cumpara credite",
+    "buy_credits"  => "Cumpara credite",
     "contact"      => "Contact",
     "help"         => "Ajutor",
 
     "register_get_bonus" => "Inregistrati-va acum si obtineti 100 credite gratuit",
 
     "explore_opportunities" => "Exploreaza-ti oportunitatile",
-    "available_credits" => "Credite disponibile",
-    "no_opportunities" => "Momentan nu exista oportunitati.",
-    "lead_cost" => "Cat cost un lead",
+    "available_credits"     => "Credite disponibile",
+    "no_opportunities"      => "Momentan nu exista oportunitati.",
+    "lead_cost"             => "Cat cost un lead",
+
+    "simple_register" => 'Inregistrarea este complet gratuita si foarte simpla. Pentru a crea un cont de furnizor, este suficient sa adaugi nume, prenume, adresa de email si sa creezi o parola.',
+
+    "provide_details" => "Ofera-ne cateva detalii despre business-ul tau si despre produsele si serviciile comercializate, astfel incat viitoarele conexiuni cu potențialii clienți, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
+
+    "add_offer" => "Adauga oferta",
+
+    "how_to_add_offer" => "Mergi la 'Contul meu', selecteaza 'Panoul de control'  si apasa pe sectiunea 'Oferta mea'. Selectezi categoria de produse și implicit subcategoriile de interes pentru tine, respectiv cele în cadrul cărora se regăsesc articolele din portofoliul tău.
+În cazul în care nu găsești subcategoria potrivită, ai opțiunea, la finalul listei de subcategorii predefinite, sa creezi tu o noua recomandare de subcategorie și să oferi o scurta descriere a acesteia.",
+
+    "get_leads" => "Primeste lead-uri",
+
+    "how_to_get_leads" => "Portofoliul tau va fi conectat ulterior cu solicitările de oferte ale clientilor potriviți pentru tine.
+În momentul când exista o solicitare de ofertă din partea unui client, pe platforma noastră, algoritmii o potrivesc cu ofertele furnizorilor potriviți și vei primi o notificare de oportunitate de vânzare  în secțiunea Oportunitățile mele.",
+
+    "unlock_leads" => "Deblocheaza lead-uri",
+
+    "how_to_unlock_leads" => "Pentru a putea accesa datele de contact și informațiile lead-ului care are o solicitare compatibilă cu oferta ta, va fi nevoie sa deblochezi lead platind contravaloarea acestuia.
+Plata unui lead  se poate efectura prin doua modalitati: prin plata directa cu cardul bancar sau cu credite disponibile. Pentru a intra in posesia creditelor, este necesara achizitionarea unuia dintre pachetele noastre.",
+
+    "credits_and_pricing_details" => "Pentru a debloca lead-uri la preturi avantajoase, recomandarea noastra este sa achizitionezi unul dintre pachetele de credite si sa achiti lead-urile cu credit existent.",
 ];

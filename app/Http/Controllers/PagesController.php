@@ -35,14 +35,14 @@ class PagesController extends Controller
         return view('pages.how_it_works.index');
     }
 
-    public function showHowItWorksForSellers(): View
+    public function showHowItWorksForSuppliers(): View
     {
-        return view('pages.how_it_works.index');
+        return view('pages.how_it_works.suppliers');
     }
 
-    public function showHowItWorksForBuyers(): View
+    public function showHowItWorksForOwners(): View
     {
-        return view('pages.how_it_works.index');
+        return view('pages.how_it_works.owners');
     }
 
     public function showLeadCost(): View
