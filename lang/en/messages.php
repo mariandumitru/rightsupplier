@@ -283,18 +283,39 @@ return [
     "details_remain_private"   => "Benefit from a discreet and selective matching process. Your details remain private until a match is made.",
     "save_time"                => "Save time and resources by eliminating the need to search for suppliers. Our advanced algorithm aligns your needs with suppliers' offers.",
 
-    "home" => "Home",
+    "home"         => "Home",
     "how_it_works" => "How it works",
-    "about"                           => "About",
-    "buy_credits"                         => "Buy credits",
-    "contact"                         => "Contact",
-    "help"                            => "Help",
+    "about"        => "About",
+    "buy_credits"  => "Buy credits",
+    "contact"      => "Contact",
+    "help"         => "Help",
 
     "register_get_bonus" => "Register now and get 100 credits for free",
 
     "explore_opportunities" => "Explore your opportunities",
-    "available_credits" => "Available credits",
-    "no_opportunities" => "No opportunities for the moment.",
+    "available_credits"     => "Available credits",
+    "no_opportunities"      => "No opportunities for the moment.",
 
     "lead_cost" => "How much does a lead cost",
+
+    "simple_register"  => 'Registration is completely free and very simple. To create a supplier account, it is enough to add firstname, lastname, email address and to create a password.',
+
+    "provide_details"  => "Give us some details about your business and about the products and services you offer, so that future connections with potential clients, which we will make for you, are as suitable as possible.",
+
+    "add_offer"        => "Add offer",
+
+    "how_to_add_offer" => "Go to 'My Account', select 'Dashboard' and click on the 'My Offerings' section. Select the product category and implicitly the subcategories of interest to you, respectively those in which the articles from your portfolio can be found.
+If you don't find the right subcategory, you have the option, at the end of the list of predefined subcategories, to create a new subcategory recommendation and provide a short description of it.",
+
+    "get_leads"        => "Get leads",
+
+    "how_to_get_leads" => "Your portfolio will be linked with the demands of the right customers for you.
+When our algorithms will find a match between your offerings and demands from potential customers, you will receive a sales opportunity notification in the 'My leads' section.",
+
+    "unlock_leads" => "Unlock leads",
+
+    "how_to_unlock_leads" => "To be able to access the contact details of a lead that has a demand compatible with your offer, you will need to unlock the lead by paying it.
+The payment of a lead can be made in two ways: by direct payment with the a credit card or with available credits. For buying with credits, it is necessary to purchase one of our packages.",
+
+    "credits_and_pricing_details" => ""
 ];
