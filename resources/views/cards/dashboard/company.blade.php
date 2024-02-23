@@ -1,7 +1,7 @@
 <div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700">
     <div class="relative inline-block">
         <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg object-cover"
-             src="{{ $user->getFirstMediaUrl('company_logos') ? $user->getFirstMediaUrl('company_logos') : 'https://cezagora.fra1.cdn.digitaloceanspaces.com/dashboard/cezagora_company.png'}}"
+             src="{{ $user->getFirstMediaUrl('company_logos') ? $user->getFirstMediaUrl('company_logos') : 'https://RightSupplier.fra1.cdn.digitaloceanspaces.com/dashboard/RightSupplier_company.png'}}"
              alt="logo" />
         @if(!is_null($user->company))
             <div
