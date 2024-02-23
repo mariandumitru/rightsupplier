@@ -49,4 +49,49 @@ class PagesController extends Controller
     {
         return view('pages.lead_cost');
     }
+
+    public function showAbout(): \Illuminate\Contracts\View\View
+    {
+        return view('pages.about.index');
+    }
+
+    public function showPolicies(): View
+    {
+        return view('pages.help.policies');
+    }
+
+    public function showAdvertising(): View
+    {
+        return view('pages.tc_and_policies.advertising.main');
+    }
+
+    public function showCookie(): View
+    {
+        return view('pages.tc_and_policies.cookie');
+    }
+
+    public function showBranding(): View
+    {
+        return view('pages.tc_and_policies.branding');
+    }
+
+    public function showGeneralPolicies(): View
+    {
+        return view('pages.tc_and_policies.general');
+    }
+
+    public function showPrivacy(): View
+    {
+        return view('pages.tc_and_policies.privacy');
+    }
+
+    public function showCopyright(): View
+    {
+        return view('pages.tc_and_policies.copyright');
+    }
+
+    public function showTermsAndConditions(): View
+    {
+        return view('pages.tc_and_policies.terms_conditions');
+    }
 }
