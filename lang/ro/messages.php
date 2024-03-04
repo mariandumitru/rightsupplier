@@ -297,19 +297,27 @@ return [
     "no_opportunities"      => "Momentan nu exista oportunitati.",
     "lead_cost"             => "Cat costa un lead",
 
-    "simple_register" => 'Inregistrarea este complet gratuita si foarte simpla. Pentru a crea un cont de furnizor, este suficient sa adaugi nume, prenume, adresa de email si sa creezi o parola.',
+    "simple_register" => 'Inregistrarea este complet gratuita si foarte simpla. Pentru a crea un cont de utilizator, este suficient sa adaugi nume, prenume, adresa de email si sa creezi o parola.',
 
-    "provide_details" => "Ofera-ne cateva detalii despre business-ul tau si despre produsele si serviciile comercializate, astfel incat viitoarele conexiuni cu potențialii clienți, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
+    "provide_details.supplier" => "Ofera-ne cateva detalii despre business-ul tau si despre produsele si serviciile comercializate, astfel incat viitoarele conexiuni cu potențialii clienți, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
+    "provide_details.buyer" => "Ofera-ne cateva detalii despre business-ul tau, astfel incat viitoarele conexiuni cu furnizorii, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
 
     "add_offer" => "Adauga oferta",
+    "add_demand" => "Adauga cerere",
 
     "how_to_add_offer" => "Mergi la 'Contul meu', selecteaza 'Panoul de control'  si apasa pe sectiunea 'Oferta mea'. Selectezi categoria de produse și implicit subcategoriile de interes pentru tine, respectiv cele în cadrul cărora se regăsesc articolele din portofoliul tău.
 În cazul în care nu găsești subcategoria potrivită, ai opțiunea, la finalul listei de subcategorii predefinite, sa creezi tu o noua recomandare de subcategorie și să oferi o scurta descriere a acesteia.",
 
+    "how_to_add_demand" => "Mergi la 'Contul meu', selecteaza 'Panoul de control'  si apasa pe sectiunea 'Cererile mele'. Selectezi categoria de produse și implicit subcategoriile de interes pentru tine.
+În cazul în care nu găsești subcategoria potrivită, ai opțiunea, la finalul listei de subcategorii predefinite, sa creezi tu o noua recomandare de subcategorie și să oferi o scurta descriere a produselor de care esti interesat.",
+
     "get_leads" => "Primeste lead-uri",
+    "get_offers" => "Primeste oferte",
 
     "how_to_get_leads" => "Portofoliul tau va fi conectat ulterior cu solicitările de oferte ale clientilor potriviți pentru tine.
 În momentul când exista o solicitare de ofertă din partea unui client, pe platforma noastră, algoritmii o potrivesc cu ofertele furnizorilor potriviți și vei primi o notificare de oportunitate de vânzare  în secțiunea Oportunitățile mele.",
+
+    "how_to_get_offers" => " Solicitarea ta va fi conectata ulterior cu ofertele furnizorilor potriviți pentru tine și nu-ti rămâne decât sa aștepți sa fii contactat de către aceștia pentru a putea detalia solicitarea ta și pentru a ți se întocmi ofertele specifice. Te sfatuim sa te asiguri ca ai adaugat datele de contact in mod corect.",
 
     "unlock_leads" => "Deblocheaza lead-uri",
 

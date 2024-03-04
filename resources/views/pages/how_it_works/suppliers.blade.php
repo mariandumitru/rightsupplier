@@ -29,7 +29,7 @@
                         </svg>
                     </span>
                     <h3 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">{{ __('messages.add_company_details') }}</h3>
-                    <p class="text-base font-normal text-gray-500 dark:text-gray-400">{{ __('messages.provide_details') }}</p>
+                    <p class="text-base font-normal text-gray-500 dark:text-gray-400">{{ __('messages.provide_details.supplier') }}</p>
                 </li>
                 <li class="mb-10 ms-6">
                     <span
