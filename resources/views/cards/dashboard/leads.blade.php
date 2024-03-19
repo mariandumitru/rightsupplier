@@ -14,7 +14,7 @@
                 <a href="{{ route('leads.index') }}">
                     @endif
                     <h3 class="text-xl font-bold tracking-tight {{ is_null($company) ? 'text-gray-400' : 'text-indigo-500' }}">
-                        My leads
+                        {{ __('dashboard.my_leads') }}
                     </h3>
                     @if(is_null($company))
                         <p class="tracking-tight text-gray-500">You will be able to manage your leads once you add your company details</p>

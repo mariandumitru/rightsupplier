@@ -342,4 +342,6 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "go_to_dashboard" => "Mergi la dashboard",
 
     "my_company" => "Compania mea",
+    "phone" => "Telefon",
+    "rs_user" => "Utilizatorul RightSupplier",
 ];

@@ -340,4 +340,7 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
     "go_to_all_categories" => "Go to all categories",
 
     "go_to_dashboard" => "Go to your dashboard",
+
+    "phone" => "Phone",
+    "rs_user" => "RightSupplier user",
 ];

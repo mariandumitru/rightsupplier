@@ -1,10 +1,10 @@
 <h3 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">
     {{ __('dashboard.my_company') }}
 </h3>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Name:</span> {{ $company->name }}</p>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Email:</span> {{ $company->email }}</p>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Phone:</span> {{ $company->phone }}</p>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">RightSupplier user:</span> {{ $user->getFullName() }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.name') }}:</span> {{ $company->name }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.email') }}:</span> {{ $company->email }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.phone') }}:</span> {{ $company->phone }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.rs_user') }}:</span> {{ $user->getFullName() }}</p>
 
 <!-- Modal toggle -->
 <button data-modal-target="edit-company" data-modal-toggle="edit-company"

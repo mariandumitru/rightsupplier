@@ -14,11 +14,11 @@
                 <a href="{{ route('purchases.index') }}">
                     @endif
                     <h3 class="text-xl font-bold tracking-tight {{ is_null($company) ? 'text-gray-400' : 'text-indigo-500' }}">
-                        Purchases history
+                        {{ __('dashboard.purchases_history') }}
                     </h3>
                 </a>
                 <p class="text-gray-500 dark:text-gray-400"><span
-                        class="font-bold">Count:</span> {{ $company ? $company->purchases->count() : 0 }}</p>
+                        class="font-bold">{{ __('dashboard.available') }}:</span> {{ $company ? $company->purchases->count() : 0 }}</p>
                             @if(is_null($company))
                                 <p class="tracking-tight text-gray-500">You will be able to view your purchases history once you add your company details</p>
                 @endif

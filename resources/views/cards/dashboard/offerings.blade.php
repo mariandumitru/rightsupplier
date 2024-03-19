@@ -15,13 +15,13 @@
         <div class="p-5">
             @if(is_null($company))
                 <a role="link" aria-disabled="true">
-                    <h3 class="text-xl font-bold tracking-tight text-gray-400">My offerings
+                    <h3 class="text-xl font-bold tracking-tight text-gray-400">{{ __('dashboard.my_products_and_services') }}
                     </h3>
                     <p class="tracking-tight text-gray-500">You will be able to manage your offerings once you add your company details</p>
                 </a>
             @else
                 <a href="{{ route('offerings.index') }}">
-                    <h3 class="text-xl font-bold tracking-tight text-indigo-500">My offerings</h3>
+                    <h3 class="text-xl font-bold tracking-tight text-indigo-500">{{ __('dashboard.my_products_and_services') }}</h3>
                 </a>
             @endif
         </div>

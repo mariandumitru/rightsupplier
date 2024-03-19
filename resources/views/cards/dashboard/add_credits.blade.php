@@ -16,14 +16,14 @@
                                         <a href="{{ route('pages.credits') }}">
                                             @endif
                                             <h3 class="text-xl font-bold tracking-tight {{ is_null($company) ? 'text-gray-400' : 'text-indigo-500' }}">
-                                                Top up your credit
+                                                {{ __('dashboard.top_up_credit') }}
                                             </h3>
                                         </a>
                                         <p class="text-gray-500 dark:text-gray-400 mb-6"><span
                                                 class="font-bold">{{ __('messages.available_credits') }}:</span> {{ $company ? $company->credits : 'add your company details and get your 100 credits signup bonus'}}
                                         </p>
                                         @if(is_null($company))
-                                            <p class="tracking-tight text-gray-500">You will be able to top up your credit once you add your company details</p>
+                                            <p class="tracking-tight text-gray-500">{{ __('dashboard.top_up_credit_after_company_details') }}</p>
                             @endif
                         </div>
                     </div>
