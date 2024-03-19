@@ -1,16 +1,16 @@
 <h3 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">
-    My company
+    {{ __('dashboard.my_company') }}
 </h3>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Name:</span> {{ $company->name }}</p>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Email:</span> {{ $company->email }}</p>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">Phone:</span> {{ $company->phone }}</p>
-<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">RightSupplier user:</span> {{ $user->getFullName() }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.name') }}:</span> {{ $company->name }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.email') }}:</span> {{ $company->email }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.phone') }}:</span> {{ $company->phone }}</p>
+<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.rs_user') }}:</span> {{ $user->getFullName() }}</p>
 
 <!-- Modal toggle -->
 <button data-modal-target="edit-company" data-modal-toggle="edit-company"
         class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
         type="button">
-    Update your company's details
+    {{ __('dashboard.update_company') }}
 </button>
 
 <!-- Main modal -->
@@ -21,7 +21,7 @@
         <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
             <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
                 <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
-                    Add your company's details
+                    {{ __('dashboard.add_company') }}
                 </h3>
                 <button type="button"
                         class="end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"

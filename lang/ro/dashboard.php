@@ -1,0 +1,15 @@
+<?php
+
+return [
+    "my_company" => "Compania mea",
+    "update_company" => "Editeaza datele companiei",
+    "add_company" => "Adauga datele companiei",
+    "upload_company_logo" => "Incarca logo-ul companiei",
+    "my_products_and_services" => "Produsele si serviciile mele",
+    "my_leads" => "Lead-urile mele",
+    "top_up_credit" => "Incarca credit",
+    "top_up_credit_after_company_details" => "Vei putea incarca credit dupa ce iti vei adauga datele companiei.",
+    "purchases_history" => "Istoricul achizitiilor",
+    "available" => "Disponibile",
+];
+

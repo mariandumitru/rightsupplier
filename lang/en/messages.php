@@ -267,7 +267,7 @@ return [
     "view_your_categories"   => "View all your products and services categories",
     "offerings_list_empty"   => "Your offerings list is empty",
     "demands_list_empty"     => "Your demands list is empty",
-    'short_description'      => 'Short description',
+    'short_description'      => 'Short description of your business',
     'quantity'               => 'Quantity',
     'add'                    => 'Add',
     'is_already_added'       => 'is already added',
@@ -339,4 +339,8 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
 
     "go_to_all_categories" => "Go to all categories",
 
+    "go_to_dashboard" => "Go to your dashboard",
+
+    "phone" => "Phone",
+    "rs_user" => "RightSupplier user",
 ];
