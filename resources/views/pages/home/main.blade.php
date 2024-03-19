@@ -21,7 +21,7 @@
                     @if(\Illuminate\Support\Facades\Auth::check())
                         <a href="{{ route('pages.dashboard') }}"
                            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
-                            Go to your dashboard
+                            {{ __('messages.go_to_dashboard') }}
                         </a>
                     @else
                         <a href="{{ route('register') }}"
@@ -103,7 +103,7 @@
                 @if(\Illuminate\Support\Facades\Auth::check())
                     <a href="{{ route('pages.dashboard') }}"
                        class="bg-white hover:bg-gray-200 text-blue-600 font-bold py-2 px-4 rounded-full">
-                        Go to your dashboard
+                        {{ __('messages.go_to_dashboard') }}
                     </a>
                 @else
                     <a href="{{ route('register') }}"

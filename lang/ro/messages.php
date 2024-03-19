@@ -267,7 +267,7 @@ return [
     "demands_list_empty"     => "Lista ta de cereri este goala.",
     "view_your_categories"   => "Vizualizeaza-ti intreaga lista de produse si servicii",
     "offerings_list_empty"   => "Lista ta de oferte este goala.",
-    'short_description'      => 'Scurta descriere',
+    'short_description'      => 'Scurta descriere a afacerii tale',
     'quantity'               => 'Cantitate',
     'add'                    => 'Adauga',
     'is_already_added'       => 'se afla deja in lista',
@@ -338,4 +338,8 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "kitchen_equipment_description" => "Echipați-vă bucătăria cu cea mai recentă tehnologie culinară, de la aparate esențiale de gătit până la sisteme avansate de preparare a alimentelor.",
 
     "go_to_all_categories" => "Catre toate categoriile",
+
+    "go_to_dashboard" => "Mergi la dashboard",
+
+    "my_company" => "Compania mea",
 ];
