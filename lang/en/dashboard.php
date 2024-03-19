@@ -9,7 +9,7 @@ return [
     "my_leads" => "My leads",
     "top_up_credit" => "Top up your credit",
     "top_up_credit_after_company_details" => "You will be able to top up your credit once you add your company details",
-    "purchases_history" => "Purchases history",
+    "my_transactions" => "My transactions",
     "available" => "Available",
 ];
 

@@ -9,7 +9,7 @@ return [
     "my_leads" => "Lead-urile mele",
     "top_up_credit" => "Incarca credit",
     "top_up_credit_after_company_details" => "Vei putea incarca credit dupa ce iti vei adauga datele companiei.",
-    "purchases_history" => "Istoricul achizitiilor",
+    "my_transactions" => "Tranzactiile mele",
     "available" => "Disponibile",
 ];
 
