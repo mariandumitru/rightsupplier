@@ -11,7 +11,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4-4m0 0l-4 4m4-4v12" />
                 </svg>
-                <button data-modal-target="logo-modal" data-modal-toggle="logo-modal">Upload company logo</button>
+                <button data-modal-target="logo-modal" data-modal-toggle="logo-modal">{{ __('dashboard.upload_company_logo') }}</button>
             </div>
         @endif
     </div>
