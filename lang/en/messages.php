@@ -343,4 +343,5 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
 
     "phone" => "Phone",
     "rs_user" => "RightSupplier user",
+    "search" => "Search",
 ];
