@@ -3,13 +3,13 @@
         <div class="text-center mb-16">
             <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">No results found for <span
                     class="italic font-bold">"{{ $keyword }}"</span></h1>
-            <p class="text-2xl text-blue-500"><a href="{{ route('categories.index') }}">Go to all categories</a></p>
+            <p class="text-2xl text-blue-500"><a href="{{ route('categories.index') }}">{{ __('messages.go_to_all_categories') }}</a></p>
         </div>
     @else
     <div class="text-center mb-16">
         <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">Search results for <span
                 class="italic font-bold">"{{ $keyword }}"</span></h1>
-        <p class="text-2xl text-blue-500"><a href="{{ route('categories.index') }}">Go to all categories</a></p>
+        <p class="text-2xl text-blue-500"><a href="{{ route('categories.index') }}">{{ __('messages.go_to_all_categories') }}</a></p>
     </div>
 
         @foreach($groupedSubcategories as $categoryId => $subcategories)
