@@ -42,9 +42,9 @@
                                 <div class="mt-4 flex justify-between">
                                     <div>
                                         <h3 class="text-md font-bold text-gray-700">
-                                            {{ __('messages.' . $offering->subcategory->name) }}
+                                            {{ __('categories.' . $offering->subcategory->name) }}
                                         </h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ $offering->subcategory->description ? __('messages.' . $offering->subcategory->description) : '' }}</p>
+                                        <p class="mt-1 text-sm text-gray-500">{{ $offering->subcategory->description ? __('categories.' . $offering->subcategory->description) : '' }}</p>
                                     </div>
                                 </div>
                                 <div class="mb-3">

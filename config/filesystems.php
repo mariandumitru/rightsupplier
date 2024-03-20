@@ -66,7 +66,6 @@ return [
             'url'        => env('DO_SPACES_URL'),
             'visibility' => 'public',
         ],
-
     ],
 
     /*

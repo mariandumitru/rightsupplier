@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DemandController;
+use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\NotificationController;
@@ -174,6 +175,8 @@ Route::middleware('auth')->group(function () {
             Route::get('messages', [ContactMessageController::class, 'adminIndex'])->name('contact.messages.admin.index');
         }
     );
+
+    Route::get('/generate-image/{text}/{width}/{height}', [ImageController::class, 'generateImage'])->name('generate-image');
 });
 
 require __DIR__ . '/auth.php';
