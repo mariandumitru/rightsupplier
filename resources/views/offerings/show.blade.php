@@ -3,8 +3,8 @@
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('messages.' . $category->name) }}</h2>
-                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description }}</h2>
+                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.' . $category->name) }}</h2>
+                    <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.' . $category->description) }}</h2>
                 </div>
             </section>
             <section class="bg-white dark:bg-gray-900">
@@ -19,7 +19,7 @@
                                         <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
                                             <img src="{{ $subcategory->image_url }}">
                                         </div>
-                                        <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ?  __('messages.' . $subcategory->description) : '' }}</p>
+                                        <p class="text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ?  __('categories.' . $subcategory->description) : '' }}</p>
                                     </div>
                                 @endforeach
                                 <x-input-error :messages="$errors->get('subcategories')" class="mt-2" />
