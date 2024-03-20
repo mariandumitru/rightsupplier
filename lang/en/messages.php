@@ -51,21 +51,21 @@ return [
     "begin_acquisition_journey"            => "to begin your lead acquisition journey.",
     "starter_pack_example"                 => "Buy leads for 10% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є18",
     "credits"                              => "credits",
-    'get_credits' => 'Get :credits credits for :amount eur',
+    'get_credits'                          => 'Get :credits credits for :amount eur',
 
     "growth_pack"                         => "Growth Pack",
     "growth_pack_description"             => "Scale up your outreach with our Growth Pack.",
-    "for_just" => "For just ",
-    "you_will_gain" => "you'll gain ",
-    "and_explore_opportunities" => " and explore new opportunities.",
-    "growth_pack_example" => "Buy leads for 20% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є16",
+    "for_just"                            => "For just ",
+    "you_will_gain"                       => "you'll gain ",
+    "and_explore_opportunities"           => " and explore new opportunities.",
+    "growth_pack_example"                 => "Buy leads for 20% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є16",
     "fifty_credits_for_twenty_euros"      => "Get 50 credits for €20",
     "pro_pack"                            => "Pro Pack",
     "pro_pack_description"                => "Unleash the full potential of your network with our Pro Pack.",
-    "pro_pack_example" => "Buy leads for 30% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є14",
-    "you_will_secure" => " you'll secure ",
-    "for" => "For ",
-    "engage_with_leads" => " and engage with a diverse range of leads.",
+    "pro_pack_example"                    => "Buy leads for 30% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є14",
+    "you_will_secure"                     => " you'll secure ",
+    "for"                                 => "For ",
+    "engage_with_leads"                   => " and engage with a diverse range of leads.",
     "two_hundred_credits_for_fifty_euros" => "Get 200 credits for €50",
     "rights_reserved"                     => "All Rights Reserved",
     "register"                            => "Register",
@@ -258,6 +258,7 @@ return [
     'laundry_detergents'     => 'Laundry detergents',
 
     'delete'                 => 'Delete',
+    "edit"                   => "Edit",
     'confirm_delete'         => 'Are you sure you want to delete this offering',
     "confirm"                => "Yes, I'm sure",
     "cancel"                 => "Cancel",
@@ -310,9 +311,9 @@ return [
     "simple_register" => 'Registration is completely free and very simple. To create an user account, it is enough to add firstname, lastname, email address and to create a password.',
 
     "provide_details.supplier" => "Provide a few details about your business and about the products and services you offer, so that future connections with potential clients, which we will make for you, are as suitable as possible.",
-    "provide_details.buyer" => "Provide a few details about your business so that future connections with suppliers, which we will make for you, are as suitable as possible.",
+    "provide_details.buyer"    => "Provide a few details about your business so that future connections with suppliers, which we will make for you, are as suitable as possible.",
 
-    "add_offer" => "Add offer",
+    "add_offer"  => "Add offer",
     "add_demand" => "Add demand",
 
     "how_to_add_offer" => "Go to 'My Account', select 'Dashboard' and click on the 'My Offerings' section. Select the product category and implicitly the subcategories of interest to you, respectively those in which the articles from your portfolio can be found.
@@ -321,10 +322,10 @@ If you don't find the right subcategory, you have the option, at the end of the 
     "how_to_add_demand" => "Go to 'My Account', select 'Dashboard' and click on the 'My demands' section. Select the product category and implicitly the subcategories of interest to you.
 If you don't find the right subcategory, you have the option, at the end of the list of predefined subcategories, to create a new subcategory demand and provide details about the products you are looking for.",
 
-    "get_leads" => "Get leads",
+    "get_leads"  => "Get leads",
     "get_offers" => "Get offers",
 
-    "how_to_get_leads" => "Your portfolio will be linked with the demands of the right customers for you.
+    "how_to_get_leads"  => "Your portfolio will be linked with the demands of the right customers for you.
 When our algorithms will find a match between your offerings and demands from potential customers, you will receive a sales opportunity notification in the 'My leads' section.",
     "how_to_get_offers" => "Your request will later be connected with the offers of the right suppliers for you, and all you have to do is wait to be contacted by them in order to be able to detail your request and to draw up your specific offers. We advise you to make sure that you have added the contact data correctly.",
 
@@ -341,7 +342,7 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
 
     "go_to_dashboard" => "Go to your dashboard",
 
-    "phone" => "Phone",
+    "phone"   => "Phone",
     "rs_user" => "RightSupplier user",
-    "search" => "Search",
+    "search"  => "Search",
 ];

@@ -2,7 +2,7 @@
         data-modal-toggle="update-demand-modal-{{ $demand->name }}-{{ $demand->id }}"
         class="block text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
         type="button">
-    Edit
+    {{ __('messages.edit') }}
 </button>
 <div id="update-demand-modal-{{ $demand->name }}-{{ $demand->id }}" tabindex="-1"
      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
@@ -31,7 +31,7 @@
                         <button type="submit"
                                 data-modal-hide="update-demand-modal-{{ $demand->name }}-{{ $demand->id }}"
                                 class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
-                            Edit {{ $demand->name }}
+                            {{ __('messages.edit') }} {{ $demand->name }}
                         </button>
                         <button data-modal-hide="update-demand-modal-{{ $demand->name }}-{{ $demand->id }}"
                                 type="button"
