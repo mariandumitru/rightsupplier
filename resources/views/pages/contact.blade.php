@@ -73,7 +73,7 @@
                               placeholder="{{ __('contact.message_example') }}"></textarea>
                 </div>
                 <x-primary-button class="ml-4">
-                    {{ __('Send') }}
+                    {{ __('contact.send') }}
                 </x-primary-button>
             </form>
         </div>
