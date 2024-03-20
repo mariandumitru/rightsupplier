@@ -10,4 +10,5 @@ return [
     "your_message" => "Mesajul tau",
     "subject_example" => "Doresc asistenta pentru adaugarea de oferte",
     "message_example" => "Am nevoie de asistenta pentru urmatoarele...",
+    "send" => "Trimite",
 ];
