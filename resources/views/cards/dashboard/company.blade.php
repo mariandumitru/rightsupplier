@@ -2,13 +2,13 @@
     @if(is_null($company))
         <a role="link" aria-disabled="true">
             <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ __('dashboard.my_company') }}</h1>
-            <img class="w-full h-auto object-cover" src="https://RightSupplier.fra1.cdn.digitaloceanspaces.com/dashboard/RightSupplier_company.png" alt="leads">
+            <img class="w-full h-auto object-cover" src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/dashboard/company.webp" alt="company">
             @include('companies.forms.create')
         </a>
     @else
             <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ $company->name }}</h1>
             <div class="relative inline-block">
-            <img class="w-full h-auto object-cover" src="{{ $user->getFirstMediaUrl('company_logos') ? $user->getFirstMediaUrl('company_logos') : 'https://RightSupplier.fra1.cdn.digitaloceanspaces.com/dashboard/RightSupplier_company.png'}}" alt="leads">
+            <img class="w-full h-auto object-cover" src="{{ $user->getFirstMediaUrl('company_logos') ? $user->getFirstMediaUrl('company_logos') : 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/dashboard/company.webp'}}" alt="leads">
                 <div
                     class="absolute inset-0 w-full h-full bg-black bg-opacity-50 opacity-0 hover:opacity-100 flex items-center justify-center space-x-2 text-white font-bold text-xl transition-opacity duration-300 ease-in-out">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"

@@ -10,4 +10,5 @@ return [
     "your_message" => "Your message",
     "subject_example" => "Add offerings assistance",
     "message_example" => "I need assistance for the following...",
+    "send" => "Send",
 ];
