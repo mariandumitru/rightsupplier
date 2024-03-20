@@ -52,21 +52,21 @@ return [
     "begin_acquisition_journey"            => "pentru a demara achiziția de clienți.",
     "starter_pack_example"                 => "Cumpăra lead-uri cu 10% mai puțin. De exemplu: în loc să plătesti 20€ pentru un lead, cu 20 de credite vei plăti doar 18€",
     "credits"                              => "credite",
-    'get_credits' => 'Obtine :credits credite pentru :amount eur',
+    'get_credits'                          => 'Obtine :credits credite pentru :amount eur',
 
     "growth_pack"                         => "Pachet de Creștere",
     "growth_pack_description"             => "Extinde-ți acoperirea cu pachetul nostru de creștere.",
-    "for_just" => "Pentru doar ",
-    "you_will_gain" => "vei castiga ",
-    "and_explore_opportunities" => " si vei putea exploata noi oportunitati.",
-    "growth_pack_example" => "Cumpăra lead-uri cu 20% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti doar 16Є.",
+    "for_just"                            => "Pentru doar ",
+    "you_will_gain"                       => "vei castiga ",
+    "and_explore_opportunities"           => " si vei putea exploata noi oportunitati.",
+    "growth_pack_example"                 => "Cumpăra lead-uri cu 20% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti doar 16Є.",
     "fifty_credits_for_twenty_euros"      => "Primești 50 de credite pentru €20",
     "pro_pack"                            => "Pachet Pro",
     "pro_pack_description"                => "Dezlănțuie-ți întregul potențial al rețelei tale cu Pachetul nostru Pro.",
-    "for" => "Pentru ",
-    "you_will_secure" => " iti vei asigura ",
-    "engage_with_leads" => "si vei putea interactiona cu o gama vasta de potentiali clienti.",
-    "pro_pack_example" => "Cumpărați clienți potențiali cu 30% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti 14Є.",
+    "for"                                 => "Pentru ",
+    "you_will_secure"                     => " iti vei asigura ",
+    "engage_with_leads"                   => "si vei putea interactiona cu o gama vasta de potentiali clienti.",
+    "pro_pack_example"                    => "Cumpărați clienți potențiali cu 30% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti 14Є.",
     "two_hundred_credits_for_fifty_euros" => "Primești 200 de credite pentru €50",
     "rights_reserved"                     => "Toate drepturile rezervate.",
     "register"                            => "Inregistrati-va",
@@ -259,6 +259,7 @@ return [
     'laundry_detergents'     => 'Detergenți de rufe',
 
     'delete'                 => 'Sterge',
+    "edit"                   => "Editeaza",
     'confirm_delete'         => 'Confirmi stergerea',
     "confirm"                => "Confirm",
     "cancel"                 => "Anuleaza",
@@ -309,9 +310,9 @@ return [
     "simple_register" => 'Inregistrarea este complet gratuita si foarte simpla. Pentru a crea un cont de utilizator, este suficient sa adaugi nume, prenume, adresa de email si sa creezi o parola.',
 
     "provide_details.supplier" => "Ofera-ne cateva detalii despre business-ul tau si despre produsele si serviciile comercializate, astfel incat viitoarele conexiuni cu potențialii clienți, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
-    "provide_details.buyer" => "Ofera-ne cateva detalii despre business-ul tau, astfel incat viitoarele conexiuni cu furnizorii, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
+    "provide_details.buyer"    => "Ofera-ne cateva detalii despre business-ul tau, astfel incat viitoarele conexiuni cu furnizorii, pe care le vom realiza pentru tine, sa fie cat  mai potrivite.",
 
-    "add_offer" => "Adauga oferta",
+    "add_offer"  => "Adauga oferta",
     "add_demand" => "Adauga cerere",
 
     "how_to_add_offer" => "Mergi la 'Contul meu', selecteaza 'Panoul de control'  si apasa pe sectiunea 'Oferta mea'. Selectezi categoria de produse și implicit subcategoriile de interes pentru tine, respectiv cele în cadrul cărora se regăsesc articolele din portofoliul tău.
@@ -320,7 +321,7 @@ return [
     "how_to_add_demand" => "Mergi la 'Contul meu', selecteaza 'Panoul de control'  si apasa pe sectiunea 'Cererile mele'. Selectezi categoria de produse și implicit subcategoriile de interes pentru tine.
 În cazul în care nu găsești subcategoria potrivită, ai opțiunea, la finalul listei de subcategorii predefinite, sa creezi tu o noua recomandare de subcategorie și să oferi o scurta descriere a produselor de care esti interesat.",
 
-    "get_leads" => "Primeste lead-uri",
+    "get_leads"  => "Primeste lead-uri",
     "get_offers" => "Primeste oferte",
 
     "how_to_get_leads" => "Portofoliul tau va fi conectat ulterior cu solicitările de oferte ale clientilor potriviți pentru tine.
@@ -342,8 +343,8 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "go_to_dashboard" => "Mergi la dashboard",
 
     "my_company" => "Compania mea",
-    "phone" => "Telefon",
-    "rs_user" => "Utilizatorul RightSupplier",
+    "phone"      => "Telefon",
+    "rs_user"    => "Utilizatorul RightSupplier",
 
     "search" => "Cauta",
 ];

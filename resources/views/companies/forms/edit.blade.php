@@ -1,12 +1,3 @@
-{{--<h3 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">--}}
-{{--    {{ __('dashboard.my_company') }}--}}
-{{--</h3>--}}
-{{--<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.name') }}:</span> {{ $company->name }}</p>--}}
-{{--<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.email') }}:</span> {{ $company->email }}</p>--}}
-{{--<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.phone') }}:</span> {{ $company->phone }}</p>--}}
-{{--<p class="text-gray-500 dark:text-gray-400"><span class="font-bold">{{ __('messages.rs_user') }}:</span> {{ $user->getFullName() }}</p>--}}
-
-<!-- Modal toggle -->
 <button data-modal-target="edit-company" data-modal-toggle="edit-company"
         class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
         type="button">
@@ -43,7 +34,7 @@
                     @csrf
                     <input type="hidden" name="company_id" value="{{ Auth::user()->company->id }}" />
                     <div class="mb-6">
-                        <x-input-label for="email" :value="__('Company Email')" />
+                        <x-input-label for="email" :value="__('company.email')" />
                         <x-text-input id="email" type="email" name="email"
                                       value="{{ \Illuminate\Support\Facades\Auth::user()->email }}" autofocus
                                       autocomplete="email"
@@ -51,14 +42,14 @@
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
                     <div class="mb-6">
-                        <x-input-label for="name" :value="__('Company Name')" />
+                        <x-input-label for="name" :value="__('company.name')" />
                         <x-text-input id="name" type="text" name="name" value="{{ $company->name }}" autofocus
                                       autocomplete="name"
                                       placeholder="Your company name" />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
                     <div class="mb-6">
-                        <x-input-label for="phone" :value="__('Company Phone')" />
+                        <x-input-label for="phone" :value="__('company.phone')" />
                         <x-text-input id="phone" type="text" name="phone" value="{{ $company->phone }}" autofocus
                                       autocomplete="phone"
                                       placeholder="phone" />
@@ -66,7 +57,7 @@
                     </div>
 
                     <div class="mb-6 max-w-sm mx-auto">
-                        <x-input-label for="description" :value="__('Short description (optional)')" />
+                        <x-input-label for="description" :value="__('company.description')" />
                         <textarea id="description" rows="4"
                                   class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
                             {{ $company->description }}
@@ -75,7 +66,7 @@
                     </div>
 
                     <div class="mb-6 max-w-sm mx-auto">
-                        <x-input-label for="locations" :value="__('Add your locations names (optional)')" />
+                        <x-input-label for="locations" :value="__('company.locations')" />
                         <textarea id="locations" rows="4"
                                   class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                   placeholder="Location A, Location B ...">
@@ -84,20 +75,21 @@
                         <x-input-error :messages="$errors->get('locations')" class="mt-2" />
                     </div>
                     <div class="mb-6">
-                        <x-input-label for="website" :value="__('Add your website including https://www')" />
+                        <x-input-label for="website" :value="__('company.website')" />
                         <x-text-input id="website" type="text" name="website" value="{{ $company->website }}" autofocus
-                                      autocomplete="website" placeholder="Website or social media page URL" />
+                                      autocomplete="website" />
                         <x-input-error :messages="$errors->get('website')" class="mt-2" />
                     </div>
                     <livewire:country-dropdown />
                     <div class="mb-6">
+                        <x-input-label for="address" :value="__('company.address')" />
                         <x-text-input id="address" type="text" name="address" value="{{ $company->address->address }}"
                                       autofocus
-                                      autocomplete="address" placeholder="Address" />
+                                      autocomplete="address" />
                         <x-input-error :messages="$errors->get('v')" class="mt-2" />
                     </div>
                     <x-primary-button class="mb-10">
-                        {{ __('Update company') }}
+                        {{ __('messages.edit') }}
                     </x-primary-button>
                 </form>
             </div>
