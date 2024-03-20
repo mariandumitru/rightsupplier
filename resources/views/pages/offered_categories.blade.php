@@ -33,7 +33,7 @@
                             <div class="hidden lg:mt-0 lg:col-span-5 lg:flex">
                                 <img src="{{ $category->image_url }}">
                             </div>
-                            <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">{{ $category->description }}</p>
+                            <p class="text-lg font-normal text-gray-500 dark:text-gray-400 mb-4">{{ __('categories' .$category->description) }}</p>
                         </div>
 
                     @endforeach

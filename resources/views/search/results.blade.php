@@ -29,7 +29,7 @@
                                         <h3 class="text-md font-bold text-gray-700">
                                             {{ __('messages.' . $subcategory->name) }}
                                         </h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ $subcategory->description ?  __('messages.' . $subcategory->description) : '' }}</p>
+                                        <p class="mt-1 text-sm text-gray-500">{{ $subcategory->description ?  __('categories.' . $subcategory->description) : '' }}</p>
                                     </div>
                                 </div>
                                 <div class="flex mt-3">
