@@ -5,14 +5,16 @@
 
             <!-- Introduction -->
             <p class="mb-4">
-                <a href="https://cezius.tech" class="font-bold text-blue-500"
-                   target="_blank">RightSupplier</a> is the sole owner and representative of <a href="{{ route('home') }}"
-                                                                                              class="font-bold text-blue-500"
-                                                                                              target="_blank">RightSupplier.com</a>. At
-                <a href="https://cezius.tech" class="font-bold text-blue-500"
+                <a href="https://www.ghtsupplier.eu" class="font-bold text-blue-500"
+                   target="_blank">Right Supplier SRL</a> is the sole owner and representative of <a
+                    href="{{ route('pages.home') }}"
+                    class="font-bold text-blue-500"
+                    target="_blank">RightSupplier.com</a>. At
+                <a href="https://www.ghtsupplier.eu" class="font-bold text-blue-500"
                    target="_blank">RightSupplier</a>, we believe in being clear and open about how we collect, and use data related to you. This Cookie Policy applies to
-                <a href="{{ route('home') }}" class="font-bold text-blue-500" target="_blank">RightSupplier.com</a> or any <a
-                    href="https://cezius.tech" class="font-bold text-blue-500"
+                <a href="{{ route('pages.home') }}" class="font-bold text-blue-500"
+                   target="_blank">RightSupplier.com</a> or any <a
+                    href="https://www.ghtsupplier.eu" class="font-bold text-blue-500"
                     target="_blank">RightSupplier</a> product or service that links to this policy or incorporates it by reference. We use cookies and similar technologies such as pixels, local storage and mobile ad IDs (collectively referred to in this policy as “cookies”) to collect and use data as part of our Services, as defined in our Privacy Policy (“Services”) and which includes our sites, communications, mobile applications and off-site Services, such as our ad services and plugins. In the spirit of transparency, this policy provides detailed information about how and when we use these technologies. By continuing to visit or use our Services, you are agreeing to the use of cookies and similar technologies for the purposes described in this policy.
             </p>
 

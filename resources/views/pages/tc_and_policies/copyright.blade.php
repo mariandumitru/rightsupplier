@@ -21,8 +21,8 @@
                     <li>A statement by you that you have a good faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law; and</li>
                     <li>A statement by you, made under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.</li>
                 </ul>
-                <p class="mb-4">Please submit your notice to RightSupplier by email at <a href="mailto:office@cezius.tech"
-                                                                                     class="text-blue-500 underline">office@cezius.tech</a>.
+                <p class="mb-4">Please submit your notice to RightSupplier by email at <a href="mailto:support@rightsupplier.eu"
+                                                                                     class="text-blue-500 underline">support@rightsupplier.eu</a>.
                 </p>
 
                 <p class="mb-4"><strong>Counter-Notice:</strong></p>
