@@ -223,4 +223,5 @@ return [
     ],
 
     'connection' => env('WORLD_DB_CONNECTION', env('DB_CONNECTION')),
+
 ];
