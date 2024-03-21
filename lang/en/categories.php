@@ -155,7 +155,7 @@ return [
     'software'                          => 'Software',
     'property_management_systems'       => 'Property management systems',
     'pos'                               => 'Point of Sale (POS) systems',
-    'booking_reservation_systems'       => 'Booking and reservation systems',
+    'booking_reservation_systems'       => 'Booking systems',
     'customer_relashionship_management' => 'Customer relashionship management',
     'inventory_management_systems'      => 'Inventory management systems',
     'digital_menu_ordering_systems'     => 'Digital menu and ordering systems',
