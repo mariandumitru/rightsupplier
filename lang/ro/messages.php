@@ -224,4 +224,5 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "rs_user"    => "Utilizatorul RightSupplier",
 
     "search" => "Cauta",
+    "choose_password" => "Alege o parola cu lungime cuprinsa intre 8 si 30 de caractere, sa cuprinda cifre, un simbol,litere mici si mari.",
 ];

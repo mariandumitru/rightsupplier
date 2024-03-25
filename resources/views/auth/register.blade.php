@@ -51,6 +51,9 @@
                                           :value="old('password_confirmation')" autofocus
                                           autocomplete="password_confirmation" class="w-full" />
                             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                            <p class="text-sm text-orange-300 mt-5">
+                                {{ __('messages.choose_password') }}
+                            </p>
                         </div>
                         <x-primary-button>
                             {{ __('messages.create_account') }}
