@@ -6,7 +6,7 @@ use App\Models\Company;
 
 interface CompanyServiceInterface
 {
-    public const SIGNUP_BONUS_CREDITS = 100;
+    public const SIGNUP_BONUS_CREDITS = 20;
 
     public function create(array $validated): Company;
 
