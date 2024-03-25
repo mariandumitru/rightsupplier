@@ -174,4 +174,6 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
     "phone"   => "Phone",
     "rs_user" => "RightSupplier user",
     "search"  => "Search",
+
+    "choose_password" => "Choose a password with a length between 8 and 30 characters, include a number, a symbol, lower and uppercase letters.",
 ];
