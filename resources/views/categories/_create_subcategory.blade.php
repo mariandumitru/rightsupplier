@@ -16,7 +16,7 @@
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
                     <div>
-                        <x-input-label for="description" value="{{ __('messages.description') }}" />
+                        <x-input-label for="description" value="{{ __('messages.description') }} (optional)" />
                         <x-text-input id="description" type="text" name="description" :value="old('description')" autocomplete="description" />
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
