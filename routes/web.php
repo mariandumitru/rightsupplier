@@ -129,6 +129,8 @@ Route::middleware('auth')->group(function () {
     });
 
     //ADMIN
+    Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
+
     Route::group(
         [
             'prefix'     => '/admin',

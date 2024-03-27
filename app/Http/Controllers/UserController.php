@@ -3,12 +3,31 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ToggleRoleRequest;
+use App\Models\User;
 use App\Services\File\FileServiceInterface;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
+    public function index(): View
+    {
+        $buyerRoleExists = Role::where('name', 'buyer')->exists();
+        $sellerRoleExists = Role::where('name', 'seller')->exists();
+        $buyers  = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
+        $sellers = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
+
+        return view(
+            'admin.users.index',
+            [
+                'buyers' => $buyers,
+                'sellers' => $sellers
+            ]
+        );
+    }
+
     public function uploadProfileImage(Request $request, FileServiceInterface $fileService): RedirectResponse
     {
         try {
