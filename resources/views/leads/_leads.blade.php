@@ -1,8 +1,9 @@
 <div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-12 lg:max-w-7xl lg:px-8">
     @if($data['isUnlocked'])
-        <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: {{ $data['buyer']->name }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: {{ $data['buyer']->email }}, Phone: {{ $data['buyer']->phone }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: {{ $data['buyer']->address->country }}, {{ $data['buyer']->address->state }}, {{ $data['buyer']->address->city }}, {{ $data['buyer']->address->address }}</h2>
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('messages.name') }}: {{ $data['buyer']->name }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $data['buyer']->description }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: {{ $data['buyer']->email }}, Phone: {{ $data['buyer']->phone }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $data['buyer']->address->country }}, {{ $data['buyer']->address->state }}, {{ $data['buyer']->address->city }}, {{ $data['buyer']->address->address }}</h2>
     @else
 
         <div class="flex">
@@ -20,6 +21,7 @@
 
         @include('leads._prices_help')
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">Description: {{ $data['buyer']->description }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: *****, Phone: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: {{ $data['buyer']->address->country }}, {{ $data['buyer']->address->state }}, *****</h2>
     @endif

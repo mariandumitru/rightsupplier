@@ -87,7 +87,7 @@ return [
     'create_new_subcategory'              => 'Nu ai gasit ce cautai? Creaza o subcategorie noua si vom avea grija sa te conectam cu furnizorul potrivit.',
     'name'                                => 'Nume',
     'create'                              => 'Creeaza',
-    'description'                         => 'Descriere (optional)',
+    'description'                         => 'Descriere',
 
     'electronic_systems' => 'Sisteme electronice',
     'heating_systems'    => 'Sisteme de incalzire',
@@ -231,4 +231,5 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "seller" => "Furnizor",
     "buyer" => "Client",
 
+    "address" => "Adresa",
 ];

@@ -86,7 +86,7 @@ return [
     'create_new_subcategory'              => "Didn't find what you need? Create a new subcategory and we will make sure to match you with the right supplier.",
     'name'                                => 'Name',
     'create'                              => 'Create',
-    'description'                         => 'Description (optional)',
+    'description'                         => 'Description',
 
     'delete'                 => 'Delete',
     "edit"                   => "Edit",
@@ -181,4 +181,6 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
     "choose_role" => "Supplier or Customer?",
     "seller" => "Supplier",
     "buyer" => "Customer",
+
+    "address" => "Address",
 ];
