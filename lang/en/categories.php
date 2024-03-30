@@ -173,5 +173,8 @@ return [
     'restroom_cleaning'      => 'Restroom cleaning supplies',
     'cleaning_tools'         => 'Cleaning tools',
     'laundry_detergents'     => 'Laundry detergents',
+
+    "go_to_all_categories" => "Go to all categories",
+    "add_to_demands" => "Add to demands",
 ];
 

@@ -43,7 +43,7 @@
                                         <h3 class="text-md font-bold text-gray-700">
                                             {{ __('categories.' . $demand->subcategory->name) }}
                                         </h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ $demand->description ?  __('categories.' . $demand->description) : '' }}</p>
+                                        <p class="mt-1 text-sm text-gray-500">{{ $demand->description ? : '' }}</p>
                                     </div>
                                     <p class="text-sm font-medium text-gray-900">{{ $demand->quantity ? 'Quantity: ' . $demand->quantity : '' }}</p>
                                 </div>
