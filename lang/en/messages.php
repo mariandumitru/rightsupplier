@@ -167,8 +167,6 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
 
     "credits_and_pricing_details" => "To unlock leads at great prices, our recommendation is to purchase one of the credit packages and pay the leads with existing credit.",
 
-    "go_to_all_categories" => "Go to all categories",
-
     "go_to_dashboard" => "Go to your dashboard",
 
     "phone"   => "Phone",

@@ -36,25 +36,25 @@
                     <li>
                         <div
                             class="flex items-center p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                            <span class="flex-1 ms-3 whitespace-nowrap">Between 1 and 3 categories = 10 eur</span>
+                            <span class="flex-1 ms-3 whitespace-nowrap">{{ __('lead_costs.1-3') }}</span>
                         </div>
                     </li>
                     <li>
                         <div
                             class="flex items-center p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                            <span class="flex-1 ms-3 whitespace-nowrap">Between 4 and 6 categories = 18 eur</span>
+                            <span class="flex-1 ms-3 whitespace-nowrap">{{ __('lead_costs.4-6') }}</span>
                         </div>
                     </li>
                     <li>
                         <div
                             class="flex items-center p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                            <span class="flex-1 ms-3 whitespace-nowrap">Between 7 and 10 categories = 25 eur</span>
+                            <span class="flex-1 ms-3 whitespace-nowrap">{{ __('lead_costs.7-10') }}</span>
                         </div>
                     </li>
                     <li>
                         <div
                             class="flex items-center p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white">
-                            <span class="flex-1 ms-3 whitespace-nowrap">Over 10 categories = 30 eur</span>
+                            <span class="flex-1 ms-3 whitespace-nowrap">{{ __('lead_costs.10+') }}</span>
                         </div>
                     </li>
                 </ul>
@@ -66,7 +66,8 @@
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M7.529 7.988a2.502 2.502 0 0 1 5 .191A2.441 2.441 0 0 1 10 10.582V12m-.01 3.008H10M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
-                        See more details in Leads costs page</a>
+                        {{ __('lead_costs.see_details') }}
+                    </a>
                 </div>
             </div>
         </div>

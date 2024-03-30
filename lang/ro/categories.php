@@ -125,5 +125,8 @@ return [
     'pool_facilities'                        => 'Dotări piscina',
     'fitness_room_equipment'                 => 'Dotari sala fitness',
     'cleaning_equipment'                     => 'Echipament curatenie',
+
+    "go_to_all_categories" => "Catre toate categoriile",
+    "add_to_demands" => "Adauga cerere",
 ];
 

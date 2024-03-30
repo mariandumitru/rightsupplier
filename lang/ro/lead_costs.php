@@ -19,6 +19,12 @@ return [
     "multiple_matches_description" => " apar atunci când mai multe dintre subcategoriile de produse din ofertele tale se aliniază cu mai multe dintre subcategoriile de produse solicitate de un proprietar HoReCa.",
     "multiple_matches_example" => "Ex: Printre alte subcategorii, atât în ofertele tale, cât și in solicitarea unui proprietar de restaurant, se numără cuptoare profesionale, echipamentele de prelucrare a cărnii, accesorii pentru servirea mesei și ustensilele de bar.",
     "multiple_matches_example_2" => "Acest restaurant este lead cu 4 imperecheri și prețul pentru deblocarea datelor de contact este de 18 EUR.",
+
+    "1-3" => "Intre 1 si 3 categorii = 10 EURO",
+    "4-6" => "Intre 4 si 6 categorii = 18 EURO",
+    "7-10" => "Intre 1 si 3 categorii = 25 EURO",
+    "10+" => "Peste 10 categorii = 30 EURO",
+    "see_details" => "Vezi mai multe detalii",
 ];
 
 

@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
+use App\Notifications\LeadNotification;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
 
@@ -38,19 +39,22 @@ class LeadsService implements LeadsServiceInterface
             $query->where('subcategory_id', $subcategoryId);
         })->with(['offerings'])
                ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($demand) {
+                   /** @var Company $supplier */
                    foreach ($suppliers as $supplier) {
                        if ($supplier->id === $demand->buyer->id) {
                            continue;
                        }
 
                        $this->create($supplier->id, $demand->id);
+
+                       $supplier->user->notify(new LeadNotification($supplier->name));
                    }
                });
     }
 
     public function bulkCreateFromOffering(Offering $offering): void
     {
-        $companyId = $offering->company->id;
+        $company = $offering->company;
         $demands   = Demand::where('subcategory_id', $offering->subcategory->id)
                            ->get();
 
@@ -59,20 +63,22 @@ class LeadsService implements LeadsServiceInterface
         }
 
         foreach ($demands as $demand) {
-            if ($demand->buyer->id === $companyId) {
+            if ($demand->buyer->id === $company->id) {
                 continue;
             }
 
             if (!is_null(
-                Lead::where('company_id', $companyId)
+                Lead::where('company_id', $company->id)
                     ->where('demand_id', $demand->id)
                     ->first()
             )) {
                 continue;
             }
 
-            $this->create($companyId, $demand->id);
+            $this->create($company->id, $demand->id);
         }
+
+        $company->user->notify(new LeadNotification($company->name));
     }
 
     public function getLeadsGroupedByCompany(): Collection
