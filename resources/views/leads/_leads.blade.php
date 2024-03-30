@@ -10,12 +10,12 @@
             <button data-modal-target="paymentModal" data-modal-toggle="paymentModal"
                     class="block mr-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                     type="button">
-                Purchase lead for eur {{ $data['price'] }}
+                {{ __('lead.purchase_lead_eur', ['amount' => $data['price']]) }}
             </button>
             <button data-modal-target="purchaseWithCreditsModal" data-modal-toggle="purchaseWithCreditsModal"
                     class="block ml-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                     type="button">
-                Purchase lead for {{ $data['creditsCost'] }} credits
+                {{ __('lead.purchase_lead_credits', ['amount' => $data['creditsCost']]) }}
             </button>
         </div>
 
@@ -32,16 +32,17 @@
                     class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
                     <img
                         src="{{ $demand->subcategory->image_url }}"
-                        alt="{{ $demand->subcategory->name }} image"
+                        alt="{{ __('categories.' . $demand->subcategory->name) }} image"
                         class="h-full w-full object-cover object-center lg:h-full lg:w-full">
                 </div>
                 <div class="mt-4 flex justify-between">
                     <div>
                         <h3 class="font-bold text-gray-700">
-                            {{ $demand->subcategory->name }}
+                            {{ __('categories.' . $demand->subcategory->name) }}
                         </h3>
-                        <p class="mt-1 text-sm text-gray-500">Comment: <span class="italic">{{ __('categories.' . $demand->description) }}</span></p>
-                        <p class="mt-1 text-sm text-gray-500">{{ $demand->quantity ? 'Minimum needed quantity: ' . $demand->quantity : '' }}</p>
+                        <p class="mt-1 text-sm text-gray-500">{{ __('lead.comment') }}: <span
+                                class="italic">{{ $demand->description }}</span></p>
+                        <p class="mt-1 text-sm text-gray-500">{{ $demand->quantity ? __('lead.min_quantity') . $demand->quantity : '' }}</p>
                     </div>
                 </div>
             </div>

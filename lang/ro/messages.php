@@ -215,8 +215,6 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
 
     "credits_and_pricing_details" => "Pentru a debloca lead-uri la preturi avantajoase, recomandarea noastra este sa achizitionezi unul dintre pachetele de credite si sa achiti lead-urile cu credit existent.",
 
-    "go_to_all_categories" => "Catre toate categoriile",
-
     "go_to_dashboard" => "Mergi la dashboard",
 
     "my_company" => "Compania mea",
