@@ -52,7 +52,7 @@ class PagesController extends Controller
 
     public function showAbout(): \Illuminate\Contracts\View\View
     {
-        return view('pages.about.index');
+        return view('pages.about');
     }
 
     public function showPolicies(): View
