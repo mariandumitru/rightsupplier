@@ -8,19 +8,19 @@
                        class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">{{ __('categories.go_to_all_categories') }}</a>
                 </div>
             </section>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
+            <div class="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-8">
                 @foreach($category->subcategories as $subcategory)
                     @if(in_array($subcategory->id, $demandsSubcategoriesIds))
                         <div
                             class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                            <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ __('categories.' . $subcategory->name) }}</h2>
+                            <h2 class="text-gray-900 dark:text-white font-bold mb-2 ml-2">{{ __('categories.' . $subcategory->name) }}</h2>
                             <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
-                            <p class="italic hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ __('categories.' . $subcategory->name) }} {{ __('categories.is_already_added') }}</p>
+                            <p class="italic hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ __('categories.is_already_added') }}</p>
                         </div>
                     @else
                         <div
                             class="text-center bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                            <h2 class="text-gray-900 dark:text-white text-3xl font-extrabold mb-2">{{ __('categories.' . $subcategory->name) }}</h2>
+                            <h2 class="text-gray-900 dark:text-white font-bold mb-2 ml-2">{{ __('categories.' . $subcategory->name) }}</h2>
                             <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
                             <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ? __('categories.' . $subcategory->description) : ''}}</p>
                             <div class="m-6">

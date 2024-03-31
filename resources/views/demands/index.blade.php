@@ -30,7 +30,7 @@
             <div class="bg-white">
                 <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
                     <h1 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('categories.' . $category->name) }}</h1>
-                    <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+                    <div class="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                         @foreach($categoryDemands as $demand)
                             <div class="mb-6">
                                 <div class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
