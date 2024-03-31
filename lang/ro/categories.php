@@ -129,5 +129,8 @@ return [
     "go_to_all_categories" => "Catre toate categoriile",
     "add_to_demands" => "Adauga cerere",
     'is_already_added'       => 'Deja adaugat',
+    "services" => "Servicii",
+    "cleaning_supplies" => "Articole de curătenie",
+    "electronic_systems" => "Sisteme electronice",
 ];
 
