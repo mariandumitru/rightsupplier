@@ -2,7 +2,7 @@
 
 return [
     'title'                        => 'Terms and Conditions',
-    'mission_statement'            => 'Our mission is to provide both individuals and companies worldwide with the most extensive platform for cosmetics ingredients and packaging, cosmetics end products or other cosmetics related services. Our services are designed to increase opportunities for our subscribers by enabling both individuals and companies to sell and buy products and services, find opportunities, and grow in a network of trusted partnerships.',
+    'mission_statement'            => "Right Supplier's mission is to provide suppliers and entrepreneurs worldwide with the most comprehensive interconnection platform, linking these two user categories in a simple and fast manner. Our services are designed to enhance the opportunities for our subscribers, enabling suppliers and entrepreneurs to identify the right collaborators, discover opportunities, and grow within a network of trustworthy partnerships.",
     'introduction_header'          => 'Introduction',
     'contract_section'             => '1.1 Contract',
     'terms_agreement'              => 'When you use our Services, you agree to all of these terms. Your use of our Services is also subject to our Cookie Policy and our Privacy Policy, which covers how we collect, use, share, and store your personal information.',

@@ -2,7 +2,7 @@
 
 return [
     'title'                        => 'Termeni și Condiții',
-    'mission_statement'            => 'Misiunea noastră este de a oferi atât persoanelor fizice, cât și companiilor din întreaga lume cea mai extinsă platformă pentru ingrediente de cosmetice, ambalaje, produse cosmetice finite sau alte servicii legate de cosmetice. Serviciile noastre sunt concepute pentru a crește oportunitățile pentru abonații noștri, permițând atât indivizilor, cât și companiilor să vândă și să cumpere produse și servicii, să găsească oportunități și să crească într-o rețea de parteneriate de încredere.',
+    'mission_statement'            => 'Misiunea Right Supplier este să ofere furnizorilor și antreprenorilor  din întreaga lume cea mai extinsă platformă de interconectare, punând în legătură, intr-un mod simplu și rapid, cele 2 categorii de utilizatori. Serviciile noastre sunt concepute pentru a crește oportunitățile abonaților noștri, permițând furnizorilor și antreprenorilor să-și identifice colaboratorii potriviți, să găsească oportunități și să se dezvolte într-o rețea de parteneriate de încredere.',
     'introduction_header'          => 'Introducere',
     'contract_section'             => '1.1 Contract',
     'terms_agreement'              => 'Când utilizați Serviciile noastre, sunteți de acord cu toți acești termeni. Utilizarea serviciilor noastre este de asemenea supusă Politicii noastre de Cookie-uri și Politicii noastre de Confidențialitate, care acoperă modul în care colectăm, utilizăm, împărtășim și stocăm informațiile dvs. personale.',
