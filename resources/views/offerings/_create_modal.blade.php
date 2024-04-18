@@ -31,7 +31,7 @@
                 </svg>
                 <form action="{{ route('offerings.store') }}" method="POST">
                     @csrf
-                    <input type="hidden" name="category_id" value="{{ $category->id }}" />
+                    <input type="hidden" name="category_id" value="{{ $subcategory->category->id }}" />
                     <input type="hidden" name="subcategories_ids[]" value="{{ $subcategory->id }}" class="rounded mb-2" />
                     <input type="hidden" name="keyword" value="{{ $keyword }}" class="rounded mb-2" />
 
