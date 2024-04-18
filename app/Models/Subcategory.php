@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Scout\Searchable;
 
 /**
- * @property int $id
+ * @property int   $id
+ * @property Category $category
  */
 class Subcategory extends Model
 {
@@ -25,6 +26,19 @@ class Subcategory extends Model
     ];
 
     protected $touches = ['category'];
+
+    public function searchableAs(): string
+    {
+        return 'subcategories_index';
+    }
+
+    public function toSearchableArray(): array
+    {
+        $array = $this->toArray();
+        $array['category'] = $this->category->toArray();
+
+        return $array;
+    }
 
     public function category(): BelongsTo
     {

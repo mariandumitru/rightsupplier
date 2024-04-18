@@ -177,5 +177,6 @@ return [
     "go_to_all_categories" => "Go to all categories",
     "add_to_demands" => "Add to demands",
     'is_already_added'       => 'is already added',
+    'category' => 'Category',
 ];
 

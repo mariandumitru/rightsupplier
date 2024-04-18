@@ -133,5 +133,7 @@ return [
     "cleaning_supplies" => "Articole de curătenie",
     "electronic_systems" => "Sisteme electronice",
     'heating_systems'    => 'Sisteme de incalzire',
+
+    'category' => 'Categorie',
 ];
 
