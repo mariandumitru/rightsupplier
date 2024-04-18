@@ -35,13 +35,13 @@
                             <div class="mb-6">
                                 <div class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
                                     <img src="{{ url($demand->subcategory->image_url) }}"
-                                         alt="{{ $demand->subcategory->name }} image"
+                                         alt="{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }} image"
                                          class="h-full w-full object-cover object-center lg:h-full lg:w-full">
                                 </div>
                                 <div class="mt-4 flex justify-between">
                                     <div>
                                         <h3 class="text-md font-bold text-gray-700">
-                                            {{ __('categories.' . $demand->subcategory->name) }}
+                                            {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }}
                                         </h3>
                                         <p class="mt-1 text-sm text-gray-500">{{ $demand->description ? : '' }}</p>
                                     </div>
