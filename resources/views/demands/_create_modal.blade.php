@@ -14,7 +14,7 @@
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('demand.store') }}">
                         @csrf
                         <input type="hidden" name="company_id" value="{{ $company->id }}" />
-                        <input type="hidden" name="category_id" value="{{ $category->id }}" />
+                        <input type="hidden" name="category_id" value="{{ $subcategory->category->id }}" />
                         <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}" />
                         <input type="hidden" name="keyword" value="{{ $keyword ?? null}}" />
                         <div class="mb-6">
