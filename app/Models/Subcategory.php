@@ -6,13 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Scout\Searchable;
 
 /**
  * @property int $id
  */
 class Subcategory extends Model
 {
-    use HasFactory;
+    use HasFactory, Searchable;
 
     protected $fillable = [
         'category_id',
@@ -20,6 +21,8 @@ class Subcategory extends Model
         'description',
         'image_url',
     ];
+
+    protected $touches = ['category'];
 
     public function category(): BelongsTo
     {
@@ -34,16 +37,5 @@ class Subcategory extends Model
     public function demands(): HasMany
     {
         return $this->hasMany(Demand::class);
-    }
-
-    public function scopeSearch($query, $keyword)
-    {
-        return $query->where('name', 'LIKE', "%{$keyword}%")
-                     ->orWhere('description', 'LIKE', "%{$keyword}%")
-                     ->orWhereHas('category', function ($query) use ($keyword) {
-                         $query->where('name', 'LIKE', "%{$keyword}%")
-                               ->orWhere('description', 'LIKE', "%{$keyword}%");
-                     })
-                     ->with('category');
     }
 }
