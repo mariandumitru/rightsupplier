@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SearchRequest;
+use App\Models\Category;
 use App\Models\Search;
 use App\Services\Search\SearchServiceInterface;
 use App\Traits\AuthUser;
@@ -47,10 +48,13 @@ class SearchController extends Controller
     public function showResults(Request $request, SearchServiceInterface $service): View
     {
         $keyword              = $request->query('keyword');
-        $groupedSubcategories = $service->globalSearch($keyword);
+
+
+        $categories = Category::search($keyword)->get();
+        //$groupedSubcategories = $service->globalSearch($keyword);
         $company              = $this->authUserCompany();
 
-        if ($groupedSubcategories->count() === 0) {
+        if ($categories->count() === 0) {
             $service->create($keyword, $company->id);
         }
 
@@ -60,8 +64,9 @@ class SearchController extends Controller
         return view(
             'search.results',
             [
+                $categoryresult =
                 'company'                   => $this->authUserCompany(),
-                'groupedSubcategories'      => $groupedSubcategories,
+                'categories'      => $categories,
                 'keyword'                   => $keyword,
                 'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
                 'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,

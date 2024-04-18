@@ -11,8 +11,8 @@
                 @foreach($allCategories as $category)
                     <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <a href="{{ route('needs.create', ['categoryId' => $category->id]) }}">
-                                <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ __('categories.' . $category->name) }}</h1>
-                                <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}" alt="image for {{ __('categories.' . $category->name) }}">
+                                <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}</h1>
+                                <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}" alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}">
                                 <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">{{ __('categories.' .$category->description }}</p>
                             </a>
                     </div>
