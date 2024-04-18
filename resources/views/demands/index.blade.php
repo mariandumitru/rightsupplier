@@ -29,7 +29,7 @@
             @php $category = \App\Models\Category::find($categoryId); @endphp
             <div class="bg-white">
                 <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
-                    <h1 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('categories.' . $category->name) }}</h1>
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                     <div class="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                         @foreach($categoryDemands as $demand)
                             <div class="mb-6">
