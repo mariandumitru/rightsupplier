@@ -18,7 +18,9 @@ class Subcategory extends Model
     protected $fillable = [
         'category_id',
         'name',
+        'name_ro',
         'description',
+        'description_ro',
         'image_url',
     ];
 

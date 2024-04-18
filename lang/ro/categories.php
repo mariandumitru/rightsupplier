@@ -106,7 +106,7 @@ return [
     'hotel_facilities'                       => 'Dotari hoteliere',
     'hotel_TV'                               => 'Televizoare hoteliere',
     'minibars'                               => 'Minibaruri',
-    'room_tea-coffee_set'                    => 'Set ceai/cafea camera',
+    'room_tea_coffee_set'                    => 'Set ceai/cafea camera',
     'safes'                                  => 'Seifuri',
     'ironing_sets'                           => 'Seturi de calcat',
     'luggage_racks'                          => 'Suporti bagaje',
@@ -132,5 +132,6 @@ return [
     "services" => "Servicii",
     "cleaning_supplies" => "Articole de curătenie",
     "electronic_systems" => "Sisteme electronice",
+    'heating_systems'    => 'Sisteme de incalzire',
 ];
 
