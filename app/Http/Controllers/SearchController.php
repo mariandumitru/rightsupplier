@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Search;
 use App\Models\Subcategory;
 use App\Services\Search\SearchServiceInterface;
+use App\Services\User\UserServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
@@ -20,7 +21,6 @@ class SearchController extends Controller
 
     public function index(): View
     {
-        //searched keywords with no results
         $searches    = Search::orderBy('count', 'desc')->paginate(50);
         $topKeywords = Search::query()
                              ->select('keyword', \Illuminate\Support\Facades\DB::raw('SUM(count) as total_count'))
@@ -53,6 +53,7 @@ class SearchController extends Controller
         $categories    = Category::search($keyword)->get();
         $subCategories = Subcategory::search($keyword)->get()->groupBy('category_id');
         $company       = $this->authUserCompany();
+        $user          = $this->authUser();
 
         if ($categories->count() === 0) {
             $service->create($keyword, $company->id);
@@ -64,6 +65,8 @@ class SearchController extends Controller
         return view(
             'search.results',
             [
+                'isSeller'                  => $user->hasRole(UserServiceInterface::ROLE_SELLER),
+                'isBuyer'                   => $user->hasRole(UserServiceInterface::ROLE_BUYER),
                 'company'                   => $this->authUserCompany(),
                 'categories'                => $categories,
                 'subCategories'             => $subCategories,
