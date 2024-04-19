@@ -3,6 +3,7 @@
 namespace App\Services\Offerings;
 
 use App\Events\OfferingCreatedEvent;
+use App\Models\Company;
 use App\Models\Lead;
 use App\Models\Offering;
 use App\Models\Subcategory;
@@ -16,7 +17,7 @@ class OfferingsService implements OfferingsServiceInterface
 
     public function createOffering(LeadsServiceInterface $leadsService, array $validated): void
     {
-        $company          = $this->authUserCompany();
+        $company          = Company::find($validated['company_id']);
         $subCategoriesIds = $validated['subcategories_ids'] ?? null;
         $categoryId       = $validated['category_id'];
 
@@ -35,9 +36,9 @@ class OfferingsService implements OfferingsServiceInterface
         }
 
         foreach ($subCategoriesIds as $subcategoryId) {
-            $existingOffering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
+            $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
 
-            if (is_null($existingOffering)) {
+            if (is_null($offering)) {
                 $offering = Offering::create(
                     [
                         'subcategory_id' => $subcategoryId,

@@ -13,9 +13,11 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
@@ -76,6 +78,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
         Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
         Route::post('/', [CategoryController::class, 'storeSubcategory'])->name('subcategory.store');
+    });
+
+    Route::group(['prefix' => '/pending-subcategories'], function () {
+        Route::post('/', [PendingSubcategoryController::class, 'store'])->name('pending-subcategory.store');
     });
 
     Route::group(['prefix' => '/leads'], function () {
@@ -172,6 +178,15 @@ Route::middleware('auth')->group(function () {
                     );
                 }
             );
+
+            Route::group(['prefix' => '/pending-subcategories'], function () {
+                Route::get('/', [PendingSubcategoryController::class, 'index'])->name('pending-subcategory.index');
+            });
+
+            Route::group(['prefix' => '/subcategories'], function () {
+                Route::get('/create/{pendingSubcategoryId}', [SubcategoryController::class, 'create'])->name('subcategory.create');
+                Route::post('/', [SubcategoryController::class, 'store'])->name('subcategory.store');
+            });
 
             Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
             Route::get('messages', [ContactMessageController::class, 'adminIndex'])->name('contact.messages.admin.index');

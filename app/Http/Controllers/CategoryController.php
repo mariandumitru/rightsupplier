@@ -35,14 +35,4 @@ class CategoryController extends Controller
             ]
         );
     }
-
-    public function storeSubcategory(StoreSubcategoryRequest $request): RedirectResponse
-    {
-        $validated              = $request->validated();
-        $validated['image_url'] = $validated['image_url'] ?? 'https://t3.ftcdn.net/jpg/03/93/62/70/240_F_393627094_dXnC5nK40Oh0XlFTujQ48FnCikXeskAL.jpg';
-
-        Subcategory::create($validated);
-
-        return redirect()->route('offerings.create', ['categoryId' => $validated['category_id']]);
-    }
 }

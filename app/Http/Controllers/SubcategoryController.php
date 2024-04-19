@@ -2,32 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreCategoryRequest;
-use App\Http\Requests\UpdateSubcategoryRequest;
+use App\Http\Requests\StoreSubcategoryRequest;
+use App\Models\Category;
+use App\Models\Demand;
+use App\Models\Offering;
+use App\Models\PendingSubcategory;
+use App\Models\Subcategory;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class SubcategoryController extends Controller
 {
-    public function index(SubcategoryServiceInterface $subcategoryService, ?int $categoryId = null): View
+    public function create(int $pendingSubcategoryId):View
     {
-        $products = $subcategoryService->getByCategory($categoryId);
+        $pendingSubcategory = PendingSubcategory::find($pendingSubcategoryId);
+        $categories = Category::all();
 
-        return view('products.index', compact('products'));
+        return view(
+            'admin.subcategories.create',
+            [
+                'pendingSubcategory' => $pendingSubcategory,
+                'categories' => $categories,
+            ]
+        );
     }
 
-    public function store(StoreCategoryRequest $request, SubcategoryServiceInterface $subcategoryService): RedirectResponse
-    {
-        $subcategoryService->create($request->validated());
+    public function store(
+        StoreSubcategoryRequest $request,
+        SubcategoryServiceInterface $service
+    ): RedirectResponse {
+        $validated = $request->validated();
+        $service->create($validated);
 
-        return redirect()->route('products.index');
-    }
-
-    public function update(UpdateSubcategoryRequest $request, SubcategoryServiceInterface $subcategoryService, int $id): RedirectResponse
-    {
-        $subcategoryService->update($id, $request->validated());
-
-        return redirect()->route('products.index');
+        return redirect()->route('pending-subcategory.index');
     }
 }

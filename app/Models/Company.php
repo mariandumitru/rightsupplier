@@ -93,4 +93,9 @@ class Company extends Model
     {
         return $this->hasMany(Search::class);
     }
+
+    public function pendingSubcategories(): HasMany
+    {
+        return $this->hasMany(PendingSubcategory::class);
+    }
 }

@@ -12,6 +12,7 @@
                 @include('admin._messages')
                 @include('admin._search_results')
                 @include('admin._demands')
+                @include('admin._pending_subcategories')
             </div>
         </div>
     </section>

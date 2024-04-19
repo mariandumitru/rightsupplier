@@ -9,8 +9,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Scout\Searchable;
 
 /**
- * @property int   $id
+ * @property int      $id
  * @property Category $category
+ * @property string    $name
+ * @property string    $name_ro
  */
 class Subcategory extends Model
 {
