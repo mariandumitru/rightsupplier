@@ -68,7 +68,7 @@ class OfferingController extends Controller
         $service->createOffering($leadsService, $validated);
 
         if (isset($validated['keyword'])) {
-            return redirect()->route('search.results', ['keyword' => $validated['keyword']]);
+            return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
         }
 
         return redirect()->route('offerings.index');

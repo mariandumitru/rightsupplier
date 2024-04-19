@@ -2,9 +2,6 @@
 
 namespace App\Services\Subcategory;
 
-use App\Models\Category;
-use Illuminate\Support\Collection;
-
 interface SubcategoryServiceInterface
 {
     public const NAMES = [
@@ -21,7 +18,6 @@ interface SubcategoryServiceInterface
         'Professional Services' => ['Accounting & Bookkeeping', 'Legal Services', 'Marketing & Advertising', 'HR & Staffing', 'IT & Software Services']
     ];
 
-    public function getByCategory(Category $category): Collection;
-    public function create(array $data): void;
+    public function create(array $validated): void;
     public function update(int $id, array $data): void;
 }

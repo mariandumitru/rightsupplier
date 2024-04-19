@@ -2,5 +2,10 @@
 
 return [
     'already_in_list' => "Already in offers list",
-    'add' => 'Add to offers'
+    'add' => 'Add to offers',
+    'created_notification'    => [
+        'subject'  => 'Adding :offer in your offer was approved..',
+        'greeting' => 'Good news, :company! :offer is now part of your offer.',
+        'line'     => 'Now wait for the match to happen with the right customer and your next lead will be available.',
+    ],
 ];

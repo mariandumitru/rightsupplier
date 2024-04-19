@@ -43,7 +43,7 @@ class SearchController extends Controller
         $validated = $request->validated();
         $keyword   = $validated['keyword'];
 
-        return redirect()->route('search.results', ['keyword' => $keyword]);
+        return redirect()->route('search.results', ['keyword' => $keyword, 'company' => $this->authUserCompany()]);
     }
 
     public function showResults(Request $request, SearchServiceInterface $service): View
