@@ -26,6 +26,13 @@ class DemandController extends Controller
         );
     }
 
+    public function indexForAdmin(): View
+    {
+        $demands = Demand::with('buyer')->get()->groupBy('company_id');
+
+        return view('admin.demands.index', ['demands' => $demands]);
+    }
+
     public function create(int $categoryId): View
     {
         $category                = Category::find($categoryId);
