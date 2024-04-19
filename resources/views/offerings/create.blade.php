@@ -4,7 +4,7 @@
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
                     <h1 class="mb-4 text-3xl text-center tracking-tight font-extrabold text-gray-900 dark:text-white">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}</h1>
-{{--                    <h3 class="mb-8 text-xl text-center tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description ?  __('categories.' . $category->description) : ''}}</h3>--}}
+                    {{--                    <h3 class="mb-8 text-xl text-center tracking-tight font-bold text-gray-900 dark:text-white">{{ $category->description ?  __('categories.' . $category->description) : ''}}</h3>--}}
                     <a href="{{ route('categories.index') }}"
                        class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">{{ __('categories.go_to_all_categories') }}</a>
                 </div>
@@ -26,10 +26,11 @@
                     @endforeach
                     <x-input-error :messages="$errors->get('subcategories')" class="mt-2" />
                 </div>
-                <button type="submit" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded w-3/5">{{ __('messages.add') }}
+                <button type="submit"
+                        class="mt-4 px-4 py-2 bg-blue-500 text-white rounded w-3/5">{{ __('messages.add') }}
                 </button>
             </form>
         </div>
     </section>
-    @include('categories._create_subcategory')
+    @include('pending_subcategories.create', ['type' => 'offer', 'companyId' => $company->id])
 </x-app-layout>
