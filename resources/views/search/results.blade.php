@@ -39,7 +39,7 @@
                                     </div>
                                 </div>
 
-                                @include('search._buttons', ['isSeller' => $isSeller, 'isBuyer' => $isBuyer])
+                                @include('search._buttons', ['isSeller' => $isSeller, 'isBuyer' => $isBuyer, 'company' => $company])
 
                             </div>
                         @endforeach

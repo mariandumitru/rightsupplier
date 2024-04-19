@@ -18,7 +18,7 @@
                     {{ __('offer.already_in_list') }}
                 </a>
             @else
-                @include('offerings._create_modal', ['subcategory' => $subcategory, 'keyword' => $keyword])
+                @include('offerings._create_modal', ['subcategory' => $subcategory, 'keyword' => $keyword, 'company' => $company])
             @endif
         </div>
     @endif

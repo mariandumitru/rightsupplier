@@ -53,7 +53,6 @@ class DemandController extends Controller
         StoreDemandRequest     $request,
         DemandServiceInterface $service,
         LeadsServiceInterface  $leadsService,
-        SearchServiceInterface $searchService
     ): RedirectResponse|View
     {
         $validated = $request->validated();
@@ -61,7 +60,7 @@ class DemandController extends Controller
         $company = $this->authUserCompany();
 
         if (isset($validated['keyword'])) {
-            return redirect()->route('search.results', ['keyword' => $validated['keyword']]);
+            return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
         }
 
         return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);

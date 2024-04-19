@@ -7,9 +7,10 @@
                     {{ __('messages.create_new_subcategory') }}
                 </h1>
                 <x-auth-session-status class="mb-4" :status="session('status')" />
-                <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('subcategory.store') }}">
+                <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('pending-subcategory.store') }}">
                     @csrf
-                    <input type="hidden" name="category_id" value="{{ $category->id }}">
+                    <input type="hidden" name="company_id" value="{{ $companyId }}">
+                    <input type="hidden" name="type" value="{{ $type }}">
                     <div>
                         <x-input-label for="name" value="{{ __('messages.name') }}" />
                         <x-text-input id="name" type="text" name="name" :value="old('name')" autocomplete="name" />
