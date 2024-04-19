@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\DemandCreatedEvent;
 use App\Http\Requests\StoreDemandRequest;
 use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;

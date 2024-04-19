@@ -1,0 +1,7 @@
+<?php
+
+return [
+    'short_description' => 'Short products or services description',
+    'description_placeholder' => 'Eg: 40 bottles of wine: 10 Château Lafite Rothschild, 10 Domaine Etienne Guigal, 20 Giuseppe Quintarelli. 10kg of Wagyu, 20kg 0f Angus.'
+];
+
