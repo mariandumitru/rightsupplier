@@ -53,11 +53,6 @@ class Company extends Model
         return $this->belongsToMany(Category::class);
     }
 
-    public function hasAttribute(string $key): bool
-    {
-        return array_key_exists($key, $this->getAttributes());
-    }
-
     public function address(): HasOne
     {
         return $this->hasOne(Address::class);

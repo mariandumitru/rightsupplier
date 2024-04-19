@@ -24,7 +24,7 @@ class StoreDemandRequest extends FormRequest
             'category_id'          => ['required', 'integer', Rule::exists(Category::class, 'id')],
             'subcategory_id'       => ['required', 'integer', Rule::exists(Subcategory::class, 'id')],
             'description'          => ['required', 'string'],
-            'quantity'             => ['nullable', 'integer'],
+            //'quantity'             => ['nullable', 'integer'],
             'keyword'              => ['nullable', 'string'],
         ];
     }
