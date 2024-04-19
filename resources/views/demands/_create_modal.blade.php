@@ -18,19 +18,20 @@
                         <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}" />
                         <input type="hidden" name="keyword" value="{{ $keyword ?? null}}" />
                         <div class="mb-6">
-                            <x-input-label for="description" value="{{__('messages.short_description') }} (optional)" />
-                            <x-text-input id="description" type="text" name="description"
-                                          :value="old('description')"
-                                          class="w-full" />
+                            <x-input-label for="description" value="{{__('demand.short_description') }}" />
+                            <textarea id="description" name="description" rows="4"
+                                      class="text-gray-900 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+                                      placeholder="{{ __('demand.description_placeholder') }}"
+                            ></textarea>
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
-                        <div class="mb-6">
-                            <x-input-label for="quantity" value="{{ __('messages.quantity') }} (optional)" />
-                            <x-text-input type="number" id="quantity" name="quantity"
-                                          value="old('quantity')"
-                                          class="w-full" />
-                            <x-input-error :messages="$errors->get('quantity')" class="mt-2" />
-                        </div>
+{{--                        <div class="mb-6">--}}
+{{--                            <x-input-label for="quantity" value="{{ __('messages.quantity') }} (optional)" />--}}
+{{--                            <x-text-input type="number" id="quantity" name="quantity"--}}
+{{--                                          value="old('quantity')"--}}
+{{--                                          class="w-full" />--}}
+{{--                            <x-input-error :messages="$errors->get('quantity')" class="mt-2" />--}}
+{{--                        </div>--}}
 
                         <button type="submit"
                                 data-modal-hide="create-demand-modal-{{ __('messages.' . $subcategory->name) }}-{{ $subcategory->id }}"
