@@ -19,6 +19,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WebhookController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -195,6 +196,10 @@ Route::middleware('auth')->group(function () {
     );
 
     Route::get('/generate-image/{text}/{width}/{height}', [ImageController::class, 'generateImage'])->name('generate-image');
+
+    Route::group(['prefix' => '/webhooks'], function () {
+        Route::post('/stripe-payment-intent', [WebhookController::class, 'handlePaymentIntent'])->name('webhook.paymentIntent');
+    });
 });
 
 require __DIR__ . '/auth.php';
