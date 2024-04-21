@@ -16,7 +16,7 @@
         type="button"
     >
         @if(\Illuminate\Support\Facades\Auth::check())
-            <a href="{{ route('credits.checkout-80') }}">{{ __('messages.get_credits', ['credits' => 500, 'amount' => 350]) }}</a>
+            <a href="{{ route('credits.checkout-350') }}">{{ __('messages.get_credits', ['credits' => 500, 'amount' => 350]) }}</a>
         @else
             <a href="{{ route('register') }}">{{ __('messages.register_get_bonus') }}</a>
         @endif
