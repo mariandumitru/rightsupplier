@@ -3,6 +3,7 @@
 namespace App\Services\Payment;
 
 use App\Models\Company;
+use App\Models\User;
 use Stripe\PaymentIntent;
 
 interface PaymentServiceInterface
