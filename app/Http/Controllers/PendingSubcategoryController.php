@@ -21,6 +21,6 @@ class PendingSubcategoryController extends Controller
         $validated = $request->validated();
         PendingSubcategory::create($validated);
 
-        return redirect()->back();
+        return redirect()->back()->with('message', 'Form submitted successfully!');
     }
 }
