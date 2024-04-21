@@ -84,7 +84,6 @@ return [
     "dont_have_account"                   => "Nu aveti cont",
     "forgot_password"                     => "Ati uitat parola",
     "reset"                               => "Resetati",
-    'create_new_subcategory'              => 'Nu ai gasit ce cautai? Creaza o subcategorie noua si vom avea grija sa te conectam cu furnizorul potrivit.',
     'name'                                => 'Nume',
     'create'                              => 'Creeaza',
     'description'                         => 'Descriere',
