@@ -35,11 +35,17 @@
                             <x-input-error :messages="$errors->get('name_ro')" class="mt-2" />
                         </div>
                         <div class="mb-6">
-                            <x-input-label for="type_description" value="Description" />
+                            <x-input-label for="description" value="Subcategory Description (optional)" />
+                            <textarea id="description" name="description" rows="4"
+                                      class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+                            ></textarea>
+                            <x-input-error :messages="$errors->get('type_description')" class="mt-2" />
+                        </div>
+                        <div class="mb-6">
+                            <x-input-label for="type_description" value="Description added by user for demand or offer" />
                             <textarea id="type_description" name="type_description" rows="4"
                                       class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                                      placeholder="{{ $pendingSubcategory->description }} "
-                            ></textarea>
+                            >{{ $pendingSubcategory->description }}</textarea>
                             <x-input-error :messages="$errors->get('type_description')" class="mt-2" />
                         </div>
                         <button type="submit" class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">

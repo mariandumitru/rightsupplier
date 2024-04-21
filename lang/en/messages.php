@@ -180,4 +180,6 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
     "buyer" => "Customer",
 
     "address" => "Address",
+
+    'save' => 'Save',
 ];
