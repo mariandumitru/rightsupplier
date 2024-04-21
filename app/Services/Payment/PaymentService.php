@@ -6,6 +6,8 @@ use App\Models\Company;
 use App\Models\User;
 use App\Services\Stripe\StripeService;
 use App\Traits\AuthUser;
+use Exception;
+use Illuminate\Support\Facades\Log;
 use Stripe\Exception\ApiErrorException;
 use Stripe\PaymentIntent;
 use Stripe\StripeClient;
@@ -43,7 +45,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         return $this->stripeClient->paymentIntents->retrieve($intentId);
     }
 
-
     /**
      * @throws ApiErrorException
      */
@@ -79,7 +80,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 'payment_method'      => $validated['payment_method'],
                 'confirm'             => true,
                 'confirmation_method' => 'automatic',
-                'return_url' => route('payment.complete'),
+                'return_url'          => route('payment.complete'),
+                'receipt_email'       => $stripeCustomer->email,
             ]
         );
     }

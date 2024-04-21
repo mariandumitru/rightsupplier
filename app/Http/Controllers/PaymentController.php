@@ -42,9 +42,7 @@ class PaymentController extends Controller
         PurchaseServiceInterface $purchaseService
     ): RedirectResponse
     {
-        $company   = $this->authUserCompany();
         $validated = $request->validated();
-        $price     = $validated['price'];
         try {
             return $this->purchase($paymentService, $leadsService, $purchaseService, $validated, 'credits');
         } catch (Exception $e) {
@@ -116,10 +114,10 @@ class PaymentController extends Controller
 
                 return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
             } else {
-                return redirect()->route('credits.checkout')->with('error', 'Payment failed or requires additional action.');
+                return redirect()->route('process-payment.fail')->withErrors(['error' => 'Payment failed or requires additional action.']);
             }
         } catch (Exception $e) {
-            return redirect()->route('credits.checkout')->withErrors(['error' => $e->getMessage()]);
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
 
