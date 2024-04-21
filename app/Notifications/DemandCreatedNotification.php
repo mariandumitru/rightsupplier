@@ -39,8 +39,8 @@ class DemandCreatedNotification extends Notification
 
         return (new MailMessage)
                     ->subject(__('demand.created_notification.subject', ['demand' => $demand]))
-                    ->greeting(__('demand.created_notification.greeting', ['company' => $company]))
-                    ->line(__('demand.created_notification.greeting'));
+                    ->greeting(__('demand.created_notification.greeting', ['company' => $company, 'demand' => $demand]))
+                    ->line(__('demand.created_notification.line'));
     }
 
     /**

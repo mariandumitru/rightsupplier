@@ -84,7 +84,7 @@
                         <x-input-error :messages="$errors->get('v')" class="mt-2" />
                     </div>
                     <x-primary-button class="mb-10">
-                        {{ __('messages.edit') }}
+                        {{ __('messages.save') }}
                     </x-primary-button>
                 </form>
             </div>

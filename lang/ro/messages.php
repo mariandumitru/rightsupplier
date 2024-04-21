@@ -230,4 +230,6 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "buyer" => "Client",
 
     "address" => "Adresa",
+
+    'save' => 'Salveaza',
 ];

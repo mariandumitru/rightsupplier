@@ -4,7 +4,6 @@ namespace App\Notifications;
 
 use App\Models\Offering;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\App;
@@ -40,8 +39,8 @@ class OfferCreatedNotification extends Notification
 
         return (new MailMessage)
             ->subject(__('offer.created_notification.subject', ['offer' => $offer]))
-            ->greeting(__('offer.created_notification.greeting', ['company' => $company]))
-            ->line(__('offer.created_notification.greeting'));
+            ->greeting(__('offer.created_notification.greeting', ['company' => $company, 'offer' => $offer]))
+            ->line(__('offer.created_notification.line'));
     }
 
     /**
