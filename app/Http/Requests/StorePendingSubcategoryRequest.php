@@ -19,7 +19,7 @@ class StorePendingSubcategoryRequest extends FormRequest
     {
         return [
             'company_id'  => ['required', 'integer', Rule::exists(Company::class, 'id')],
-            'name'        => ['required', 'string', 'min:2', Rule::unique(Subcategory::class, 'name')],
+            'name'        => ['required', 'string', 'min:2', Rule::unique(Subcategory::class)],
             'description' => ['nullable', 'string'],
             'type'        => ['required', 'string', Rule::in(['demand', 'offer'])],
         ];

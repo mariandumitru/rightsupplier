@@ -83,7 +83,6 @@ return [
     "dont_have_account"                   => "Don't have an account",
     "forgot_password"                     => "Forgot your password",
     "reset"                               => "Reset",
-    'create_new_subcategory'              => "Didn't find what you need? Create a new subcategory and we will make sure to match you with the right supplier.",
     'name'                                => 'Name',
     'create'                              => 'Create',
     'description'                         => 'Description',

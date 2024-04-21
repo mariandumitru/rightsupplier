@@ -135,5 +135,8 @@ return [
     'heating_systems'    => 'Sisteme de incalzire',
 
     'category' => 'Categorie',
+
+    'create_new_subcategory'              => 'Nu ai gasit ce cautai? Adauga o subcategorie noua si va deveni disponibila de indata ce va fi aprobata.',
+    'pending_subcategory_success' => 'Succes! Cererea ta a fost trimisa si este procesata pentru aprobare.'
 ];
 
