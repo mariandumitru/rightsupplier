@@ -5,7 +5,7 @@
             <img class="w-full h-auto object-cover"
                  src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/dashboard/transactions.webp"
                  alt="my products and services image">
-            <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">You will be able to view your transactions history once you add your company details</p>
+            <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">{{ __('dashboard.view_transactions_after_company_details') }}</p>
         </a>
     @else
         <a href="{{ route('purchases.index') }}">

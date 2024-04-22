@@ -30,6 +30,8 @@
                     @include('cards.dashboard.add_credits',['company' => $company])
 
                     @include('cards.dashboard.transactions',['company' => $company])
+
+                    @include('stripe.billing_portal', ['imagePath' => 'https://t4.ftcdn.net/jpg/05/97/91/83/240_F_597918379_Qz6aOWjXmiyduFxbwKcjYBLHPlY8FMKO.jpg',])
                 @endif
             </div>
         </div>

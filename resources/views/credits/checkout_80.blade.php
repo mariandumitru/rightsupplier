@@ -16,7 +16,7 @@
                 <form method="post" action="{{ route('process-credits-payment') }}" id="credits-payment-form">
                     @csrf
                     <div>
-                        <input id="card_holder_name" type="text" name="card_holder_name"
+                        <input id="card_holder_name" type="text" name="card_holder_name" value="{{ $user->getFullName() }}"
                                placeholder="Card holder name"
                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white">
                     </div>

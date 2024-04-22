@@ -17,15 +17,12 @@ use Spatie\Permission\Traits\HasRoles;
  * @property int          $company_id
  * @property string       $first_name
  * @property string       $last_name
- * @property boolean      $stripe_account_enabled
  * @property int          $id
- * @property string       $stripe_account_id
- * @property string       $stripe_customer_id
  * @property string       $email
  * @property Company|null $company
  * @property string       $fullName
  * @property bool         $is_active
- * @property string $stripe_id
+ * @property string       $stripe_id
  * @method static create(array $validated)
  */
 class User extends Authenticatable implements HasMedia
