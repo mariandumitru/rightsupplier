@@ -4,6 +4,7 @@ namespace App\Services\Payment;
 
 use App\Models\Company;
 use App\Models\User;
+use Stripe\BillingPortal\Session;
 use Stripe\PaymentIntent;
 
 interface PaymentServiceInterface
@@ -42,4 +43,8 @@ interface PaymentServiceInterface
     public function addCredits(Company $company, int $amount): void;
 
     public function getCreditsAmount(int $price): int;
+
+    public function createInvoice(User $user, PaymentIntent $paymentIntent, string $productName): void;
+
+    public function createPortalSession(User $user): Session;
 }

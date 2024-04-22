@@ -11,5 +11,8 @@ return [
     "top_up_credit_after_company_details" => "You will be able to top up your credit once you add your company details",
     "my_transactions" => "My transactions",
     "available" => "Available",
+    'my_bills' => 'My invoices and receipts',
+    'view_transactions_after_company_details' => 'You will be able to view your transactions history once you add your company details',
+    'view_invoices_after_company_details' => 'You will be able to view your invoices once you add your company details',
 ];
 

@@ -87,6 +87,8 @@ class PaymentController extends Controller
                 $leadsIds = json_decode($request->query('leads_ids'), true);
                 $leadsService->updateStatus($leadsIds);
 
+                //$paymentService->createInvoice($this->authUser(), $paymentIntent, sprintf('Unlock lead for %d', $paymentIntent->amount));
+
                 return redirect()->route('leads.index')->with('success', 'Payment successful and leads updated.');
             } else {
                 return redirect()->route('leads.index')->with('error', 'Payment failed or requires additional action.');
@@ -112,6 +114,8 @@ class PaymentController extends Controller
                 $amount  = $paymentService->getCreditsAmount((int) $price);
                 $paymentService->addCredits($company, $amount);
 
+                //$paymentService->createInvoice($this->authUser(), $paymentIntent, sprintf('Credits purchase for %d eur', $price));
+
                 return redirect()->route('leads.index')->with('success', 'Credits purchased successfully.');
             } else {
                 return redirect()->route('process-payment.fail')->withErrors(['error' => 'Payment failed or requires additional action.']);
@@ -123,22 +127,35 @@ class PaymentController extends Controller
 
     public function showCreditsCheckout45(): View
     {
-        return view('credits.checkout_45');
+        $user = $this->authUser();
+
+        return view('credits.checkout_45', ['user' => $user]);
     }
 
     public function showCreditsCheckout80(): View
     {
-        return view('credits.checkout_80');
+        $user = $this->authUser();
+
+        return view('credits.checkout_80', ['user' => $user]);
     }
 
     public function showCreditsCheckout350(): View
     {
-        return view('credits.checkout_350');
+        $user = $this->authUser();
+
+        return view('credits.checkout_350',  ['user' => $user]);
     }
 
     public function showFailPage(): View
     {
         return view('stripe.fail');
+    }
+
+    public function showBillingPortal(PaymentServiceInterface $paymentService): RedirectResponse
+    {
+        $session = $paymentService->createPortalSession($this->authUser());
+
+        return redirect($session->url);
     }
 
     private function purchase(
