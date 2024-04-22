@@ -197,9 +197,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/generate-image/{text}/{width}/{height}', [ImageController::class, 'generateImage'])->name('generate-image');
 
-    Route::group(['prefix' => '/webhooks'], function () {
-        Route::post('/stripe-payment-intent', [WebhookController::class, 'handlePaymentIntent'])->name('webhook.paymentIntent');
-    });
+    Route::post('/create-customer-portal-session', [PaymentController::class, 'showBillingPortal'])->name('billing.portal.session');
 });
 
 require __DIR__ . '/auth.php';

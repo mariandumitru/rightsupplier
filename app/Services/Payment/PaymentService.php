@@ -7,7 +7,7 @@ use App\Models\User;
 use App\Services\Stripe\StripeService;
 use App\Traits\AuthUser;
 use Exception;
-use Illuminate\Support\Facades\Log;
+use Stripe\BillingPortal\Session;
 use Stripe\Exception\ApiErrorException;
 use Stripe\PaymentIntent;
 use Stripe\StripeClient;
@@ -43,6 +43,67 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     public function retrievePaymentIntent(string $intentId): PaymentIntent
     {
         return $this->stripeClient->paymentIntents->retrieve($intentId);
+    }
+
+    /**
+     * @throws ApiErrorException
+     * @throws Exception
+     */
+    public function createInvoice(User $user, PaymentIntent $paymentIntent, string $productName): void
+    {
+        $product = $this->stripeClient
+            ->products
+            ->create(
+                [
+                    'name' => $productName . '-test',
+                ]
+            );
+
+        $price = $this->stripeClient
+            ->prices
+            ->create(
+                [
+                    'product'     => $product->id,
+                    'unit_amount' => $paymentIntent->amount,
+                    'currency'    => 'eur',
+                ]
+            );
+
+        $invoice = $this->stripeClient
+            ->invoices
+            ->create(
+                [
+                    'customer' => $user->stripe_id,
+                    'auto_advance' => false,
+                    'collection_method' => 'charge_automatically',
+                    'currency' => 'eur',
+                ]
+            );
+
+        $this->stripeClient
+            ->invoiceItems
+            ->create(
+                [
+                    'customer' => $user->stripe_id,
+                    'price'    => $price->id,
+                    'invoice'  => $invoice->id,
+                ]
+            );
+
+        $finalizedInvoice = $this->stripeClient
+            ->invoices
+            ->finalizeInvoice($invoice->id, []);
+
+    }
+
+    public function createPortalSession(User $user): Session
+    {
+        return $this->stripeClient->billingPortal->sessions->create(
+            [
+                'customer' => $user->stripe_id,
+                'return_url' => route('pages.dashboard')
+            ]
+        );
     }
 
     /**

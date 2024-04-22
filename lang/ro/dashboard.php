@@ -11,5 +11,8 @@ return [
     "top_up_credit_after_company_details" => "Vei putea incarca credit dupa ce iti vei adauga datele companiei.",
     "my_transactions" => "Tranzactiile mele",
     "available" => "Disponibile",
+    'my_bills' => 'Facturile si chitantele mele',
+    'view_transactions_after_company_details' => 'Vei putea accesa istoricul tranzactilor dupa ce iti vei adauga datele companiei.',
+    'view_invoices_after_company_details' => 'Vei putea accesa facturile dupa ce iti vei adauga datele companiei.',
 ];
 
