@@ -3,12 +3,14 @@
 namespace App\Services\File;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\LazyCollection;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Stripe\PaymentIntent;
+use Stripe\PaymentMethod;
 
 interface FileServiceInterface
 {
     public function uploadProfilePicture(Request $request): void;
 
     public function uploadCompanyLogo(Request $request): void;
+
+    public function generateInvoicePdf(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): void;
 }

@@ -2,6 +2,7 @@
 
 return [
     "my_company" => "My company",
+    'company_dashboard' => ":name's dashboard",
     "update_company" => "Update your company's details",
     "add_company" => "Add company details",
     "upload_company_logo" => "Upload company logo",
@@ -14,5 +15,9 @@ return [
     'my_bills' => 'My invoices and receipts',
     'view_transactions_after_company_details' => 'You will be able to view your transactions history once you add your company details',
     'view_invoices_after_company_details' => 'You will be able to view your invoices once you add your company details',
+    'no_company_details' => "You didn't add your company details.",
+    'no_company_offerings' => "You will be able to manage your offerings once you add your company details",
+    'no_company_leads' => "You will be able to manage your leads once you add your company details",
+    'no_company_credits_bonus' => "Add your company details and get your 20 credits signup bonus",
 ];
 

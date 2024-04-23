@@ -8,6 +8,8 @@ use App\Services\Campaign\CampaignService;
 use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
+use App\Services\Credit\CreditService;
+use App\Services\Credit\CreditServiceInterface;
 use App\Services\Demand\DemandService;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\File\FileService;
@@ -54,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CampaignServiceInterface::class, CampaignService::class);
         $this->app->bind(UserServiceInterface::class, UserService::class);
         $this->app->bind(FileServiceInterface::class, FileService::class);
+        $this->app->bind(CreditServiceInterface::class, CreditService::class);
     }
 
     /**
