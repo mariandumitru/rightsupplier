@@ -2,6 +2,7 @@
 
 return [
     "my_company" => "Compania mea",
+    'company_dashboard' => "Dashboard-ul lui :name",
     "update_company" => "Editeaza datele companiei",
     "add_company" => "Adauga datele companiei",
     "upload_company_logo" => "Incarca logo-ul companiei",
@@ -14,5 +15,9 @@ return [
     'my_bills' => 'Facturile si chitantele mele',
     'view_transactions_after_company_details' => 'Vei putea accesa istoricul tranzactilor dupa ce iti vei adauga datele companiei.',
     'view_invoices_after_company_details' => 'Vei putea accesa facturile dupa ce iti vei adauga datele companiei.',
+    'no_company_details' => "Nu ai adaugat datele companiei.",
+    'no_company_offerings' => "Vei putea accesa pagina de oferte dupa ce iti vei adauga datele companiei.",
+    'no_company_leads' => "Vei putea accesa pagina de lead-uri dupa ce iti vei adauga datele companiei.",
+    'no_company_credits_bonus' => "Adauga datele companiei si obtine un bonsu de 20 credite.",
 ];
 

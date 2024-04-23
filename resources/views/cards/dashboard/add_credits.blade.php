@@ -4,7 +4,7 @@
             <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2"> {{ __('dashboard.top_up_credit') }}</h1>
             <img class="w-full h-auto object-cover" src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/dashboard/credit.webp" alt="leads">
             <p class="hidden md:block text-lg font-normal text-gray-500 dark:text-gray-400 text-center py-4 px-4">
-               Add your company details and get your 20 credits signup bonus
+               {{ __('dashboard.no_company_credits_bonus') }}
             </p>
         </a>
     @else
