@@ -55,8 +55,8 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void
     {
         $company = $offering->company;
-        $demands   = Demand::where('subcategory_id', $offering->subcategory->id)
-                           ->get();
+        $demands = Demand::where('subcategory_id', $offering->subcategory->id)
+                         ->get();
 
         if ($demands->count() === 0) {
             return;
@@ -96,6 +96,7 @@ class LeadsService implements LeadsServiceInterface
             })->unique('id');
 
             return [
+                'user_name'      => $this->authUser()->getFullName(),
                 'leads'          => $groupedLeads->pluck('id'),
                 'buyer'          => $buyer,
                 'demands'        => $demands,

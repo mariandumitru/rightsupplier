@@ -3,8 +3,10 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\CreditController;
 use App\Http\Controllers\DemandController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LanguageController;
@@ -19,7 +21,6 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\WebhookController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+Route::get('/testPage', [PagesController::class, 'testPage']);
 
 Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
 Route::get('/pricing', [PagesController::class, 'showLeadCost'])->name('pricing');
@@ -113,22 +116,23 @@ Route::middleware('auth')->group(function () {
         Route::get('/{id}', [CompanyController::class, 'show'])->name('company.show');
     });
 
-    Route::get('/credits-checkout-45', [PaymentController::class, 'showCreditsCheckout45'])->name('credits.checkout-45');
-    Route::get('/credits-checkout-80', [PaymentController::class, 'showCreditsCheckout80'])->name('credits.checkout-80');
-    Route::get('/credits-checkout-350', [PaymentController::class, 'showCreditsCheckout350'])->name('credits.checkout-350');
+    Route::get('/credits-checkout-45', [CheckoutController::class, 'showCreditsCheckout45'])->name('credits.checkout-45');
+    Route::get('/credits-checkout-80', [CheckoutController::class, 'showCreditsCheckout80'])->name('credits.checkout-80');
+    Route::get('/credits-checkout-350', [CheckoutController::class, 'showCreditsCheckout350'])->name('credits.checkout-350');
 
-    Route::post('/process-pay-per-lead', [PaymentController::class, 'purchaseLead'])->name('process-payment');
-    Route::post('/process-payment', [PaymentController::class, 'purchaseCredits'])->name('process-credits-payment');
-    Route::post('/pay-with-credits', [PaymentController::class, 'payWithCredits'])->name('pay_with_credits');
-    Route::get('/fail', [PaymentController::class, 'showFailPage'])->name('process-payment.fail');
+    Route::post('/pay-with-credits', [CreditController::class, 'pay'])->name('pay_with_credits');
+
+    Route::post('/process-pay-per-lead', [PaymentController::class, 'payForLead'])->name('process-payment');
+    Route::post('/process-payment', [PaymentController::class, 'payForCredits'])->name('process-credits-payment');
+    Route::get('/fail', [PaymentController::class, 'showPaymentFailedPage'])->name('process-payment.fail');
 
     //purchases
     Route::group(['prefix' => '/purchases'], function () {
         Route::get('/', [PurchaseController::class, 'index'])->name('purchases.index');
-        Route::get('/payment/complete', [PaymentController::class, 'completePayment'])->name('payment.complete');
+        Route::get('/payment/complete', [PaymentController::class, 'finishLeadPayment'])->name('payment.complete');
     });
 
-    Route::get('/credits/complete/{price}', [PaymentController::class, 'completeCreditPurchase'])->name('credits.complete');
+    Route::get('/credits/complete/{price}', [PaymentController::class, 'finishCreditPayment'])->name('credits.complete');
 
     Route::group(['prefix' => '/search'], function () {
         Route::get('/results', [SearchController::class, 'showResults'])->name('search.results');
@@ -140,7 +144,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(
         [
-            'prefix'     => '/admin',
+            'prefix' => '/admin',
             'middleware' => RedirectIfUserNotAdmin::class,
         ],
         function () {

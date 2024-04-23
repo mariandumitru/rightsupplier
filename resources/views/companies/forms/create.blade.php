@@ -1,4 +1,4 @@
-<p class="text-gray-500 dark:text-gray-400">You didn't add your company details.</p>
+<p class="text-gray-500 dark:text-gray-400">{{ __('dashboard.no_company_details') }}</p>
 <!-- Modal toggle -->
 <button data-modal-target="create-company" data-modal-toggle="create-company" class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center" type="button">
     {{ __('messages.add_company_details') }}

@@ -4,8 +4,13 @@ namespace App\Services\Payment;
 
 use App\Models\Company;
 use App\Models\User;
+use App\Services\File\FileServiceInterface;
+use App\Services\Lead\LeadsServiceInterface;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Stripe\BillingPortal\Session;
 use Stripe\PaymentIntent;
+use Stripe\PaymentMethod;
 
 interface PaymentServiceInterface
 {
@@ -40,6 +45,8 @@ interface PaymentServiceInterface
 
     public function retrievePaymentIntent(string $intentId): PaymentIntent;
 
+    public function retrievePaymentMethod(string $id): PaymentMethod;
+
     public function addCredits(Company $company, int $amount): void;
 
     public function getCreditsAmount(int $price): int;
@@ -47,4 +54,10 @@ interface PaymentServiceInterface
     public function createInvoice(User $user, PaymentIntent $paymentIntent, string $productName): void;
 
     public function createPortalSession(User $user): Session;
+
+    public function executePayment(array $validated): array;
+
+    public function finishLeadPayment(string $paymentIntentId, array $leadsIds): array;
+
+    public function finishCreditPayment(string $paymentIntentId, int $price): array;
 }
