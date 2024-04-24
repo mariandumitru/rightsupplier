@@ -9,6 +9,7 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\CreditController;
 use App\Http\Controllers\DemandController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\NotificationController;
@@ -120,6 +121,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/credits-checkout-80', [CheckoutController::class, 'showCreditsCheckout80'])->name('credits.checkout-80');
     Route::get('/credits-checkout-350', [CheckoutController::class, 'showCreditsCheckout350'])->name('credits.checkout-350');
     Route::get('/lead-checkout/{leadId}', [CheckoutController::class, 'showLeadCheckout'])->name('lead.checkout');
+
+    Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
 
     Route::post('/pay-with-credits', [CreditController::class, 'pay'])->name('pay_with_credits');
 

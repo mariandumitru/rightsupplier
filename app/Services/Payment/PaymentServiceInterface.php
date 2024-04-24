@@ -51,8 +51,6 @@ interface PaymentServiceInterface
 
     public function getCreditsAmount(int $price): int;
 
-    public function createInvoice(User $user, PaymentIntent $paymentIntent, string $productName): void;
-
     public function createPortalSession(User $user): Session;
 
     public function executePayment(array $validated): array;
