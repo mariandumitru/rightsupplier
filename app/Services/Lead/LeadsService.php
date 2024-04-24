@@ -7,29 +7,37 @@ use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
 use App\Notifications\LeadNotification;
+use App\Services\Demand\DemandServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
 
 class LeadsService implements LeadsServiceInterface
 {
-    use AuthUser;
-
-    public function getLeads(array $offeringsIds): Collection
+    public function __construct(private readonly DemandServiceInterface $demandService)
     {
-        return Company::whereHas('demands', function ($query) use ($offeringsIds) {
-            $query->whereIn('category_id', $offeringsIds);
-        })->get();
     }
 
-    public function create(int $supplierId, int $demandId): void
+    use AuthUser;
+
+    public function create(Demand $demand, int $supplierId): void
     {
-        Lead::create(
-            [
-                'company_id' => $supplierId,
-                'demand_id'  => $demandId,
-                'status'     => LeadsServiceInterface::STATUS_LEAD_LOCKED,
-            ]
-        );
+        $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
+
+        if ($lead instanceof Lead) {
+            $demandsIds = $lead->demands_ids ?? [];
+            $demandsIds[] = $demand->id;
+            $lead->demands_ids = $demandsIds;
+            $lead->save();
+        } else {
+            Lead::create(
+                [
+                    'supplier_id' => $supplierId,
+                    'buyer_id'  => $demand->buyer->id,
+                    'demands_ids'  => [$demand->id],
+                    'status'     => LeadsServiceInterface::STATUS_LEAD_LOCKED,
+                ]
+            );
+        }
     }
 
     public function bulkCreateFromDemand(Demand $demand): void
@@ -45,7 +53,7 @@ class LeadsService implements LeadsServiceInterface
                            continue;
                        }
 
-                       $this->create($supplier->id, $demand->id);
+                       $this->create($demand, $supplier->id);
 
                        $supplier->user->notify(new LeadNotification($supplier->name));
                    }
@@ -68,77 +76,62 @@ class LeadsService implements LeadsServiceInterface
             }
 
             if (!is_null(
-                Lead::where('company_id', $company->id)
-                    ->where('demand_id', $demand->id)
+                Lead::where(['supplier_id' => $company->id, 'buyer_id' => $demand->buyer->id])
+                    ->whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demand->id . '"'])
                     ->first()
             )) {
                 continue;
             }
 
-            $this->create($company->id, $demand->id);
+            $this->create($demand, $company->id,);
         }
 
         $company->user->notify(new LeadNotification($company->name));
     }
 
-    public function getLeadsGroupedByCompany(): Collection
+    public function getLeads(): Collection
     {
-        $company = $this->authUserCompany();
-        $leads   = $company->leads()->with('demand.buyer', 'demand.subcategory')->get();
-
-        return $leads->groupBy(function (Lead $lead) {
-            return $lead->demand->buyer->id;
-        })->map(function (Collection $groupedLeads, int $buyerId) {
-            $buyer = Company::find($buyerId);
-
-            $demands = $groupedLeads->map(function ($lead) {
-                return $lead->demand;
-            })->unique('id');
-
-            return [
-                'user_name'      => $this->authUser()->getFullName(),
-                'leads_ids'          => $groupedLeads->pluck('id'),
-                'buyer'          => $buyer,
-                'demands'        => $demands,
-                'categories_ids' => $demands->pluck('subcategory_id')->toArray(),
-                'isUnlocked'     => $this->isLocked($groupedLeads),
-                'price'          => $this->getPricePerTier($demands->count()),
-                'creditsCost'    => $this->getPricePerTier($demands->count()),
-            ];
+        $leads = $this->authUserCompany()->leads;
+        $leads->map(function ($item) {
+            $cost = $this->getPricePerTier(count($item->demands_ids));
+            $item->price = $cost;
+            $item->creditsCost = $cost;
+            $item->demands = $this->demandService->getDemands($item->demands_ids);
         });
+
+        return $leads;
     }
 
-    public function updateStatus(array $leadsIds): void
+    public function updateStatus(int $leadId): void
     {
-        foreach ($leadsIds as $leadId) {
-            $lead = Lead::find($leadId);
-            $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
+        $lead = Lead::find($leadId);
+        $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
+    }
+
+    public function deleteDemandFromLeads(int $demandId): void
+    {
+        $leads = $this->getLeadsByDemandId($demandId);
+
+        foreach ($leads as $lead) {
+            $demandsIds = $lead->demands_ids;
+            $index = array_keys($demandsIds, $demandId)[0];
+            array_splice($demandsIds, $index, 1);
         }
     }
 
-    public function deleteOrphanedLeads(Collection $leads): void
-    {
-        if ($leads->count() > 0) {
-            /** @var Lead $lead */
-            foreach ($leads as $lead) {
-                $lead->delete();
-            }
-        }
-    }
 
-    private function isLocked(Collection $groupedLeads): bool
+    private function getLeadsByDemandId(int $demandId): Collection
     {
-        return $groupedLeads->every(function (Lead $lead) {
-            return $lead->status === self::STATUS_LEAD_UNLOCKED;
-        });
+        return  Lead::whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demandId . '"'])->get();
     }
 
     private function getPricePerTier(int $categoriesCount): int
     {
         return match (true) {
-            $categoriesCount >= 1 && $categoriesCount <= 2 => 10,
-            $categoriesCount >= 3 && $categoriesCount <= 5 => 20,
-            $categoriesCount >= 6 => 30,
+            $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
+            $categoriesCount >= 4 && $categoriesCount <= 6 => 18,
+            $categoriesCount >= 7 && $categoriesCount <= 10 => 25,
+            $categoriesCount >= 11 => 30,
             default => 0,
         };
     }

@@ -8,22 +8,31 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * @property Demand $demand
+ * @property Company $supplier
+ * @property Company $buyer
  * @property string $status
+ * @property array $demand_ids
  */
 class Lead extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['company_id', 'demand_id', 'status'];
+    protected $casts = ['demands_ids' => 'array'];
+
+    protected $fillable = [
+        'supplier_id',
+        'buyer_id',
+        'demands_ids',
+        'status',
+    ];
 
     public function supplier(): BelongsTo
     {
-        return $this->belongsTo(Company::class);
+        return $this->belongsTo(Company::class, 'supplier_id');
     }
 
-    public function demand(): BelongsTo
+    public function buyer(): BelongsTo
     {
-        return $this->belongsTo(Demand::class);
+        return $this->belongsTo(Company::class, 'buyer_id');
     }
 }

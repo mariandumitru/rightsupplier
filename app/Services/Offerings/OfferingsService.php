@@ -75,7 +75,7 @@ class OfferingsService implements OfferingsServiceInterface
         })->where('company_id', $company->id)->get();
 
         $offering->delete();
-        $leadsService->deleteOrphanedLeads($orphanedLeads);
+        $leadsService->deleteDemandFromLeads($orphanedLeads);
     }
 
     public function getOfferingsGroupedByCategory(): Collection

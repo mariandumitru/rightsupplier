@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Company;
+use App\Models\Lead;
 use App\Services\Purchase\PurchaseServiceInterface;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,7 @@ class PayWithCreditsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'leads_ids'      => ['required', 'json'],
+            'lead_id'        => ['required', 'integer', Rule::exists(Lead::class, 'id')],
             'buyer_id'       => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'categories_ids' => ['required', 'json'],
             'sum'            => ['required', 'integer', 'min:1'],

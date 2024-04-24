@@ -46,7 +46,7 @@ class DemandService implements DemandServiceInterface
     {
         $leads = $demand->leads;
         $demand->delete();
-        $leadsService->deleteOrphanedLeads($leads);
+        $leadsService->deleteDemandFromLeads($leads);
     }
 
     public function getDemandsGroupedByCategory(): Collection
@@ -59,5 +59,10 @@ class DemandService implements DemandServiceInterface
 
                 return [$categoryId => $demand];
             });
+    }
+
+    public function getDemands(array $demandsIds): Collection
+    {
+        return Demand::whereIn('id', $demandsIds)->get();
     }
 }
