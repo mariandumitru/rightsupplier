@@ -158,8 +158,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 }
             case PaymentIntent::STATUS_SUCCEEDED:
                 if ($validated['purchase_type'] === 'leads') {
-                    $leadsIds = json_decode($validated['leads_ids'], true);
-                    $this->leadsService->updateStatus($leadsIds);
+                    $this->leadsService->updateStatus(json_decode($paymentIntent->metadata['leads_ids'], true));
                     $this->purchaseService->create($validated);
 
                     return [
@@ -199,12 +198,12 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     /**
      * @throws Exception
      */
-    public function finishLeadPayment(string $paymentIntentId, array $leadsIds): array
+    public function finishLeadPayment(string $paymentIntentId): array
     {
         $paymentIntent = $this->retrievePaymentIntent($paymentIntentId);
 
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
-            $this->leadsService->updateStatus($leadsIds);
+            $this->leadsService->updateStatus(json_decode($paymentIntent->metadata['leads_ids'], true));
             $paymentMethod = $this->retrievePaymentMethod($paymentIntent->payment_method);
 
             $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
@@ -270,6 +269,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 'return_url'          => route('payment.complete'),
                 'receipt_email'       => $stripeCustomer->email,
                 'description'         => $description,
+                'metadata'            => $description === 'Lead purchase' ? ['leads_ids' => $validated['leads_ids']] : [],
             ]
         );
     }

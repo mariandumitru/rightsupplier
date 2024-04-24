@@ -19,6 +19,7 @@ class PaymentController extends Controller
     {
         $validated                  = $request->validated();
         $validated['purchase_type'] = 'leads';
+
         try {
             $result = $paymentService->executePayment($validated);
 
@@ -44,10 +45,7 @@ class PaymentController extends Controller
     public function finishLeadPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
         try {
-            $result = $paymentService->finishLeadPayment(
-                $request->query('payment_intent'),
-                json_decode($request->query('leads_ids'), true)
-            );
+            $result = $paymentService->finishLeadPayment($request->query('payment_intent'));
 
             return redirect()->route($result['route'])->with($result['with'], $result['message']);
         } catch (Exception $e) {

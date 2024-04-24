@@ -97,7 +97,7 @@ class LeadsService implements LeadsServiceInterface
 
             return [
                 'user_name'      => $this->authUser()->getFullName(),
-                'leads'          => $groupedLeads->pluck('id'),
+                'leads_ids'          => $groupedLeads->pluck('id'),
                 'buyer'          => $buyer,
                 'demands'        => $demands,
                 'categories_ids' => $demands->pluck('subcategory_id')->toArray(),
