@@ -21,15 +21,25 @@ class LeadsService implements LeadsServiceInterface
         })->get();
     }
 
-    public function create(int $supplierId, int $demandId): void
+    public function create(Demand $demand, int $supplierId): void
     {
-        Lead::create(
-            [
-                'company_id' => $supplierId,
-                'demand_id'  => $demandId,
-                'status'     => LeadsServiceInterface::STATUS_LEAD_LOCKED,
-            ]
-        );
+        $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
+
+        if ($lead instanceof Lead) {
+            $demandsIds = $lead->demands_ids ?? [];
+            $demandsIds[] = $demand->id;
+            $lead->demands_ids = $demandsIds;
+            $lead->save();
+        } else {
+            Lead::create(
+                [
+                    'supplier_id' => $supplierId,
+                    'buyer_id'  => $demand->buyer->id,
+                    'demands_ids'  => [$demand->id],
+                    'status'     => LeadsServiceInterface::STATUS_LEAD_LOCKED,
+                ]
+            );
+        }
     }
 
     public function bulkCreateFromDemand(Demand $demand): void
@@ -45,7 +55,7 @@ class LeadsService implements LeadsServiceInterface
                            continue;
                        }
 
-                       $this->create($supplier->id, $demand->id);
+                       $this->create($demand, $supplier->id);
 
                        $supplier->user->notify(new LeadNotification($supplier->name));
                    }
@@ -68,14 +78,14 @@ class LeadsService implements LeadsServiceInterface
             }
 
             if (!is_null(
-                Lead::where('company_id', $company->id)
-                    ->where('demand_id', $demand->id)
+                Lead::where(['supplier_id' => $company->id, 'buyer_id' => $demand->buyer->id])
+                    ->whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demand->id . '"'])
                     ->first()
             )) {
                 continue;
             }
 
-            $this->create($company->id, $demand->id);
+            $this->create($demand, $company->id,);
         }
 
         $company->user->notify(new LeadNotification($company->name));

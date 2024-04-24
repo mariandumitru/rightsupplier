@@ -15,7 +15,7 @@ interface LeadsServiceInterface
 
     public function getLeads(array $offeringsIds): Collection;
 
-    public function create(int $supplierId, int $demandId): void;
+    public function create(Demand $demand, int $supplierId): void;
 
     public function bulkCreateFromDemand(Demand $demand): void;
 
