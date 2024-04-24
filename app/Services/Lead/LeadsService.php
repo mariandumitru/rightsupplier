@@ -118,11 +118,10 @@ class LeadsService implements LeadsServiceInterface
         }
     }
 
-    private function isLocked(Collection $groupedLeads): bool
+
+    public function getLeadsByDemandId(int $demandId): Collection
     {
-        return $groupedLeads->every(function (Lead $lead) {
-            return $lead->status === self::STATUS_LEAD_UNLOCKED;
-        });
+        return  Lead::whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demandId . '"'])->get();
     }
 
     private function getPricePerTier(int $categoriesCount): int

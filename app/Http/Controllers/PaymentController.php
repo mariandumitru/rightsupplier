@@ -45,7 +45,7 @@ class PaymentController extends Controller
     public function finishLeadPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
         try {
-            $result = $paymentService->finishLeadPayment($request->query('payment_intent'));
+            $result = $paymentService->finishLeadPayment($request->query('payment_intent'), $request->query('lead_id'));
 
             return redirect()->route($result['route'])->with($result['with'], $result['message']);
         } catch (Exception $e) {

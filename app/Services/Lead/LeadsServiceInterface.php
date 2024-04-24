@@ -25,4 +25,6 @@ interface LeadsServiceInterface
     public function updateStatus(int $leadId): void;
 
     public function deleteOrphanedLeads(Collection $leads): void;
+
+    public function getLeadsByDemandId(int $demandId): Collection;
 }
