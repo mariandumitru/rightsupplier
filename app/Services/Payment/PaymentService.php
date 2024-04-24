@@ -141,8 +141,9 @@ class PaymentService extends StripeService implements PaymentServiceInterface
 
                 if ($validated['purchase_type'] === 'leads') {
                     return [
-                        'route'   => 'leads.index',
-                        'with'    => 'success',
+                        'route'   => 'lead.checkout',
+                        'params' => ['leadId' => $validated['lead_id']],
+                        'with'    => 'price',
                         'message' => 'Payment intent needs additional action to be finished.',
                     ];
                 }
@@ -163,6 +164,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
 
                     return [
                         'route'   => 'leads.index',
+                        'params' => [],
                         'with'    => 'success',
                         'message' => 'Credits purchased successfully.',
                     ];

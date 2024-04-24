@@ -3,6 +3,7 @@
 namespace App\Services\Lead;
 
 use App\Models\Demand;
+use App\Models\Lead;
 use App\Models\Offering;
 use Illuminate\Support\Collection;
 
@@ -25,4 +26,6 @@ interface LeadsServiceInterface
     public function updateStatus(int $leadId): void;
 
     public function deleteDemandFromLeads(int $demandId): void;
+
+    public function getPricePerTier(int $categoriesCount): int;
 }

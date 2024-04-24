@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lead;
+use App\Services\Demand\DemandServiceInterface;
+use App\Services\Lead\LeadsServiceInterface;
 use Illuminate\View\View;
 
 class CheckoutController extends Controller
@@ -25,5 +28,26 @@ class CheckoutController extends Controller
         $user = $this->authUser();
 
         return view('credits.checkout_350', ['user' => $user]);
+    }
+
+    public function showLeadCheckout(
+        LeadsServiceInterface  $leadsService,
+        DemandServiceInterface $demandService,
+        int                    $leadId
+    ): View
+    {
+        $lead          = Lead::find($leadId);
+        $price         = $leadsService->getPricePerTier(count($lead->demands_ids));
+        $demands       = $demandService->getDemands($lead->demands_ids);
+        $subCategoriesIds = $demands->pluck('subcategory_id');
+
+        return view(
+            'leads.checkout',
+            [
+                'lead'          => $lead,
+                'price'         => $price,
+                'subCategoriesIds' => $subCategoriesIds,
+            ]
+        );
     }
 }

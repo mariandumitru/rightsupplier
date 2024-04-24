@@ -33,5 +33,4 @@
         </div>
     </div>
 
-    @include('leads._stripe_script')
 </x-app-layout>
