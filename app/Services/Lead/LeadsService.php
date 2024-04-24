@@ -108,18 +108,19 @@ class LeadsService implements LeadsServiceInterface
         $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
     }
 
-    public function deleteOrphanedLeads(Collection $leads): void
+    public function deleteDemandFromLeads(int $demandId): void
     {
-        if ($leads->count() > 0) {
-            /** @var Lead $lead */
-            foreach ($leads as $lead) {
-                $lead->delete();
-            }
+        $leads = $this->getLeadsByDemandId($demandId);
+
+        foreach ($leads as $lead) {
+            $demandsIds = $lead->demands_ids;
+            $index = array_keys($demandsIds, $demandId)[0];
+            array_splice($demandsIds, $index, 1);
         }
     }
 
 
-    public function getLeadsByDemandId(int $demandId): Collection
+    private function getLeadsByDemandId(int $demandId): Collection
     {
         return  Lead::whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demandId . '"'])->get();
     }

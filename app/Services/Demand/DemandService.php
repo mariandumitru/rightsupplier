@@ -46,7 +46,7 @@ class DemandService implements DemandServiceInterface
     {
         $leads = $demand->leads;
         $demand->delete();
-        $leadsService->deleteOrphanedLeads($leads);
+        $leadsService->deleteDemandFromLeads($leads);
     }
 
     public function getDemandsGroupedByCategory(): Collection
