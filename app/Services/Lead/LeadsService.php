@@ -119,13 +119,7 @@ class LeadsService implements LeadsServiceInterface
         }
     }
 
-
-    private function getLeadsByDemandId(int $demandId): Collection
-    {
-        return  Lead::whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demandId . '"'])->get();
-    }
-
-    private function getPricePerTier(int $categoriesCount): int
+    public function getPricePerTier(int $categoriesCount): int
     {
         return match (true) {
             $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
@@ -134,5 +128,10 @@ class LeadsService implements LeadsServiceInterface
             $categoriesCount >= 11 => 30,
             default => 0,
         };
+    }
+
+    private function getLeadsByDemandId(int $demandId): Collection
+    {
+        return  Lead::whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demandId . '"'])->get();
     }
 }

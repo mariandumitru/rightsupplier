@@ -55,12 +55,12 @@
             if ( result.error ) {
                 document.getElementById('3d-secure-errors').textContent = result.error.message;
             } else {
-                window.location.href = '/purchases/payment/complete?payment_intent=' + result.paymentIntent.id + '&lead_id=' + leadsId;
+                window.location.href = '/purchases/payment/complete?payment_intent=' + result.paymentIntent.id + '&lead_id=' + leadId;
             }
         });
     }
 
     @if(session('trigger_3d_secure'))
-        open3DSecureModal("{{ session('trigger_3d_secure') }}", {{ $lead->id }});
+        open3DSecureModal("{{ session('trigger_3d_secure') }}", "{{ session('lead_id') }}");
     @endif
 </script>

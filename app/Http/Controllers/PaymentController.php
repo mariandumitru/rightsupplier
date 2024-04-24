@@ -23,7 +23,7 @@ class PaymentController extends Controller
         try {
             $result = $paymentService->executePayment($validated);
 
-            return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
+            return redirect()->route($result['route'], $result['params'])->with([$result['with'] => $result['message']]);
         } catch (Exception $e) {
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
