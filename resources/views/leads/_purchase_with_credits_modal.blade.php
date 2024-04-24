@@ -24,7 +24,7 @@
                           d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
 
-                @if($company->credits < $data['creditsCost'])
+                @if($company->credits < $lead->creditsCost)
                     <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">You don't have enough credits to unlock this lead.</h3>
                     <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
                         <a href="{{ route('pages.credits') }}"
@@ -34,14 +34,14 @@
                     </h3>
                 @else
 
-                    <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">Are you sure you want to unlock this lead for {{ $data['creditsCost'] }} credits?</h3>
+                    <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">Are you sure you want to unlock this lead for {{ $lead->creditsCost }} credits?</h3>
                     <form action="{{ route('pay_with_credits') }}" method="POST">
                         @csrf
-                        <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads_ids']) }}">
-                        <input type="hidden" name="buyer_id" value="{{ $data['buyer']->id }}">
-                        <input type="hidden" name="sum" value="{{ $data['creditsCost'] }}">
+                        <input type="hidden" name="lead_id" value="{{ $lead->id }}">
+                        <input type="hidden" name="buyer_id" value="{{ $lead->buyer->id }}">
+                        <input type="hidden" name="sum" value="{{ $lead->creditsCost }}">
                         <input type="hidden" name="categories_ids"
-                               value="{{ json_encode($data['categories_ids']) }}">
+                               value="{{ json_encode($lead->demands->pluck('subcategory_id')) }}">
 
                         <input type="hidden" name="unit"
                                value="{{ \App\Services\Purchase\PurchaseServiceInterface::CREDIT_UNIT }}">

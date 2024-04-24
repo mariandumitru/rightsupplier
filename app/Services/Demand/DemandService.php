@@ -60,4 +60,9 @@ class DemandService implements DemandServiceInterface
                 return [$categoryId => $demand];
             });
     }
+
+    public function getDemands(array $demandsIds): Collection
+    {
+        return Demand::whereIn('id', $demandsIds)->get();
+    }
 }

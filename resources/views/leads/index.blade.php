@@ -5,7 +5,7 @@
             <h2 class="mb-4 text-xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white">{{ __('messages.available_credits') }}: {{ $company->credits }}</h2>
         </div>
     </section>
-    @if($companiesWithCategories->count() === 0)
+    @if($leads->count() === 0)
         <section class="bg-white dark:bg-gray-900">
             <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
                 <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('messages.no_opportunities') }}</p>
@@ -13,7 +13,7 @@
         </section>
     @else
         <div class="bg-white">
-            @foreach($companiesWithCategories as $data)
+            @foreach($leads as $lead)
                 @include('leads._leads')
                 @include('leads._payment_modal')
                 @include('leads._purchase_with_credits_modal')

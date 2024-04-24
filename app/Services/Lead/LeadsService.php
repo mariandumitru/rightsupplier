@@ -7,19 +7,17 @@ use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
 use App\Notifications\LeadNotification;
+use App\Services\Demand\DemandServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
 
 class LeadsService implements LeadsServiceInterface
 {
-    use AuthUser;
-
-    public function getLeads(array $offeringsIds): Collection
+    public function __construct(private readonly DemandServiceInterface $demandService)
     {
-        return Company::whereHas('demands', function ($query) use ($offeringsIds) {
-            $query->whereIn('category_id', $offeringsIds);
-        })->get();
     }
+
+    use AuthUser;
 
     public function create(Demand $demand, int $supplierId): void
     {
@@ -91,39 +89,23 @@ class LeadsService implements LeadsServiceInterface
         $company->user->notify(new LeadNotification($company->name));
     }
 
-    public function getLeadsGroupedByCompany(): Collection
+    public function getLeads(): Collection
     {
-        $company = $this->authUserCompany();
-        $leads   = $company->leads()->with('demand.buyer', 'demand.subcategory')->get();
-
-        return $leads->groupBy(function (Lead $lead) {
-            return $lead->demand->buyer->id;
-        })->map(function (Collection $groupedLeads, int $buyerId) {
-            $buyer = Company::find($buyerId);
-
-            $demands = $groupedLeads->map(function ($lead) {
-                return $lead->demand;
-            })->unique('id');
-
-            return [
-                'user_name'      => $this->authUser()->getFullName(),
-                'leads_ids'          => $groupedLeads->pluck('id'),
-                'buyer'          => $buyer,
-                'demands'        => $demands,
-                'categories_ids' => $demands->pluck('subcategory_id')->toArray(),
-                'isUnlocked'     => $this->isLocked($groupedLeads),
-                'price'          => $this->getPricePerTier($demands->count()),
-                'creditsCost'    => $this->getPricePerTier($demands->count()),
-            ];
+        $leads = $this->authUserCompany()->leads;
+        $leads->map(function ($item) {
+            $cost = $this->getPricePerTier(count($item->demands_ids));
+            $item->price = $cost;
+            $item->creditsCost = $cost;
+            $item->demands = $this->demandService->getDemands($item->demands_ids);
         });
+
+        return $leads;
     }
 
-    public function updateStatus(array $leadsIds): void
+    public function updateStatus(int $leadId): void
     {
-        foreach ($leadsIds as $leadId) {
-            $lead = Lead::find($leadId);
-            $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
-        }
+        $lead = Lead::find($leadId);
+        $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
     }
 
     public function deleteOrphanedLeads(Collection $leads): void
@@ -146,9 +128,10 @@ class LeadsService implements LeadsServiceInterface
     private function getPricePerTier(int $categoriesCount): int
     {
         return match (true) {
-            $categoriesCount >= 1 && $categoriesCount <= 2 => 10,
-            $categoriesCount >= 3 && $categoriesCount <= 5 => 20,
-            $categoriesCount >= 6 => 30,
+            $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
+            $categoriesCount >= 4 && $categoriesCount <= 6 => 18,
+            $categoriesCount >= 7 && $categoriesCount <= 10 => 25,
+            $categoriesCount >= 11 => 30,
             default => 0,
         };
     }

@@ -13,7 +13,6 @@ interface LeadsServiceInterface
 
     const MAX_COMPANIES_LIMIT = 500;
 
-    public function getLeads(array $offeringsIds): Collection;
 
     public function create(Demand $demand, int $supplierId): void;
 
@@ -21,9 +20,9 @@ interface LeadsServiceInterface
 
     public function bulkCreateFromOffering(Offering $offering): void;
 
-    public function getLeadsGroupedByCompany(): Collection;
+    public function getLeads(): Collection;
 
-    public function updateStatus(array $leadsIds): void;
+    public function updateStatus(int $leadId): void;
 
     public function deleteOrphanedLeads(Collection $leads): void;
 }
