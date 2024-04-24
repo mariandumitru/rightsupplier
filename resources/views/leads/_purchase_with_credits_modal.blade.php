@@ -37,7 +37,7 @@
                     <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">Are you sure you want to unlock this lead for {{ $data['creditsCost'] }} credits?</h3>
                     <form action="{{ route('pay_with_credits') }}" method="POST">
                         @csrf
-                        <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads']) }}">
+                        <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads_ids']) }}">
                         <input type="hidden" name="buyer_id" value="{{ $data['buyer']->id }}">
                         <input type="hidden" name="sum" value="{{ $data['creditsCost'] }}">
                         <input type="hidden" name="categories_ids"

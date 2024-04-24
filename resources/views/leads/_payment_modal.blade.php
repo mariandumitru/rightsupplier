@@ -23,7 +23,7 @@
                       class="space-y-4">
                     @csrf
                     <input type="hidden" name="payment_method" class="payment-method">
-                    <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads']) }}">
+                    <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads_ids']) }}">
                     <input type="hidden" name="price" value="{{ $data['price'] }}">
                     <input type="hidden" name="buyer_id" value="{{ $data['buyer']->id }}">
                     <input type="hidden" name="categories_ids"
