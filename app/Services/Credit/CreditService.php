@@ -30,8 +30,7 @@ class CreditService implements CreditServiceInterface
 
         $company->update(['credits' => $company->credits - $validated['sum']]);
 
-        $leadsIds = json_decode($validated['leads_ids'], true);
-        $this->leadsService->updateStatus($leadsIds);
+        $this->leadsService->updateStatus($validated['lead_id']);
 
         $this->purchaseService->create($validated);
     }

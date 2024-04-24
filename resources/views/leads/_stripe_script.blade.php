@@ -48,19 +48,19 @@
         });
     });
 
-    function open3DSecureModal(clientSecret, leadsIds) {
+    function open3DSecureModal(clientSecret, leadId) {
         document.getElementById('3d-secure-modal').classList.remove('hidden');
 
         stripe.confirmCardPayment(clientSecret).then(function (result) {
             if ( result.error ) {
                 document.getElementById('3d-secure-errors').textContent = result.error.message;
             } else {
-                window.location.href = '/purchases/payment/complete?payment_intent=' + result.paymentIntent.id + '&leads_ids=' + encodeURIComponent(JSON.stringify(leadsIds));
+                window.location.href = '/purchases/payment/complete?payment_intent=' + result.paymentIntent.id + '&lead_id=' + leadsId;
             }
         });
     }
 
     @if(session('trigger_3d_secure'))
-        open3DSecureModal("{{ session('trigger_3d_secure') }}", {{ $data['leads'] }});
+        open3DSecureModal("{{ session('trigger_3d_secure') }}", {{ $lead->id }});
     @endif
 </script>

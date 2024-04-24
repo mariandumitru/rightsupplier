@@ -22,7 +22,7 @@ class PayPerLeadRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'leads_ids'      => ['required', 'json'],
+            'lead_id'        => ['required', 'integer', Rule::exists(Lead::class, 'id')],
             'payment_method' => ['required', 'string'],
             'price'          => ['required', 'integer'],
             'buyer_id'       => ['required', 'integer', Rule::exists(Company::class, 'id')],

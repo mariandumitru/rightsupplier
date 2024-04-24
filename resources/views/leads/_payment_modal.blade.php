@@ -23,11 +23,11 @@
                       class="space-y-4">
                     @csrf
                     <input type="hidden" name="payment_method" class="payment-method">
-                    <input type="hidden" name="leads_ids" value="{{ json_encode($data['leads']) }}">
-                    <input type="hidden" name="price" value="{{ $data['price'] }}">
-                    <input type="hidden" name="buyer_id" value="{{ $data['buyer']->id }}">
+                    <input type="hidden" name="lead_id" value="{{ $lead->id}}">
+                    <input type="hidden" name="price" value="{{ $lead->price }}">
+                    <input type="hidden" name="buyer_id" value="{{ $lead->buyer->id }}">
                     <input type="hidden" name="categories_ids"
-                           value="{{ json_encode($data['categories_ids']) }}">
+                           value="{{ json_encode($lead->demands->pluck('subcategory_id')) }}">
 
                     <input type="hidden" name="unit"
                            value="{{ \App\Services\Purchase\PurchaseServiceInterface::EURO_UNIT }}">

@@ -6,6 +6,7 @@ use App\Http\Requests\StoreDemandRequest;
 use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;
 use App\Models\Demand;
+use App\Models\Lead;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Search\SearchServiceInterface;
@@ -79,9 +80,8 @@ class DemandController extends Controller
     {
         /** @var Demand $demand */
         $demand = Demand::find($id);
-        $leads  = $demand->leads;
         $demand->delete();
-        $leadsService->deleteOrphanedLeads($leads);
+        $leadsService->deleteDemandFromLeads($id);
 
         return redirect()->route('demands.index');
     }

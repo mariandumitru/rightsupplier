@@ -12,13 +12,11 @@ class LeadController extends Controller
 
     public function index(LeadsServiceInterface $service): View
     {
-        $leadsGroupedByCompany = $service->getLeadsGroupedByCompany();
-
         return view(
             'leads.index',
             [
                 'company' => $this->authUserCompany(),
-                'companiesWithCategories' => $leadsGroupedByCompany,
+                'leads' => $service->getLeads(),
             ]
         );
     }

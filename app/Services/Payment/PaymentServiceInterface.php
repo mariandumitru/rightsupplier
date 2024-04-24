@@ -57,7 +57,7 @@ interface PaymentServiceInterface
 
     public function executePayment(array $validated): array;
 
-    public function finishLeadPayment(string $paymentIntentId, array $leadsIds): array;
+    public function finishLeadPayment(string $paymentIntentId, int $leadId): array;
 
     public function finishCreditPayment(string $paymentIntentId, int $price): array;
 }
