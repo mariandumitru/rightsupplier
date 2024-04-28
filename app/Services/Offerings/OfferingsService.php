@@ -4,7 +4,7 @@ namespace App\Services\Offerings;
 
 use App\Events\OfferingCreatedEvent;
 use App\Models\Company;
-use App\Models\Lead;
+use App\Models\Demand;
 use App\Models\Offering;
 use App\Models\Subcategory;
 use App\Services\Lead\LeadsServiceInterface;
@@ -15,7 +15,11 @@ class OfferingsService implements OfferingsServiceInterface
 {
     use AuthUser;
 
-    public function createOffering(LeadsServiceInterface $leadsService, array $validated): void
+    public function __construct(private readonly LeadsServiceInterface $leadsService)
+    {
+    }
+
+    public function createOffering(array $validated): void
     {
         $company          = Company::find($validated['company_id']);
         $subCategoriesIds = $validated['subcategories_ids'] ?? null;
@@ -29,7 +33,7 @@ class OfferingsService implements OfferingsServiceInterface
             foreach ($existingSubcategoriesIds as $subcategoryId) {
                 $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
 
-                $this->delete($leadsService, $offering);
+                $this->delete($offering);
             }
 
             return;
@@ -62,20 +66,19 @@ class OfferingsService implements OfferingsServiceInterface
             $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
 
 
-            $this->delete($leadsService, $offering);
+            $this->delete($offering);
         }
     }
 
-    public function delete(LeadsServiceInterface $leadsService, Offering $offering): void
+    public function delete(Offering $offering): void
     {
-        $company       = $this->authUserCompany();
-        $subCategoryId = $offering->subcategory_id;
-        $orphanedLeads = Lead::whereHas('demand', function ($query) use ($subCategoryId) {
-            $query->where('subcategory_id', $subCategoryId);
-        })->where('company_id', $company->id)->get();
+        $demands = Demand::where('subcategory_id', $offering->subcategory_id)->get();
+
+        foreach ($demands as $demand) {
+            $this->leadsService->deleteDemandFromLeads($demand->id);
+        }
 
         $offering->delete();
-        $leadsService->deleteDemandFromLeads($orphanedLeads);
     }
 
     public function getOfferingsGroupedByCategory(): Collection

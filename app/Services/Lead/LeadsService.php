@@ -119,6 +119,10 @@ class LeadsService implements LeadsServiceInterface
 
             $lead->demands_ids = $demandsIds;
             $lead->save();
+
+            if (count($lead->demands_ids) === 0) {
+                $lead->delete();
+            }
         }
     }
 

@@ -60,12 +60,11 @@ class OfferingController extends Controller
         StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
         LeadsServiceInterface     $leadsService,
-        SearchServiceInterface    $searchService
     ): RedirectResponse|View
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
-        $service->createOffering($leadsService, $validated);
+        $service->createOffering($validated);
 
         if (isset($validated['keyword'])) {
             return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
@@ -74,14 +73,10 @@ class OfferingController extends Controller
         return redirect()->route('offerings.index');
     }
 
-    public function delete(
-        OfferingsServiceInterface $service,
-        LeadsServiceInterface     $leadsService,
-        int                       $id
-    ): RedirectResponse
+    public function delete(OfferingsServiceInterface $service, int $id): RedirectResponse
     {
         $offering = Offering::find($id);
-        $service->delete($leadsService, $offering);
+        $service->delete($offering);
 
         return redirect()->route('offerings.index');
     }
