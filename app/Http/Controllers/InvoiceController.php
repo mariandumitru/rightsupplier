@@ -11,7 +11,7 @@ class InvoiceController extends Controller
 
     public function index(): View
     {
-        $invoices = $this->authUser()->getMedia('invoices')->all();
+        $invoices = $this->authUser()->getMedia('invoices')->sortByDesc('created_at')->slice(0,5);
 
         return view('invoices.index', ['invoices' => $invoices]);
     }

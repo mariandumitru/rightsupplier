@@ -1,0 +1,6 @@
+<?php
+
+return [
+'invoices' => 'Invoices',
+];
+
