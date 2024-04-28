@@ -24,17 +24,17 @@ class LeadsService implements LeadsServiceInterface
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
 
         if ($lead instanceof Lead) {
-            $demandsIds = $lead->demands_ids ?? [];
-            $demandsIds[] = $demand->id;
+            $demandsIds        = $lead->demands_ids ?? [];
+            $demandsIds[]      = $demand->id;
             $lead->demands_ids = $demandsIds;
             $lead->save();
         } else {
             Lead::create(
                 [
                     'supplier_id' => $supplierId,
-                    'buyer_id'  => $demand->buyer->id,
-                    'demands_ids'  => [$demand->id],
-                    'status'     => LeadsServiceInterface::STATUS_LEAD_LOCKED,
+                    'buyer_id'    => $demand->buyer->id,
+                    'demands_ids' => [$demand->id],
+                    'status'      => LeadsServiceInterface::STATUS_LEAD_LOCKED,
                 ]
             );
         }
@@ -93,10 +93,10 @@ class LeadsService implements LeadsServiceInterface
     {
         $leads = $this->authUserCompany()->leads;
         $leads->map(function ($item) {
-            $cost = $this->getPricePerTier(count($item->demands_ids));
-            $item->price = $cost;
+            $cost              = $this->getPricePerTier(count($item->demands_ids));
+            $item->price       = $cost;
             $item->creditsCost = $cost;
-            $item->demands = $this->demandService->getDemands($item->demands_ids);
+            $item->demands     = $this->demandService->getDemands($item->demands_ids);
         });
 
         return $leads;
@@ -114,8 +114,11 @@ class LeadsService implements LeadsServiceInterface
 
         foreach ($leads as $lead) {
             $demandsIds = $lead->demands_ids;
-            $index = array_keys($demandsIds, $demandId)[0];
+            $index      = array_keys($demandsIds, $demandId)[0];
             array_splice($demandsIds, $index, 1);
+
+            $lead->demands_ids = $demandsIds;
+            $lead->save();
         }
     }
 
@@ -132,6 +135,8 @@ class LeadsService implements LeadsServiceInterface
 
     private function getLeadsByDemandId(int $demandId): Collection
     {
-        return  Lead::whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demandId . '"'])->get();
+        return Lead::all()->filter(function ($lead) use ($demandId) {
+            return in_array($demandId, $lead->demands_ids);
+        });
     }
 }

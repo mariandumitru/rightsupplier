@@ -80,8 +80,9 @@ class DemandController extends Controller
     {
         /** @var Demand $demand */
         $demand = Demand::find($id);
+        $leadsService->deleteDemandFromLeads($demand->id);
+
         $demand->delete();
-        $leadsService->deleteDemandFromLeads($id);
 
         return redirect()->route('demands.index');
     }
