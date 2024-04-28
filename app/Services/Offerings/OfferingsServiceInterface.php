@@ -8,9 +8,9 @@ use Illuminate\Support\Collection;
 
 interface OfferingsServiceInterface
 {
-    public function createOffering(LeadsServiceInterface $leadsService, array $validated): void;
+    public function createOffering(array $validated): void;
 
-    public function delete(LeadsServiceInterface $leadsService, Offering $offering): void;
+    public function delete(Offering $offering): void;
 
     public function getOfferingsGroupedByCategory(): Collection;
 }
