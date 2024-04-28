@@ -3,6 +3,7 @@
 namespace App\Services\File;
 
 use App\Models\User;
+use App\Notifications\PaymentSucceededNotification;
 use App\Traits\AuthUser;
 use Carbon\Carbon;
 use Exception;
@@ -86,6 +87,8 @@ class FileService implements FileServiceInterface
         $pdfPath = storage_path('app/public/' . $pdfName);
         pdf()->view('invoices.en', ['data' => $data])->name($pdfName)->save($pdfPath);
         $this->storePdf($user, $pdfPath, $pdfName);
+
+        $this->authUser()->notify(new PaymentSucceededNotification($this->authUser(), $pdfName));
 
     }
 
