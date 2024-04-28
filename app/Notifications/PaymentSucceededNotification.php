@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\Company;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -14,9 +15,8 @@ class PaymentSucceededNotification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct(private Company $company)
+    public function __construct(private readonly User $user, private readonly string $fileName)
     {
-        //
     }
 
     /**
@@ -34,10 +34,12 @@ class PaymentSucceededNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
+        $file = $this->user->getMedia('invoices')->where('name', $this->fileName)->first();
         return (new MailMessage)
             ->subject('payment succceeded')
-            ->line('Good news, paymemt succeded for ' . $this->company->name)
-            ->line('Thank you for using our application!');
+            ->line('Good news, paymemt succeded for ' . $this->user->company->name)
+            ->line('Thank you for using our application!')
+            ->attach($file);
     }
 
     /**
