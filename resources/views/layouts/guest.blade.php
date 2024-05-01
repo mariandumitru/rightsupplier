@@ -4,6 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="google-site-verification" content="et7jNwFFATul7XdKscbz7EmFuGwsTcsnR2D8DstM7FU" />
+        <meta name="robots" content="noindex, nofollow">
 
         <meta name="description" content="Right Suppliers for hotels, restaurants, coffee shops and stores owners">
 
