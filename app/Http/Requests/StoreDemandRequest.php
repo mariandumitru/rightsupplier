@@ -21,8 +21,7 @@ class StoreDemandRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id'        => ['required', 'integer', Rule::exists(User::class, 'id')],
-            'company_id'     => ['nullable', 'integer', Rule::exists(Company::class, 'id')],
+            'company_id'     => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'category_id'    => ['required', 'integer', Rule::exists(Category::class, 'id')],
             'subcategory_id' => ['required', 'integer', Rule::exists(Subcategory::class, 'id')],
             'description'    => ['required', 'string'],

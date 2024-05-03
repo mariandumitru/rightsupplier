@@ -21,7 +21,7 @@ class DemandService implements DemandServiceInterface
     {
         $demand = Demand::where(
             [
-                'user_id'        => $validated['user_id'],
+                'company_id'        => $validated['company_id'],
                 'subcategory_id' => $validated['subcategory_id'],
             ]
         )->first();
@@ -29,7 +29,6 @@ class DemandService implements DemandServiceInterface
         if (is_null($demand)) {
             $demand = Demand::create(
                 [
-                    'user_id'        => $validated['user_id'],
                     'company_id'     => $validated['company_id'],
                     'subcategory_id' => $validated['subcategory_id'],
                     'description'    => $validated['description'],
@@ -41,13 +40,6 @@ class DemandService implements DemandServiceInterface
         }
 
         return $demand;
-    }
-
-    public function delete(LeadsServiceInterface $leadsService, Demand $demand): void
-    {
-        $leads = $demand->leads;
-        $leadsService->deleteDemandFromLeads($leads);
-        $demand->delete();
     }
 
     public function getDemandsGroupedByCategory(): Collection
