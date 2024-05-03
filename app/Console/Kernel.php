@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Console\Commands\AddUserIdToExistingDemands;
 use App\Console\Commands\SendMembershipInvitationsCommand;
 use App\Services\Notification\NotificationServiceInterface;
 use Illuminate\Console\Scheduling\Schedule;
@@ -11,6 +12,7 @@ class Kernel extends ConsoleKernel
 {
     protected $commands = [
         SendMembershipInvitationsCommand::class,
+        AddUserIdToExistingDemands::class,
     ];
 
     /**
