@@ -15,17 +15,24 @@ use Illuminate\Support\Collection;
  * @property Company     $buyer
  * @property Collection  $leads
  * @property Subcategory $subcategory
+ * @property int   $user_id
  */
 class Demand extends Model
 {
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'company_id',
         'subcategory_id',
         'description',
         'quantity',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function buyer(): BelongsTo
     {
