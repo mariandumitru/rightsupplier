@@ -6,10 +6,8 @@ use App\Http\Requests\StoreDemandRequest;
 use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;
 use App\Models\Demand;
-use App\Models\Lead;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
-use App\Services\Search\SearchServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -38,15 +36,13 @@ class DemandController extends Controller
     {
         $category                = Category::find($categoryId);
         $company                 = $this->authUserCompany();
-        $user                    = $this->authUser();
-        $demandsSubcategoriesIds = $user->demands()->pluck('subcategory_id')->toArray();
+        $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
 
         return view(
             'demands.create',
             [
                 'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
                 'company'                 => $company,
-                'user'                    => $user,
                 'category'                => $category,
             ]
         );
@@ -62,14 +58,7 @@ class DemandController extends Controller
         $service->createDemand($leadsService, $validated);
 
         if (isset($validated['keyword'])) {
-            return redirect()->route(
-                'search.results',
-                [
-                    'keyword' => $validated['keyword'],
-                    'company' => $this->authUserCompany(),
-                    'user'    => $this->authUser(),
-                ]
-            );
+            return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);
         }
 
         return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
