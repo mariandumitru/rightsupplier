@@ -12,7 +12,6 @@ class Kernel extends ConsoleKernel
 {
     protected $commands = [
         SendMembershipInvitationsCommand::class,
-        AddUserIdToExistingDemands::class,
     ];
 
     /**
