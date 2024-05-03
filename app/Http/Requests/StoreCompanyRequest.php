@@ -2,11 +2,15 @@
 
 namespace App\Http\Requests;
 
+use App\Services\User\UserServiceInterface;
+use App\Traits\AuthUser;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
 class StoreCompanyRequest extends FormRequest
 {
+    use AuthUser;
+
     public function authorize(): bool
     {
         return Auth::check();
@@ -14,10 +18,10 @@ class StoreCompanyRequest extends FormRequest
 
     public function rules(): array
     {
-        //don't add Rule::exist() to company_category_id because we let the user add a new category
-        // if none from the existing ones is his category
+        $required = $this->authUser()->hasRole(UserServiceInterface::ROLE_SELLER) ? 'required' : 'nullable';
+
         return [
-            'name'        => ['required', 'string', 'max:256'],
+            'name'        => [$required, 'string', 'max:256'],
             'email'       => ['required', 'email', 'unique:companies'],
             'phone'       => ['required', 'regex:/^(?:\+|\b00)[1-9]\d{8,}$/'],
             'country'     => ['required', 'string', 'max:256'],

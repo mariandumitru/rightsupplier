@@ -38,13 +38,15 @@ class DemandController extends Controller
     {
         $category                = Category::find($categoryId);
         $company                 = $this->authUserCompany();
-        $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+        $user                    = $this->authUser();
+        $demandsSubcategoriesIds = $user->demands()->pluck('subcategory_id')->toArray();
 
         return view(
             'demands.create',
             [
                 'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
                 'company'                 => $company,
+                'user'                    => $user,
                 'category'                => $category,
             ]
         );
@@ -58,10 +60,16 @@ class DemandController extends Controller
     {
         $validated = $request->validated();
         $service->createDemand($leadsService, $validated);
-        $company = $this->authUserCompany();
 
         if (isset($validated['keyword'])) {
-            return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
+            return redirect()->route(
+                'search.results',
+                [
+                    'keyword' => $validated['keyword'],
+                    'company' => $this->authUserCompany(),
+                    'user'    => $this->authUser(),
+                ]
+            );
         }
 
         return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
