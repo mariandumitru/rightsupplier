@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
@@ -68,7 +70,11 @@ Route::get('/general-policies', [PagesController::class, 'showGeneralPolicies'])
 Route::get('/privacy-policy', [PagesController::class, 'showPrivacy'])->name('privacy');
 Route::get('/policies', [PagesController::class, 'showPolicies'])->name('policies');
 
+Route::get('/account-deactivated', [AccountController::class, 'showAccountDeactivatedConfirmationPage'])->name('account.deactivated.page');
+Route::get('/account-reactivated', [AccountController::class, 'showAccountReactivatedConfirmationPage'])->name('account.reactivated.page');
+
 Route::middleware('auth')->group(function () {
+
     //pages
     Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');
 
@@ -80,6 +86,7 @@ Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/users'], function () {
         Route::post('/upload-profile-image', [UserController::class, 'uploadProfileImage'])->name('profile-image.store');
         Route::post('/toggle-role', [UserController::class, 'toggleRole'])->name('user.toggle-role');
+        Route::patch('/{id}', [UserController::class, 'toggleActive'])->name('user.toggle.activate');
     });
 
     Route::group(['prefix' => '/categories'], function () {
@@ -209,6 +216,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/generate-image/{text}/{width}/{height}', [ImageController::class, 'generateImage'])->name('generate-image');
 
     Route::post('/create-customer-portal-session', [PaymentController::class, 'showBillingPortal'])->name('billing.portal.session');
+
+    Route::group(['prefix' => '/settings'], function () {
+        Route::get('/', [SettingController::class, 'index'])->name('settings.index');
+        Route::post('/', [SettingController::class, 'store'])->name('settings.store');
+
+        Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
+    });
+
 });
 
 require __DIR__ . '/auth.php';

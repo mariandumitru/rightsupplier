@@ -3,6 +3,7 @@
 namespace App\Services\Company;
 
 use App\Models\Company;
+use App\Models\User;
 use App\Traits\AuthUser;
 
 class CompanyService implements CompanyServiceInterface
@@ -30,6 +31,13 @@ class CompanyService implements CompanyServiceInterface
         $company = $this->authUserCompany();
         $company->address->update($validated);
         $company->update($validated);
+    }
+
+    public function toggleActive(User $user, bool $activate): void
+    {
+        $company            = $user->company;
+        $company->is_active = $activate;
+        $company->save();
     }
 
     private function assignCompanyToAuthUser(int $companyId): void

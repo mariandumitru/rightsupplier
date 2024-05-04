@@ -9,11 +9,15 @@
     </li>
     <li>
         <a href="{{ \Illuminate\Support\Facades\Auth::user()->isAdmin() ? route('admin.index') : route('pages.dashboard') }}"
-           class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Dashboard</a>
+           class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
+            Dashboard
+        </a>
     </li>
     <li>
-        <a href="#"
-           class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">{{ __('menu.settings') }}</a>
+        <a href="{{ route('settings.index') }}"
+           class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
+            {{ __('menu.settings') }}
+        </a>
     </li>
     <li>
         <form method="POST" action="{{ route('logout') }}">
