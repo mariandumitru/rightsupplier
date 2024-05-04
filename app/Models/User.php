@@ -94,5 +94,10 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->hasMany(Setting::class);
     }
+
+    public function getLanguage(): string
+    {
+        return $this->settings->where('name', 'language')->first()->value;
+    }
 }
 

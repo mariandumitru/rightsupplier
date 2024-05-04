@@ -219,7 +219,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/settings'], function () {
         Route::get('/', [SettingController::class, 'index'])->name('settings.index');
-        Route::post('/', [SettingController::class, 'store'])->name('settings.store');
+        Route::patch('/', [SettingController::class, 'update'])->name('settings.update');
 
         Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
     });

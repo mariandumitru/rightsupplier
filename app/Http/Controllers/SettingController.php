@@ -14,11 +14,12 @@ class SettingController extends Controller
         return view('settings.index');
     }
 
-    public function store(StoreSettingRequest $request): RedirectResponse
+    public function update(StoreSettingRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-
-        Setting::updateOrCreate($validated);
+        $setting = Setting::where(['user_id' => $this->authUser()->id, 'name' => $validated['name']])->first();
+        $setting->value = $validated['value'];
+        $setting->save();
 
         return redirect()->back();
     }
