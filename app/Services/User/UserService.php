@@ -4,6 +4,7 @@ namespace App\Services\User;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Role;
 
 class UserService implements UserServiceInterface
 {
@@ -20,5 +21,15 @@ class UserService implements UserServiceInterface
         $user->deleted_at = $deletedAt;
         $user->is_active = $activate;
         $user->save();
+    }
+
+    public function create(array $validated): User
+    {
+        /** @var User $user */
+        $user = User::create($validated);
+        $role = Role::firstOrCreate(['name' => $validated['role']]);
+        $user->assignRole($role);
+
+        return $user;
     }
 }
