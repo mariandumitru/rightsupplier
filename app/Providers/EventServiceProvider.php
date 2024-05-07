@@ -8,6 +8,7 @@ use App\Listeners\CreateLanguageSetting;
 use App\Listeners\CreateLeadFromDemandListener;
 use App\Listeners\CreateLeadFromOfferingListener;
 use App\Listeners\SendDemandCreatedNotificationListener;
+use App\Listeners\SendNewUserRegistered;
 use App\Listeners\SendWelcomeEmail;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
@@ -25,6 +26,7 @@ class EventServiceProvider extends ServiceProvider
             SendWelcomeEmail::class,
             SendEmailVerificationNotification::class,
             CreateLanguageSetting::class,
+            SendNewUserRegistered::class,
         ],
         DemandCreatedEvent::class   => [
             SendDemandCreatedNotificationListener::class,
