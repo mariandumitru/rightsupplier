@@ -32,6 +32,10 @@ class AuthenticatedSessionController extends Controller
         /** @var User $user */
         $user = $request->user();
 
+        if (!$user->is_active) {
+            return redirect()->route('activate.account');
+        }
+
         if ($user->is_admin) {
             return redirect()->route('admin.index');
         }
@@ -45,6 +49,8 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
+
+        $request->session()->forget('language');
 
         $request->session()->invalidate();
 

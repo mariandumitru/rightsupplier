@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -23,6 +25,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string       $fullName
  * @property bool         $is_active
  * @property string       $stripe_id
+ * @property Collection   $settings
  * @method static create(array $validated)
  */
 class User extends Authenticatable implements HasMedia
@@ -85,6 +88,16 @@ class User extends Authenticatable implements HasMedia
     public function isAdmin(): bool
     {
         return $this->is_admin == true;
+    }
+
+    public function settings(): HasMany
+    {
+        return $this->hasMany(Setting::class);
+    }
+
+    public function getLanguage(): string
+    {
+        return $this->settings->where('name', 'language')->first()->value;
     }
 }
 
