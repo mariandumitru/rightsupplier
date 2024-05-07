@@ -14,4 +14,6 @@ interface UserServiceInterface
     public function setCompany(int $companyId): void;
 
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void;
+
+    public function create(array $validated): User;
 }
