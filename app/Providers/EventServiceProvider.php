@@ -4,9 +4,11 @@ namespace App\Providers;
 
 use App\Events\DemandCreatedEvent;
 use App\Events\OfferingCreatedEvent;
+use App\Listeners\CreateLanguageSetting;
 use App\Listeners\CreateLeadFromDemandListener;
 use App\Listeners\CreateLeadFromOfferingListener;
 use App\Listeners\SendDemandCreatedNotificationListener;
+use App\Listeners\SendWelcomeEmail;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -19,16 +21,18 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string, array<int, class-string>>
      */
     protected $listen = [
-        Registered::class => [
+        Registered::class           => [
+            SendWelcomeEmail::class,
             SendEmailVerificationNotification::class,
+            CreateLanguageSetting::class,
         ],
-        DemandCreatedEvent::class => [
+        DemandCreatedEvent::class   => [
             SendDemandCreatedNotificationListener::class,
             CreateLeadFromDemandListener::class,
         ],
         OfferingCreatedEvent::class => [
             CreateLeadFromOfferingListener::class,
-        ]
+        ],
     ];
 
     /**

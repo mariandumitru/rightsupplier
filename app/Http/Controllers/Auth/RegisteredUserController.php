@@ -26,24 +26,14 @@ class RegisteredUserController extends Controller
         return view('auth.register', ['roles' => $roles]);
     }
 
-    public function store(
-        RegisterRequest $request,
-    ): RedirectResponse
+    public function store(RegisterRequest $request, UserServiceInterface $userService): RedirectResponse
     {
-
         try {
             $validated = $request->validated();
 
-            /** @var User $user */
-            $user = User::create($validated);
-            $role = Role::firstOrCreate(['name' => $validated['role']]);
-            $user->assignRole($role);
-
+            $user = $userService->create($validated);
             event(new Registered($user));
-
             Auth::login($user);
-
-            $user->notify(new WelcomeEmail());
 
             return redirect(RouteServiceProvider::DASHBOARD);
         } catch (\Exception $e) {
