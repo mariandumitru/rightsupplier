@@ -34,6 +34,8 @@
         </li>
     </ul>
 </div>
-<div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="mobile-menu-2">
-    @include('components.language-switcher')
-</div>
+@if(!Auth::check())
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="mobile-menu-2">
+        @include('components.language-switcher')
+    </div>
+@endif
