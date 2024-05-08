@@ -7,7 +7,7 @@ use App\Models\Offering;
 use App\Models\PendingSubcategory;
 use App\Models\Subcategory;
 use App\Models\User;
-use App\Notifications\DemandCreatedNotification;
+use App\Notifications\PendingDemandApprovedNotification;
 use App\Notifications\OfferCreatedNotification;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
@@ -72,7 +72,7 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
 
         /** @var User $user */
         $user = Company::find($companyId)->user;
-        $user->notify(new DemandCreatedNotification($demand));
+        $user->notify(new PendingDemandApprovedNotification($demand));
     }
 
     private function createOffer(array $validated, int $subcategoryId): void

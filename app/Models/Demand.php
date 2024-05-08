@@ -15,6 +15,7 @@ use Illuminate\Support\Collection;
  * @property Company     $buyer
  * @property Collection  $leads
  * @property Subcategory $subcategory
+ * @property string      $description
  */
 class Demand extends Model
 {

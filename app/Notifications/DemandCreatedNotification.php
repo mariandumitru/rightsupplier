@@ -6,7 +6,6 @@ use App\Models\Demand;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\App;
 
 class DemandCreatedNotification extends Notification
 {
@@ -34,13 +33,13 @@ class DemandCreatedNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $demand = App::isLocale('ro') ? $this->demand->subcategory->name_ro : $this->demand->subcategory->name;
-        $company = $this->demand->buyer->name;
+        $company     = $this->demand->buyer->name;
+        $subcategory = $this->demand->subcategory->name;
+        $description = $this->demand->description;
 
         return (new MailMessage)
-                    ->subject(__('demand.created_notification.subject', ['demand' => $demand]))
-                    ->greeting(__('demand.created_notification.greeting', ['company' => $company, 'demand' => $demand]))
-                    ->line(__('demand.created_notification.line'));
+            ->subject('New demand added')
+            ->line(sprintf('%s company just added a demand for %s with this description: %s', $company, $subcategory, $description));
     }
 
     /**
