@@ -4,10 +4,7 @@ namespace App\Services\Search;
 
 use App\Models\Search;
 use App\Models\Subcategory;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
 
 class SearchService implements SearchServiceInterface
 {
