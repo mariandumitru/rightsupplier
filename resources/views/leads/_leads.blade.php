@@ -1,14 +1,16 @@
 <div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-12 lg:max-w-7xl lg:px-8">
     @if($lead->status === 'unlocked')
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('messages.name') }}: {{ $lead->buyer->name }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.locations') }}: {{ $lead->buyer->locations }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $lead->buyer->description }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: {{ $lead->buyer->email }}, Phone: {{ $lead->buyer->phone }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer->address->country }}, {{ $lead->buyer->address->state }}, {{ $lead->buyer->address->city }}, {{ $lead->buyer->address->address }}</h2>
     @else
 
         <div class="flex">
-            <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}" class="block mr-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
-                    type="button">
+            <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
+               class="block mr-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
+               type="button">
                 {{ __('lead.purchase_lead_eur', ['amount' => $lead->price]) }}
             </a>
             <button data-modal-target="purchaseWithCreditsModal" data-modal-toggle="purchaseWithCreditsModal"
@@ -19,10 +21,11 @@
         </div>
 
         @include('leads._prices_help')
-        <h2 class="text-2xl font-bold tracking-tight text-gray-900">Name: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">Description: {{ $lead->buyer->description }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">Email: *****, Phone: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">Address: {{ $lead->buyer->address->country }}, {{ $lead->buyer->address->state }}, *****</h2>
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('messages.name') }}: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.locations') }}: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $lead->buyer->description }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: *****, Phone: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer->address->country }}, {{ $lead->buyer->address->state }}, *****</h2>
     @endif
     <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
         @foreach($lead->demands as $demand)

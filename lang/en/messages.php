@@ -181,4 +181,6 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
     "address" => "Address",
 
     'save' => 'Save',
+
+    'locations' => 'Locations',
 ];
