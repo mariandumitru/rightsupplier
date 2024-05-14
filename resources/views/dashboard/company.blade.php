@@ -100,60 +100,12 @@
                             </div>
                             <div class="flex-1 min-w-0 ms-4">
                                 <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
-                                    {{ __('address.continent') }}
-                                </p>
-                            </div>
-                            <div class="inline-flex items-center">
-                                <p class="text-sm font-small text-gray-500">
-                                    {{ $company->address->continent }}
-                                </p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="py-3 sm:py-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                            </div>
-                            <div class="flex-1 min-w-0 ms-4">
-                                <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
-                                    {{ __('address.country') }}
-                                </p>
-                            </div>
-                            <div class="inline-flex items-center">
-                                <p class="text-sm font-small text-gray-500">
-                                    {{ $company->address->country }}
-                                </p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="py-3 sm:py-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                            </div>
-                            <div class="flex-1 min-w-0 ms-4">
-                                <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
-                                    {{ __('address.city') }}
-                                </p>
-                            </div>
-                            <div class="inline-flex items-center">
-                                <p class="text-sm font-small text-gray-500">
-                                    {{ $company->address->city }}
-                                </p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="py-3 sm:py-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                            </div>
-                            <div class="flex-1 min-w-0 ms-4">
-                                <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
                                     {{ __('address.address') }}
                                 </p>
                             </div>
                             <div class="inline-flex items-center">
                                 <p class="text-sm font-small text-gray-500">
-                                    {{ $company->address->address }}
+                                    {{ $company->address->city }}, {{ $company->address->address }}
                                 </p>
                             </div>
                         </div>
