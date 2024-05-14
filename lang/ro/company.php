@@ -6,6 +6,6 @@ return [
     "phone" => "Telefon companie",
     "description" => "Scurta descriere a afacerii tale (optional)",
     "locations" => "Nume de locatii (optional)",
-    "website" => "Website companie",
+    "website" => "Website",
     "address" => "Addresa",
 ];
