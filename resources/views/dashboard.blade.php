@@ -16,20 +16,20 @@
                 </div>
             </section>
             <div class="grid grid-cols-2 md:grid-cols-3 gap- md:gap-8">
-                @include('cards.dashboard.company',['company' => $company])
+                @include('dashboard.company',['company' => $company])
                 @if($hasBuyerRole)
 
-                    @include('cards.dashboard.demands',['company' => $company])
+                    @include('dashboard.demands',['company' => $company])
                 @endif
 
                 @if($hasSellerRole)
-                    @include('cards.dashboard.offerings',['company' => $company])
+                    @include('dashboard.offerings',['company' => $company])
 
-                    @include('cards.dashboard.leads',['company' => $company])
+                    @include('dashboard.leads',['company' => $company])
 
-                    @include('cards.dashboard.add_credits',['company' => $company])
+                    @include('dashboard.add_credits',['company' => $company])
 
-                    @include('cards.dashboard.transactions',['company' => $company])
+                    @include('dashboard.transactions',['company' => $company])
 
                     @include('stripe.billing_portal', ['imagePath' => 'https://t4.ftcdn.net/jpg/05/97/91/83/240_F_597918379_Qz6aOWjXmiyduFxbwKcjYBLHPlY8FMKO.jpg',])
                 @endif
