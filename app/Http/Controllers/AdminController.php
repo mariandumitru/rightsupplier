@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Notifications\MembershipInvitation;
 use Exception;
 use Illuminate\Contracts\View\View;
@@ -17,6 +18,11 @@ class AdminController extends Controller
     public function adminEmailsIndex(): View
     {
         return view('admin.emails.index');
+    }
+
+    public function categoriesIndex(): View
+    {
+        return view('admin.categories.index', ['categories' => Category::all()]);
     }
 
     public function previewEmail(string $emailName): View

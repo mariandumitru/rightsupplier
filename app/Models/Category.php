@@ -8,17 +8,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 use Laravel\Scout\Searchable;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sitemap\Contracts\Sitemapable;
-use Spatie\Sitemap\Tags\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
 /**
  * @property int        $id
  * @property Collection $subcategories
+ * @property string $image_url
  */
-class Category extends Model implements Sitemapable
+class Category extends Model implements Sitemapable, HasMedia
 {
-    use HasFactory, Searchable;
+    use HasFactory, Searchable, InteractsWithMedia;
 
     protected $fillable = [
         'name',
