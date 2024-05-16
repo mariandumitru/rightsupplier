@@ -2,6 +2,7 @@
 
 namespace App\Services\File;
 
+use App\Models\Category;
 use App\Models\User;
 use App\Notifications\PaymentSucceededNotification;
 use App\Traits\AuthUser;
@@ -90,6 +91,17 @@ class FileService implements FileServiceInterface
 
         $this->authUser()->notify(new PaymentSucceededNotification($this->authUser(), $pdfName));
 
+    }
+
+    /**
+     * @throws FileIsTooBig
+     * @throws FileDoesNotExist
+     */
+    public function uploadCategoryImage(Category $category): void
+    {
+        $image = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
+        $category->image_url = $image->getUrl();
+        $category->save();
     }
 
     private function buildInvoiceData(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): array

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreSubcategoryRequest;
+use App\Http\Requests\StoreCategoryRequest;
 use App\Models\Category;
-use App\Models\Subcategory;
+use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -20,19 +20,25 @@ class CategoryController extends Controller
 
     public function show(int $id): View
     {
-        $category                  = Category::find($id);
-        $company                   = $this->authUserCompany();
-        $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
-        $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
+        $category = Category::find($id);
 
-        return view(
-            'categories.show',
-            [
-                'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
-                'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
-                'company'                   => $company,
-                'category'                  => $category,
-            ]
-        );
+        return view('admin.categories.show', ['category' => $category]);
+    }
+
+    public function create(): View
+    {
+        return view('admin.categories.create');
+    }
+
+    public function store(StoreCategoryRequest $request, FileServiceInterface $fileService): RedirectResponse
+    {
+        $validated = $request->validated();
+        $category  = Category::create($validated);
+
+        if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
+            $fileService->uploadCategoryImage($category);
+        }
+
+        return redirect()->route('admin.categories.index');
     }
 }
