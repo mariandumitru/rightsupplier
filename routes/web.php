@@ -223,7 +223,10 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
     });
+});
 
+Route::fallback(function() {
+    return view('pages.not_found');
 });
 
 require __DIR__ . '/auth.php';
