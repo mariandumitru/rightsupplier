@@ -74,13 +74,14 @@ Route::get('/account-deactivated', [AccountController::class, 'showAccountDeacti
 Route::get('/account-reactivated', [AccountController::class, 'showAccountReactivatedConfirmationPage'])->name('account.reactivated.page');
 
 Route::middleware('auth')->group(function () {
-
     //pages
     Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');
 
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::group(['prefix' => '/profile'], function () {
+        Route::get('/', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/', [ProfileController::class, 'update'])->name('profile.update');
+        Route::delete('/', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    });
 
     //users
     Route::group(['prefix' => '/users'], function () {
@@ -89,13 +90,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('/{id}', [UserController::class, 'toggleActive'])->name('user.toggle.activate');
     });
 
-    Route::group(['prefix' => '/pending-subcategories'], function () {
-        Route::post('/', [PendingSubcategoryController::class, 'store'])->name('pending-subcategory.store');
-    });
+    Route::post('pending-subcategories', [PendingSubcategoryController::class, 'store'])->name('pending-subcategory.store');
 
-    Route::group(['prefix' => '/leads'], function () {
-        Route::get('/', [LeadController::class, 'index'])->name('leads.index');
-    });
+    Route::get('leads', [LeadController::class, 'index'])->name('leads.index');
 
     Route::group(['prefix' => '/demands'], function () {
         Route::get('/', [DemandController::class, 'index'])->name('demands.index');
@@ -147,7 +144,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [SearchController::class, 'globalSearch'])->name('search.global');
     });
 
-    Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 
     //ADMIN
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
@@ -184,7 +181,7 @@ Route::middleware('auth')->group(function () {
                 }
             );
 
-            Route::group(['prefix' => '/categories'], function () {
+            Route::group(['prefix' => '/admin-categories'], function () {
                 Route::get('/', [AdminController::class, 'categoriesIndex'])->name('admin.categories.index');
                 Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
                 Route::post('/', [CategoryController::class, 'store'])->name('category.store');
