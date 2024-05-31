@@ -8,4 +8,5 @@ return [
         'greeting' => 'Good news, :company! :offer is now part of your offer.',
         'line'     => 'Now wait for the match to happen with the right customer and your next lead will be available.',
     ],
+    "view_your_categories"   => "View all your products and services categories",
 ];

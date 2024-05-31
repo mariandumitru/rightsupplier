@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="text-center mb-16">
-        <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('messages.view_your_categories') }}</h1>
+        <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('offer.view_your_categories') }}</h1>
     </div>
     @if($offerings->count() === 0)
         <section class="bg-white dark:bg-gray-900">
