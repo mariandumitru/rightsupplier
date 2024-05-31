@@ -94,9 +94,6 @@ return [
     "cancel"                 => "Cancel",
     "click_here"             => "Click here",
     "and_add_more"           => "and add more",
-    "demands_list_empty."    => "Your demands list is empty.",
-    "view_your_categories"   => "View all your products and services categories",
-    "offerings_list_empty"   => "Your offerings list is empty",
     "demands_list_empty"     => "Your demands list is empty",
     'short_description'      => 'Short description of your business',
     'quantity'               => 'Quantity',
@@ -173,10 +170,10 @@ The payment of a lead can be made in two ways: by direct payment with the a cred
 
     "choose_password" => "Choose a password with a length between 8 and 30 characters, include a number, a symbol, lower and uppercase letters.",
 
-    "role" => "Role",
+    "role"        => "Role",
     "choose_role" => "Supplier or Customer?",
-    "seller" => "Supplier",
-    "buyer" => "Customer",
+    "seller"      => "Supplier",
+    "buyer"       => "Customer",
 
     "address" => "Address",
 

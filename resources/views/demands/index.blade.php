@@ -1,11 +1,11 @@
 <x-app-layout>
     <div class="text-center mb-16">
-        <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('messages.view_your_categories') }}</h1>
+        <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('demand.view_your_demands') }}</h1>
     </div>
     @if($demandsGrouped->count() === 0)
         <section class="bg-white dark:bg-gray-900">
             <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-                <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('messages.demands_list_empty') }}</p>
+                <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('demand.list_empty') }}</p>
                 <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
                     <a href="{{ route('categories.index', ['is_demand' => true]) }}" class="text-blue-500 font-bold">
                         {{ __('messages.click_here') }}
