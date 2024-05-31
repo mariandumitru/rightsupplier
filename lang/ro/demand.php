@@ -10,5 +10,7 @@ return [
         'greeting' => 'Vesti bune, :company! Adaugarea cererii tale pentru :demand a fost aprobata.',
         'line'     => 'Acum asteapta ca furnizorul potrivit sa te contacteze.',
     ],
+    "view_your_demands"   => "Vizualizeaza intreaga lista de cereri",
+    "list_empty"     => "Lista ta de cereri este goala.",
 ];
 

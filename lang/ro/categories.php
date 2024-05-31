@@ -3,7 +3,9 @@
 return [
     "tableware_subtitle" => "Îmbunătățeste-ti experiența culinară cu selecția noastră de veselă, cu totul, de la design clasic la stiluri contemporane.",
     "update_offer" => "Actualizeaza-ti oferta",
-    "click_on_category" => "Da clic pe orice categorie și selecteaza subcategorii de produse sau servicii pe care doresti sa le adaugi in oferta.",
+    "update_demand" => "Actualizeaza-ti lista de cereri",
+    "click_on_offer_category" => "Da clic pe orice categorie și selecteaza subcategorii de produse sau servicii pe care doresti sa le adaugi in oferta.",
+    "click_on_demand_category" => "Da clic pe orice categorie și selecteaza subcategorii de produse sau servicii pe care doresti sa le adaugi in lista de cereri.",
     'food'                  => 'Alimente',
     'fruits'                => 'Fructe',
     'vegetables'            => 'Legume',
