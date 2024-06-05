@@ -2,5 +2,6 @@
 
 return [
     'download' => 'Download',
+    'save' => 'Save',
 ];
 

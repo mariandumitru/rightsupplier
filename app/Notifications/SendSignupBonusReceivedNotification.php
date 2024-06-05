@@ -32,7 +32,7 @@ class SendSignupBonusReceivedNotification extends Notification
     {
         return (new MailMessage)
             ->from(env('MAIL_FROM_ADDRESS'), 'RightSupplier')
-            ->subject("Congratulations! You've Earned a 100 Credits Bonus for Adding Your Company Details!")
+            ->subject("Congratulations! You've Earned a 20 Credits Bonus for Adding Your Company Details!")
             ->view('vendor.notifications.signup-bonus-email', [
                 'user' => $notifiable,
             ]);
