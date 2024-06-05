@@ -11,7 +11,7 @@
         <section style="max-width: 640px; padding: 24px; margin: auto; background-color: white;">
             <header style="text-align: center; margin-bottom: 24px;">
                 <a href="https://www.rightsupplier.eu">
-                    <img style="width: 288px; height: auto;" src="{{ url('/images/logo.png') }}" alt="RightSupplier Logo">
+                    <img style="width: 288px; height: auto;" src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png" alt="RightSupplier Logo" width="150" height="150">
                 </a>
 
                 <nav style="margin-top: 24px;">
@@ -26,13 +26,13 @@
 
             <main>
                 <img style="width: 100%; height: auto; object-fit: cover; border-radius: 8px;"
-                     src="https://t4.ftcdn.net/jpg/03/72/01/49/240_F_372014910_ll2E8UBIr7nKIwF68LufLu7DvlhbdOsF.jpg"
+                     src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/campaigns/20-credits.webp"
                      alt="">
 
                 <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">Hello {{ $user->company->name}} team,</h2>
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">
-                    Good news! By adding your details to RightSupplier, you've just earned 100 bonus credits.
+                    Good news! By adding your details to RightSupplier, you've just earned 20 bonus credits.
                 </p>
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">
                     Log into your RightSupplier account and start using these credits to unlock new leads and grow your business.
