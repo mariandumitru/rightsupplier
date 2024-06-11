@@ -4,10 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSubcategoryRequest;
 use App\Models\Category;
-use App\Models\Demand;
-use App\Models\Offering;
 use App\Models\PendingSubcategory;
-use App\Models\Subcategory;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;

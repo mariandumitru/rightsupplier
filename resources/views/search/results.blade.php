@@ -30,7 +30,7 @@
                                 <div class="mt-4 flex justify-between">
                                     <div>
                                         <p class="mt-1 text-sm text-gray-500">
-                                            {{ __('categories.category') }}:{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}
+                                            {{ __('categories.category') }}:{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->category->name_ro : $subcategory->category->name }}
                                         </p>
                                         <h3 class="text-md font-bold text-gray-700">
                                             {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}

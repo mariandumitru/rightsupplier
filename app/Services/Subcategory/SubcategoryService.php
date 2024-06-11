@@ -24,7 +24,6 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
     public function create(array $validated): void
     {
         $subcategory = $this->createSubcategory($validated);
-        $this->deletePendingSubcategory($validated['pending_subcategory_id']);
 
         if ($validated['type'] === 'demand') {
             $this->createDemand($validated, $subcategory->id);
@@ -33,6 +32,8 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
         if ($validated['type'] === 'offer') {
             $this->createOffer($validated, $subcategory->id);
         }
+
+        $this->deletePendingSubcategory($validated['pending_subcategory_id']);
     }
 
     public function update(int $id, array $data): void
@@ -84,7 +85,7 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
             'subcategories_ids' => [$subcategoryId],
         ];
 
-        $this->offeringsService->createOffering($this->leadsService, $offerData);
+        $this->offeringsService->createOffering($offerData);
 
         $offering = Offering::where(['company_id' => $companyId, 'subcategory_id' => $subcategoryId])->first();
 
