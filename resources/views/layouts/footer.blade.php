@@ -14,7 +14,7 @@
                         <a role="link" aria-disabled="true" class="hover:underline">{{ __('footer.brand_center') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">{{ __('footer.blog') }}</a>
+                        <a href="https://blog.rightsupplier.eu/" target="_blank" class="hover:underline">{{ __('footer.blog') }}</a>
                     </li>
                 </ul>
             </div>
@@ -28,7 +28,7 @@
                         <a role="link" aria-disabled="true" class="hover:underline">Twitter</a>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Facebook</a>
+                        <a  href="https://www.facebook.com/profile.php?id=61565143203769" target="_blank" class="hover:underline">Facebook</a>
                     </li>
                     <li class="mb-4">
                         <a role="link" aria-disabled="true" class="hover:underline">Instagram</a>
