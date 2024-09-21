@@ -6,7 +6,7 @@
 @endphp
 <div class="flex items-center md:order-2">
     <button type="button"
-            class="flex mr-3 text-sm md:mr-0"
+            class="flex m-5 text-sm md:mr-0"
             id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown"
             data-dropdown-placement="bottom">
         <span class="sr-only">Open user menu</span>

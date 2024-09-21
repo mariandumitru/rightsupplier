@@ -1,6 +1,6 @@
 <x-app-layout>
-    <div class="text-center mb-16">
-        <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('demand.view_your_demands') }}</h1>
+    <div class="text-center mb-10 md:mb-16">
+        <h1 class="mb-4 text-md md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('demand.view_your_demands') }}</h1>
     </div>
     @if($demandsGrouped->count() === 0)
         <section class="bg-white dark:bg-gray-900">
@@ -27,27 +27,27 @@
         </section>
         @foreach($demandsGrouped as $categoryId => $categoryDemands)
             @php $category = \App\Models\Category::find($categoryId); @endphp
-            <div class="bg-white">
+            <div class="bg-white p-5">
                 <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
                     <a href="{{ route('demands.create', ['categoryId' => $categoryId]) }}">
-                        <h1 class="text-2xl font-bold tracking-tight text-indigo-500">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
+                        <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                     </a>
                     <div class="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                         @foreach($categoryDemands as $demand)
                             <div class="mb-6">
+                                <div class="mt-4 flex justify-between m-auto">
+                                    <div>
+                                        <h3 class="text-xs md:text-md md:font-bold text-gray-700">
+                                            {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }}
+                                        </h3>
+                                        <p class="hidden sm:block mt-1 text-sm text-gray-500">{{ $demand->description ? : '' }}</p>
+                                    </div>
+                                    <p class="text-sm font-medium text-gray-900">{{ $demand->quantity ? 'Quantity: ' . $demand->quantity : '' }}</p>
+                                </div>
                                 <div class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
                                     <img src="{{ url($demand->subcategory->image_url) }}"
                                          alt="{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }} image"
-                                         class="h-full w-full object-cover object-center lg:h-full lg:w-full">
-                                </div>
-                                <div class="mt-4 flex justify-between">
-                                    <div>
-                                        <h3 class="text-md font-bold text-gray-700">
-                                            {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }}
-                                        </h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ $demand->description ? : '' }}</p>
-                                    </div>
-                                    <p class="text-sm font-medium text-gray-900">{{ $demand->quantity ? 'Quantity: ' . $demand->quantity : '' }}</p>
+                                         class="h-2/3 w-full object-cover object-center lg:h-full lg:w-full">
                                 </div>
                                 <div class="flex">
                                     <div class="m-3">
@@ -62,6 +62,7 @@
                     </div>
                 </div>
             </div>
+            <hr />
         @endforeach
     @endif
 </x-app-layout>
