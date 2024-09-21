@@ -1,6 +1,6 @@
 <button data-modal-target="create-demand-modal-{{ __('messages.' . $subcategory->name) }}-{{ $subcategory->id }}"
         data-modal-toggle="create-demand-modal-{{ __('messages.' . $subcategory->name) }}-{{ $subcategory->id }}"
-        class="block text-white bg-blue-500 hover:bg-blue-600 rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+        class="block text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-2 md:px-5 md:py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
         type="button">
     {{ __('demand.add') }}
 </button>

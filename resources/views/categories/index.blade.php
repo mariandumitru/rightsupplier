@@ -4,27 +4,27 @@
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
                     @if(request('is_demand') == 1)
-                        <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_demand') }}:</h2>
-                        <h3 class="mb-4 text-2xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_demand_category') }}</h3>
+                        <h2 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_demand') }}:</h2>
+                        <h3 class="mb-4 text-xs md:text-2xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_demand_category') }}</h3>
                     @else
-                        <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_offer') }}:</h2>
-                        <h3 class="mb-4 text-2xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_offer_category') }}</h3>
+                        <h2 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_offer') }}:</h2>
+                        <h3 class="mb-4 text-xs md:text-2xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_offer_category') }}</h3>
                     @endif
                 </div>
             </section>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap- md:gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                 @foreach($allCategories as $category)
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         @if(request('is_demand') == 1)
                             <a href="{{ route('demands.create', ['categoryId' => $category->id]) }}">
-                                <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
+                                <h1 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                                 <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
                                      alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}">
                             </a>
                         @else
                             <a href="{{ route('offerings.create', ['categoryId' => $category->id]) }}">
-                                <h1 class="text-gray-900 dark:text-white text-xl font-extrabold m-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
+                                <h1 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                                 <img class="w-full h-auto object-cover" src="{{ $category->image_url }}"
                                      alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}" />
                             </a>
