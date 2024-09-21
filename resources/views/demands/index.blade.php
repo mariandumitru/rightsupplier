@@ -55,10 +55,10 @@
                                                  class="h-2/3 w-full object-cover object-center lg:h-full lg:w-full">
                                         </div>
                                         <div class="flex">
-                                            <div class="m-3">
+                                            <div class="m-1 md:m-3">
                                                 @include('demands._update_modal')
                                             </div>
-                                            <div class="m-3">
+                                            <div class="m-1 md:m-3">
                                                 @include('demands._delete_modal')
                                             </div>
                                         </div>
