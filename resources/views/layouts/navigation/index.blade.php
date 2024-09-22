@@ -6,7 +6,7 @@
         @include('users.forms.upload_profile_image_modal')
         @include('companies.forms.upload_logo_modal')
     </div>
-    <div class="w-1/4 items-center mx-auto">
+    <div class="w-4/5 md:w-1/4 items-center mx-auto">
     @if(\Illuminate\Support\Facades\Auth::check())
         @include('search.search-bar')
     @endif
