@@ -25,11 +25,15 @@ class LayoutServiceProvider extends ServiceProvider
         $isUserAuthenticated = Auth::check();
         $initials            = '';
         $user                = null;
+        $companyName                = null;
+        $isAdmin                = false;
+        $availableCredit = 0;
 
         if ($isUserAuthenticated) {
             /** @var User $user */
             $user     = Auth::user();
             $initials = mb_substr($user->first_name, 0, 1) . mb_substr($user->last_name, 0, 1);
+            $isAdmin = $user->is_admin;
             $companyName = $user->company ? $user->company->name : '';
             $availableCredit = $user->company ? $user->company->credits : 0;
         }
@@ -37,5 +41,8 @@ class LayoutServiceProvider extends ServiceProvider
         View::share('isUserAuthenticated', $isUserAuthenticated);
         View::share('initials', $initials);
         View::share('user', $user);
+        View::share('isAdmin', $isAdmin);
+        View::share('companyName', $companyName);
+        View::share('availableCredit', $availableCredit);
     }
 }

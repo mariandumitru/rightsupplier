@@ -2,7 +2,7 @@
 
 return [
     "my_company" => "Compania mea",
-    'company_dashboard' => "Dashboard-ul lui :name",
+    'company_dashboard' => "Panoul de control al lui :name",
     "update_company" => "Editeaza datele companiei",
     "add_company" => "Adauga datele companiei",
     "upload_company_logo" => "Incarca logo-ul companiei",

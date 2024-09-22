@@ -5,7 +5,7 @@
 @endphp
 
 @if(!$isAdmin)
-    <div class="relative hidden md:block">
+    <div class="relative">
         <form action="{{ route('search.global') }}" method="POST">
             @csrf
             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
