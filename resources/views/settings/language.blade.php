@@ -1,3 +1,21 @@
+@php
+    $codeToFlagMap = [
+        'en' => Country::where('iso2', 'GB')->first()->emoji,
+        'ro' => Country::where('iso2', 'RO')->first()->emoji,
+    ];
+
+    $codeToLanguageMap = [
+        'en' => 'English',
+        'ro' => 'Română',
+    ];
+
+    $flags = [];
+
+    foreach ($codeToFlagMap as $code => $flag) {
+        $flags[$code] = $flag;
+    }
+@endphp
+
 <div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700">
     <div id="filter-section-2">
         <div class="flex items-center">
