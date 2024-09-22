@@ -29,24 +29,6 @@ class LayoutServiceProvider extends ServiceProvider
         $companyName                = null;
         $isAdmin                = false;
         $availableCredit = 0;
-        $codeToFlagMap = [
-            'en' => Country::where('iso2', 'GB')->first()->emoji,
-            'ro' => Country::where('iso2', 'RO')->first()->emoji,
-        ];
-
-        $codeToLanguageMap = [
-            'en' => 'English',
-            'ro' => 'Română',
-        ];
-
-        $flags = [];
-
-        foreach ($codeToFlagMap as $code => $flag) {
-            $flags[$code] = $flag;
-        }
-
-        $sessionLanguage = session('language');
-
         if ($isUserAuthenticated) {
             /** @var User $user */
             $user     = Auth::user();
@@ -62,9 +44,5 @@ class LayoutServiceProvider extends ServiceProvider
         View::share('isAdmin', $isAdmin);
         View::share('companyName', $companyName);
         View::share('availableCredit', $availableCredit);
-        View::share('codeToFlagMap', $codeToFlagMap);
-        View::share('codeToLanguageMap', $codeToLanguageMap);
-        View::share('flags', $flags);
-        View::share('sessionLanguage', $sessionLanguage);
     }
 }
