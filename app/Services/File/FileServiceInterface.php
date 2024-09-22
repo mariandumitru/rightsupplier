@@ -3,6 +3,7 @@
 namespace App\Services\File;
 
 use App\Models\Category;
+use App\Models\Subcategory;
 use Illuminate\Http\Request;
 use Stripe\PaymentIntent;
 use Stripe\PaymentMethod;
@@ -16,4 +17,6 @@ interface FileServiceInterface
     public function generateInvoicePdf(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): void;
 
     public function uploadCategoryImage(Category $category): void;
+
+    public function uploadSubcategoryImage(Subcategory $subcategory): void;
 }

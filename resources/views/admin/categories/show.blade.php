@@ -5,7 +5,15 @@
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
                     <h1 class="mb-4 text-3xl text-center tracking-tight font-extrabold text-gray-900 dark:text-white">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}</h1>
                     <a href="{{ route('admin.categories.index') }}"
-                       class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">{{ __('categories.go_to_all_categories') }}</a>
+                       class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                    >
+                        {{ __('categories.go_to_all_categories') }}
+                    </a>
+                    <a href="{{ route('subcategory.create', ['categoryId' => $category->id]) }}"
+                       class="mr-4 text-white bg-green-500 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+                    >
+                        Add a new subcategory for {{ $category->name }}
+                    </a>
                 </div>
             </section>
             <div class="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-8">

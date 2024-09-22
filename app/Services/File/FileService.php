@@ -3,6 +3,7 @@
 namespace App\Services\File;
 
 use App\Models\Category;
+use App\Models\Subcategory;
 use App\Models\User;
 use App\Notifications\PaymentSucceededNotification;
 use App\Traits\AuthUser;
@@ -102,6 +103,17 @@ class FileService implements FileServiceInterface
         $image = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
         $category->image_url = $image->getUrl();
         $category->save();
+    }
+
+    /**
+     * @throws FileIsTooBig
+     * @throws FileDoesNotExist
+     */
+    public function uploadSubcategoryImage(Subcategory $subcategory): void
+    {
+        $image = $subcategory->addMediaFromRequest('subcategory_image')->toMediaCollection('subcategory_images');
+        $subcategory->image_url = $image->getUrl();
+        $subcategory->save();
     }
 
     private function buildInvoiceData(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): array

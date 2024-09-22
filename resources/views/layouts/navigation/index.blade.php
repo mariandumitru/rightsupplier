@@ -7,7 +7,7 @@
         @include('companies.forms.upload_logo_modal')
     </div>
     <div class="w-4/5 md:w-1/4 items-center mx-auto">
-    @if(\Illuminate\Support\Facades\Auth::check())
+    @if($isUserAuthenticated)
         @include('search.search-bar')
     @endif
     </div>

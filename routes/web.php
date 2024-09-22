@@ -190,10 +190,12 @@ Route::middleware('auth')->group(function () {
 
             Route::group(['prefix' => '/pending-subcategories'], function () {
                 Route::get('/', [PendingSubcategoryController::class, 'index'])->name('pending-subcategory.index');
+                Route::get('/create/{pendingSubcategoryId}', [SubcategoryController::class, 'createFromPendingSubcategory'])->name('pending-subcategory.create');
+                Route::post('/', [SubcategoryController::class, 'storeFromPendingSubcategory'])->name('pending-subcategory.store');
             });
 
             Route::group(['prefix' => '/subcategories'], function () {
-                Route::get('/create/{pendingSubcategoryId}', [SubcategoryController::class, 'create'])->name('subcategory.create');
+                Route::get('/create/{categoryId}', [SubcategoryController::class, 'create'])->name('subcategory.create');
                 Route::post('/', [SubcategoryController::class, 'store'])->name('subcategory.store');
             });
 

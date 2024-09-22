@@ -6,6 +6,9 @@
                 <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('category.store') }}" enctype="multipart/form-data">
                         @csrf
+                        <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+                            Add a new category
+                        </h1>
                         <div class="mb-6">
                             <x-input-label for="name" value="Name" />
                             <x-text-input id="name" type="text" name="name" value=""

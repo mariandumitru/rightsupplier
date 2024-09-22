@@ -1,9 +1,3 @@
-@php
-    /** @var \App\Models\User $user */
-    $user = \Illuminate\Support\Facades\Auth::user();
-    $isAdmin = $user->is_admin;
-@endphp
-
 @if(!$isAdmin)
     <div class="relative">
         <form action="{{ route('search.global') }}" method="POST">

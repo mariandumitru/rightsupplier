@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Nnjeim\World\Models\Country;
 
 class LayoutServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,23 @@ class LayoutServiceProvider extends ServiceProvider
         $companyName                = null;
         $isAdmin                = false;
         $availableCredit = 0;
+        $codeToFlagMap = [
+            'en' => Country::where('iso2', 'GB')->first()->emoji,
+            'ro' => Country::where('iso2', 'RO')->first()->emoji,
+        ];
+
+        $codeToLanguageMap = [
+            'en' => 'English',
+            'ro' => 'Română',
+        ];
+
+        $flags = [];
+
+        foreach ($codeToFlagMap as $code => $flag) {
+            $flags[$code] = $flag;
+        }
+
+        $sessionLanguage = session('language');
 
         if ($isUserAuthenticated) {
             /** @var User $user */
@@ -44,5 +62,9 @@ class LayoutServiceProvider extends ServiceProvider
         View::share('isAdmin', $isAdmin);
         View::share('companyName', $companyName);
         View::share('availableCredit', $availableCredit);
+        View::share('codeToFlagMap', $codeToFlagMap);
+        View::share('codeToLanguageMap', $codeToLanguageMap);
+        View::share('flags', $flags);
+        View::share('sessionLanguage', $sessionLanguage);
     }
 }
