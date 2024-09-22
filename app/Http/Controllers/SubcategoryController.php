@@ -2,22 +2,46 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreSubcategoryFromPendingRequest;
 use App\Http\Requests\StoreSubcategoryRequest;
 use App\Models\Category;
 use App\Models\PendingSubcategory;
+use App\Models\Subcategory;
+use App\Services\File\FileServiceInterface;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class SubcategoryController extends Controller
 {
-    public function create(int $pendingSubcategoryId):View
+    public function create(int $categoryId):View
+    {
+        $category = Category::find($categoryId);
+
+        return view('admin.subcategories.create', ['category' => $category]);
+    }
+
+    public function store(
+        StoreSubcategoryRequest $request,
+        FileServiceInterface $fileService
+        ): RedirectResponse {
+        $validated = $request->validated();
+        $subcategory = Subcategory::create($validated);
+
+        if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
+            $fileService->uploadSubcategoryImage($subcategory);
+        }
+
+        return redirect()->route('category.show', ['id' => $subcategory->category->id]);
+    }
+
+    public function createFromPendingSubcategory(int $pendingSubcategoryId):View
     {
         $pendingSubcategory = PendingSubcategory::find($pendingSubcategoryId);
         $categories = Category::all();
 
         return view(
-            'admin.subcategories.create',
+            'admin.subcategories.create_from_pending',
             [
                 'pendingSubcategory' => $pendingSubcategory,
                 'categories' => $categories,
@@ -25,10 +49,8 @@ class SubcategoryController extends Controller
         );
     }
 
-    public function store(
-        StoreSubcategoryRequest $request,
-        SubcategoryServiceInterface $service
-    ): RedirectResponse {
+    public function storeFromPendingSubcategory(StoreSubcategoryFromPendingRequest $request, SubcategoryServiceInterface $service): RedirectResponse
+    {
         $validated = $request->validated();
         $service->create($validated);
 

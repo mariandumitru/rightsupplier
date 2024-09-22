@@ -7,16 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Scout\Searchable;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
  * @property int      $id
  * @property Category $category
- * @property string    $name
- * @property string    $name_ro
+ * @property string   $name
+ * @property string   $name_ro
+ * @property string   $image_url
  */
-class Subcategory extends Model
+class Subcategory extends Model implements HasMedia
 {
-    use HasFactory, Searchable;
+    use HasFactory, Searchable, InteractsWithMedia;
 
     protected $fillable = [
         'category_id',
@@ -36,7 +39,7 @@ class Subcategory extends Model
 
     public function toSearchableArray(): array
     {
-        $array = $this->toArray();
+        $array             = $this->toArray();
         $array['category'] = $this->category->toArray();
 
         return $array;

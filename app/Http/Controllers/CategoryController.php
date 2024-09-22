@@ -39,6 +39,6 @@ class CategoryController extends Controller
             $fileService->uploadCategoryImage($category);
         }
 
-        return redirect()->route('admin.categories.index');
+        return redirect()->route('subcategory.create', ['categoryId' => $category->id]);
     }
 }
