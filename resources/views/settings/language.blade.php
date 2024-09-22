@@ -1,4 +1,6 @@
 @php
+    use Nnjeim\World\Models\Country;
+
     $codeToFlagMap = [
         'en' => Country::where('iso2', 'GB')->first()->emoji,
         'ro' => Country::where('iso2', 'RO')->first()->emoji,
