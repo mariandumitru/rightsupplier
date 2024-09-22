@@ -1,21 +1,22 @@
 @php
-    $codeToFlagMap = [
-        'en' => Country::where('iso2', 'GB')->first()->emoji,
-        'ro' => Country::where('iso2', 'RO')->first()->emoji,
-    ];
+    use Nnjeim\World\Models\Country;
+        $codeToFlagMap = [
+            'en' => Country::where('iso2', 'GB')->first()->emoji,
+            'ro' => Country::where('iso2', 'RO')->first()->emoji,
+        ];
 
-    $codeToLanguageMap = [
-        'en' => 'English',
-        'ro' => 'Română',
-    ];
+        $codeToLanguageMap = [
+            'en' => 'English',
+            'ro' => 'Română',
+        ];
 
-    $flags = [];
+        $flags = [];
 
-    foreach ($codeToFlagMap as $code => $flag) {
-        $flags[$code] = $flag;
-    }
+        foreach ($codeToFlagMap as $code => $flag) {
+            $flags[$code] = $flag;
+        }
 
-    $sessionLanguage = session('language');
+        $sessionLanguage = session('language');
 @endphp
 
 <div id="filter-section-2">
@@ -31,7 +32,8 @@
                                 {{ $flags[$code] . ' ' . $code }}
                             </option>
                         @else
-                            <option value="{{ $code }}" {{ $code === request()->getPreferredLanguage(['en', 'ro']) ? 'selected' :  ''}}>
+                            <option
+                                value="{{ $code }}" {{ $code === request()->getPreferredLanguage(['en', 'ro']) ? 'selected' :  ''}}>
                                 {{ $flags[$code] . ' ' . $code }}
                             </option>
                         @endif
