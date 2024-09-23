@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePendingSubcategoryRequest;
 use App\Models\PendingSubcategory;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PendingSubcategoryController extends Controller
@@ -18,9 +19,15 @@ class PendingSubcategoryController extends Controller
 
     public function store(StorePendingSubcategoryRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-        PendingSubcategory::create($validated);
+        try {
+            $validated = $request->validated();
+            PendingSubcategory::create($validated);
 
-        return redirect()->back()->with('message', 'Form submitted successfully!');
+            return redirect()->back()->with('message', 'Form submitted successfully!');
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: Could not store pending subcategory. Got: %s', $e->getMessage()));
+
+            return redirect()->back()->withErrors(['error_message' => 'Something went wrong. Please try again later.']);
+        }
     }
 }

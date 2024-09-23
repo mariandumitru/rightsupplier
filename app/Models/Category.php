@@ -53,6 +53,11 @@ class Category extends Model implements Sitemapable, HasMedia
         return $this->hasMany(Demand::class);
     }
 
+    public function pendingSubcategories(): HasMany
+    {
+        return $this->hasMany(PendingSubcategory::class);
+    }
+
     public function toSitemapTag(): Url|string|array
     {
         return Url::create(route('category.show', ['id' => $this->id]))

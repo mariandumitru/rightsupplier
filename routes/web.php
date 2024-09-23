@@ -188,15 +188,15 @@ Route::middleware('auth')->group(function () {
                 Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
             });
 
-            Route::group(['prefix' => '/pending-subcategories'], function () {
-                Route::get('/', [PendingSubcategoryController::class, 'index'])->name('pending-subcategory.index');
-                Route::get('/create/{pendingSubcategoryId}', [SubcategoryController::class, 'createFromPendingSubcategory'])->name('pending-subcategory.create');
-                Route::post('/', [SubcategoryController::class, 'storeFromPendingSubcategory'])->name('pending-subcategory.store');
-            });
-
             Route::group(['prefix' => '/subcategories'], function () {
                 Route::get('/create/{categoryId}', [SubcategoryController::class, 'create'])->name('subcategory.create');
                 Route::post('/', [SubcategoryController::class, 'store'])->name('subcategory.store');
+
+                Route::group(['prefix' => '/pending'], function () {
+                    Route::get('/', [PendingSubcategoryController::class, 'index'])->name('pending-subcategory.index');
+                    Route::get('/create/{pendingSubcategoryId}', [SubcategoryController::class, 'createFromPendingSubcategory'])->name('create-from-pending-subcategory');
+                    Route::post('/', [SubcategoryController::class, 'storeFromPendingSubcategory'])->name('store-from-pending-subcategory');
+                });
             });
 
             Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
@@ -217,7 +217,7 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-Route::fallback(function() {
+Route::fallback(function () {
     return view('pages.not_found');
 });
 

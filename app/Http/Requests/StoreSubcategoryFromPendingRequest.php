@@ -24,10 +24,10 @@ class StoreSubcategoryFromPendingRequest extends FormRequest
             'company_id'             => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'name'                   => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name')],
             'name_ro'                => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name_ro')],
+            'type'                   => ['required', 'string'],
+            'subcategory_image'      => ['required', 'image'],
             'description'            => ['nullable', 'string'],
             'type_description'       => ['nullable', 'string'],
-            'type'                   => ['required', 'string'],
-            'image_url'              => ['nullable', 'string'],
         ];
     }
 

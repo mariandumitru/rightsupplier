@@ -12,6 +12,7 @@ use App\Notifications\OfferCreatedNotification;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
+use Illuminate\Support\Facades\Log;
 
 readonly class SubcategoryService implements SubcategoryServiceInterface
 {
@@ -21,19 +22,30 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
         private OfferingsServiceInterface $offeringsService
     ){}
 
-    public function create(array $validated): void
+    /**
+     * @throws \Exception
+     */
+    public function createOfferOrDemand(array $validated, int $subcategoryId): void
     {
-        $subcategory = $this->createSubcategory($validated);
+        try {
+            if ($validated['type'] === 'demand') {
+                $this->createDemand($validated, $subcategoryId);
+            }
 
-        if ($validated['type'] === 'demand') {
-            $this->createDemand($validated, $subcategory->id);
+            if ($validated['type'] === 'offer') {
+                $this->createOffer($validated, $subcategoryId);
+            }
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+
+            throw $e;
         }
 
-        if ($validated['type'] === 'offer') {
-            $this->createOffer($validated, $subcategory->id);
+        try {
+            $this->deletePendingSubcategory($validated['pending_subcategory_id']);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
         }
-
-        $this->deletePendingSubcategory($validated['pending_subcategory_id']);
     }
 
     public function update(int $id, array $data): void
@@ -42,16 +54,25 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
         $product->update($data);
     }
 
-    private function createSubcategory(array $validated): Subcategory
+    /**
+     * @throws \Exception
+     */
+    public function createSubcategory(array $validated): Subcategory
     {
-        return Subcategory::create(
-            [
-                'category_id' => $validated['category_id'],
-                'name' => $validated['name'],
-                'name_ro' => $validated['name_ro'],
-                'image_url' => 'https://t3.ftcdn.net/jpg/03/93/62/70/240_F_393627094_dXnC5nK40Oh0XlFTujQ48FnCikXeskAL.jpg'
-            ]
-        );
+        try {
+            return Subcategory::create(
+                [
+                    'category_id' => $validated['category_id'],
+                    'name' => $validated['name'],
+                    'name_ro' => $validated['name_ro'],
+                    'description' => $validated['description'],
+                    'description_ro' => $validated['description_ro'],
+                ]
+            );
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: could not create subcategory. Got: %s',$e->getMessage()));
+            throw $e;
+        }
     }
 
     private function deletePendingSubcategory(int $id): void
@@ -60,16 +81,25 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
         $pendingSubcategory->delete();
     }
 
+    /**
+     * @throws \Exception
+     */
     private function createDemand(array $validated, int $subcategoryId): void
     {
-        $companyId = $validated['company_id'];
-        $demandData = [
-            'company_id' => $companyId,
-            'category_id' => $validated['category_id'],
-            'subcategory_id' => $subcategoryId,
-            'description' => $validated['type_description'],
-        ];
-        $demand = $this->demandService->createDemand($this->leadsService, $demandData);
+        try {
+            $companyId = $validated['company_id'];
+            $demandData = [
+                'company_id' => $companyId,
+                'category_id' => $validated['category_id'],
+                'subcategory_id' => $subcategoryId,
+                'description' => $validated['type_description'],
+            ];
+            $demand = $this->demandService->createDemand($this->leadsService, $demandData);
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: could not create demand. Got: %s',$e->getMessage()));
+
+            throw $e;
+        }
 
         /** @var User $user */
         $user = Company::find($companyId)->user;
