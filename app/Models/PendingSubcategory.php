@@ -12,6 +12,7 @@ class PendingSubcategory extends Model
 
     protected $fillable = [
         'company_id',
+        'category_id',
         'name',
         'description',
         'type'
@@ -20,5 +21,10 @@ class PendingSubcategory extends Model
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 }

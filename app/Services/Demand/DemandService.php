@@ -4,11 +4,11 @@ namespace App\Services\Demand;
 
 use App\Events\DemandCreatedEvent;
 use App\Models\Demand;
-use App\Models\Subcategory;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 class DemandService implements DemandServiceInterface
 {
@@ -19,24 +19,30 @@ class DemandService implements DemandServiceInterface
      */
     public function createDemand(LeadsServiceInterface $leadsService, array $validated): Demand
     {
-        $demand = Demand::where(
-            [
-                'company_id'        => $validated['company_id'],
-                'subcategory_id' => $validated['subcategory_id'],
-            ]
-        )->first();
-
-        if (is_null($demand)) {
-            $demand = Demand::create(
+        try {
+            $demand = Demand::where(
                 [
-                    'company_id'     => $validated['company_id'],
+                    'company_id'        => $validated['company_id'],
                     'subcategory_id' => $validated['subcategory_id'],
-                    'description'    => $validated['description'] ?? '',
-                    'quantity'       => $validated['quantity'] ?? null,
                 ]
-            );
+            )->first();
 
-            event(new DemandCreatedEvent($demand));
+            if (is_null($demand)) {
+                $demand = Demand::create(
+                    [
+                        'company_id'     => $validated['company_id'],
+                        'subcategory_id' => $validated['subcategory_id'],
+                        'description'    => $validated['description'] ?? '',
+                        'quantity'       => $validated['quantity'] ?? null,
+                    ]
+                );
+
+                event(new DemandCreatedEvent($demand));
+            }
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: could not create demand. Got: %s', $e->getMessage()));
+
+            throw new Exception($e->getMessage());
         }
 
         return $demand;

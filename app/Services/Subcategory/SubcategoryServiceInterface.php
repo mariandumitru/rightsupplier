@@ -2,6 +2,8 @@
 
 namespace App\Services\Subcategory;
 
+use App\Models\Subcategory;
+
 interface SubcategoryServiceInterface
 {
     public const NAMES = [
@@ -18,6 +20,7 @@ interface SubcategoryServiceInterface
         'Professional Services' => ['Accounting & Bookkeeping', 'Legal Services', 'Marketing & Advertising', 'HR & Staffing', 'IT & Software Services']
     ];
 
-    public function create(array $validated): void;
+    public function createOfferOrDemand(array $validated, int $subcategoryId): void;
+    public function createSubcategory(array $validated): Subcategory;
     public function update(int $id, array $data): void;
 }

@@ -39,5 +39,8 @@
 
         </div>
     </section>
-    @include('pending_subcategories.create', ['type' => 'demand', 'companyId' => $company->id])
+    @include(
+        'pending_subcategories.create',
+        ['type' => 'demand', 'companyId' => $company->id, 'categoryId' => $category->id]
+    )
 </x-app-layout>

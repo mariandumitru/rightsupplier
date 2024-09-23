@@ -10,6 +10,7 @@ use App\Models\Subcategory;
 use App\Services\File\FileServiceInterface;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class SubcategoryController extends Controller
@@ -49,11 +50,26 @@ class SubcategoryController extends Controller
         );
     }
 
-    public function storeFromPendingSubcategory(StoreSubcategoryFromPendingRequest $request, SubcategoryServiceInterface $service): RedirectResponse
-    {
-        $validated = $request->validated();
-        $service->create($validated);
+    public function storeFromPendingSubcategory(
+        StoreSubcategoryFromPendingRequest $request,
+        SubcategoryServiceInterface $service,
+        FileServiceInterface $fileService
+    ): RedirectResponse {
+        try {
+            $validated = $request->validated();
+            $subcategory = $service->createSubcategory($validated);
 
-        return redirect()->route('pending-subcategory.index');
+            if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
+                $fileService->uploadSubcategoryImage($subcategory);
+            }
+
+            $service->createOfferOrDemand($validated, $subcategory->id);
+
+            return redirect()->route('pending-subcategory.index');
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: Could not store subcategory from pending. Got: %s', $e->getMessage()));
+
+            return redirect()->back()->withErrors(['message' => 'Something went wrong. Please try again.']);
+        }
     }
 }

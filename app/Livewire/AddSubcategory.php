@@ -28,7 +28,7 @@ class AddSubcategory extends Component
                                              'categoryId' => 'nullable|exists:categories,id',
                                          ]);
 
-        $productService->create($validatedData);
+        $productService->createOfferOrDemand($validatedData);
 
         session()->flash('message', 'Subcategory added successfully!');
     }

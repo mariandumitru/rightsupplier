@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Category;
 use App\Models\Company;
 use App\Models\Subcategory;
 use Illuminate\Foundation\Http\FormRequest;
@@ -19,6 +20,7 @@ class StorePendingSubcategoryRequest extends FormRequest
     {
         return [
             'company_id'  => ['required', 'integer', Rule::exists(Company::class, 'id')],
+            'category_id'  => ['required', 'integer', Rule::exists(Category::class, 'id')],
             'name'        => ['required', 'string', 'min:2', Rule::unique(Subcategory::class)],
             'description' => ['nullable', 'string'],
             'type'        => ['required', 'string', Rule::in(['demand', 'offer'])],

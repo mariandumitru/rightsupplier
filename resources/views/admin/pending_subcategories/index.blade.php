@@ -49,7 +49,7 @@
                                 {{ \Carbon\Carbon::parse($subcategory->created_at)->format('d-m-Y') }}
                             </td>
                             <td class="px-6 py-4">
-                                <a href="{{ route('pending-subcategory.create', ['pendingSubcategoryId' => $subcategory->id]) }}"
+                                <a href="{{ route('create-from-pending-subcategory', ['pendingSubcategoryId' => $subcategory->id]) }}"
                                    class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
                                     Create subcategory
                                 </a>
