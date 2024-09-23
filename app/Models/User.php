@@ -13,6 +13,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * @property boolean      $is_admin
@@ -99,5 +100,11 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->settings->where('name', 'language')->first()->value;
     }
-}
 
+    protected function gate(): void
+    {
+        Gate::define('viewTelescope', function (User $user) {
+            return str_contains($user->email, '@rightsupplier.eu');
+        });
+    }
+}
