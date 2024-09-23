@@ -66,7 +66,7 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
                     'name' => $validated['name'],
                     'name_ro' => $validated['name_ro'],
                     'description' => $validated['description'],
-                    'description_ro' => $validated['description_ro'],
+                    'description_ro' => $validated['description_ro'] ?? null,
                 ]
             );
         } catch (\Exception $e) {
