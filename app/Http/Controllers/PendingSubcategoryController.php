@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\PendingSubcategoryCreated;
 use App\Http\Requests\StorePendingSubcategoryRequest;
 use App\Models\PendingSubcategory;
 use Illuminate\Http\RedirectResponse;
@@ -22,7 +23,7 @@ class PendingSubcategoryController extends Controller
         try {
             $validated = $request->validated();
             PendingSubcategory::create($validated);
-
+            event(new PendingSubcategoryCreated());
             return redirect()->back()->with('message', 'Form submitted successfully!');
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: Could not store pending subcategory. Got: %s', $e->getMessage()));
