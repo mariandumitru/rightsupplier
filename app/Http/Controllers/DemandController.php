@@ -25,13 +25,6 @@ class DemandController extends Controller
         );
     }
 
-    public function indexForAdmin(): View
-    {
-        $demands = Demand::with('buyer')->get()->groupBy('company_id');
-
-        return view('admin.demands.index', ['demands' => $demands]);
-    }
-
     public function create(int $categoryId): View
     {
         $category                = Category::find($categoryId);
@@ -82,5 +75,47 @@ class DemandController extends Controller
         $demand->delete();
 
         return redirect()->route('demands.index');
+    }
+
+
+//    --------------------------------- ADMIN ------------------------------------------------------------------
+
+    public function indexForAdmin(): View
+    {
+        $demands = Demand::with('buyer')->get()->groupBy('company_id');
+
+        return view('admin.demands.index', ['demands' => $demands]);
+    }
+
+    public function createForAdmin(int $categoryId): View
+    {
+        $category                = Category::find($categoryId);
+        $company                 = $this->authUserCompany();
+        $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+
+        return view(
+            'demands.create',
+            [
+                'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
+                'company'                 => $company,
+                'category'                => $category,
+            ]
+        );
+    }
+
+    public function storeForAdmin(
+        StoreDemandRequest     $request,
+        DemandServiceInterface $service,
+        LeadsServiceInterface  $leadsService,
+    ): RedirectResponse|View
+    {
+        $validated = $request->validated();
+        $service->createDemand($leadsService, $validated);
+
+        if (isset($validated['keyword'])) {
+            return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);
+        }
+
+        return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
     }
 }

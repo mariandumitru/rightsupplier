@@ -15,6 +15,19 @@
             </section>
             <div class="grid grid-cols-2 md:grid-cols-3 gap- md:gap-8">
                 @foreach($categories as $category)
+                    @if(request('is_demand') == 1)
+                        <a href="{{ route('admin.demands.create', ['categoryId' => $category->id, 'companyId' => $companyId]) }}">
+                            <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-medium md:font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h2>
+                            <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
+                                 alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}">
+                        </a>
+                    @elseif(request('is_offer') == 1)
+                        <a href="{{ route('admin.offerings.create', ['categoryId' => $category->id, 'companyId' => $companyId]) }}">
+                            <h1 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
+                            <img class="w-full h-auto object-cover" src="{{ $category->image_url }}"
+                                 alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}" />
+                        </a>
+                    @else
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <a href="{{ route('category.show', ['id' => $category->id]) }}">
@@ -23,6 +36,7 @@
                                  alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}">
                         </a>
                     </div>
+                    @endif
                 @endforeach
             </div>
         </div>

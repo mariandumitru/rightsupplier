@@ -14,10 +14,7 @@
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                     <tr>
                         <th scope="col" class="px-6 py-3">
-                            First name
-                        </th>
-                        <th scope="col" class="px-6 py-3">
-                            Last name
+                            Name
                         </th>
                         <th scope="col" class="px-6 py-3">
                             Email
@@ -35,13 +32,13 @@
                             Website
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Country
-                        </th>
-                        <th scope="col" class="px-6 py-3">
-                            City
+                            Address
                         </th>
                         <th scope="col" class="px-6 py-3">
                             Signup date
+                        </th>
+                        <th>
+                            Actions
                         </th>
                     </tr>
                 </thead>
@@ -49,10 +46,7 @@
                     @foreach($buyers as $buyer)
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <td class="px-6 py-4">
-                                {{ $buyer->first_name }}
-                            </td>
-                            <td class="px-6 py-4">
-                                {{ $buyer->last_name }}
+                                {{ $buyer->getFullName() }}
                             </td>
                             <td class="px-6 py-4">
                                 {{ $buyer->email }}
@@ -70,13 +64,17 @@
                                 {{ $buyer->company ? $buyer->company->website : ''}}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $buyer->company ? $buyer->company->address->country : ''}}
-                            </td>
-                            <td class="px-6 py-4">
-                                {{ $buyer->company ? $buyer->company->address->city : ''}}
+                                {{ $buyer->company ? $buyer->company->address->city : ''}}, {{ $buyer->company ? $buyer->company->address->country : ''}}
                             </td>
                             <td class="px-6 py-4">
                                 {{ \Carbon\Carbon::parse($buyer->created_at)->format('d-m-Y') }}
+                            </td>
+                            <td>
+                                @if($buyer->company)
+                                    <a href="#" class="text-indigo-500 font-bold">Add demands</a>
+                                @else
+                                    <span class="text-red-500 font-bold">Company missing</span>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
@@ -103,10 +101,7 @@
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                     <tr>
                         <th scope="col" class="px-6 py-3">
-                            First name
-                        </th>
-                        <th scope="col" class="px-6 py-3">
-                            Last name
+                            Name
                         </th>
                         <th scope="col" class="px-6 py-3">
                             Email
@@ -124,13 +119,13 @@
                             Website
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Country
-                        </th>
-                        <th scope="col" class="px-6 py-3">
-                            City
+                            Adress
                         </th>
                         <th scope="col" class="px-6 py-3">
                             Signup date
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Actions
                         </th>
                     </tr>
                 </thead>
@@ -138,10 +133,7 @@
                     @foreach($sellers as $seller)
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <td class="px-6 py-4">
-                                {{ $seller->first_name }}
-                            </td>
-                            <td class="px-6 py-4">
-                                {{ $seller->last_name }}
+                                {{ $seller->getFullName() }}
                             </td>
                             <td class="px-6 py-4">
                                 {{ $seller->email }}
@@ -159,13 +151,17 @@
                                 {{ $seller->company ? $seller->company->website : ''}}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $seller->company ? $seller->company->address->country : ''}}
-                            </td>
-                            <td class="px-6 py-4">
-                                {{ $seller->company ? $seller->company->address->city : ''}}
+                                {{ $seller->company ? $seller->company->address->city : ''}}, {{ $seller->company ? $seller->company->address->country : ''}}
                             </td>
                             <td class="px-6 py-4">
                                 {{ \Carbon\Carbon::parse($seller->created_at)->format('d-m-Y') }}
+                            </td>
+                            <td class="px-6 py-4">
+                                @if($seller->company)
+                                    <a href="#" class="text-indigo-500 font-bold">Add offer</a>
+                                @else
+                                    <span class="text-red-500 font-bold">Company missing</span>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
