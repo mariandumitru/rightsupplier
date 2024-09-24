@@ -6,6 +6,7 @@ use App\Http\Requests\StoreSubcategoryFromPendingRequest;
 use App\Http\Requests\StoreSubcategoryRequest;
 use App\Http\Requests\UpdateSubcategoryRequest;
 use App\Models\Category;
+use App\Models\Demand;
 use App\Models\PendingSubcategory;
 use App\Models\Subcategory;
 use App\Services\File\FileServiceInterface;
@@ -74,25 +75,33 @@ class SubcategoryController extends Controller
         }
     }
 
-    public function edit(int $id): View
-    {
-        $subcategory = Subcategory::findOrFail($id);
-        $categories = Category::all();
-
-        return view('admin.subcategories.edit', ['subcategory' => $subcategory, 'categories' => $categories]);
-    }
-
     public function update(
         UpdateSubcategoryRequest $request,
         FileServiceInterface $fileService,
     ): RedirectResponse {
         $validated = $request->validated();
+
         $subcategory = Subcategory::findOrFail($validated['id']);
 
         if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
             $fileService->uploadSubcategoryImage($subcategory);
         }
 
+        $subcategory->update($validated);
+
         return redirect()->route('category.show', ['id' => $subcategory->category->id]);
+    }
+
+    public function delete(int $id): RedirectResponse
+    {
+        $subcategory = Subcategory::findOrFail($id);
+
+        if (Demand::where('subcategory_id', $id)->get()->count() > 0 || Demand::where('subcategory_id', $id)->get()->count() > 0) {
+            return redirect()->back()->withErrors(['error' => 'This subcategory cannot be deleted. There are demands and offerings based on it']);
+        }
+
+        $subcategory->delete();
+
+        return redirect()->back();
     }
 }

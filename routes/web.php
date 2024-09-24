@@ -191,8 +191,8 @@ Route::middleware('auth')->group(function () {
             Route::group(['prefix' => '/subcategories'], function () {
                 Route::get('/create/{categoryId}', [SubcategoryController::class, 'create'])->name('subcategory.create');
                 Route::post('/', [SubcategoryController::class, 'store'])->name('subcategory.store');
-                Route::get('/edit/{id}', [SubcategoryController::class, 'edit'])->name('subcategory.edit');
                 Route::patch('/', [SubcategoryController::class, 'update'])->name('subcategory.update');
+                Route::delete('/{id}', [SubcategoryController::class, 'delete'])->name('subcategory.delete');
 
                 Route::group(['prefix' => '/pending'], function () {
                     Route::get('/', [PendingSubcategoryController::class, 'index'])->name('pending-subcategory.index');
