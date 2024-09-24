@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
+use App\Events\ContactMessageCreated;
 use App\Events\DemandCreatedEvent;
 use App\Events\OfferingCreatedEvent;
 use App\Events\PendingSubcategoryCreated;
 use App\Listeners\CreateLanguageSetting;
 use App\Listeners\CreateLeadFromDemandListener;
 use App\Listeners\CreateLeadFromOfferingListener;
+use App\Listeners\SendContactMessageCreatedNotificationListener;
 use App\Listeners\SendDemandCreatedNotificationListener;
 use App\Listeners\SendLeadNotificationListener;
 use App\Listeners\SendNewUserRegistered;
@@ -41,6 +43,9 @@ class EventServiceProvider extends ServiceProvider
         ],
         PendingSubcategoryCreated::class => [
             SendPendingSubcategoryCreatedNotification::class
+        ],
+        ContactMessageCreated::class => [
+            SendContactMessageCreatedNotificationListener::class
         ]
     ];
 
