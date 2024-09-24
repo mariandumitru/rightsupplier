@@ -21,8 +21,9 @@ class CategoryController extends Controller
     public function show(int $id): View
     {
         $category = Category::find($id);
+        $categories = Category::all();
 
-        return view('admin.categories.show', ['category' => $category]);
+        return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
     }
 
     public function create(): View

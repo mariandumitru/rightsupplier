@@ -3,7 +3,7 @@
         <div class="flex flex-col items-center justify-center px-6 py-8">
             <div
                 class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
-                @if (session('message'))
+                @if (session('error'))
                     <div
                         class="flex items-center p-4 mb-4 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800"
                         role="alert">
@@ -14,7 +14,7 @@
                         </svg>
                         <span class="sr-only">Info</span>
                         <div>
-                            {{ __('categories.pending_subcategory_success') }}
+                            {{ session('error') }}
                         </div>
                     </div>
                 @endif
