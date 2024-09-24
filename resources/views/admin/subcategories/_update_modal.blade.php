@@ -1,4 +1,11 @@
-<x-app-layout>
+<button data-modal-target="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
+        data-modal-toggle="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
+        class="block text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 md:py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+        type="button">
+    {{ __('messages.edit') }}
+</button>
+<div id="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}" tabindex="-1"
+     class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
     <section class="bg-gray-50">
         <div class="flex flex-col items-center justify-center px-6 py-8">
             <div
@@ -9,7 +16,7 @@
                           action="{{ route('subcategory.update') }}"
                           enctype="multipart/form-data"
                     >
-                        @csrf
+                        @csrf @method('PATCH')
                         <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                             Edit {{ $subcategory->name }} subcategory
                         </h1>
@@ -77,15 +84,18 @@
                             >
                             <x-input-error :messages="$errors->get('subcategory_image')" class="mt-2" />
                         </div>
-                        <button
-                            type="submit"
-                            class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2"
-                        >
+                        <button type="submit"
+                                data-modal-hide="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
+                                class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
                             Save
+                        </button>
+                        <button data-modal-hide="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
+                                type="button"
+                                class="text-red-500 bg-white hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">Cancel
                         </button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
-</x-app-layout>
+</div>

@@ -3,6 +3,21 @@
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
+                    @if (session('message'))
+                        <div
+                            class="flex items-center p-4 mb-4 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800"
+                            role="alert">
+                            <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                 fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+                            </svg>
+                            <span class="sr-only">Info</span>
+                            <div>
+                                {{ __('categories.pending_subcategory_success') }}
+                            </div>
+                        </div>
+                    @endif
                     <h1 class="mb-4 text-3xl text-center tracking-tight font-extrabold text-gray-900 dark:text-white">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}</h1>
                     <a href="{{ route('admin.categories.index') }}"
                        class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
@@ -22,16 +37,14 @@
                         <h2 class="text-gray-900 dark:text-white font-bold mb-2 ml-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}</h2>
                         <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
                         <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->description_ro : $subcategory->description }}</p>
-                        <a href="{{ route('subcategory.edit', ['id' => $subcategory->id]) }}"
-                           class="inline-flex items-center font-medium text-[#20C997] dark:text-primary-500 hover:underline">
-                            Edit
-                            <svg class="ml-2 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd"
-                                      d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                                      clip-rule="evenodd"></path>
-                            </svg>
-                        </a>
+                        <div class="flex">
+                            <div class="m-1">
+                                @include('admin.subcategories._update_modal')
+                            </div>
+                            <div class="m-1">
+                                @include('admin.subcategories._delete_modal')
+                            </div>
+                        </div>
                     </div>
                 @endforeach
             </div>
