@@ -18,11 +18,20 @@
             </section>
             <div class="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-8">
                 @foreach($category->subcategories as $subcategory)
-                    <div
-                        class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                    <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <h2 class="text-gray-900 dark:text-white font-bold mb-2 ml-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}</h2>
                         <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
-                        <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ? __('categories.' . $subcategory->description) : '' }}</p>
+                        <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->description_ro : $subcategory->description }}</p>
+                        <a href="{{ route('subcategory.edit', ['id' => $subcategory->id]) }}"
+                           class="inline-flex items-center font-medium text-[#20C997] dark:text-primary-500 hover:underline">
+                            Edit
+                            <svg class="ml-2 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                      d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                                      clip-rule="evenodd"></path>
+                            </svg>
+                        </a>
                     </div>
                 @endforeach
             </div>

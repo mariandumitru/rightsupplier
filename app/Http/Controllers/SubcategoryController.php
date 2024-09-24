@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSubcategoryFromPendingRequest;
 use App\Http\Requests\StoreSubcategoryRequest;
+use App\Http\Requests\UpdateSubcategoryRequest;
 use App\Models\Category;
 use App\Models\PendingSubcategory;
 use App\Models\Subcategory;
@@ -71,5 +72,27 @@ class SubcategoryController extends Controller
 
             return redirect()->back()->withErrors(['message' => 'Something went wrong. Please try again.']);
         }
+    }
+
+    public function edit(int $id): View
+    {
+        $subcategory = Subcategory::findOrFail($id);
+        $categories = Category::all();
+
+        return view('admin.subcategories.edit', ['subcategory' => $subcategory, 'categories' => $categories]);
+    }
+
+    public function update(
+        UpdateSubcategoryRequest $request,
+        FileServiceInterface $fileService,
+    ): RedirectResponse {
+        $validated = $request->validated();
+        $subcategory = Subcategory::findOrFail($validated['id']);
+
+        if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
+            $fileService->uploadSubcategoryImage($subcategory);
+        }
+
+        return redirect()->route('category.show', ['id' => $subcategory->category->id]);
     }
 }

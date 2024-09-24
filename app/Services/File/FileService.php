@@ -111,6 +111,12 @@ class FileService implements FileServiceInterface
      */
     public function uploadSubcategoryImage(Subcategory $subcategory): void
     {
+        $firstMedia = $subcategory->getFirstMedia('subcategory_images');
+
+        if (!is_null($firstMedia)) {
+            $firstMedia->delete();
+        }
+
         $image = $subcategory->addMediaFromRequest('subcategory_image')->toMediaCollection('subcategory_images');
         $subcategory->image_url = $image->getUrl();
         $subcategory->save();
