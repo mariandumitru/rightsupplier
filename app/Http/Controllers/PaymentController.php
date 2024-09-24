@@ -71,7 +71,7 @@ class PaymentController extends Controller
 
     public function showPaymentFailedPage(): View
     {
-        return view('payments.fail');
+        return view('errors.payments.fail');
     }
 
     public function showBillingPortal(PaymentServiceInterface $paymentService): RedirectResponse

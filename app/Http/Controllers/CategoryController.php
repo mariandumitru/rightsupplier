@@ -41,4 +41,14 @@ class CategoryController extends Controller
 
         return redirect()->route('subcategory.create', ['categoryId' => $category->id]);
     }
+
+
+
+    // -------------------------- ADMIN ----------------------------------------------
+
+
+    public function indexForAmin(): View
+    {
+        return view('admin.categories.index', ['categories' => Category::all()]);
+    }
 }

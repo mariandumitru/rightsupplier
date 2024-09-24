@@ -182,7 +182,7 @@ Route::middleware('auth')->group(function () {
             );
 
             Route::group(['prefix' => '/admin-categories'], function () {
-                Route::get('/', [AdminController::class, 'categoriesIndex'])->name('admin.categories.index');
+                Route::get('/', [CategoryController::class, 'indexForAmin'])->name('admin.categories.index');
                 Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
                 Route::post('/', [CategoryController::class, 'store'])->name('category.store');
                 Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
@@ -201,7 +201,12 @@ Route::middleware('auth')->group(function () {
 
             Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
             Route::get('messages', [ContactMessageController::class, 'adminIndex'])->name('contact.messages.admin.index');
-            Route::get('demands', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
+
+            Route::group(['prefix' => '/demands'], function () {
+                Route::get('/', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
+                Route::get('/create/{categoryId}/{companyId}', [DemandController::class, 'createByAdmin'])->name('admin.demands.create');
+                Route::post('/', [DemandController::class, 'storeByAdmin'])->name('admin.demands.store');
+            });
         }
     );
 
@@ -218,7 +223,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::fallback(function () {
-    return view('pages.not_found');
+    return view('errors.pages.not_found');
 });
 
 require __DIR__ . '/auth.php';
