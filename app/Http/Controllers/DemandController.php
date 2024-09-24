@@ -5,11 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreDemandRequest;
 use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;
+use App\Models\Company;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class DemandController extends Controller
@@ -23,13 +25,6 @@ class DemandController extends Controller
         return view(
             'demands.index', ['demandsGrouped' => $demands]
         );
-    }
-
-    public function indexForAdmin(): View
-    {
-        $demands = Demand::with('buyer')->get()->groupBy('company_id');
-
-        return view('admin.demands.index', ['demands' => $demands]);
     }
 
     public function create(int $categoryId): View
@@ -82,5 +77,65 @@ class DemandController extends Controller
         $demand->delete();
 
         return redirect()->route('demands.index');
+    }
+
+
+//    --------------------------------- ADMIN ------------------------------------------------------------------
+
+    public function indexForAdmin(): View
+    {
+        $demands = Demand::with('buyer')->get()->groupBy('company_id');
+
+        return view('admin.demands.index', ['demands' => $demands]);
+    }
+
+    public function createByAdmin(int $categoryId, int $companyId): View
+    {
+        try {
+            $category                = Category::findOrFail($categoryId);
+            $company                 = Company::findOrFail($companyId);
+            $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+
+            return view(
+                'admin.demands.create',
+                [
+                    'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
+                    'company'                 => $company,
+                    'category'                => $category,
+                ]
+            );
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: could not render create demand by admin. Got: %s', $e->getMessage()));
+
+            return view('errors.detailed', ['exception' => $e, 'title' => 'Could not render create demand by admin']);
+        }
+    }
+
+    public function storeByAdmin(
+        StoreDemandRequest     $request,
+        DemandServiceInterface $service,
+        LeadsServiceInterface  $leadsService,
+    ): RedirectResponse|View
+    {
+        try {
+            $validated = $request->validated();
+            $service->createDemand($leadsService, $validated);
+
+            if (isset($validated['keyword'])) {
+                return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);
+            }
+
+            return redirect()->route(
+                'admin.demands.create',
+                [
+                    'categoryId' => $validated['category_id'],
+                    'companyId' => $validated['company_id'],
+                ]
+            );
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: could not store demand by admin. Got: %s', $e->getMessage()));
+
+            return view('errors.detailed', ['exception' => $e, 'title' => 'Could not demand demand by admin']);
+        }
     }
 }

@@ -20,11 +20,6 @@ class AdminController extends Controller
         return view('admin.emails.index');
     }
 
-    public function categoriesIndex(): View
-    {
-        return view('admin.categories.index', ['categories' => Category::all()]);
-    }
-
     public function previewEmail(string $emailName): View
     {
         $name = $emailName;
