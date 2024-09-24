@@ -225,7 +225,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::fallback(function () {
-    return view('errors.pages.not_found');
+    return view('errors.not_found');
 });
 
 require __DIR__ . '/auth.php';
