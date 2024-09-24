@@ -38,10 +38,10 @@
                         <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
                         <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->description_ro : $subcategory->description }}</p>
                         <div class="flex">
-                            <div class="m-1">
+                            <div class="m-1 md:m-3">
                                 @include('admin.subcategories._update_modal')
                             </div>
-                            <div class="m-1">
+                            <div class="m-1 md:m-3">
                                 @include('admin.subcategories._delete_modal')
                             </div>
                         </div>
