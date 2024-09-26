@@ -9,4 +9,5 @@ return [
         'line'     => 'Now wait for the match to happen with the right customer and your next lead will be available.',
     ],
     "view_your_categories"   => "View all your products and services categories",
+    "offerings_list_empty" => "You have not added any offers yet",
 ];
