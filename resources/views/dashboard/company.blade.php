@@ -1,11 +1,9 @@
 <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
     @if(is_null($company))
-        <a role="link" aria-disabled="true">
             <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ __('dashboard.my_company') }}</h1>
             <img class="w-full h-auto object-cover"
                  src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/dashboard/company.webp" alt="company">
             @include('companies.forms.create')
-        </a>
     @else
         <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ $company->name }}</h1>
 

@@ -62,10 +62,14 @@
                             {{ __('messages.already_have_account') }}? <a href="{{ route('login') }}" class=" font-medium text-indigo-500
                                                         hover:underline">{{ __('messages.login') }}</a>
                         </p>
-                        <p class="text-gray-500 text-sm">{{ __('messages.click_accept_right_supplier') }} <a
-                                href="#" class=" font-medium text-indigo-500
-                                                        hover:underline"> {{ __('messages.terms_and_conditions') }}</a> {{ __('messages.and') }} <a href="#" class=" font-medium text-indigo-500
-                                                        hover:underline">{{ __('messages.privacy') }}</a>.</p>
+                        <p class="text-gray-500 text-sm">{{ __('messages.click_accept_right_supplier') }}
+                            <span class="font-medium text-indigo-500 hover:underline">
+                                {{ __('messages.terms_and_conditions') }}
+                            </span>
+                            {{ __('messages.and') }}
+                            <span class="font-medium text-indigo-500
+                                                        hover:underline">{{ __('messages.privacy') }}</span>.
+                        </p>
                     </form>
                 </div>
             </div>
