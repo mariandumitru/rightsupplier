@@ -7,7 +7,7 @@
             @if($offerings->count() === 0)
                 <section class="bg-white dark:bg-gray-900">
                     <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-                        <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('messages.offerings_list_empty') }}.</p>
+                        <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('offer.offerings_list_empty') }}.</p>
                         <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
                             <a href="{{ route('categories.index') }}" class="text-blue-500 font-bold">
                                 {{ __('messages.click_here') }}

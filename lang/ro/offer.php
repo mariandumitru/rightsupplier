@@ -9,4 +9,5 @@ return [
         'line'     => 'Acum asteapta sa se intample imperecherea cu clientul potrivit si vei avea disponibil urmatorul tau lead..',
     ],
     "view_your_categories"   => "Vizualizeaza-ti intreaga lista de produse si servicii",
+    "offerings_list_empty" => "Inca nu ai adaugat nicio oferta",
 ];
