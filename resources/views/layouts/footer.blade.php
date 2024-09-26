@@ -8,10 +8,10 @@
                         <a href="{{ route('about') }}" class=" hover:underline">{{ __('footer.about') }}</a>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">{{ __('footer.careers') }}</a>
+                        <p class="hover:underline">{{ __('footer.careers') }}</p>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">{{ __('footer.brand_center') }}</a>
+                        <p class="hover:underline">{{ __('footer.brand_center') }}</p>
                     </li>
                     <li class="mb-4">
                         <a href="https://blog.rightsupplier.eu/" target="_blank" class="hover:underline">{{ __('footer.blog') }}</a>
@@ -22,16 +22,16 @@
                 <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('footer.social') }}</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Linkedin</a>
+                        <p class="hover:underline">Linkedin</p>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Twitter</a>
+                        <p class="hover:underline">Twitter</p>
                     </li>
                     <li class="mb-4">
                         <a  href="https://www.facebook.com/profile.php?id=61565143203769" target="_blank" class="hover:underline">Facebook</a>
                     </li>
                     <li class="mb-4">
-                        <a role="link" aria-disabled="true" class="hover:underline">Instagram</a>
+                        <p class="hover:underline">Instagram</p>
                     </li>
                 </ul>
             </div>

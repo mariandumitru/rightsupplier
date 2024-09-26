@@ -20,19 +20,19 @@
                         <h3 class="sr-only">Categories</h3>
                         <ul role="list" class="px-2 py-3 font-medium text-gray-900">
                             <li>
-                                <a href="#" class="block px-2 py-3">Totes</a>
+                                <p class="block px-2 py-3">Totes</p>
                             </li>
                             <li>
-                                <a href="#" class="block px-2 py-3">Backpacks</a>
+                                <p class="block px-2 py-3">Backpacks</p>
                             </li>
                             <li>
-                                <a href="#" class="block px-2 py-3">Travel Bags</a>
+                                <p class="block px-2 py-3">Travel Bags</p>
                             </li>
                             <li>
-                                <a href="#" class="block px-2 py-3">Hip Bags</a>
+                                <p class="block px-2 py-3">Hip Bags</p>
                             </li>
                             <li>
-                                <a href="#" class="block px-2 py-3">Laptop Sleeves</a>
+                                <p class="block px-2 py-3">Laptop Sleeves</p>
                             </li>
                         </ul>
 
@@ -210,11 +210,11 @@
 
                                   Selected: "font-medium text-gray-900", Not Selected: "text-gray-500"
                                 -->
-                                <a href="#" class="font-medium text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Most Popular</a>
-                                <a href="#" class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Best Rating</a>
-                                <a href="#" class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Newest</a>
-                                <a href="#" class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-3">Price: Low to High</a>
-                                <a href="#" class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-4">Price: High to Low</a>
+                                <p class="font-medium text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Most Popular</p>
+                                <p class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Best Rating</p>
+                                <p class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Newest</p>
+                                <p class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-3">Price: Low to High</p>
+                                <p class="text-gray-500 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-4">Price: High to Low</p>
                             </div>
                         </div>
                     </div>
@@ -243,19 +243,19 @@
                         <h3 class="sr-only">Categories</h3>
                         <ul role="list" class="space-y-4 border-b border-gray-200 pb-6 text-sm font-medium text-gray-900">
                             <li>
-                                <a href="#">Totes</a>
+                               Totes
                             </li>
                             <li>
-                                <a href="#">Backpacks</a>
+                               Backpacks
                             </li>
                             <li>
-                                <a href="#">Travel Bags</a>
+                               Travel Bags
                             </li>
                             <li>
-                                <a href="#">Hip Bags</a>
+                               Hip Bags
                             </li>
                             <li>
-                                <a href="#">Laptop Sleeves</a>
+                               Laptop Sleeves
                             </li>
                         </ul>
 
@@ -405,7 +405,7 @@
                                 <h2 class="sr-only">Subcategories</h2>
 
                                 <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
-                                    <a href="#" class="group">
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-01.jpg"
@@ -414,8 +414,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Earthen Bottle</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$48</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-02.jpg"
@@ -424,8 +424,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Nomad Tumbler</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-03.jpg"
@@ -434,8 +434,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Focus Paper Refill</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$89</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-04.jpg"
@@ -444,8 +444,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Machined Mechanical Pencil</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-01.jpg"
@@ -454,8 +454,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Earthen Bottle</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$48</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-02.jpg"
@@ -464,8 +464,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Nomad Tumbler</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-03.jpg"
@@ -474,8 +474,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Focus Paper Refill</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$89</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-04.jpg"
@@ -484,8 +484,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Machined Mechanical Pencil</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-01.jpg"
@@ -494,8 +494,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Earthen Bottle</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$48</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-02.jpg"
@@ -504,8 +504,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Nomad Tumbler</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-03.jpg"
@@ -514,8 +514,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Focus Paper Refill</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$89</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-04.jpg"
@@ -524,8 +524,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Machined Mechanical Pencil</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-01.jpg"
@@ -534,8 +534,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Earthen Bottle</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$48</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-02.jpg"
@@ -544,8 +544,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Nomad Tumbler</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-03.jpg"
@@ -554,8 +554,8 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Focus Paper Refill</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$89</p>
-                                    </a>
-                                    <a href="#" class="group">
+                                    </div>
+                                    <div class="group">
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7">
                                             <img src="https://tailwindui.com/img/ecommerce-images/category-page-04-image-card-04.jpg"
@@ -564,7 +564,7 @@
                                         </div>
                                         <h3 class="mt-4 text-sm text-gray-700">Machined Mechanical Pencil</h3>
                                         <p class="mt-1 text-lg font-medium text-gray-900">$35</p>
-                                    </a>
+                                    </div>
 
                                 </div>
                             </div>
