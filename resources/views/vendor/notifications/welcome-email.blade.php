@@ -38,7 +38,7 @@
                     Embrace the world of hospitality like never before with RightSupplier.
                 </p>
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">
-                Login, add your company details and receive our 100 credits signup bonus.Use our bonus to explore our extensive range of products and services subcategories designed to empower your business
+                Login, add your company details and receive our 20 credits signup bonus.Use our bonus to explore our extensive range of products and services subcategories designed to empower your business
                 </p>
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">
