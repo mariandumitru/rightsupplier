@@ -34,12 +34,12 @@ class LeadNotification extends Notification
     public function toMail(User $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('notification.opportunity.subject', ['company' => $this->companyName]))
-            ->greeting(__('notification.opportunity.greeting', ['company' => $this->companyName]))
-            ->line(__('notification.opportunity.buyer_identified'))
-            ->line(__('notification.opportunity.call_to_action'))
-            ->action(__('notification.opportunity.link'), route('leads.index'))
-            ->line(__('notification.opportunity.thank_you'));
+            ->subject(__('lead_notification.opportunity.subject', ['company' => $this->companyName]))
+            ->greeting(__('lead_notification.opportunity.greeting', ['company' => $this->companyName]))
+            ->line(__('lead_notification.opportunity.buyer_identified'))
+            ->line(__('lead_notification.opportunity.call_to_action'))
+            ->action(__('lead_notification.opportunity.link'), route('leads.index'))
+            ->line(__('lead_notification.opportunity.thank_you'));
 
     }
 
