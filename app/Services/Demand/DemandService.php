@@ -28,14 +28,7 @@ class DemandService implements DemandServiceInterface
             )->first();
 
             if (is_null($demand)) {
-                $demand = Demand::create(
-                    [
-                        'company_id'     => $validated['company_id'],
-                        'subcategory_id' => $validated['subcategory_id'],
-                        'description'    => $validated['description'] ?? '',
-                        'quantity'       => $validated['quantity'] ?? null,
-                    ]
-                );
+                $demand = Demand::create($validated);
 
                 event(new DemandCreatedEvent($demand));
             }

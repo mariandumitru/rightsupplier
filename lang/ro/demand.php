@@ -1,5 +1,7 @@
 <?php
 
+use App\Services\Demand\DemandServiceInterface;
+
 return [
     'short_description'       => 'Scurta descriere a produselor sau a serviciilor',
     'description_placeholder' => 'Ex: 40 sticle de vin: 10 Château Lafite Rothschild, 10 Domaine Etienne Guigal, 20 Giuseppe Quintarelli. 30kg de carne de vita: 10 kg Wagyu, 20kg Angus.',
@@ -10,7 +12,22 @@ return [
         'greeting' => 'Vesti bune, :company! Adaugarea cererii tale pentru :demand a fost aprobata.',
         'line'     => 'Acum asteapta ca furnizorul potrivit sa te contacteze.',
     ],
-    "view_your_demands"   => "Vizualizeaza intreaga lista de cereri",
-    "list_empty"     => "Lista ta de cereri este goala.",
+    "view_your_demands"       => "Vizualizeaza intreaga lista de cereri",
+    "list_empty"              => "Lista ta de cereri este goala.",
+    'quantity'                => "Cantitate",
+    'max_budget'              => "Buget maxim in EUR",
+    'certifications'          => 'Certificari',
+    'specifications'          => 'Specificatii',
+    'urgency_level'           => 'Nivelul de urgenta',
+    'order_frequency'         => 'Frecventa comenzilor',
+    'choose_urgency_level'    => 'Alege nivelul de urgenta',
+    'choose_order_frequency'    => 'Alege frecventa comenzilor',
+    'urgent' => 'Urgent',
+    'low_priority' => 'Prioritate redusa',
+    'specifications_placeholder' => 'Specificatii tehnice, dimensiuni, unitati de masura etc',
+    DemandServiceInterface::ORDER_FREQUENCY_DAILY => 'Zilnic',
+    DemandServiceInterface::ORDER_FREQUENCY_WEEKLY => 'Saptmanal',
+    DemandServiceInterface::ORDER_FREQUENCY_TWICE_A_MONTH => 'De doua ori pe luna',
+    DemandServiceInterface::ORDER_FREQUENCY_MONTHLY => 'Lunar',
+    'add_demand_details' => "Adauga detaliile cererii",
 ];
-

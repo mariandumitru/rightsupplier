@@ -20,8 +20,9 @@ class PendingSubcategoryController extends Controller
 
     public function store(StorePendingSubcategoryRequest $request): RedirectResponse
     {
+        $validated = $request->validated();
+
         try {
-            $validated = $request->validated();
             PendingSubcategory::create($validated);
             event(new PendingSubcategoryCreated());
             return redirect()->back()->with('message', 'Form submitted successfully!');

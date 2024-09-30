@@ -28,6 +28,13 @@
                         <input type="hidden" name="company_id" value="{{ $pendingSubcategory->company->id }}" />
                         <input type="hidden" name="type" value="{{ $pendingSubcategory->type }}" />
                         <input type="hidden" name="pending_subcategory_id" value="{{ $pendingSubcategory->id }}" />
+                        <input type="hidden" name="quantity" value="{{ $pendingSubcategory->quantity }}" />
+                        <input type="hidden" name="budget" value="{{ $pendingSubcategory->budget }}" />
+                        <input type="hidden" name="certifications" value="{{ $pendingSubcategory->certifications ?? null}}" />
+                        <input type="hidden" name="specifications" value="{{ $pendingSubcategory->specifications ?? null}}" />
+                        <input type="hidden" name="urgency_level" value="{{ $pendingSubcategory->urgency_level }}" />
+                        <input type="hidden" name="order_frequency" value="{{ $pendingSubcategory->order_frequency }}" />
+
                         <div class="mb-6">
                             <x-input-label for="role" value="Category" />
                             <select id="category_id" name="category_id"

@@ -29,7 +29,8 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
     {
         try {
             if ($validated['type'] === 'demand') {
-                $this->createDemand($validated, $subcategoryId);
+                $validated['subcategory_id'] = $subcategoryId;
+                $this->createDemand($validated);
             }
 
             if ($validated['type'] === 'offer') {
@@ -84,17 +85,11 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
     /**
      * @throws \Exception
      */
-    private function createDemand(array $validated, int $subcategoryId): void
+    private function createDemand(array $validated): void
     {
         try {
             $companyId = $validated['company_id'];
-            $demandData = [
-                'company_id' => $companyId,
-                'category_id' => $validated['category_id'],
-                'subcategory_id' => $subcategoryId,
-                'description' => $validated['type_description'],
-            ];
-            $demand = $this->demandService->createDemand($this->leadsService, $demandData);
+            $demand = $this->demandService->createDemand($this->leadsService, $validated);
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: could not create demand. Got: %s',$e->getMessage()));
 

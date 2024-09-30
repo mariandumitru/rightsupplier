@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\PendingSubcategory;
+use App\Services\Demand\DemandServiceInterface;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -28,6 +29,12 @@ class StoreSubcategoryFromPendingRequest extends FormRequest
             'subcategory_image'      => ['required', 'image'],
             'description'            => ['nullable', 'string'],
             'type_description'       => ['nullable', 'string'],
+            'quantity'               => ['required', 'integer'],
+            'budget'                 => ['required', 'integer'],
+            'certifications'         => ['nullable', 'string'],
+            'specifications'         => ['nullable', 'string'],
+            'urgency_level'          => ['required', 'string', Rule::in(DemandServiceInterface::URGENCIES)],
+            'order_frequency'        => ['required', 'string', Rule::in(DemandServiceInterface::ORDER_FREQUENCIES)],
         ];
     }
 

@@ -26,6 +26,12 @@ class Demand extends Model
         'subcategory_id',
         'description',
         'quantity',
+        'budget',
+        'certifications',
+        'specifications',
+        'urgency_level', //urgent | low priority
+        'order_frequency', //daily | weekly | twice a month | monthly
+
     ];
 
     public function buyer(): BelongsTo
