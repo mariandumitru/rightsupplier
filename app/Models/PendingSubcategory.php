@@ -15,7 +15,13 @@ class PendingSubcategory extends Model
         'category_id',
         'name',
         'description',
-        'type'
+        'type',
+        'quantity',
+        'budget',
+        'certifications',
+        'specifications',
+        'urgency_level',
+        'order_frequency',
     ];
 
     public function company(): BelongsTo

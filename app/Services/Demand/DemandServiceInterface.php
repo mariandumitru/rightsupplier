@@ -8,6 +8,24 @@ use Illuminate\Support\Collection;
 
 interface DemandServiceInterface
 {
+    public const string URGENT = 'urgent';
+    public const string LOW_PRIORITY = 'low_priority';
+    public const array URGENCIES = [
+        self::URGENT,
+        self::LOW_PRIORITY
+    ];
+
+    public const string ORDER_FREQUENCY_DAILY = 'daily';
+    public const string ORDER_FREQUENCY_WEEKLY = 'weekly';
+    public const string ORDER_FREQUENCY_TWICE_A_MONTH = 'twice_a_month';
+    public const string ORDER_FREQUENCY_MONTHLY = 'monthly';
+    public const array ORDER_FREQUENCIES = [
+        self::ORDER_FREQUENCY_DAILY,
+        self::ORDER_FREQUENCY_WEEKLY,
+        self::ORDER_FREQUENCY_TWICE_A_MONTH,
+        self::ORDER_FREQUENCY_MONTHLY,
+    ];
+
     public function createDemand(LeadsServiceInterface $leadsService, array $validated): Demand;
     public function getDemandsGroupedByCategory(): Collection;
     public function getDemands(array $demandsIds): Collection;
