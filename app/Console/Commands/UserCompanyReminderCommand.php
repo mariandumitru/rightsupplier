@@ -28,7 +28,11 @@ class UserCompanyReminderCommand extends Command
      */
     public function handle(): void
     {
-        $usersWithoutCompany = User::where('company_id', null)->where('created_at', '<', Carbon::today()->startOfDay()->format('Y-m-d h:i:s'))->get();
+        $usersWithoutCompany = User::where('company_id', null)
+                                    ->where('is_admin', false)
+                                    ->where('created_at', '<', Carbon::today()->subDays(7)->startOfDay()->format('Y-m-d h:i:s'))
+                                    ->get();
+
         $chunks = $usersWithoutCompany->chunk(10);
 
         foreach ($chunks as $chunk) {
