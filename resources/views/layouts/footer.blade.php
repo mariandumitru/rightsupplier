@@ -22,7 +22,7 @@
                 <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('footer.social') }}</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
-                        <p class="hover:underline">Linkedin</p>
+                        <a href="https://www.linkedin.com/company/rightsupplier" class="hover:underline">Linkedin</a>
                     </li>
                     <li class="mb-4">
                         <p class="hover:underline">Twitter</p>
