@@ -19,4 +19,10 @@ return [
 
     'register' => 'Register',
     'login' => 'Login',
+
+    'email_does_not_exist' => 'This email does not exist in our database.',
+    'email_exist' => 'This email already exist in our database.',
+
+    'login_google' => 'Login with Google',
+    'register_google' => 'Register with Google',
 ];
