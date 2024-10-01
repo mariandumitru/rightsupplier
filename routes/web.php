@@ -23,6 +23,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
@@ -222,6 +223,13 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
     });
+});
+
+Route::group(['prefix' => '/google'], function () {
+    Route::get('/redirect', [SocialLoginController::class, 'redirectToGoogle'])->name('google.redirect');
+    Route::get('/callback', [SocialLoginController::class, 'handleGoogleCallback'])->name('google.callback');
+
+    Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
 });
 
 Route::fallback(function () {
