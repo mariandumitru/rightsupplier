@@ -19,12 +19,12 @@ class SocialRegisterController extends Controller
 {
     public function redirectToGoogle(): RedirectResponse
     {
-        return Socialite::driver('google')->redirect();
+        return Socialite::driver('google_register')->redirect();
     }
 
     public function handleGoogleCallback(UserServiceInterface $userService): RedirectResponse
     {
-        $googleUser = Socialite::driver('google')->user();
+        $googleUser = Socialite::driver('google_register')->user();
 
         if (User::where('email', $googleUser->email)->first() instanceof User) {
             return redirect()->back()->withErrors(['email' => __('auth.email_exist')]);

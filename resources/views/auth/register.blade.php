@@ -7,7 +7,7 @@
                     <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                         {{ __('messages.create_account') }}
                     </h1>
-                    <a href="{{ route('google.redirect') }}" class="btn btn-primary m-2">
+                    <a href="{{ route('google.register.redirect') }}" class="btn btn-primary m-2">
                         <div class="flex">
                             <div class="nsm7Bb-HzV7m-LgbsSe-Bz112c mr-1">
                                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"
