@@ -2,6 +2,8 @@
 
 namespace App\Services\User;
 
+
+use Laravel\Socialite\Contracts\User as GoogleUser;
 use App\Models\User;
 
 interface UserServiceInterface
@@ -16,4 +18,5 @@ interface UserServiceInterface
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void;
 
     public function create(array $validated): User;
+    public function createFromGoogle(GoogleUser $googleUser): User;
 }

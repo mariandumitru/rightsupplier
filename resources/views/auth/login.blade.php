@@ -7,25 +7,6 @@
                     <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                         {{ __('messages.login') }}
                     </h1>
-                    <x-auth-session-status class="mb-4" :status="session('status')" />
-                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('login') }}">
-                        @csrf
-                        <div>
-                            <x-input-label for="email" value="{{ __('messages.email') }}" />
-                            <x-text-input id="email" type="email" name="email" :value="old('email')" autofocus
-                                          autocomplete="email" />
-                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-                        </div>
-                        <div>
-                            <x-input-label for="password" value="{{ __('messages.password') }}" />
-                            <x-text-input id="password" type="password" name="password" :value="old('password')"
-                                          autofocus autocomplete="password" />
-                            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-                        </div>
-                        <x-primary-button class="ml-4">
-                            {{ __('messages.login') }}
-                        </x-primary-button>
-                    </form>
                     <a href="{{ route('google.redirect') }}" class="btn btn-primary m-2">
                         <div class="flex">
                             <div class="nsm7Bb-HzV7m-LgbsSe-Bz112c mr-1">
@@ -46,11 +27,30 @@
                             </div>
                             <div class="ml-1">
                                 <p class="text-sm font-light text-gray-500">
-                                    Login with Google
+                                    {{ __('auth.login_google') }}
                                 </p>
                             </div>
                         </div>
                     </a>
+                    <x-auth-session-status class="mb-4" :status="session('status')" />
+                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('login') }}">
+                        @csrf
+                        <div>
+                            <x-input-label for="email" value="{{ __('messages.email') }}" />
+                            <x-text-input id="email" type="email" name="email" :value="old('email')" autofocus
+                                          autocomplete="email" />
+                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                        </div>
+                        <div>
+                            <x-input-label for="password" value="{{ __('messages.password') }}" />
+                            <x-text-input id="password" type="password" name="password" :value="old('password')"
+                                          autofocus autocomplete="password" />
+                            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                        </div>
+                        <x-primary-button class="ml-4">
+                            {{ __('messages.login') }}
+                        </x-primary-button>
+                    </form>
                     <p class="text-sm font-light text-gray-500">
                         {{ __('messages.dont_have_account') }}? <a href="{{ route('register') }}"
                                                                    class="font-medium text-blue-500">{{ __('messages.register') }}</a>
