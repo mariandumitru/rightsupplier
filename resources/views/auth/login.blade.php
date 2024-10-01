@@ -7,6 +7,7 @@
                     <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                         {{ __('messages.login') }}
                     </h1>
+                    <a href="{{ route('google.redirect') }}" class="btn btn-primary"> Login with Google </a>
                     <x-auth-session-status class="mb-4" :status="session('status')" />
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('login') }}">
                         @csrf
