@@ -20,18 +20,12 @@ class SocialLoginController extends Controller
     public function handleGoogleCallback(): RedirectResponse
     {
         $googleUser = Socialite::driver('google')->user();
-        $name = explode(' ', $googleUser->name);
-        $firstName  = $name[0];
-        $lastName  = $name[1];
-        $user = User::updateOrCreate([
-                                         'email' => $googleUser->email,
-                                     ], [
-                                         'first_name' => $firstName,
-                                         'last_name' => $lastName,
-                                         'email' => $googleUser->email,
-                                     ]);
+        $user = User::where('email', $googleUser->email)->first();
 
-        event(new Registered($user));
+        if (!$user instanceof User) {
+            return redirect()->back()->withErrors(['email' => 'Email does not exist']);
+        }
+
         Auth::login($user);
 
         return redirect(RouteServiceProvider::DASHBOARD);
