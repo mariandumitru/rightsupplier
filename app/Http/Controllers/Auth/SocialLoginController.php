@@ -3,10 +3,16 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreRoleRequest;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
+use App\Services\User\UserServiceInterface;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 use Laravel\Socialite\Facades\Socialite;
+use Spatie\Permission\Models\Role;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
 class SocialLoginController extends Controller
@@ -16,16 +22,48 @@ class SocialLoginController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback(): RedirectResponse
+    public function handleGoogleCallback(UserServiceInterface $userService): RedirectResponse
     {
-        $googleUser = Socialite::driver('google')->user();
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+
+            return redirect()->route('login')->withErrors(['user' => 'Something went wrong']);
+        }
+
         $user = User::where('email', $googleUser->email)->first();
 
         if (!$user instanceof User) {
-            return redirect()->back()->withErrors(['email' => __('auth.email_does_not_exist')]);
+            try {
+                $user = $userService->createFromGoogle($googleUser);
+                event(new Registered($user));
+                Auth::login($user);
+            } catch (\Exception $e) {
+                Log::error($e->getMessage());
+
+                return redirect()->route('login')->withErrors(['user' => 'Something went wrong']);
+            }
+
+            return redirect()->route('choose.role');
         }
 
         Auth::login($user);
+
+        return redirect(RouteServiceProvider::DASHBOARD);
+    }
+
+    public function chooseRole(int $userId): View
+    {
+        return view('auth.choose-role', ['userId' => $userId]);
+    }
+
+    public function storeRole(StoreRoleRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+        $user = User::findOrFail($validated['user_id']);
+        $role = Role::firstOrCreate(['name' => $validated['role']]);
+        $user->assignRole($role);
 
         return redirect(RouteServiceProvider::DASHBOARD);
     }

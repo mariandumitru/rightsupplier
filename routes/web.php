@@ -3,7 +3,6 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\SocialLoginController;
-use App\Http\Controllers\Auth\SocialRegisterController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
@@ -93,8 +92,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::group(['prefix' => '/roles'], function () {
-        Route::get('/choose/{userId}', [SocialRegisterController::class, 'chooseRole'])->name('choose.role');
-        Route::post('/store', [SocialRegisterController::class, 'storeRole'])->name('store.role');
+        Route::get('/choose/{userId}', [SocialLoginController::class, 'chooseRole'])->name('choose.role');
+        Route::post('/store', [SocialLoginController::class, 'storeRole'])->name('store.role');
     });
 
     Route::post('pending-subcategories', [PendingSubcategoryController::class, 'store'])->name('pending-subcategory.store');
@@ -234,10 +233,6 @@ Route::middleware('auth')->group(function () {
 Route::group(['prefix' => '/google'], function () {
     Route::get('/redirect', [SocialLoginController::class, 'redirectToGoogle'])->name('google.redirect');
     Route::get('/callback', [SocialLoginController::class, 'handleGoogleCallback'])->name('google.callback');
-
-    Route::get('/register-redirect', [SocialRegisterController::class, 'redirectToGoogle'])->name('google.register.redirect');
-    Route::get('/callback-register', [SocialRegisterController::class, 'handleGoogleCallback'])->name('google.register.callback');
-
 });
 
 Route::fallback(function () {
