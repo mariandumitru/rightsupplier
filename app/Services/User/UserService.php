@@ -70,7 +70,7 @@ class UserService implements UserServiceInterface
         $domain    = explode('@', $googleUser->email)[1];
         $firstName = $name[0];
         $lastName  = $name[1];
-        if (!in_array($domain, ['gmail', 'yahoo', 'outlook'])) {
+        if (!in_array($domain, ['gmail.com', 'yahoo.com', 'outlook.com'])) {
             $pass = sprintf('%s%s!', ucfirst($domain), Carbon::now()->format('Y'));
         } else {
             $pass = sprintf(
