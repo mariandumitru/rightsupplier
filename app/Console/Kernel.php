@@ -2,16 +2,14 @@
 
 namespace App\Console;
 
-use App\Console\Commands\SendMembershipInvitationsCommand;
+use App\Console\Commands\UserCompanyReminderCommand;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Illuminate\Support\Facades\Log;
-use Sentry\State\HubInterface;
 
 class Kernel extends ConsoleKernel
 {
     protected $commands = [
-        SendMembershipInvitationsCommand::class,
+        UserCompanyReminderCommand::class,
     ];
 
     /**
@@ -20,7 +18,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->command('company:remind')
-                 ->dailyAt('23:00')
+                 ->dailyAt('07:00')
                  ->timezone('Europe/Bucharest')
                  ->sentryMonitor();
     }
