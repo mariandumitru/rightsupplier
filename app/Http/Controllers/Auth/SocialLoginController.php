@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRoleRequest;
 use App\Models\User;
+use App\Notifications\SendAccountDetailsNotification;
 use App\Providers\RouteServiceProvider;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Auth\Events\Registered;
@@ -37,6 +38,8 @@ class SocialLoginController extends Controller
         if (!$user instanceof User) {
             try {
                 $user = $userService->createFromGoogle($googleUser);
+                $pass = $userService->getPlainPassword($googleUser);
+                $user->notify(new SendAccountDetailsNotification($pass));
                 event(new Registered($user));
                 Auth::login($user);
             } catch (\Exception $e) {
