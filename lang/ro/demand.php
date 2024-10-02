@@ -30,4 +30,5 @@ return [
     DemandServiceInterface::ORDER_FREQUENCY_TWICE_A_MONTH => 'De doua ori pe luna',
     DemandServiceInterface::ORDER_FREQUENCY_MONTHLY => 'Lunar',
     'add_demand_details' => "Adauga detaliile cererii",
+    'my_demands' => 'Cererile mele',
 ];

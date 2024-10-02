@@ -30,4 +30,5 @@ return [
     DemandServiceInterface::ORDER_FREQUENCY_TWICE_A_MONTH => 'Twice a month',
     DemandServiceInterface::ORDER_FREQUENCY_MONTHLY => 'Monthly',
     'add_demand_details' => "Add demand details",
+    'my_demands' => 'My demands',
 ];
