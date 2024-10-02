@@ -75,6 +75,11 @@ Route::get('/account-deactivated', [AccountController::class, 'showAccountDeacti
 Route::get('/account-reactivated', [AccountController::class, 'showAccountReactivatedConfirmationPage'])->name('account.reactivated.page');
 
 Route::middleware('auth')->group(function () {
+    Route::group(['prefix' => '/user'], function () {
+        Route::get('/edit', [UserController::class, 'edit'])->name('user.edit');
+        Route::patch('/update', [UserController::class, 'update'])->name('user.update');
+    });
+
     //pages
     Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');
 

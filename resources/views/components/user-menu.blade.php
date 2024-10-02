@@ -1,6 +1,6 @@
 @php
-    if(\Illuminate\Support\Facades\Auth::check()) {
-        $user     = \Illuminate\Support\Facades\Auth::user();
+    use Illuminate\Support\Facades\Auth;if(Auth::check()) {
+        $user     = Auth::user();
         $initials = mb_substr($user->first_name, 0, 1) . mb_substr($user->last_name, 0, 1);
     }
 @endphp

@@ -8,4 +8,7 @@ return [
     "locations" => "Nume de locatii (optional)",
     "website" => "Website",
     "address" => "Addresa",
+    "website_not_added" => "Website-ul nu este adaugat",
+    'my_company' => 'Compania mea',
+    'my_locations' => 'Locatiile mele',
 ];

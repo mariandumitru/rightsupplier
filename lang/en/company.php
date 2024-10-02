@@ -8,4 +8,7 @@ return [
     "locations" => "Locations names (optional)",
     "website" => "Website",
     "address" => "Address",
+    "website_not_added" => "Company website is not added",
+    'my_company' => 'My Company',
+    'my_locations' => 'My Locations',
 ];

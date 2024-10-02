@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ToggleRoleRequest;
 use App\Http\Requests\ToggleUserActiveRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\File\FileServiceInterface;
@@ -28,7 +29,7 @@ class UserController extends Controller
             'admin.users.index',
             [
                 'buyers' => $buyers,
-                'sellers' => $sellers
+                'sellers' => $sellers,
             ]
         );
     }
@@ -81,5 +82,21 @@ class UserController extends Controller
         Session::flush();
 
         return redirect()->route('account.deactivated.page');
+    }
+
+    public function edit(): View
+    {
+        $user = $this->authUser();
+
+        return view('users.forms.edit', ['user' => $user]);
+    }
+
+    public function update(UpdateUserRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+        $user = $this->authUser();
+        $user->update($validated);
+
+        return redirect()->route('pages.dashboard');
     }
 }
