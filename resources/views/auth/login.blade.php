@@ -27,7 +27,7 @@
                             </div>
                             <div class="ml-1">
                                 <p class="text-sm font-light text-gray-500">
-                                    {{ __('auth.login_google') }}
+                                    {{ __('auth.auth_google') }}
                                 </p>
                             </div>
                         </div>
