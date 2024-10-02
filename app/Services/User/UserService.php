@@ -45,7 +45,7 @@ class UserService implements UserServiceInterface
         $name      = explode(" ", $googleUser->name);
         $firstName = $name[0];
         $lastName  = $name[1];
-        $pass = $this->getPlainPassword($googleUser);
+        $pass =  Hash::make($this->getPlainPassword($googleUser));
 
         $data = [
             'first_name' => $firstName,
@@ -73,13 +73,11 @@ class UserService implements UserServiceInterface
         if (!in_array($domain, ['gmail', 'yahoo', 'outlook'])) {
             $pass = Hash::make(sprintf('%s%s!', ucfirst($domain), Carbon::now()->format('Y')));
         } else {
-            $pass = Hash::make(
-                sprintf(
-                    '%s%s%s!',
-                    ucfirst($firstName),
-                    ucfirst($lastName),
-                    Carbon::now()->format('Y')
-                )
+            $pass = sprintf(
+                '%s%s%s!',
+                ucfirst($firstName),
+                ucfirst($lastName),
+                Carbon::now()->format('Y')
             );
         }
 

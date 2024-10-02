@@ -41,7 +41,6 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('admin.index');
         }
 
-        Log::error('this is a test error sent from AuthSessionController');
         return redirect()->intended(RouteServiceProvider::DASHBOARD);
     }
 
