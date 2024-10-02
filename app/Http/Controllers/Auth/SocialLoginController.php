@@ -55,7 +55,9 @@ class SocialLoginController extends Controller
 
     public function chooseRole(int $userId): View
     {
-        return view('auth.choose-role', ['userId' => $userId]);
+        $roles = [UserServiceInterface::ROLE_SELLER, UserServiceInterface::ROLE_BUYER];
+
+        return view('auth.choose-role', ['userId' => $userId, 'roles' => $roles]);
     }
 
     public function storeRole(StoreRoleRequest $request): RedirectResponse
