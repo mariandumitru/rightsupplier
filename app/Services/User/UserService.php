@@ -71,7 +71,7 @@ class UserService implements UserServiceInterface
         $firstName = $name[0];
         $lastName  = $name[1];
         if (!in_array($domain, ['gmail', 'yahoo', 'outlook'])) {
-            $pass = Hash::make(sprintf('%s%s!', ucfirst($domain), Carbon::now()->format('Y')));
+            $pass = sprintf('%s%s!', ucfirst($domain), Carbon::now()->format('Y'));
         } else {
             $pass = sprintf(
                 '%s%s%s!',
