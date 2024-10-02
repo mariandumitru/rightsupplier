@@ -19,4 +19,5 @@ interface UserServiceInterface
 
     public function create(array $validated): User;
     public function createFromGoogle(GoogleUser $googleUser): User;
+    public function getPlainPassword(GoogleUser $googleUser): string;
 }

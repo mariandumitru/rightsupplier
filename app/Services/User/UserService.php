@@ -15,7 +15,7 @@ class UserService implements UserServiceInterface
     public function setCompany(int $companyId): void
     {
         /** @var User $user */
-        $user = Auth::user();
+        $user             = Auth::user();
         $user->company_id = $companyId;
         $user->save();
     }
@@ -23,7 +23,7 @@ class UserService implements UserServiceInterface
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void
     {
         $user->deleted_at = $deletedAt;
-        $user->is_active = $activate;
+        $user->is_active  = $activate;
         $user->save();
     }
 
@@ -42,10 +42,34 @@ class UserService implements UserServiceInterface
      */
     public function createFromGoogle(GoogleUser $googleUser): User
     {
-        $name = explode(" ", $googleUser->name);
-        $domain = explode('@', $googleUser->email)[1];
+        $name      = explode(" ", $googleUser->name);
         $firstName = $name[0];
-        $lastName = $name[1];
+        $lastName  = $name[1];
+        $pass = $this->getPlainPassword($googleUser);
+
+        $data = [
+            'first_name' => $firstName,
+            'last_name'  => $lastName,
+            'email'      => $googleUser->email,
+            'password'   => $pass,
+            'created_at' => Carbon::now(),
+        ];
+
+        $user = User::create($data);
+
+        if (!$user instanceof User) {
+            throw new Exception('Unable to create user.');
+        }
+
+        return $user;
+    }
+
+    public function getPlainPassword(GoogleUser $googleUser): string
+    {
+        $name      = explode(" ", $googleUser->name);
+        $domain    = explode('@', $googleUser->email)[1];
+        $firstName = $name[0];
+        $lastName  = $name[1];
         if (!in_array($domain, ['gmail', 'yahoo', 'outlook'])) {
             $pass = Hash::make(sprintf('%s%s!', ucfirst($domain), Carbon::now()->format('Y')));
         } else {
@@ -59,20 +83,6 @@ class UserService implements UserServiceInterface
             );
         }
 
-        $data = [
-            'first_name' => $firstName,
-            'last_name' => $lastName,
-            'email' => $googleUser->email,
-            'password' => $pass,
-            'created_at' => Carbon::now(),
-        ];
-
-        $user = User::create($data);
-
-        if (!$user instanceof User) {
-            throw new Exception('Unable to create user.');
-        }
-
-        return $user;
+        return $pass;
     }
 }
