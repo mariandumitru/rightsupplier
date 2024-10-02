@@ -15,8 +15,6 @@
                     <h2 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('dashboard.company_dashboard', ['name' => $company ? $company->name : $user->first_name])  }}</h2>
                 </div>
             </section>
-
-                <p>{{ $company->user->password }}</p>
             <div class="flex justify-center">
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-8 justify-items-center">
                     @include('dashboard.company',['company' => $company])

@@ -70,9 +70,15 @@
                                 </p>
                             </div>
                             <div class="inline-flex items-center">
+                                @if(!is_null($company->website))
                                 <p class="text-sm font-small text-gray-500">
-                                    {{ $company->phone }}
+                                    {{ $company->website}}
                                 </p>
+                                @else
+                                    <p class="text-sm font-small text-red-500 italic">
+                                        {{ __('company.website_not_added')}}
+                                    </p>
+                                @endif
                             </div>
                         </div>
                     </li>
