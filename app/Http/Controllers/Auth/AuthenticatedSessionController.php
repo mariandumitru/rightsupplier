@@ -9,6 +9,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -40,6 +41,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('admin.index');
         }
 
+        Log::error('this is a test error sent from AuthSessionController');
         return redirect()->intended(RouteServiceProvider::DASHBOARD);
     }
 
