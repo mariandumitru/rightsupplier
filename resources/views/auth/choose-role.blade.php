@@ -25,19 +25,6 @@
                         <x-primary-button>
                             {{ __('messages.create_account') }}
                         </x-primary-button>
-                        <p class="text-sm font-light text-gray-500">
-                            {{ __('messages.already_have_account') }}? <a href="{{ route('login') }}" class=" font-medium text-indigo-500
-                                                        hover:underline">{{ __('messages.login') }}</a>
-                        </p>
-                        <p class="text-gray-500 text-sm">{{ __('messages.click_accept_right_supplier') }}
-                            <span class="font-medium text-indigo-500 hover:underline">
-                                {{ __('messages.terms_and_conditions') }}
-                            </span>
-                            {{ __('messages.and') }}
-                            <span class="font-medium text-indigo-500hover:underline">
-                                {{ __('messages.privacy') }}
-                            </span>.
-                        </p>
                     </form>
                 </div>
             </div>
