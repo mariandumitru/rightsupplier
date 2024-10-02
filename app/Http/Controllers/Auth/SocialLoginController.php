@@ -45,7 +45,7 @@ class SocialLoginController extends Controller
                 return redirect()->route('login')->withErrors(['user' => 'Something went wrong']);
             }
 
-            return redirect()->route('choose.role');
+            return redirect()->route('choose.role', ['userId' => $user->id]);
         }
 
         Auth::login($user);
