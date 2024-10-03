@@ -90,9 +90,10 @@ class UserService implements UserServiceInterface
     {
         return User::whereNull('company_id')
                    ->whereDate('created_at', '<=', $targetDate)
-                   ->whereDoesntHave('notifications', function ($query) use ($targetDate) {
+                   ->whereDoesntHave('notifications')
+                   ->orwhereHas('notifications', function ($query) use ($targetDate) {
                        $query->where('name', 'user_company_reminder')
-                             ->where('created_at', '>=', $targetDate);
+                             ->where('created_at', '<=', $targetDate);
                    })
                    ->get();
     }

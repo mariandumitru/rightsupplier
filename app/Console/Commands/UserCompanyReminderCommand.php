@@ -28,11 +28,11 @@ class UserCompanyReminderCommand extends Command
      */
     protected $description = 'Command description';
 
-    private CONST int DAYS_AGO = 7;
+    private const int DAYS_AGO = 7;
 
     public function __construct(
         private readonly NotificationServiceInterface $notificationService,
-        private readonly UserServiceInterface $userService,
+        private readonly UserServiceInterface         $userService,
     )
     {
         parent::__construct();
@@ -43,8 +43,15 @@ class UserCompanyReminderCommand extends Command
      */
     public function handle(): void
     {
-        $targetDate = Carbon::now()->subDays(self::DAYS_AGO)->format('Y-m-d H:i:s');
+        $targetDate    = Carbon::now()->subDays(self::DAYS_AGO)
+                               ->startOfDay()
+                               ->format('Y-m-d H:i:s');
         $usersToNotify = $this->userService->getUsersWithoutCompany($targetDate);
+
+        if ($usersToNotify->isEmpty()) {
+            return;
+        }
+
         $chunks = $usersToNotify->chunk(10);
 
         foreach ($chunks as $chunk) {
