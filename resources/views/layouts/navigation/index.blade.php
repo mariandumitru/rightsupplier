@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Facades\Auth; @endphp
 <nav class="bg-white border-gray-200 dark:bg-gray-900">
     <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto">
         @include('layouts.logo')
@@ -7,8 +8,8 @@
         @include('companies.forms.upload_logo_modal')
     </div>
     <div class="w-4/5 md:w-1/4 items-center mx-auto">
-    @if($isUserAuthenticated)
-        @include('search.search-bar')
-    @endif
+        @if(Auth::check())
+            @include('search.search-bar')
+        @endif
     </div>
 </nav>
