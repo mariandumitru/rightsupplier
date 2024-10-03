@@ -3,6 +3,7 @@
 namespace App\Services\User;
 
 
+use Illuminate\Support\Collection;
 use Laravel\Socialite\Contracts\User as GoogleUser;
 use App\Models\User;
 
@@ -20,4 +21,5 @@ interface UserServiceInterface
     public function create(array $validated): User;
     public function createFromGoogle(GoogleUser $googleUser): User;
     public function getPlainPassword(GoogleUser $googleUser): string;
+    public function getUsersWithoutCompany(string $targetDate): Collection;
 }

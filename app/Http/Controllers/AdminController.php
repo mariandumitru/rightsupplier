@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use App\Notifications\MembershipInvitation;
+use App\Notifications\MembershipInvitationNotification;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -33,7 +33,7 @@ class AdminController extends Controller
         $user = $this->authUser();
 
         try {
-            $user->notify(new MembershipInvitation($user->company->name));
+            $user->notify(new MembershipInvitationNotification($user->company->name));
         } catch (Exception $e) {
             return view('error', ['error' => $e->getMessage()]);
         }

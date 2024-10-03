@@ -2,10 +2,15 @@
 
 namespace App\Console\Commands;
 
+use App\Dto\NotificationHistoryDto;
 use App\Models\User;
 use App\Notifications\UserCompanyReminderNotification;
+use App\Services\Notification\NotificationServiceInterface;
+use App\Services\User\UserServiceInterface;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class UserCompanyReminderCommand extends Command
 {
@@ -23,23 +28,35 @@ class UserCompanyReminderCommand extends Command
      */
     protected $description = 'Command description';
 
+    private CONST int DAYS_AGO = 7;
+
+    public function __construct(
+        private readonly NotificationServiceInterface $notificationService,
+        private readonly UserServiceInterface $userService,
+    )
+    {
+        parent::__construct();
+    }
+
     /**
      * Execute the console command.
      */
     public function handle(): void
     {
-        $targetDate = Carbon::today()->subDays(7)->startOfDay()->format('Y-m-d h:i:s');
-        $usersWithoutCompany = User::where('company_id', null)
-                                    ->where('is_admin', false)
-                                    ->where('created_at', '<', $targetDate)
-                                    ->get();
-
-        $chunks = $usersWithoutCompany->chunk(10);
+        $targetDate = Carbon::now()->subDays(self::DAYS_AGO)->format('Y-m-d H:i:s');
+        $usersToNotify = $this->userService->getUsersWithoutCompany($targetDate);
+        $chunks = $usersToNotify->chunk(10);
 
         foreach ($chunks as $chunk) {
             /** @var User $user */
             foreach ($chunk as $user) {
-                $user->notify(new UserCompanyReminderNotification());
+                try {
+                    $user->notify(new UserCompanyReminderNotification());
+                    $notificationDto = new NotificationHistoryDto(user: $user, notificationName: 'user_company_reminder');
+                    $this->notificationService->createNotificationHistory($notificationDto);
+                } catch (Exception $e) {
+                    Log::error(sprintf('Unable to send company reminder to user wit ID %d . Got: %s', $user->id, $e->getMessage()));
+                }
             }
         }
     }

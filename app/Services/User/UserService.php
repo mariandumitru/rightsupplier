@@ -5,6 +5,7 @@ namespace App\Services\User;
 use App\Models\User;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
@@ -45,7 +46,7 @@ class UserService implements UserServiceInterface
         $name      = explode(" ", $googleUser->name);
         $firstName = $name[0];
         $lastName  = $name[1];
-        $pass =  Hash::make($this->getPlainPassword($googleUser));
+        $pass      = Hash::make($this->getPlainPassword($googleUser));
 
         $data = [
             'first_name' => $firstName,
@@ -68,7 +69,7 @@ class UserService implements UserServiceInterface
     {
         $name      = explode(" ", $googleUser->name);
         $domain    = explode('@', $googleUser->email)[1];
-        $domain = explode('.', $domain)[0];
+        $domain    = explode('.', $domain)[0];
         $firstName = $name[0];
         $lastName  = $name[1];
         if (!in_array($domain, ['gmail', 'yahoo', 'outlook'])) {
@@ -83,5 +84,16 @@ class UserService implements UserServiceInterface
         }
 
         return $pass;
+    }
+
+    public function getUsersWithoutCompany(string $targetDate): Collection
+    {
+        return User::whereNull('company_id')
+                   ->whereDate('created_at', '<=', $targetDate)
+                   ->whereDoesntHave('notifications', function ($query) use ($targetDate) {
+                       $query->where('name', 'user_company_reminder')
+                             ->where('created_at', '>=', $targetDate);
+                   })
+                   ->get();
     }
 }
