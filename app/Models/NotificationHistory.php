@@ -10,6 +10,8 @@ class NotificationHistory extends Model
 {
     use HasFactory;
 
+    protected $table = 'notifications_history';
+
     protected $fillable = [
         'user_id',
         'name',
