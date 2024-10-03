@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -12,12 +11,12 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property string $receiver_email
  * @property string $receiver_name
  */
-class Notification extends Model implements HasMedia
+class MembershipInvitation extends Model implements HasMedia
 {
     use HasFactory, InteractsWithMedia;
 
     protected $fillable = [
-        'company_id',
+        'company_id', //nullable
         'name', //eg: membership invitation email
         'channel', //email or sms
         'receiver_name',
@@ -26,9 +25,4 @@ class Notification extends Model implements HasMedia
         'country',
         'status',
     ];
-
-    public function company(): BelongsTo
-    {
-        return $this->belongsTo(Company::class);
-    }
 }

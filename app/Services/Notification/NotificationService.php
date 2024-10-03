@@ -2,10 +2,13 @@
 
 namespace App\Services\Notification;
 
-use App\Models\Notification;
-use App\Models\Notification as NotificationsHistory;
+use App\Dto\MembershipInvitationDto;
+use App\Dto\NotificationHistoryDto;
+use App\Models\MembershipInvitation;
+use App\Models\MembershipInvitation as MembershipInvitationHistory;
+use App\Models\NotificationHistory;
 use App\Models\User;
-use App\Notifications\MembershipInvitation;
+use App\Notifications\MembershipInvitationNotification;
 use App\Notifications\WelcomeEmail;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Collection;
@@ -14,10 +17,10 @@ class NotificationService implements NotificationServiceInterface
 {
     public function sendWelcomeEmail(User $user): void
     {
-        $user->notify(new WelcomeEmail($user));
+        $user->notify(new WelcomeEmail());
     }
 
-    public function createBulkNotificationsHistory(Collection $emailsChunks): void
+    public function createBulkMembershipInvitation(Collection $emailsChunks): void
     {
         foreach ($emailsChunks as $chunk) {
             foreach ($chunk as $emailData) {
@@ -25,25 +28,30 @@ class NotificationService implements NotificationServiceInterface
                     continue;
                 }
 
-                $existingNotification = Notification::where(
+                $existingInvitation = MembershipInvitation::where(
                     [
                         'name'           => self::MEMBERSHIP_INVITATION,
                         'receiver_email' => $emailData['email'],
                     ]
                 )->first();
 
-                if (!is_null($existingNotification)) {
+                if (!is_null($existingInvitation)) {
                     continue;
                 }
 
-                $this->createNotificationHistory($emailData);
+                $notificationDto = new MembershipInvitationDto(
+                    emailData:        $emailData,
+                    notificationName: 'user_company_reminder',
+                );
+
+                $this->createMembershipInvitation($notificationDto);
             }
         }
     }
 
     public function sendMembershipInvitations(): void
     {
-        Notification::where(
+        MembershipInvitation::where(
             [
                 'name'    => self::MEMBERSHIP_INVITATION,
                 'channel' => self::CHANNEL_EMAIL,
@@ -53,25 +61,39 @@ class NotificationService implements NotificationServiceInterface
             foreach ($unsentInvitations as $invitation) {
                 $notifiable = new AnonymousNotifiable;
                 $notifiable->route('mail', $invitation->receiver_email);
-                $notifiable->notify(new MembershipInvitation($invitation->receiver_name));
+                $notifiable->notify(new MembershipInvitationNotification($invitation->receiver_name));
 
                 $invitation->update(['status' => self::STATUS_SENT]);
             }
         });
     }
 
-    private function createNotificationHistory(array $data): void
+    public function createNotificationHistory(NotificationHistoryDto $dto): void
     {
-        NotificationsHistory::create(
+        NotificationHistory::create(
             [
-                'company_id'     => null,
-                'name'           => self::MEMBERSHIP_INVITATION,
-                'channel'        => 'email',
-                'receiver_name'  => $data['name'],
-                'receiver_email' => $data['email'],
-                'country'        => $data['country'] ?? null,
-                'phone'          => $data['phone'] ?? null,
-                'status'         => self::STATUS_PENDING,
+                'user_id'  => $dto->getUser()->id,
+                'name'     => $dto->getNotificationName(),
+                'country'  => $dto->getCountry(),
+                'channel'  => $dto->getChannel(),
+                'status'   => $dto->getStatus(),
+                'start_at' => $dto->getStartAt(),
+                'end_at'   => $dto->getEndAt(),
+            ]
+        );
+    }
+
+    private function createMembershipInvitation(MembershipInvitationDto $dto): void
+    {
+        MembershipInvitationHistory::create(
+            [
+                'name'           => $dto->getNotificationName(),
+                'channel'        => $dto->getChannel(),
+                'receiver_name'  => $dto->getReceiverName(),
+                'receiver_email' => $dto->getReceiverEmail(),
+                'country'        => $dto->getCountry(),
+                'phone'          => $dto->getPhone(),
+                'status'         => $dto->getStatus(),
             ]
         );
     }

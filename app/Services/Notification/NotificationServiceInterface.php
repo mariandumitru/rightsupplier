@@ -2,7 +2,7 @@
 
 namespace App\Services\Notification;
 
-use App\Models\Order;
+use App\Dto\NotificationHistoryDto;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
@@ -20,6 +20,7 @@ interface NotificationServiceInterface
     public const MEMBERSHIP_INVITATION_START_HOUR = 5;
 
     public function sendWelcomeEmail(User $user): void;
-    public function createBulkNotificationsHistory(Collection $emailsChunks): void;
+    public function createBulkMembershipInvitation(Collection $emailsChunks): void;
     public function sendMembershipInvitations(): void;
+    public function createNotificationHistory(NotificationHistoryDto $dto): void;
 }

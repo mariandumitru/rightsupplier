@@ -100,4 +100,9 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->settings->where('name', 'language')->first()->value;
     }
+
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(NotificationHistory::class);
+    }
 }

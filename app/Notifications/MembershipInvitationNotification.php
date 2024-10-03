@@ -6,7 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class MembershipInvitation extends Notification
+class MembershipInvitationNotification extends Notification
 {
     use Queueable;
 
