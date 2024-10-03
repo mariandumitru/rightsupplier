@@ -109,7 +109,7 @@
                             </div>
                             <div class="inline-flex items-center">
                                 <p class="text-sm font-small text-gray-500">
-                                    {{ $company->address->city }}, {{ $company->address->address }}
+                                   {{ $company->address->country }}, {{ $company->address->city }}, {{ $company->address->address }}
                                 </p>
                             </div>
                         </div>
