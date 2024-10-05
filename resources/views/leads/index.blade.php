@@ -14,8 +14,8 @@
     @else
         <div class="bg-white">
             @foreach($leads as $lead)
-                @include('leads._leads')
-                @include('leads._purchase_with_credits_modal')
+                @include('leads._leads', ['lead' => $lead])
+                @include('leads._purchase_with_credits_modal', ['lead' => $lead])
             @endforeach
         </div>
     @endif

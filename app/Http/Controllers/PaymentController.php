@@ -9,6 +9,7 @@ use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PaymentController extends Controller
@@ -25,6 +26,8 @@ class PaymentController extends Controller
 
             return redirect()->route($result['route'], $result['params'])->with([$result['with'] => $result['message']]);
         } catch (Exception $e) {
+            Log::error('Payment failed : ' . $e->getMessage());
+
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }

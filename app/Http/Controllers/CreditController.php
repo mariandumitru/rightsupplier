@@ -6,6 +6,7 @@ use App\Http\Requests\PayWithCreditsRequest;
 use App\Services\Credit\CreditServiceInterface;
 use Exception;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 
 class CreditController extends Controller
 {
@@ -18,6 +19,8 @@ class CreditController extends Controller
 
             return redirect()->route('leads.index');
         } catch (Exception $e) {
+            Log::error('Payment with credit failed: ' . $e->getMessage());
+
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
         }
     }
