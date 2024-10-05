@@ -5,7 +5,7 @@ return [
     "why_choose_platform"             => "De ce să alegi RightSupplier",
     "diverse_network"                 => "Rețea Diversă",
     "list_demands"                    => "Listați necesitățile afacerii dvs HoReCa, lăsați cele mai bune oferte să vă găsească.",
-    "discover_suppliers"              => "Descoperiti, conectati-vă și colaborati cu cei mai buni furnizori, personalizați pentru nevoile dvs unice.",
+    "discover_suppliers"              => "Descopera, conecteaza-te și colaboreaza cu cei mai buni furnizori, personalizeaza pentru nevoile dvs unice.",
     "get_started"                     => "Începe Acum",
     "why_rightsupplier"               => "De ce să alegi RightSupplier",
     "efficient_matchmaking"           => "Potrivire Eficientă",
