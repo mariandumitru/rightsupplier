@@ -3,36 +3,29 @@ name: Deploy to Droplet
 on:
   push:
     branches:
-      - main  # Change this to your production branch
+      - main
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout the repository
       - name: Checkout code
         uses: actions/checkout@v2
 
-      # Step 2: Set up SSH to access the Droplet
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.5.3
         with:
-          ssh-private-key: ${{ secrets.DROPLET_SSH_KEY }}
+          ssh-private-key: ${{ secrets.ID_RSA }}
 
-      # Step 3: Deploy to Droplet
       - name: Deploy to Droplet
         run: |
-          ssh -o StrictHostKeyChecking=no root@<Droplet_IP> "
+          ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
             cd /var/www/rightsupplier &&
-            git pull origin main &&  # Pull latest changes
-            composer install --no-dev --optimize-autoloader &&  # Install/update Composer dependencies
-            php artisan migrate --force &&  # Run migrations
-            npm install &&  # Install/update npm dependencies
-            npm run build &&  # Build frontend assets
-            php artisan optimize:clear &&  # Clear cache
-            php artisan config:cache &&  # Cache configuration
-            php artisan route:cache &&  # Cache routes
-            php artisan view:cache  # Cache views
+            git pull origin main &&
+            composer install --no-dev --optimize-autoloader &&
+            php artisan migrate --force &&
+            npm install &&
+            npm run build &&
+            php artisan optimize:clear
           "
-
