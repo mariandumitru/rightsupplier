@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\View\View;
 
@@ -41,6 +42,8 @@ class RegisteredUserController extends Controller
                   ]
                 )->dispatch();
             }
+
+            Auth::login($user);
 
             return redirect(RouteServiceProvider::DASHBOARD);
         } catch (\Exception $e) {
