@@ -20,9 +20,9 @@ jobs:
 
       - name: Deploy to Droplet
         run: |
-          ssh -o StrictHostKeyChecking=no root@<Droplet_IP> "
+          ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
             cd /var/www/rightsupplier &&
-            git stash &&  # Stash local changes before pulling
+            git stash &&
             git pull origin main &&
             composer install --no-dev --optimize-autoloader &&
             php artisan migrate --force &&
