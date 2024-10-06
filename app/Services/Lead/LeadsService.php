@@ -2,6 +2,7 @@
 
 namespace App\Services\Lead;
 
+use App\Jobs\SendLeadNotification;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
@@ -19,7 +20,7 @@ class LeadsService implements LeadsServiceInterface
 
     use AuthUser;
 
-    public function create(Demand $demand, int $supplierId): void
+    public function create(Demand $demand, int $supplierId): Lead
     {
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
 
@@ -29,7 +30,7 @@ class LeadsService implements LeadsServiceInterface
             $lead->demands_ids = $demandsIds;
             $lead->save();
         } else {
-            Lead::create(
+            $lead = Lead::create(
                 [
                     'supplier_id' => $supplierId,
                     'buyer_id'    => $demand->buyer->id,
@@ -38,6 +39,8 @@ class LeadsService implements LeadsServiceInterface
                 ]
             );
         }
+
+        return $lead;
     }
 
     public function bulkCreateFromDemand(Demand $demand): void
@@ -55,7 +58,7 @@ class LeadsService implements LeadsServiceInterface
 
                        $this->create($demand, $supplier->id);
 
-                       $supplier->user->notify(new LeadNotification($supplier->name));
+                       SendLeadNotification::dispatch($supplier);
                    }
                });
     }
@@ -83,7 +86,7 @@ class LeadsService implements LeadsServiceInterface
                 continue;
             }
 
-            $this->create($demand, $company->id,);
+            $this->create($demand, $company->id);
         }
 
         $company->user->notify(new LeadNotification($company->name));
