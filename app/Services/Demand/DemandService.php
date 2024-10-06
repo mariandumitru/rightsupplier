@@ -3,11 +3,17 @@
 namespace App\Services\Demand;
 
 use App\Events\DemandCreatedEvent;
+use App\Jobs\CreateLanguageSetting;
+use App\Jobs\CreateLeadFromDemand;
+use App\Jobs\SendDemandCreatedToAdminsNotification;
+use App\Jobs\SendNewUserRegisteredNotification;
+use App\Jobs\SendWelcomeEmail;
 use App\Models\Demand;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
 
 class DemandService implements DemandServiceInterface
@@ -29,8 +35,12 @@ class DemandService implements DemandServiceInterface
 
             if (is_null($demand)) {
                 $demand = Demand::create($validated);
-
-                event(new DemandCreatedEvent($demand));
+                Bus::chain(
+                    [
+                        new CreateLeadFromDemand($leadsService, $demand),
+                        new SendDemandCreatedToAdminsNotification($demand),
+                    ]
+                )->dispatch();
             }
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: could not create demand. Got: %s', $e->getMessage()));

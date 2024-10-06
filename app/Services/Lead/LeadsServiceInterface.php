@@ -15,7 +15,7 @@ interface LeadsServiceInterface
     const MAX_COMPANIES_LIMIT = 500;
 
 
-    public function create(Demand $demand, int $supplierId): void;
+    public function create(Demand $demand, int $supplierId): Lead;
 
     public function bulkCreateFromDemand(Demand $demand): void;
 
