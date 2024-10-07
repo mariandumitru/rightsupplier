@@ -3,6 +3,8 @@
 namespace App\Services\Offerings;
 
 use App\Events\OfferingCreatedEvent;
+use App\Jobs\CreateLeadFromOffering;
+use App\Jobs\DeleteRemovedOfferings;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Offering;
@@ -30,11 +32,7 @@ class OfferingsService implements OfferingsServiceInterface
         })->where('company_id', $company->id)->pluck('subcategory_id')->toArray();
 
         if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
-            foreach ($existingSubcategoriesIds as $subcategoryId) {
-                $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
-
-                $this->delete($offering);
-            }
+            DeleteRemovedOfferings::dispatch($this->leadsService, $subCategoriesIds, $company->id);
 
             return;
         }
@@ -50,13 +48,14 @@ class OfferingsService implements OfferingsServiceInterface
                     ]
                 );
 
-                event(new OfferingCreatedEvent($offering));
+                CreateLeadFromOffering::dispatch($offering);
             }
         }
 
         $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
         $subcategoriesIdsToDetach        = array_diff($updatedExistingSubcategoriesIds, $subCategoriesIds);
 
+        // todo create a job for this
         foreach ($subcategoriesIdsToDetach as $key => $subcategoryId) {
             $category = Subcategory::find($subcategoryId)->category;
             if ((int) $category->id !== (int) $categoryId) {

@@ -10,6 +10,7 @@ use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class OfferingController extends Controller
@@ -63,7 +64,15 @@ class OfferingController extends Controller
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
-        $service->createOffering($validated);
+
+        try {
+            $service->createOffering($validated);
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to create offering: ' . $e->getMessage());
+
+            return redirect()->route('errors.generic');
+        }
+
 
         if (isset($validated['keyword'])) {
             return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
