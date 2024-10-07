@@ -65,7 +65,7 @@
                 <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('footer.help_center') }}</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
-                        <a href="{{ route('contact.index') }}" class="hover:underline">{{ __('footer.contact') }}</a>
+                        <a href="{{ route('contact') }}" class="hover:underline">{{ __('footer.contact') }}</a>
                     </li>
                     <li class="mb-4">
                         <a href="{{ route('how_it_works.sellers') }}" class="hover:underline"
