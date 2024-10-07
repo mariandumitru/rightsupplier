@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\User\UserServiceInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -91,6 +92,16 @@ class User extends Authenticatable implements HasMedia
         return $this->is_admin == true;
     }
 
+    public function isSupplier(): bool
+    {
+        return $this->hasRole(UserServiceInterface::ROLE_SELLER);
+    }
+
+    public function isClient(): bool
+    {
+        return $this->hasRole(UserServiceInterface::ROLE_BUYER);
+    }
+
     public function settings(): HasMany
     {
         return $this->hasMany(Setting::class);
@@ -102,7 +113,7 @@ class User extends Authenticatable implements HasMedia
         if ($setting instanceof Setting) {
             return $setting->value;
         }
-        
+
         return "ro";
     }
 

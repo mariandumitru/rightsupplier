@@ -27,9 +27,9 @@ class DemandController extends Controller
         );
     }
 
-    public function create(int $categoryId): View
+    public function create(string $categorySlug): View
     {
-        $category                = Category::find($categoryId);
+        $category                = Category::where('slug', $categorySlug)->firstOrFail();
         $company                 = $this->authUserCompany();
         $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
 
@@ -56,7 +56,9 @@ class DemandController extends Controller
             return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);
         }
 
-        return redirect()->route('demands.create', ['categoryId' => $validated['category_id']]);
+        $category = Category::findOrFail($validated['category_id']);
+
+        return redirect()->route('demands.create', ['categorySlug' => $category->slug]);
     }
 
     public function update(UpdateDemandRequest $request, int $id): RedirectResponse

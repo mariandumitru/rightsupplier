@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CategoryController extends Controller
@@ -34,6 +35,8 @@ class CategoryController extends Controller
     public function store(StoreCategoryRequest $request, FileServiceInterface $fileService): RedirectResponse
     {
         $validated = $request->validated();
+        $slug = Str::slug(strtolower($validated['name']));
+        $validated['slug'] = $slug;
         $category  = Category::create($validated);
 
         if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {

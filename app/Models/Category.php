@@ -25,6 +25,7 @@ class Category extends Model implements Sitemapable, HasMedia
     protected $fillable = [
         'name',
         'name_ro',
+        'slug',
         'description',
         'description_ro',
         'image_url',

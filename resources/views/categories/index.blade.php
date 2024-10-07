@@ -21,13 +21,13 @@
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         @if(request('is_demand') == 1)
-                            <a href="{{ route('demands.create', ['categoryId' => $category->id]) }}">
+                            <a href="{{ route('demands.create', ['categorySlug' => $category->slug]) }}">
                                 <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-medium md:font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h2>
                                 <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
                                      alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}">
                             </a>
                         @else
-                            <a href="{{ route('offerings.create', ['categoryId' => $category->id]) }}">
+                            <a href="{{ route('offerings.create', ['categorySlug' => $category->slug]) }}">
                                 <h1 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                                 <img class="w-full h-auto object-cover" src="{{ $category->image_url }}"
                                      alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}" />
