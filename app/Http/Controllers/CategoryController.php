@@ -50,7 +50,6 @@ class CategoryController extends Controller
 
     // -------------------------- ADMIN ----------------------------------------------
 
-
     public function indexForAmin(): View
     {
         return view('admin.categories.index', ['categories' => Category::all()]);
