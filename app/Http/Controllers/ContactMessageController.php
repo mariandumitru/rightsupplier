@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class ContactMessageController extends Controller
 {
-    public function index(): View
+    public function show(): View
     {
         return view('pages.contact');
     }

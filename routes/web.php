@@ -53,7 +53,7 @@ Route::get('/how-it-works/sellers', [PagesController::class, 'showHowItWorksForS
 Route::get('/how-it-works/buyers', [PagesController::class, 'showHowItWorksForOwners'])->name('how_it_works.buyers');
 
 Route::get('/about', [PagesController::class, 'showAbout'])->name('about');
-Route::get('/contact', [ContactMessageController::class, 'index'])->name('contact.index');
+Route::get('/contact', [ContactMessageController::class, 'show'])->name('contact');
 Route::get('/contact-message-sent', [ContactMessageController::class, 'showMessageSent'])->name('contact.message.sent');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact-message.store');
 
