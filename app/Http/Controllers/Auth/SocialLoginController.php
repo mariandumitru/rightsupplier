@@ -70,6 +70,6 @@ class SocialLoginController extends Controller
         $role = Role::firstOrCreate(['name' => $validated['role']]);
         $user->assignRole($role);
 
-        return redirect(RouteServiceProvider::DASHBOARD);
+        return redirect()->route(RouteServiceProvider::DASHBOARD);
     }
 }

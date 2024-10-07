@@ -7,7 +7,6 @@ use App\Models\Category;
 use App\Models\Offering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
-use App\Services\Search\SearchServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -38,9 +37,9 @@ class OfferingController extends Controller
         return view('offerings.show', ['offering' => $offering]);
     }
 
-    public function create(int $categoryId): View
+    public function create(string $categorySlug): View
     {
-        $category                  = Category::find($categoryId);
+        $category                  = Category::where('slug', $categorySlug)->firstOrFail();
         $company                   = $this->authUserCompany();
         $categories                = Category::all();
         $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();

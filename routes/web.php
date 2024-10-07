@@ -27,6 +27,7 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
+use App\Http\Middleware\RedirectIfUserNotClient;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -107,7 +108,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/demands'], function () {
         Route::get('/', [DemandController::class, 'index'])->name('demands.index');
-        Route::get('/create/{categoryId}', [DemandController::class, 'create'])->name('demands.create');
+        Route::get('/create/{categorySlug}', [DemandController::class, 'create'])->name('demands.create');
         Route::patch('/{id}', [DemandController::class, 'update'])->name('demand.update');
         Route::post('/', [DemandController::class, 'store'])->name('demand.store');
         Route::delete('/{id}', [DemandController::class, 'delete'])->name('demand.delete');
@@ -115,7 +116,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/offerings'], function () {
         Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
-        Route::get('/create/{categoryId}', [OfferingController::class, 'create'])->name('offerings.create');
+        Route::get('/create/{categorySlug}', [OfferingController::class, 'create'])->name('offerings.create');
         Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
         Route::delete('/{id}', [OfferingController::class, 'delete'])->name('offering.delete');
     });
@@ -215,7 +216,9 @@ Route::middleware('auth')->group(function () {
             Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
             Route::get('messages', [ContactMessageController::class, 'adminIndex'])->name('contact.messages.admin.index');
 
-            Route::group(['prefix' => '/demands'], function () {
+            Route::group(
+                ['prefix' => '/demands', 'middleware' => RedirectIfUserNotClient::class],
+                function () {
                 Route::get('/', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
                 Route::get('/create/{categoryId}/{companyId}', [DemandController::class, 'createByAdmin'])->name('admin.demands.create');
                 Route::post('/', [DemandController::class, 'storeByAdmin'])->name('admin.demands.store');

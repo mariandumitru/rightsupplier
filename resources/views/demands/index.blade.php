@@ -33,7 +33,7 @@
                     @php $category = \App\Models\Category::find($categoryId); @endphp
                     <div class="bg-white p-5">
                         <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
-                            <a href="{{ route('demands.create', ['categoryId' => $categoryId]) }}">
+                            <a href="{{ route('demands.create', ['categorySlug' => $category->slug]) }}">
                                 <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                             </a>
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
