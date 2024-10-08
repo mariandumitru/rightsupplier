@@ -3,6 +3,7 @@
 namespace App\Services\Lead;
 
 use App\Jobs\DeleteDemandFromLeads;
+use App\Jobs\NotifyUser;
 use App\Jobs\SendLeadNotification;
 use App\Models\Company;
 use App\Models\Demand;
@@ -59,7 +60,7 @@ class LeadsService implements LeadsServiceInterface
 
                        $this->create($demand, $supplier->id);
 
-                       SendLeadNotification::dispatch($supplier);
+                       NotifyUser::dispatch($supplier->user, new LeadNotification($supplier->name) );
                    }
                });
     }

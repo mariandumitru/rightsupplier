@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Events\PendingSubcategoryCreated;
 use App\Http\Requests\StorePendingSubcategoryRequest;
+use App\Jobs\NotifyAdmins;
+use App\Jobs\SendPendingSubcategoryCreatedToAdminsNotification;
 use App\Models\PendingSubcategory;
+use App\Notifications\PendingSubcategoryCreatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -24,7 +27,8 @@ class PendingSubcategoryController extends Controller
 
         try {
             PendingSubcategory::create($validated);
-            event(new PendingSubcategoryCreated());
+            NotifyAdmins::dispatch(new PendingSubcategoryCreatedNotification());
+
             return redirect()->back()->with('message', 'Form submitted successfully!');
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: Could not store pending subcategory. Got: %s', $e->getMessage()));

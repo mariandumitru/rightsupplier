@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\ContactMessageCreated;
 use App\Http\Requests\StoreContactMessageRequest;
+use App\Jobs\NotifyAdmins;
 use App\Models\ContactMessage;
+use App\Notifications\SendContactMessageCreatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -33,8 +34,7 @@ class ContactMessageController extends Controller
         try {
             $validated = $request->validated();
             ContactMessage::create($validated);
-
-            event(new ContactMessageCreated());
+            NotifyAdmins::dispatch(new SendContactMessageCreatedNotification());
 
             return redirect()->route('contact.message.sent');
         } catch (\Exception $e) {
