@@ -2,6 +2,7 @@
 
 namespace App\Services\Lead;
 
+use App\Jobs\DeleteDemandFromLeads;
 use App\Jobs\SendLeadNotification;
 use App\Models\Company;
 use App\Models\Demand;
@@ -115,18 +116,7 @@ class LeadsService implements LeadsServiceInterface
     {
         $leads = $this->getLeadsByDemandId($demandId);
 
-        foreach ($leads as $lead) {
-            $demandsIds = $lead->demands_ids;
-            $index      = array_keys($demandsIds, $demandId)[0];
-            array_splice($demandsIds, $index, 1);
-
-            $lead->demands_ids = $demandsIds;
-            $lead->save();
-
-            if (count($lead->demands_ids) === 0) {
-                $lead->delete();
-            }
-        }
+        DeleteDemandFromLeads::dispatch($leads, $demandId);
     }
 
     public function getPricePerTier(int $categoriesCount): int

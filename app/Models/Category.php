@@ -16,7 +16,8 @@ use Spatie\Sitemap\Tags\Url;
 /**
  * @property int        $id
  * @property Collection $subcategories
- * @property string $image_url
+ * @property string     $image_url
+ * @property string     $slug
  */
 class Category extends Model implements Sitemapable, HasMedia
 {

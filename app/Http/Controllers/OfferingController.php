@@ -59,18 +59,20 @@ class OfferingController extends Controller
     public function store(
         StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
-        LeadsServiceInterface     $leadsService,
     ): RedirectResponse|View
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
+
+        /** @var Category $category */
+        $category = Category::findOrFail($validated['category_id']);
 
         try {
             $service->createOffering($validated);
         } catch (\Exception $e) {
             Log::error('ERROR: Unable to create offering: ' . $e->getMessage());
 
-            return redirect()->route('errors.generic');
+            return view('errors.generic');
         }
 
 
@@ -78,7 +80,7 @@ class OfferingController extends Controller
             return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
         }
 
-        return redirect()->route('offerings.index');
+        return redirect()->route('offerings.create', ['categorySlug' => $category->slug]);
     }
 
     public function delete(OfferingsServiceInterface $service, int $id): RedirectResponse

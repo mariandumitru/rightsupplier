@@ -29,7 +29,7 @@ class OfferingsService implements OfferingsServiceInterface
         $existingSubcategoriesIds = $this->getExistingSubcategoriesIds($categoryId, $validated['company_id']);
 
         if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
-            DeleteRemovedOfferings::dispatch($this->leadsService, $subCategoriesIds, $company->id);
+            DeleteRemovedOfferings::dispatch($this->leadsService, $existingSubcategoriesIds, $company->id);
 
             return;
         }
@@ -45,7 +45,7 @@ class OfferingsService implements OfferingsServiceInterface
                     ]
                 );
 
-                CreateLeadFromOffering::dispatch($offering);
+                CreateLeadFromOffering::dispatch($this->leadsService, $offering);
             }
         }
 
@@ -98,10 +98,6 @@ class OfferingsService implements OfferingsServiceInterface
             $query->where('category_id', $categoryId);
         })->where('company_id', $companyId)->pluck('subcategory_id')->all();
 
-        if ($existingSubcategoriesIds->count === 0) {
-            return null;
-        }
-
-        return $existingSubcategoriesIds->toArray();
+        return count($existingSubcategoriesIds) > 0 ? $existingSubcategoriesIds : null;
     }
 }

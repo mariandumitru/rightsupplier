@@ -13,7 +13,7 @@ class DeleteRemovedOfferings implements ShouldQueue
 
     public function __construct(
         private readonly LeadsServiceInterface $leadsService,
-        private array $subCategoriesIds,
+        private array $existingSubcategoriesIds,
         private int $companyId
     )
     {
@@ -21,7 +21,7 @@ class DeleteRemovedOfferings implements ShouldQueue
 
     public function handle(): void
     {
-        foreach ($this->subCategoriesIds as $subcategoryId) {
+        foreach ($this->existingSubcategoriesIds as $subcategoryId) {
             $offering = Offering::where(
                 [
                     'subcategory_id' => $subcategoryId,
