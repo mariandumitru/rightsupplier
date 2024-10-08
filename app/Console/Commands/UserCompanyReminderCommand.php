@@ -2,15 +2,11 @@
 
 namespace App\Console\Commands;
 
-use App\Dto\NotificationHistoryDto;
-use App\Models\User;
-use App\Notifications\UserCompanyReminderNotification;
-use App\Services\Notification\NotificationServiceInterface;
+use App\Jobs\SendCompanyReminderNotifications;
 use App\Services\User\UserServiceInterface;
 use Carbon\Carbon;
-use Exception;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Bus;
 
 class UserCompanyReminderCommand extends Command
 {
@@ -30,10 +26,7 @@ class UserCompanyReminderCommand extends Command
 
     private const int DAYS_AGO = 7;
 
-    public function __construct(
-        private readonly NotificationServiceInterface $notificationService,
-        private readonly UserServiceInterface         $userService,
-    )
+    public function __construct(private readonly UserServiceInterface $userService)
     {
         parent::__construct();
     }
@@ -52,19 +45,8 @@ class UserCompanyReminderCommand extends Command
             return;
         }
 
-        $chunks = $usersToNotify->chunk(10);
-
-        foreach ($chunks as $chunk) {
-            /** @var User $user */
-            foreach ($chunk as $user) {
-                try {
-                    $user->notify(new UserCompanyReminderNotification());
-                    $notificationDto = new NotificationHistoryDto(user: $user, notificationName: 'user_company_reminder');
-                    $this->notificationService->createNotificationHistory($notificationDto);
-                } catch (Exception $e) {
-                    Log::error(sprintf('Unable to send company reminder to user wit ID %d . Got: %s', $user->id, $e->getMessage()));
-                }
-            }
-        }
+        $usersToNotify->chunk(10)->each(function ($chunk) {
+            Bus::dispatch(new SendCompanyReminderNotifications($chunk));
+        });
     }
 }
