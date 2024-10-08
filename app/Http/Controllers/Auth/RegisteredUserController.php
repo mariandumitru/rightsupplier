@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
-use App\Jobs\SendNewUserRegisteredNotification;
+use App\Jobs\NotifyAdmins;
+use App\Jobs\NotifyUser;
 use App\Jobs\SendWelcomeEmail;
 use App\Models\User;
+use App\Notifications\NewUserRegisteredNotification;
+use App\Notifications\WelcomeEmail;
 use App\Providers\RouteServiceProvider;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
@@ -36,8 +39,8 @@ class RegisteredUserController extends Controller
             if ($user instanceof User) {
                 Bus::chain(
                   [
-                      new SendNewUserRegisteredNotification($user),
-                      new SendWelcomeEmail($user),
+                      new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                      new NotifyUser($user, new WelcomeEmail()),
                       new CreateLanguageSetting($user),
                   ]
                 )->dispatch();

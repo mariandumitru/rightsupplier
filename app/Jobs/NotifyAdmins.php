@@ -3,31 +3,25 @@
 namespace App\Jobs;
 
 use App\Models\User;
-use App\Notifications\NewUserRegisteredNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Notifications\Notification;
 
-class SendNewUserRegisteredNotification implements ShouldQueue
+class NotifyAdmins implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct(private readonly User $user)
+    public function __construct(private Notification $notification)
     {
     }
 
-    /**
-     * Execute the job.
-     */
     public function handle(): void
     {
         $admins = User::where('is_admin', true)->get();
 
         /** @var User $admin */
         foreach ($admins as $admin) {
-            $admin->notify(new NewUserRegisteredNotification($this->user));
+            $admin->notify($this->notification);
         }
     }
 }
