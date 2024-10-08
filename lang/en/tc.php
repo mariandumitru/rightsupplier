@@ -121,4 +121,6 @@ return [
     "contact_info_description"         => "Our Contact information. Our Help Center also provides information about our Services.",
     "general_inquiries_contact_method" => "For general inquiries, you may contact us online at the email addresses and telephone numbers found on our website under the Contact section.",
     "legal_notices_contact_method"     => "For legal notices or service of process, you may write to us at our headquarters address found on our website under the Contact section.",
+
+    "lead_lack_of_guarantee" => "RightSupplier only provides clients contact details with their consent. After unlocking the contact data of the leads by our supplier-type users by paying with a card or with credits, RightSupplier does not offer a guarantee of success, it does not offer a guarantee that the customer-type users contacted by the suppliers will accept their proposals and sign collaboration contracts."
 ];

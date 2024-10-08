@@ -121,5 +121,5 @@ return [
     "general_inquiries_contact_method" => "Pentru întrebări generale, ne puteți contacta online la adresele de email și numerele de telefon găsite pe site-ul nostru în secțiunea Contact.",
     "legal_notices_contact_method" => "Pentru notificări legale sau serviciu de proces, ne puteți scrie la adresa noastră de sediu găsită pe site-ul nostru în secțiunea Contact.",
 
-
+    "lead_lack_of_guarantee" => "RightSupplier ofera doar detaliile de contact ale clientilor, cu acordul lor. In urma deblocarii datelor de contact ale lead-urilor de catre utilizatorii nostri de tip furnizor prin plata cu cardul sau cu credite, RightSupplier nu ofera garantia succesului, nu ofera garantia ca userii de tip client contactati de catre furnizori le vor accepta propunerile si vor seman contracte de colaborare."
 ];
