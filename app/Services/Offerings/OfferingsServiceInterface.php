@@ -3,7 +3,6 @@
 namespace App\Services\Offerings;
 
 use App\Models\Offering;
-use App\Services\Lead\LeadsServiceInterface;
 use Illuminate\Support\Collection;
 
 interface OfferingsServiceInterface

@@ -10,6 +10,7 @@ use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class OfferingController extends Controller
@@ -58,18 +59,28 @@ class OfferingController extends Controller
     public function store(
         StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
-        LeadsServiceInterface     $leadsService,
     ): RedirectResponse|View
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
-        $service->createOffering($validated);
+
+        /** @var Category $category */
+        $category = Category::findOrFail($validated['category_id']);
+
+        try {
+            $service->createOffering($validated);
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to create offering: ' . $e->getMessage());
+
+            return view('errors.generic');
+        }
+
 
         if (isset($validated['keyword'])) {
             return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
         }
 
-        return redirect()->route('offerings.index');
+        return redirect()->route('offerings.create', ['categorySlug' => $category->slug]);
     }
 
     public function delete(OfferingsServiceInterface $service, int $id): RedirectResponse

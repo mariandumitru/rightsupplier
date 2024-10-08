@@ -3,9 +3,7 @@
 namespace App\Providers;
 
 use App\Events\ContactMessageCreated;
-use App\Events\OfferingCreatedEvent;
 use App\Events\PendingSubcategoryCreated;
-use App\Listeners\CreateLeadFromOfferingListener;
 use App\Listeners\SendContactMessageCreatedNotificationListener;
 use App\Listeners\SendPendingSubcategoryCreatedNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -18,9 +16,6 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string, array<int, class-string>>
      */
     protected $listen = [
-        OfferingCreatedEvent::class      => [
-            CreateLeadFromOfferingListener::class,
-        ],
         PendingSubcategoryCreated::class => [
             SendPendingSubcategoryCreatedNotification::class,
         ],

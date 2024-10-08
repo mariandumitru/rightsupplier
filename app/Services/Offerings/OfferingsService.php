@@ -2,11 +2,12 @@
 
 namespace App\Services\Offerings;
 
-use App\Events\OfferingCreatedEvent;
+use App\Jobs\CreateLeadFromOffering;
+use App\Jobs\DeleteDetachedSubcategoriesAndOffering;
+use App\Jobs\DeleteRemovedOfferings;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Offering;
-use App\Models\Subcategory;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
@@ -25,16 +26,10 @@ class OfferingsService implements OfferingsServiceInterface
         $subCategoriesIds = $validated['subcategories_ids'] ?? null;
         $categoryId       = $validated['category_id'];
 
-        $existingSubcategoriesIds = Offering::whereHas('subcategory', function ($query) use ($categoryId) {
-            $query->where('category_id', $categoryId);
-        })->where('company_id', $company->id)->pluck('subcategory_id')->toArray();
+        $existingSubcategoriesIds = $this->getExistingSubcategoriesIds($categoryId, $validated['company_id']);
 
         if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
-            foreach ($existingSubcategoriesIds as $subcategoryId) {
-                $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
-
-                $this->delete($offering);
-            }
+            DeleteRemovedOfferings::dispatch($this->leadsService, $existingSubcategoriesIds, $company->id);
 
             return;
         }
@@ -50,24 +45,18 @@ class OfferingsService implements OfferingsServiceInterface
                     ]
                 );
 
-                event(new OfferingCreatedEvent($offering));
+                CreateLeadFromOffering::dispatch($this->leadsService, $offering);
             }
         }
 
         $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
-        $subcategoriesIdsToDetach        = array_diff($updatedExistingSubcategoriesIds, $subCategoriesIds);
-
-        foreach ($subcategoriesIdsToDetach as $key => $subcategoryId) {
-            $category = Subcategory::find($subcategoryId)->category;
-            if ((int) $category->id !== (int) $categoryId) {
-                continue;
-            }
-
-            $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
-
-
-            $this->delete($offering);
-        }
+        DeleteDetachedSubcategoriesAndOffering::dispatch(
+            $this->leadsService,
+            $updatedExistingSubcategoriesIds,
+            $subCategoriesIds,
+            $categoryId,
+            $company->id
+        );
     }
 
     public function delete(Offering $offering): void
@@ -101,5 +90,14 @@ class OfferingsService implements OfferingsServiceInterface
                 'company_id'     => $companyId,
             ]
         )->first();
+    }
+
+    private function getExistingSubcategoriesIds(int $categoryId, int $companyId): ?array
+    {
+        $existingSubcategoriesIds = Offering::whereHas('subcategory', function ($query) use ($categoryId) {
+            $query->where('category_id', $categoryId);
+        })->where('company_id', $companyId)->pluck('subcategory_id')->all();
+
+        return count($existingSubcategoriesIds) > 0 ? $existingSubcategoriesIds : null;
     }
 }
