@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 interface NotificationServiceInterface
 {
     public const MEMBERSHIP_INVITATION = 'membership_invitation';
+    public const USER_COMPANY_REMINDER = 'user_company_reminder';
 
     public const CHANNEL_EMAIL = 'email';
 
@@ -16,8 +17,6 @@ interface NotificationServiceInterface
     public const STATUS_SENT = 'sent';
 
     public const MEMBERSHIP_INVITATION_BATCH_LIMIT = 50;
-
-    public const MEMBERSHIP_INVITATION_START_HOUR = 5;
 
     public function sendWelcomeEmail(User $user): void;
     public function createBulkMembershipInvitation(Collection $emailsChunks): void;

@@ -35,7 +35,7 @@ class DemandService implements DemandServiceInterface
                 $demand = Demand::create($validated);
                 Bus::chain(
                     [
-                        new CreateLeadFromDemand($leadsService, $demand),
+                        new CreateLeadFromDemand($demand),
                         new NotifyAdmins(new DemandCreatedNotification($demand))
                     ]
                 )->dispatch();

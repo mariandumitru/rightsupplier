@@ -11,15 +11,12 @@ class CreateLeadFromDemand implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(
-        private readonly LeadsServiceInterface $leadsService,
-        private readonly Demand                $demand
-    )
+    public function __construct(private readonly Demand $demand)
     {
     }
 
-    public function handle(): void
+    public function handle(LeadsServiceInterface $leadsService): void
     {
-        $this->leadsService->bulkCreateFromDemand($this->demand);
+        $leadsService->bulkCreateFromDemand($this->demand);
     }
 }

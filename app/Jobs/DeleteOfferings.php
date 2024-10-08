@@ -12,19 +12,16 @@ class DeleteOfferings implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(
-        private readonly Offering $offering,
-        private readonly LeadsServiceInterface $leadsService
-    )
+    public function __construct(private readonly Offering $offering)
     {
     }
 
-    public function handle(): void
+    public function handle(LeadsServiceInterface $leadsService): void
     {
         $demands = Demand::where('subcategory_id', $this->offering->subcategory_id)->get();
 
         foreach ($demands as $demand) {
-            $this->leadsService->deleteDemandFromLeads($demand->id);
+            $leadsService->deleteDemandFromLeads($demand->id);
         }
 
         $this->offering->delete();

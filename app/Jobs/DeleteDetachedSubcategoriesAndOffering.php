@@ -4,7 +4,6 @@ namespace App\Jobs;
 
 use App\Models\Offering;
 use App\Models\Subcategory;
-use App\Services\Lead\LeadsServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
@@ -13,11 +12,10 @@ class DeleteDetachedSubcategoriesAndOffering implements ShouldQueue
     use Queueable;
 
     public function __construct(
-        private readonly LeadsServiceInterface $leadsService,
-        private array                          $updatedExistingSubcategoriesIds,
-        private array                          $subCategoriesIds,
-        private int                            $categoryId,
-        private int                            $companyId
+        private array $updatedExistingSubcategoriesIds,
+        private array $subCategoriesIds,
+        private int   $categoryId,
+        private int   $companyId
     )
     {
     }
@@ -40,7 +38,7 @@ class DeleteDetachedSubcategoriesAndOffering implements ShouldQueue
             )->first();
 
 
-            DeleteOfferings::dispatch($offering, $this->leadsService);
+            DeleteOfferings::dispatch($offering);
         }
     }
 }
