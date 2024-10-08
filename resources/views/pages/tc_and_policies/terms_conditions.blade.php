@@ -68,10 +68,10 @@
             <p class="mb-2">{{ __('tc.no_warranty_disclaimer') }}</p>
             <p class="mb-2">{{ __('tc.services_quality_disclaimer') }}</p>
             <p class="mb-2">{{ __('tc.warranty_and_liability_exclusion') }}</p>
+            <p class="mb-2">{{ __('tc.lead_lack_of_guarantee') }}</p>
             <p class="mb-2">{{ __('tc.liability_exclusion_notice') }}</p>
             <p class="mb-2">{{ __('tc.legal_liability_limits') }}</p>
             <p class="mb-2">{{ __('tc.liability_limitation_clause') }}</p>
-            <p class="mb-2">{{ __('tc.maximum_liability_amount') }}</p>
             <p class="mb-2">{{ __('tc.liability_basis_and_exclusions') }}</p>
             <p class="mb-2">{{ __('tc.liability_exclusion_basis') }}</p>
         </div>
