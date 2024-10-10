@@ -36,7 +36,7 @@ class SendContactMessageCreatedNotification extends Notification
         return (new MailMessage)
                     ->subject('New contact message')
                     ->line('We have a new contact message!.')
-                    ->action('Check the messages', url(route('contact.messages.admin.index')))
+                    ->action('Check the messages', route('contact.messages.admin.index'))
                     ->line('Thank you for using our application!');
     }
 
