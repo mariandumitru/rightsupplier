@@ -42,7 +42,7 @@
 
         <meta name="description" content="Right Suppliers for hotels, restaurants, coffee shops and stores owners">
         <title>RightSupplier</title>
-        <link rel="icon" type="image/png" sizes="64x64" href="{{ url('/images/rs.png') }}">
+        <link rel="icon" type="image/png" sizes="48x48" href="{{ url('/images/rs.png') }}">
         @vite(['resources/css/app.css','resources/js/app.js'])
         @livewireStyles
     </head>
