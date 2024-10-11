@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\PendingSubcategoryCreated;
 use App\Http\Requests\StorePendingSubcategoryRequest;
 use App\Jobs\NotifyAdmins;
-use App\Jobs\SendPendingSubcategoryCreatedToAdminsNotification;
 use App\Models\PendingSubcategory;
 use App\Notifications\PendingSubcategoryCreatedNotification;
 use Illuminate\Http\RedirectResponse;
