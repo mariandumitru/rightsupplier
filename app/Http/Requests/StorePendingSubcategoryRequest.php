@@ -25,12 +25,12 @@ class StorePendingSubcategoryRequest extends FormRequest
             'name'            => ['required', 'string', 'min:2', Rule::unique(Subcategory::class)],
             'description'     => ['nullable', 'string'],
             'type'            => ['required', 'string', Rule::in(['demand', 'offer'])],
-            'quantity'        => ['required', 'integer'],
-            'budget'          => ['required', 'integer'],
+            'quantity'        => ['required_if:type,demand', 'integer'],
+            'budget'          => ['required_if:type,demand'],
             'certifications'  => ['nullable', 'string'],
             'specifications'  => ['nullable', 'string'],
-            'urgency_level'   => ['required', 'string', Rule::in(DemandServiceInterface::URGENCIES)],
-            'order_frequency' => ['required', 'string', Rule::in(DemandServiceInterface::ORDER_FREQUENCIES)],
+            'urgency_level'   => ['required_if:type,demand', Rule::in(DemandServiceInterface::URGENCIES)],
+            'order_frequency' => ['required_if:type,demand', Rule::in(DemandServiceInterface::ORDER_FREQUENCIES)],
         ];
     }
 }
