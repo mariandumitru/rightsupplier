@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
 use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
@@ -27,6 +28,13 @@ class CategoryController extends Controller
         return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
     }
 
+    // -------------------------- ADMIN ----------------------------------------------
+
+    public function indexForAmin(): View
+    {
+        return view('admin.categories.index', ['categories' => Category::all()]);
+    }
+
     public function create(): View
     {
         return view('admin.categories.create');
@@ -46,12 +54,20 @@ class CategoryController extends Controller
         return redirect()->route('subcategory.create', ['categoryId' => $category->id]);
     }
 
+    public function update(
+        UpdateCategoryRequest $request,
+        FileServiceInterface $fileService,
+        int $id
+    ): RedirectResponse{
+        $validated = $request->validated();
+        $category = Category::findOrFail($id);
 
+        if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
+            $fileService->uploadCategoryImage($category);
+        }
+        $category->update($validated);
 
-    // -------------------------- ADMIN ----------------------------------------------
+        return redirect()->route('admin.categories.index');
 
-    public function indexForAmin(): View
-    {
-        return view('admin.categories.index', ['categories' => Category::all()]);
     }
 }

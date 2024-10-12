@@ -198,6 +198,7 @@ Route::middleware('auth')->group(function () {
                 Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
                 Route::post('/', [CategoryController::class, 'store'])->name('category.store');
                 Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
+                Route::patch('/{id}', [CategoryController::class, 'update'])->name('category.update');
             });
 
             Route::group(['prefix' => '/subcategories'], function () {
