@@ -36,6 +36,7 @@
                                 <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
                                      alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}">
                             </a>
+                            @include('admin.categories._update_modal')
                         </div>
                     @endif
                 @endforeach

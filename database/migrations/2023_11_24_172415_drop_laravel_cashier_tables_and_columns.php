@@ -19,16 +19,12 @@ return new class extends Migration {
                     'stripe_account_id',
                     'stripe_customer_id',
                     'stripe_account_enabled',
-                    'pm_type',
-                    'pm_last_four',
-                    'trial_ends_at',
                 ]
             );
 
             $table->string('stripe_id')
                   ->after('company_id')
-                  ->nullable()
-                  ->change();
+                  ->nullable();
         });
     }
 
