@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
-use App\Models\Company;
+use App\Jobs\CreateAddress;
+use App\Jobs\NotifyUser;
 use App\Notifications\SendSignupBonusReceivedNotification;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
@@ -12,6 +13,7 @@ use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Bus;
 
 class CompanyController extends Controller
 {
@@ -27,7 +29,8 @@ class CompanyController extends Controller
         $validated = $request->validated();
         $company = $companyService->create($validated);
         $addressService->create($validated, $company->id);
-        $user->notify(new SendSignupBonusReceivedNotification());
+
+        NotifyUser::dispatch($user, new SendSignupBonusReceivedNotification());
 
         return redirect()->route('pages.dashboard');
     }
