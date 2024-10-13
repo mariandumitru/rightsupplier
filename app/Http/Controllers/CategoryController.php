@@ -17,7 +17,7 @@ class CategoryController extends Controller
 
     public function index(): View
     {
-        return view('categories.index', ['allCategories' => Category::all()]);
+        return view('categories.index', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
     }
 
     public function show(int $id): View
@@ -32,7 +32,7 @@ class CategoryController extends Controller
 
     public function indexForAmin(): View
     {
-        return view('admin.categories.index', ['categories' => Category::all()]);
+        return view('admin.categories.index', ['categories' => Category::orderBy('position', 'asc')->get()]);
     }
 
     public function create(): View
@@ -68,6 +68,5 @@ class CategoryController extends Controller
         $category->update($validated);
 
         return redirect()->route('admin.categories.index');
-
     }
 }
