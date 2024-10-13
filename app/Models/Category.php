@@ -30,6 +30,7 @@ class Category extends Model implements Sitemapable, HasMedia
         'description',
         'description_ro',
         'image_url',
+        'position',
     ];
 
     public function searchableAs(): string
