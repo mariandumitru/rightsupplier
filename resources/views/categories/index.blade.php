@@ -8,13 +8,13 @@
             </section>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                 @foreach($allCategories as $category)
-                    <div
-                        class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                    <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <a href="{{ route('categories.show', ['slug' => $category->slug]) }}">
                             <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-medium md:font-bold m-2 p-2">{{ App::isLocale('ro') ? $category->name_ro : $category->name }}</h2>
                             <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
                                  alt="image for {{ App::isLocale('ro') ? $category->name_ro : $category->name}}">
                         </a>
+                        <p class="m-1 md:block text-sm font-normal text-gray-500 dark:text-gray-400">{{ App::isLocale('ro') ? $category->description_ro : $category->description }}</p>
                     </div>
                 @endforeach
             </div>

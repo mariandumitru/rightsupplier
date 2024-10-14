@@ -40,8 +40,7 @@
                                       name="description"
                                       rows="4"
                                       class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                            >{{ $category->description }}
-                            </textarea>
+                            >{{ $category->description }}</textarea>
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
                         <div class="mb-6">
@@ -50,8 +49,7 @@
                                       name="description_ro"
                                       rows="4"
                                       class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                            >{{ $category->description_ro }}
-                            </textarea>
+                            >{{ $category->description_ro }}</textarea>
                             <x-input-error :messages="$errors->get('description_ro')" class="mt-2" />
                         </div>
                         <div class="mb-6">
