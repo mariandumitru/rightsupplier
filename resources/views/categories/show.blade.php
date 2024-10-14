@@ -16,13 +16,13 @@
                     </div>
                 </div>
             </section>
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">
                 @foreach($category->subcategories as $subcategory)
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <h2 class="text-gray-900 dark:text-white font-bold mb-2 ml-2">{{ App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}</h2>
                         <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}" alt="{{ $subcategory->name }}" />
-                        <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ App::isLocale('ro') ? $subcategory->description_ro : $subcategory->description }}</p>
+                        <p class="m-1 md:block  text-sm font-normal text-gray-500 dark:text-gray-400">{{ App::isLocale('ro') ? $subcategory->description_ro : $subcategory->description }}</p>
                     </div>
                 @endforeach
             </div>
