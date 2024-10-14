@@ -35,7 +35,7 @@ class SubcategoryController extends Controller
             $fileService->uploadSubcategoryImage($subcategory);
         }
 
-        return redirect()->route('category.show', ['id' => $subcategory->category->id]);
+        return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
     }
 
     public function createFromPendingSubcategory(int $pendingSubcategoryId):View
@@ -89,7 +89,7 @@ class SubcategoryController extends Controller
 
         $subcategory->update($validated);
 
-        return redirect()->route('category.show', ['id' => $subcategory->category->id]);
+        return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
     }
 
     public function delete(int $id): RedirectResponse

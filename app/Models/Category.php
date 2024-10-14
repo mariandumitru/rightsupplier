@@ -63,7 +63,7 @@ class Category extends Model implements Sitemapable, HasMedia
 
     public function toSitemapTag(): Url|string|array
     {
-        return Url::create(route('category.show', ['id' => $this->id]))
+        return Url::create(route('category.show', ['slug' => $this->slug]))
                   ->setLastModificationDate(Carbon::create($this->updated_at))
                   ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
                   ->setPriority(0.1);
