@@ -1,6 +1,8 @@
 <?php
 
 return [
+    "title" => "RightSupplier Categories",
+    "nav_title" => "Categories",
     "tableware_subtitle" => "Enhance your dining experience with our selection of tableware, featuring everything from classic designs to contemporary styles.",
     "update_offer" => "Update your offer",
     "update_demand" => "Update your demands",

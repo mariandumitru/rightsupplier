@@ -1,6 +1,8 @@
 <?php
 
 return [
+    "title" => "Categoriile RightSupplier",
+    "nav_title" => "Categorii",
     "tableware_subtitle" => "Îmbunătățeste-ti experiența culinară cu selecția noastră de veselă, cu totul, de la design clasic la stiluri contemporane.",
     "update_offer" => "Actualizeaza-ti oferta",
     "update_demand" => "Actualizeaza-ti lista de cereri",

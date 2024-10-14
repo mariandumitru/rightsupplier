@@ -75,6 +75,11 @@ Route::get('/policies', [PagesController::class, 'showPolicies'])->name('policie
 Route::get('/account-deactivated', [AccountController::class, 'showAccountDeactivatedConfirmationPage'])->name('account.deactivated.page');
 Route::get('/account-reactivated', [AccountController::class, 'showAccountReactivatedConfirmationPage'])->name('account.reactivated.page');
 
+Route::group(['prefix' => '/categories'], function () {
+    Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/{slug}', [CategoryController::class, 'show'])->name('categories.show');
+});
+
 Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/user'], function () {
         Route::get('/edit', [UserController::class, 'edit'])->name('user.edit');
@@ -156,7 +161,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [SearchController::class, 'globalSearch'])->name('search.global');
     });
 
-    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::get('/demand-categories', [CategoryController::class, 'demandIndex'])->name('demand_categories');
+    Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
 
     //ADMIN
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
@@ -197,7 +203,7 @@ Route::middleware('auth')->group(function () {
                 Route::get('/', [CategoryController::class, 'indexForAmin'])->name('admin.categories.index');
                 Route::get('/create', [CategoryController::class, 'create'])->name('category.create');
                 Route::post('/', [CategoryController::class, 'store'])->name('category.store');
-                Route::get('/{id}', [CategoryController::class, 'show'])->name('category.show');
+                Route::get('/{slug}', [CategoryController::class, 'showForAdmin'])->name('category.show');
                 Route::patch('/{id}', [CategoryController::class, 'update'])->name('category.update');
             });
 

@@ -20,19 +20,38 @@ class CategoryController extends Controller
         return view('categories.index', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
     }
 
-    public function show(int $id): View
+    public function show(string $slug): View
     {
-        $category = Category::find($id);
+        $category = Category::where('slug', $slug)->firstOrFail();
         $categories = Category::all();
 
-        return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
+        return view('categories.show', ['category' => $category, 'categories' => $categories]);
     }
+
+    public function demandIndex(): View
+    {
+        return view('categories.demand_categories', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
+    }
+
+    public function offeringIndex(): View
+    {
+        return view('categories.offering_categories', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
+    }
+
 
     // -------------------------- ADMIN ----------------------------------------------
 
     public function indexForAmin(): View
     {
         return view('admin.categories.index', ['categories' => Category::orderBy('position', 'asc')->get()]);
+    }
+
+    public function showForAdmin(string $slug): View
+    {
+        $category = Category::where('slug', $slug)->firstOrFail();
+        $categories = Category::all();
+
+        return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
     }
 
     public function create(): View

@@ -9,7 +9,7 @@
                     <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
                         <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('demand.list_empty') }}</p>
                         <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
-                            <a href="{{ route('categories.index', ['is_demand' => true]) }}"
+                            <a href="{{ route('demand_categories') }}"
                                class="text-blue-500 font-bold">
                                 {{ __('messages.click_here') }}
                             </a>
@@ -21,7 +21,7 @@
                 <section class="bg-white dark:bg-gray-900">
                     <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
                         <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
-                            <a href="{{ route('categories.index', ['is_demand' => true]) }}"
+                            <a href="{{ route('demand_categories') }}"
                                class="text-blue-500 font-bold">
                                 {{ __('messages.click_here') }}
                             </a>
@@ -38,7 +38,8 @@
                             </a>
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
                                 @foreach($categoryDemands as $demand)
-                                    <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                                    <div
+                                        class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                                         <div class="md:mt-4 flex justify-between">
                                             <div>
                                                 <h3 class="text-xs md:text-md md:font-bold text-gray-700">

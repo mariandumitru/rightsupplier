@@ -31,7 +31,7 @@
                     @else
                         <div
                             class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                            <a href="{{ route('category.show', ['id' => $category->id]) }}">
+                            <a href="{{ route('category.show', ['slug' => $category->slug]) }}">
                                 <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                                 <img class="w-full h-auto object-cover" src="{{ url($category->image_url) }}"
                                      alt="image for {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name}}">

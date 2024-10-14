@@ -45,18 +45,12 @@ class GenerateSitemap extends Command
 
         foreach (Category::all() as $category) {
             $sitemap->add(
-                Url::create(route('demands.create', ['categorySlug' => $category->slug]))
-                   ->setLastModificationDate($category->updated_at)
-                   ->setPriority(1)
-                   ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
-            );
-            $sitemap->add(
-                Url::create(route('offerings.create', ['categorySlug' => $category->slug]))
+                Url::create(route('categories.show', ['slug' => $category->slug]))
                    ->setLastModificationDate($category->updated_at)
                    ->setPriority(1)
                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
             );
         }
-        $sitemap->writeToFile(public_path('rs-sitemap.xml'));
+        $sitemap->writeToFile(public_path('rs-sitemap_v1.xml'));
     }
 }

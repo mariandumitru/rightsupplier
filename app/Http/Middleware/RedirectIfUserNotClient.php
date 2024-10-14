@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Providers\RouteServiceProvider;
 use App\Traits\AuthUser;
 use Closure;
 use Illuminate\Http\Request;
@@ -27,8 +26,12 @@ class RedirectIfUserNotClient
             return redirect()->route('login');
         }
 
-        if (!$this->authUser()->isClient()) {
-            return redirect()->route(RouteServiceProvider::DASHBOARD);
+        if ($this->authUser()->isAdmin()) {
+            return $next($request);
+        }
+
+        if (!$this->authUser()->isClient() || !$this->authUser()->isAdmin()) {
+            return redirect()->route('pages.dashboard');
         }
 
         return $next($request);
