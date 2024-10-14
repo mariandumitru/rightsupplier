@@ -15,4 +15,3 @@ class RobotsController extends Controller
         return response($content)->header('Content-Type', 'text/plain');
     }
 }
-

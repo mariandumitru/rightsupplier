@@ -3,4 +3,4 @@ Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /login/
 Disallow: /testPage/
-Sitemap: https://www.rightsupplier.eu/rs_sitemap_v1.xml
+Sitemap: https://www.rightsupplier.eu/sitemap.xml
