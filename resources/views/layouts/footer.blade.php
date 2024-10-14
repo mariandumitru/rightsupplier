@@ -5,6 +5,9 @@
                 <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('footer.company') }}</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
+                        <a href="{{ route('categories.index') }}" class=" hover:underline">{{ __('categories.nav_title') }}</a>
+                    </li>
+                    <li class="mb-4">
                         <a href="{{ route('about') }}" class=" hover:underline">{{ __('footer.about') }}</a>
                     </li>
                     <li class="mb-4">
