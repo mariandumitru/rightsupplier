@@ -35,7 +35,7 @@ class SubcategoryController extends Controller
             $fileService->uploadSubcategoryImage($subcategory);
         }
 
-        return redirect()->route('category.show', ['id' => $subcategory->category->id]);
+        return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
     }
 
     public function createFromPendingSubcategory(int $pendingSubcategoryId):View
