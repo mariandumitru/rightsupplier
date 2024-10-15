@@ -47,7 +47,7 @@
                                                 </h3>
                                                 <p class="hidden sm:block mt-1 text-sm text-gray-500">{{ $demand->description ? : '' }}</p>
                                             </div>
-                                            <p class="text-sm font-medium text-gray-900">{{ $demand->quantity ? 'Quantity: ' . $demand->quantity : '' }}</p>
+                                            <p class="hidden sm:block mt-1 text-sm text-gray-500">{{ $demand->quantity ? 'Quantity: ' . $demand->quantity : '' }}</p>
                                         </div>
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
