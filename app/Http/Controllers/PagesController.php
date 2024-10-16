@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Services\Pages\PagesServiceInterface;
+use App\Services\SEO\CategorySeoServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\View\View;
 
@@ -16,27 +16,9 @@ class PagesController extends Controller
         return view('dashboard', $service->getDashboardData());
     }
 
-    public function showHomepage(): View
+    public function showHomepage(CategorySeoServiceInterface $seoService): View
     {
-        $names = implode(",", Category::NAMES);
-
-        $metaDescription = sprintf(
-            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
-            $names
-        );
-
-        $metaKeywords = sprintf('%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea', $names);
-
-        $metaTitle = 'RightSupplier Categories';
-
-        return view(
-            'pages.home.main',
-            [
-                'metaDescription' => $metaDescription,
-                'metaKeywords'    => $metaKeywords,
-                'metaTitle'       => $metaTitle,
-            ]
-        );
+        return view('pages.home.main', $seoService->getIndexMetaTags());
     }
 
     public function showCredits(): View

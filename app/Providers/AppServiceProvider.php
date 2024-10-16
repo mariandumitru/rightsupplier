@@ -6,6 +6,8 @@ use App\Services\Address\AddressService;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Campaign\CampaignService;
 use App\Services\Campaign\CampaignServiceInterface;
+use App\Services\Category\CategoryService;
+use App\Services\Category\CategoryServiceInterface;
 use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Credit\CreditService;
@@ -28,6 +30,8 @@ use App\Services\Purchase\PurchaseService;
 use App\Services\Purchase\PurchaseServiceInterface;
 use App\Services\Search\SearchService;
 use App\Services\Search\SearchServiceInterface;
+use App\Services\SEO\CategorySeoService;
+use App\Services\SEO\CategorySeoServiceInterface;
 use App\Services\Subcategory\SubcategoryService;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use App\Services\User\UserService;
@@ -58,6 +62,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(UserServiceInterface::class, UserService::class);
         $this->app->bind(FileServiceInterface::class, FileService::class);
         $this->app->bind(CreditServiceInterface::class, CreditService::class);
+        $this->app->bind(CategorySeoServiceInterface::class, CategorySeoService::class);
+        $this->app->bind(CategoryServiceInterface::class, CategoryService::class);
     }
 
     /**
@@ -67,13 +73,5 @@ class AppServiceProvider extends ServiceProvider
     {
         URL::forceRootUrl(config('app.url'));
         URL::forceScheme('https');
-
-        $metaDescription = 'Right Suppliers for hotels, restaurants, coffee shops and stores owners';
-        $metaKeywords    = 'default, supplier, horeca, hotels, restaurants, cafes';
-        $metaTitle       = 'RightSupplier';
-
-        View::share('metTitle', $metaTitle);
-        View::share('metaDescription', $metaDescription);
-        View::share('metaKeywords', $metaKeywords);
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
 use App\Services\File\FileServiceInterface;
+use App\Services\SEO\CategorySeoServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
@@ -15,60 +16,22 @@ class CategoryController extends Controller
 {
     use AuthUser;
 
-    public function index(): View
+    public function index(CategorySeoServiceInterface $seoService): View
     {
-        $names = implode(",", Category::NAMES);
-
-        $metaDescription = sprintf(
-            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
-            $names
-        );
-
-        $metaKeywords = sprintf('%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea', $names);
-
-        $metaTitle = 'RightSupplier Categories';
-
+        $seoData    = $seoService->getIndexMetaTags('Categories');
         $categories = Category::orderBy('position', 'asc')->get();
+        $data       = array_merge($seoData, ['allCategories' => $categories]);
 
-        return view(
-            'categories.index',
-            [
-                'allCategories'   => $categories,
-                'metaDescription' => $metaDescription,
-                'metaKeywords'    => $metaKeywords,
-                'metaTitle'       => $metaTitle,
-            ]
-        );
+        return view('categories.index', $data);
     }
 
-    public function show(string $slug): View
+    public function show(CategorySeoServiceInterface $seoService, string $slug): View
     {
-        $category        = Category::where('slug', $slug)->firstOrFail();
-        $categories      = Category::all();
-        $metaDescription = sprintf(
-            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business.',
-            $category->name,
-            $category->name_ro,
-        );
+        $category = Category::where('slug', $slug)->firstOrFail();
+        $seoData  = $seoService->getShowMetaTags($category);
+        $data     = array_merge($seoData, ['category' => $category]);
 
-        $metaKeywords = sprintf(
-            '%s, %s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
-            $category->name,
-            $category->name_ro,
-        );
-
-        $metaTitle = sprintf('%s RightSupplier', $category->name);
-
-        return view(
-            'categories.show',
-            [
-                'category'        => $category,
-                'categories'      => $categories,
-                'metaDescription' => $metaDescription,
-                'metaKeywords'    => $metaKeywords,
-                'metaTitle'       => $metaTitle,
-            ]
-        );
+        return view('categories.show', $data);
     }
 
     public function demandIndex(): View

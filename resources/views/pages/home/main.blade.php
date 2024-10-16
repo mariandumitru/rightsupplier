@@ -1,4 +1,8 @@
-<x-guest-layout>
+<x-guest-layout
+    :metaTitle="$metaTitle"
+    :metaDescription="$metaDescription"
+    :metaKeywords="$metaKeywords"
+>
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
 
         <!-- Hero Carousel Section -->
