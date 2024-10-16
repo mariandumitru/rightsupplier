@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-guest-layout>
     <section class="bg-white dark:bg-gray-900">
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
@@ -28,4 +28,4 @@
             </div>
         </div>
     </section>
-</x-app-layout>
+</x-guest-layout>

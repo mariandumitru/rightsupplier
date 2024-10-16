@@ -17,15 +17,58 @@ class CategoryController extends Controller
 
     public function index(): View
     {
-        return view('categories.index', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
+        $names = implode(",", Category::NAMES);
+
+        $metaDescription = sprintf(
+            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
+            $names
+        );
+
+        $metaKeywords = sprintf('%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea', $names);
+
+        $metaTitle = 'RightSupplier Categories';
+
+        $categories = Category::orderBy('position', 'asc')->get();
+
+        return view(
+            'categories.index',
+            [
+                'allCategories'   => $categories,
+                'metaDescription' => $metaDescription,
+                'metaKeywords'    => $metaKeywords,
+                'metaTitle'       => $metaTitle,
+            ]
+        );
     }
 
     public function show(string $slug): View
     {
-        $category = Category::where('slug', $slug)->firstOrFail();
-        $categories = Category::all();
+        $category        = Category::where('slug', $slug)->firstOrFail();
+        $categories      = Category::all();
+        $metaDescription = sprintf(
+            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business.',
+            $category->name,
+            $category->name_ro,
+        );
 
-        return view('categories.show', ['category' => $category, 'categories' => $categories]);
+        $metaKeywords = sprintf(
+            '%s, %s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
+            $category->name,
+            $category->name_ro,
+        );
+
+        $metaTitle = sprintf('%s RightSupplier', $category->name);
+
+        return view(
+            'categories.show',
+            [
+                'category'        => $category,
+                'categories'      => $categories,
+                'metaDescription' => $metaDescription,
+                'metaKeywords'    => $metaKeywords,
+                'metaTitle'       => $metaTitle,
+            ]
+        );
     }
 
     public function demandIndex(): View
@@ -48,7 +91,7 @@ class CategoryController extends Controller
 
     public function showForAdmin(string $slug): View
     {
-        $category = Category::where('slug', $slug)->firstOrFail();
+        $category   = Category::where('slug', $slug)->firstOrFail();
         $categories = Category::all();
 
         return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
@@ -61,10 +104,10 @@ class CategoryController extends Controller
 
     public function store(StoreCategoryRequest $request, FileServiceInterface $fileService): RedirectResponse
     {
-        $validated = $request->validated();
-        $slug = Str::slug(strtolower($validated['name']));
+        $validated         = $request->validated();
+        $slug              = Str::slug(strtolower($validated['name']));
         $validated['slug'] = $slug;
-        $category  = Category::create($validated);
+        $category          = Category::create($validated);
 
         if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
             $fileService->uploadCategoryImage($category);
@@ -75,11 +118,12 @@ class CategoryController extends Controller
 
     public function update(
         UpdateCategoryRequest $request,
-        FileServiceInterface $fileService,
-        int $id
-    ): RedirectResponse{
+        FileServiceInterface  $fileService,
+        int                   $id
+    ): RedirectResponse
+    {
         $validated = $request->validated();
-        $category = Category::findOrFail($id);
+        $category  = Category::findOrFail($id);
 
         if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
             $fileService->uploadCategoryImage($category);
