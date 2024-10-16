@@ -18,87 +18,12 @@ use Spatie\Sitemap\Tags\Url;
  * @property Collection $subcategories
  * @property string     $image_url
  * @property string     $slug
+ * @property string     $name
+ * @property string     $name_ro
  */
 class Category extends Model implements Sitemapable, HasMedia
 {
     use HasFactory, Searchable, InteractsWithMedia;
-
-    public const array NAMES_EN = [
-        "Building materials",
-        "Furniture & Decor",
-        "Textile",
-        "Kitchen equipment",
-        "Tableware",
-        "Electronic systems",
-        "Bread & Pastries",
-        "Beverages",
-        "Hotel facilities & equipment",
-        "Services",
-        "Cleaning supplies",
-        "Software",
-        "Coffee Shop Equipment",
-        "Fruits & Vegetables",
-        "Meat and fish",
-        "Dairy & Eggs",
-        "Grocery",
-    ];
-
-    public const array NAMES_RO = [
-        "Materiale de constructii",
-        "Mobilier si decoratiuni",
-        "Textile",
-        "Echipamente bucatarie",
-        "Vesela",
-        "Sisteme electronice",
-        "Paine si patiserie",
-        "Bauturi",
-        "Dotari hoteliere",
-        "Servicii",
-        "Articole de curătenie",
-        "Software",
-        "Echipamente cafenea",
-        "Fructe si legume",
-        "Carne si peste",
-        "Lactate si oua",
-        "Bacanie",
-    ];
-
-    public const array NAMES = [
-        "Building materials",
-        "Furniture & Decor",
-        "Textile",
-        "Kitchen equipment",
-        "Tableware",
-        "Electronic systems",
-        "Bread & Pastries",
-        "Beverages",
-        "Hotel facilities & equipment",
-        "Services",
-        "Cleaning supplies",
-        "Software",
-        "Coffee Shop Equipment",
-        "Fruits & Vegetables",
-        "Meat and fish",
-        "Dairy & Eggs",
-        "Grocery",
-        "Materiale de constructii",
-        "Mobilier si decoratiuni",
-        "Textile",
-        "Echipamente bucatarie",
-        "Vesela",
-        "Sisteme electronice",
-        "Paine si patiserie",
-        "Bauturi",
-        "Dotari hoteliere",
-        "Servicii",
-        "Articole de curătenie",
-        "Software",
-        "Echipamente cafenea",
-        "Fructe si legume",
-        "Carne si peste",
-        "Lactate si oua",
-        "Bacanie",
-    ];
 
     protected $fillable = [
         'name',
