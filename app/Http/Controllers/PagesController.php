@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Services\Pages\PagesServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\View\View;
@@ -17,7 +18,25 @@ class PagesController extends Controller
 
     public function showHomepage(): View
     {
-        return view('pages.home.main');
+        $names = implode(",", Category::NAMES);
+
+        $metaDescription = sprintf(
+            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
+            $names
+        );
+
+        $metaKeywords = sprintf('%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea', $names);
+
+        $metaTitle = 'RightSupplier Categories';
+
+        return view(
+            'pages.home.main',
+            [
+                'metaDescription' => $metaDescription,
+                'metaKeywords'    => $metaKeywords,
+                'metaTitle'       => $metaTitle,
+            ]
+        );
     }
 
     public function showCredits(): View

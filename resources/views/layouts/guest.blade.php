@@ -40,8 +40,13 @@
         <meta name="google-site-verification" content="et7jNwFFATul7XdKscbz7EmFuGwsTcsnR2D8DstM7FU" />
         <meta name="robots" content="index, follow">
 
-        <meta name="description" content="Right Suppliers for hotels, restaurants, coffee shops and stores owners">
-        <title>RightSupplier</title>
+        <!-- Dynamic Meta Tags -->
+        <meta name="description" content="{{ $metaDescription ?? 'Right Suppliers for hotels, restaurants, coffee shops and stores owners' }}">
+        <meta name="keywords" content="{{ $metaKeywords ?? 'default, supplier, horeca, hotels, restaurants, cafes' }}">
+        <!-- Dynamic Title -->
+        <title>{{ $metaTitle ?? 'RightSupplier' }}</title>
+
+
         <link rel="icon" type="image/png" sizes="48x48" href="{{ url('/images/rs.png') }}">
         @vite(['resources/css/app.css','resources/js/app.js'])
         @livewireStyles

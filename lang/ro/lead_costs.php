@@ -12,7 +12,7 @@ return [
 
     "single_match" => "O singura imperechere",
     "single_match_description" => " are loc atunci când una dintre subcategoriile de produse din oferta ta se aliniază cu una dintre subcategoriile de produse solicitate de un proprietar HoReCa.",
-    "single_match_example" => "Ex: Ofertele tale include paturi, iar proprietarul unui hotel caută și el paturi.",
+    "single_match_example" => "Ex: Ofertele tale includ paturi, iar proprietarul unui hotel caută și el paturi.",
     "single_match_example_2" => "Acest hotel este lead cu o singura imperechere, iar prețul pentru deblocarea datelor de contact este de 10 EUR.",
 
     "multiple_matches" => "Imperecheri multiple",
