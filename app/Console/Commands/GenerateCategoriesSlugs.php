@@ -6,6 +6,9 @@ use App\Models\Category;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 
+/**
+ * one time command
+ */
 class GenerateCategoriesSlugs extends Command
 {
     /**
