@@ -18,9 +18,9 @@
                      style="background-image: url('https://t4.ftcdn.net/jpg/04/60/08/95/240_F_460089564_PvQe4Z8cLJTQzpHbYrlFOH0zsUr0r6ZO.jpg');"></div>
                 <div class="absolute inset-0 bg-black opacity-50"></div>
                 <div class="relative z-10 text-white text-center p-10">
-                    <h1 class="text-3xl md:text-6xl font-bold mb-6">{{ __('messages.rightsupplier_connects') }}</h1>
-                    <p class="text-lg md:text-xl mb-8">{{ __('messages.list_demands') }}</p>
-                    <p class="text-lg md:text-xl mb-8">{{ __('messages.discover_suppliers') }}</p>
+                    <h1 class="md:text-6xl font-bold mb-6">{{ __('messages.rightsupplier_connects') }}</h1>
+                    <p class="md:text-xl mb-8">{{ __('messages.list_demands') }}</p>
+                    <p class="md:text-xl mb-8">{{ __('messages.discover_suppliers') }}</p>
 
                     @if(\Illuminate\Support\Facades\Auth::check())
                         <a href="{{ route('pages.dashboard') }}"
@@ -40,7 +40,7 @@
         <!-- Features Section -->
         <section class="py-16 bg-white">
             <div class="container mx-auto text-center">
-                <h2 class="text-3xl font-bold mb-10">{{ __('messages.why_choose_platform') }}?</h2>
+                <h2 class="md:text-3xl font-bold mb-10">{{ __('messages.why_choose_platform') }}?</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                     <div class="p-6">
                         <img

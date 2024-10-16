@@ -15,7 +15,7 @@
                 <div class="text-center">
                     <img
                         src="{{ $user->getFirstMediaUrl('profile_pictures') }}"
-                        class="mx-auto mb-4 w-16 h-16 rounded-full"
+                        class="mx-auto mb-4 w-12 h-12 md:w-16 md:h-16 rounded-full"
                         alt="Avatar" />
                     <h5 class="mb-2 text-sm font-medium leading-tight">{{ $user->getFullName() }}</h5>
                     @if(!is_null($user->company))
