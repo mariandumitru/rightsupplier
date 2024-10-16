@@ -34,6 +34,7 @@ use App\Services\User\UserService;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -66,5 +67,13 @@ class AppServiceProvider extends ServiceProvider
     {
         URL::forceRootUrl(config('app.url'));
         URL::forceScheme('https');
+
+        $metaDescription = 'Right Suppliers for hotels, restaurants, coffee shops and stores owners';
+        $metaKeywords    = 'default, supplier, horeca, hotels, restaurants, cafes';
+        $metaTitle       = 'RightSupplier';
+
+        View::share('metTitle', $metaTitle);
+        View::share('metaDescription', $metaDescription);
+        View::share('metaKeywords', $metaKeywords);
     }
 }
