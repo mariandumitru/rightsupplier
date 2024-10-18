@@ -14,6 +14,7 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\PagesController;
@@ -186,6 +187,13 @@ Route::middleware('auth')->group(function () {
             //email previews
             Route::get('preview/{emailName}', [AdminController::class, 'previewEmail'])->name('preview.email');
             Route::get('send/invitation', [AdminController::class, 'testEmail'])->name('invitation.email');
+
+            Route::group(['prefix' => '/send-emails'],
+                function () {
+                    Route::get('/show', [MailController::class, 'showEmailForm'])->name('show.emails.form');
+                    Route::post('/', [MailController::class, 'sendEmail'])->name('emails.send');
+                }
+            );
 
             Route::group(['prefix' => '/emails'],
                 function () {

@@ -7,6 +7,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\App;
 
 class SignupInvitation extends Mailable
 {
@@ -15,9 +16,8 @@ class SignupInvitation extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct(private string $language)
     {
-        //
     }
 
     /**
@@ -26,8 +26,8 @@ class SignupInvitation extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: 'sales@rightsupplier.eu',
-            subject: 'Signup Invitation',
+            from:    'sales@rightsupplier.eu',
+            subject: __('signup_invitation.subject'),
         );
     }
 
@@ -36,6 +36,8 @@ class SignupInvitation extends Mailable
      */
     public function content(): Content
     {
+        App::setLocale($this->language);
+
         return new Content(
             view: 'mail.signup_invitation',
         );

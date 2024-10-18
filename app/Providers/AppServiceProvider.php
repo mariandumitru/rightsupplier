@@ -18,6 +18,8 @@ use App\Services\File\FileService;
 use App\Services\File\FileServiceInterface;
 use App\Services\Lead\LeadsService;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Mail\MailService;
+use App\Services\Mail\MailServiceInterface;
 use App\Services\Notification\NotificationService;
 use App\Services\Notification\NotificationServiceInterface;
 use App\Services\Offerings\OfferingsService;
@@ -38,7 +40,6 @@ use App\Services\User\UserService;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -64,6 +65,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CreditServiceInterface::class, CreditService::class);
         $this->app->bind(CategorySeoServiceInterface::class, CategorySeoService::class);
         $this->app->bind(CategoryServiceInterface::class, CategoryService::class);
+        $this->app->bind(MailServiceInterface::class, MailService::class);
     }
 
     /**

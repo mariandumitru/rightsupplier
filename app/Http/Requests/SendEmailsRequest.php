@@ -17,10 +17,8 @@ class SendEmailsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'emails'   => ['required', 'array'],
-            'emails.*' => ['required', 'email'],
-            'subject'  => ['required', 'string'],
-            'message'  => ['required', 'string'],
+            'emails' => ['required', 'string'],
+            'language' => ['required', 'string'],
         ];
     }
 }
