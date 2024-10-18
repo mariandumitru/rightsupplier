@@ -1,43 +1,29 @@
 <x-app-layout>
     <section class="bg-white dark:bg-gray-900">
-        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6 ">
-            <div class="mx-auto max-w-screen-sm text-center mb-8 lg:mb-16">
-                <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">Email notifications</h2>
-            </div>
-            <div class="flex">
-                    <div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700 mr-1">
-                        <a href="{{ route('campaigns.index') }}">
-                            <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg"
-                                 src="https://t3.ftcdn.net/jpg/01/95/33/72/240_F_195337230_UUKn0IMdNVUJ13GK2aTffAwOLU7BHtTc.jpg"
-                                 alt="Membership invitation emails image" />
-                            <div class="p-5">
-                                <div class="p-5">
-                                    <a href="{{ route('membership_invitation.create') }}">
-                                        <h3 class="text-xl font-bold tracking-tight text-indigo-500">
-                                            Upload Membership invitation emails
-                                        </h3>
-                                    </a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                <div>
-                    <div class="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700 ml-1">
-                        <a href="{{ route('show.emails.form') }}">
-                            <img class="w-full rounded-lg sm:rounded-none sm:rounded-l-lg"
-                                 src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/admin/email_sent.webp"
-                                 alt="Membership invitation emails image" />
-                            <div class="p-5">
-                                <div class="p-5">
-                                    <a href="{{ route('show.emails.form') }}">
-                                        <h3 class="text-xl font-bold tracking-tight text-indigo-500">
-                                            Send emails manually
-                                        </h3>
-                                    </a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
+            <section class="bg-white dark:bg-gray-900">
+                <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
+                    <h2 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">Email notifications</h2>
+                </div>
+            </section>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
+                <div
+                    class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                    <a href="{{ route('membership_invitation.create') }}">
+                        <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-medium md:font-bold m-2 p-2">Upload Membership invitation emails</h2>
+                        <img class="w-full h-auto object-cover"
+                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/admin/email_invitation.webp"
+                             alt="image for">
+                    </a>
+                </div>
+                <div
+                    class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                    <a href="{{ route('show.emails.form') }}">
+                        <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-medium md:font-bold m-2 p-2">Send emails manually</h2>
+                        <img class="w-full h-auto object-cover"
+                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/admin/email_sent.webp"
+                             alt="image for">
+                    </a>
                 </div>
             </div>
         </div>
