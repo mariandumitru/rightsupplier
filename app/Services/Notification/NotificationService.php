@@ -49,7 +49,7 @@ class NotificationService implements NotificationServiceInterface
         }
     }
 
-    public function sendMembershipInvitations(): void
+    public function sendAutomatedMembershipInvitations(): void
     {
         MembershipInvitation::where(
             [
@@ -81,6 +81,11 @@ class NotificationService implements NotificationServiceInterface
                 'end_at'   => $dto->getEndAt(),
             ]
         );
+    }
+
+    public function sendManualEmail(): void
+    {
+        
     }
 
     private function createMembershipInvitation(MembershipInvitationDto $dto): void

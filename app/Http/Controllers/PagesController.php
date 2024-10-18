@@ -96,8 +96,8 @@ class PagesController extends Controller
         return view('pages.tc_and_policies.terms_conditions');
     }
 
-    public function testPage()
+    public function testPage(): View
     {
-        return view('invoices.index');
+        return view('mail.signup_invitation');
     }
 }

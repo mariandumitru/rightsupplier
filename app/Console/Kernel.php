@@ -21,6 +21,8 @@ class Kernel extends ConsoleKernel
                  ->dailyAt('07:00')
                  ->timezone('Europe/Bucharest')
                  ->sentryMonitor();
+
+        $schedule->command('send:membership-invitations')->cron('0,30 2-5 * * *');
     }
 
     /**
