@@ -33,4 +33,22 @@
             </div>
         </div>
     </section>
+    <section class="bg-white dark:bg-gray-900">
+        <div class="mx-auto max-w-screen-xl">
+            <div class="px-2 m-4 mx-auto max-w-screen-md text-left mb-8 lg:mb-12">
+                <p class="mb-1 font-light text-gray-700 dark:text-gray-400">{{ __('signup_invitation.signature.greeting') }},</p>
+                <p class="mb-1 font-light text-gray-700 dark:text-gray-400">{{ __('signup_invitation.signature.from') }} RightSupplier</p>
+                <p class="mb-1 font-light text-gray-700 dark:text-gray-400">{{ __('signup_invitation.signature.phone') }}</p>
+                <p class="mb-1 font-light text-blue-500 underline dark:text-gray-400">
+                    <a href="{{ route('pages.home') }}">{{ __('signup_invitation.signature.website') }}</a>
+                </p>
+                <a href="{{ route('pages.home') }}" class="flex items-center">
+                    <img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png"
+                         class="w-12 h-12 md:w-36 md:h-36 m-0"
+                         alt="RightSupplier Logo"
+                    />
+                </a>
+            </div>
+        </div>
+    </section>
 </x-mail-layout>

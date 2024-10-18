@@ -21,4 +21,10 @@ return [
     'occasion'       => "Este o ocazie de a-ți dezvolta afacerea, de a ajunge la mai multe lead-uri care caută produsele sau serviciile tale si să le transformi în oportunități!",
     'quick_signup'   => "Înscrierea este rapidă și simplă, iar avantajele sunt numeroase.",
     'need_help'      => "Dacă ai nevoie de asistență sau întrebări suplimentare, îți stăm cu drag la dispoziție.",
+    'signature' => [
+        'greeting'       => "Cu stima",
+        'from' => 'Echipa',
+        'phone' => '+40754461659',
+        'website' => 'https://www.rightsupplier.eu'
+    ]
 ];

@@ -58,26 +58,26 @@
             <div class="flex items-center space-x-64">
                 <a href="{{ route('pages.home') }}" class="flex items-center">
                     <img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png"
-                         class="w-24 h-24 md:w-48 md:h-48 m-0"
+                         class="w-20 h-20 md:w-48 md:h-48 m-0"
                          alt="RightSupplier Logo"
                     />
                 </a>
-                <ul class="flex font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 flex-row md:space-x-8 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+                <ul class="flex font-medium p-2 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 flex-row space-x-4 md:space-x-8 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
                     <li>
                         <a href="{{ route('register') }}"
-                           class="block py-2 pl-3 pr-4 text-blue-500 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
+                           class="block py-2 pl-1 pr-1 md:pr-4 text-blue-500 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
                             {{ __('messages.register') }}
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('pricing') }}"
-                           class="block py-2 pl-3 pr-4 text-blue-500 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
+                           class="block py-2 pl-3 pr-1 md:pr-4 text-blue-500 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
                             {{ __('messages.lead_cost') }}?
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('how_it_works') }}"
-                           class="block py-2 pl-3 pr-4 text-blue-500 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
+                           class="block py-2 pl-3 pr-1 md:pr-4 text-blue-500 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
                             {{ __('messages.how_it_works') }}?
                         </a>
                     </li>
