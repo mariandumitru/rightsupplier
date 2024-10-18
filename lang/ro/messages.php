@@ -69,7 +69,7 @@ return [
     "pro_pack_example"                    => "Cumpărați clienți potențiali cu 30% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti 14Є.",
     "two_hundred_credits_for_fifty_euros" => "Primești 200 de credite pentru €50",
     "rights_reserved"                     => "Toate drepturile rezervate.",
-    "register"                            => "Inregistrati-va",
+    "register"                            => "Fa-ti cont",
     "login"                               => "Login",
     "create_account"                      => "Creeaza cont",
     "first_name"                          => "Prenume",
