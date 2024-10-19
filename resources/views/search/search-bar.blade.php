@@ -1,4 +1,12 @@
-@if(!$isAdmin)
+@php
+    use App\Models\Company;use Illuminate\Support\Facades\Auth;
+    /** @var User $user */
+    $user = Auth::user();
+    $authenticated = Auth::check();
+    $hasCompany = $user->company instanceof Company;
+    $showSearchBar = $authenticated && $hasCompany;
+@endphp
+@if($showSearchBar)
     <div class="relative">
         <form action="{{ route('search.global') }}" method="POST">
             @csrf
