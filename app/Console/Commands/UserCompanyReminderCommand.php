@@ -36,9 +36,7 @@ class UserCompanyReminderCommand extends Command
      */
     public function handle(): void
     {
-        $targetDate    = Carbon::now()->subDays(self::DAYS_AGO)
-                               ->startOfDay()
-                               ->format('Y-m-d H:i:s');
+        $targetDate    = Carbon::now()->subDays(self::DAYS_AGO)->startOfDay()->format('Y-m-d H:i:s');
         $usersToNotify = $this->userService->getUsersWithoutCompany($targetDate);
 
         if ($usersToNotify->isEmpty()) {
