@@ -10,8 +10,10 @@ use App\Models\NotificationHistory;
 use App\Models\User;
 use App\Notifications\MembershipInvitationNotification;
 use App\Notifications\WelcomeEmail;
+use Carbon\Carbon;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 class NotificationService implements NotificationServiceInterface
 {
@@ -70,22 +72,41 @@ class NotificationService implements NotificationServiceInterface
 
     public function createNotificationHistory(NotificationHistoryDto $dto): void
     {
-        NotificationHistory::create(
-            [
-                'user_id'  => $dto->getUser()->id,
-                'name'     => $dto->getNotificationName(),
-                'country'  => $dto->getCountry(),
-                'channel'  => $dto->getChannel(),
-                'status'   => $dto->getStatus(),
-                'start_at' => $dto->getStartAt(),
-                'end_at'   => $dto->getEndAt(),
-            ]
-        );
+        try {
+            $existingNotification = NotificationHistory::where(
+                [
+                    'user_id' => $dto->getUser()->id,
+                    'name'    => $dto->getNotificationName(),
+                ]
+            )->first();
+
+            if ($existingNotification instanceof NotificationHistory) {
+                $existingNotification->updated_at = Carbon::now();
+                $existingNotification->save();
+            } else {
+                NotificationHistory::create(
+                    [
+                        'user_id'  => $dto->getUser()->id,
+                        'name'     => $dto->getNotificationName(),
+                        'country'  => $dto->getCountry(),
+                        'channel'  => $dto->getChannel(),
+                        'status'   => $dto->getStatus(),
+                        'start_at' => $dto->getStartAt(),
+                        'end_at'   => $dto->getEndAt(),
+                        'created_at' => Carbon::now(),
+                        'updated_at' => Carbon::now(),
+                    ]
+                );
+            }
+        } catch (\Exception $e) {
+            Log::error(sprintf('Notification history create error: %s', $e->getMessage()));
+        }
+
     }
 
     public function sendManualEmail(): void
     {
-        
+
     }
 
     private function createMembershipInvitation(MembershipInvitationDto $dto): void

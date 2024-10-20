@@ -2,9 +2,11 @@
 
 namespace App\Services\User;
 
+use App\Models\NotificationHistory;
 use App\Models\User;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -88,13 +90,11 @@ class UserService implements UserServiceInterface
 
     public function getUsersWithoutCompany(string $targetDate): Collection
     {
-        return User::whereNull('company_id')
-                   ->whereDate('created_at', '<=', $targetDate)
-                   ->whereDoesntHave('notifications')
-                   ->orwhereHas('notifications', function ($query) use ($targetDate) {
-                       $query->where('name', 'user_company_reminder')
-                             ->where('created_at', '<=', $targetDate);
-                   })
-                   ->get();
+        return User::where('is_admin', false)
+                   ->doesntHave('notifications')
+                   ->orWhereHas('notifications', function (Builder $query) use ($targetDate) {
+                       $query->whereNull('updated_at')
+                             ->orWhereDate('updated_at', '<=', $targetDate);
+                   })->get();
     }
 }
