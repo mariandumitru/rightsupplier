@@ -11,4 +11,5 @@ return [
     "website_not_added" => "Website-ul nu este adaugat",
     'my_company' => 'Compania mea',
     'my_locations' => 'Locatiile mele',
+    'add_details' => 'Vei putea crea :entity dupa ce vei adauga datele companiei.'
 ];

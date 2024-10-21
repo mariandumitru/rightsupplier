@@ -3,7 +3,7 @@
             <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ __('dashboard.my_company') }}</h1>
             <img class="w-full h-auto object-cover"
                  src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/dashboard/company.webp" alt="company">
-            @include('companies.forms.create')
+            <a href="{{ route('companies.create') }}">Create</a>
     @else
         <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">{{ $company->name }}</h1>
 
@@ -116,6 +116,6 @@
             </div>
         </div>
 
-        @include('companies.forms.edit')
+        <a href="{{ route('companies.edit') }}">Create</a>
     @endif
 </div>

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\CompanyNameExtractor;
 use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
-use App\Jobs\CreateAddress;
 use App\Jobs\NotifyUser;
 use App\Notifications\SendSignupBonusReceivedNotification;
 use App\Services\Address\AddressServiceInterface;
@@ -13,11 +13,24 @@ use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Bus;
+use Illuminate\View\View;
 
 class CompanyController extends Controller
 {
     use AuthUser;
+
+    public function create(): View
+    {
+        $user = $this->authUser();
+        $nameFromEmail = CompanyNameExtractor::getCompanyName($user->email);
+        return view(
+            'companies.forms.create',
+            [
+                'user' => $user,
+                'nameFromEmail' => $nameFromEmail,
+            ]
+        );
+    }
 
     public function store(
         StoreCompanyRequest     $request,
@@ -33,6 +46,11 @@ class CompanyController extends Controller
         NotifyUser::dispatch($user, new SendSignupBonusReceivedNotification());
 
         return redirect()->route('pages.dashboard');
+    }
+
+    public function edit(): View
+    {
+        return view('companies.forms.edit');
     }
 
     public function update(
