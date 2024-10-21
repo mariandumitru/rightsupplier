@@ -6,6 +6,7 @@ use App\Helpers\CompanyNameExtractor;
 use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
 use App\Jobs\NotifyUser;
+use App\Models\Company;
 use App\Notifications\SendSignupBonusReceivedNotification;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
@@ -48,9 +49,11 @@ class CompanyController extends Controller
         return redirect()->route('pages.dashboard');
     }
 
-    public function edit(): View
+    public function edit(int $id): View
     {
-        return view('companies.forms.edit');
+        $company = Company::findOrFail($id);
+
+        return view('companies.forms.edit', ['company' => $company]);
     }
 
     public function update(

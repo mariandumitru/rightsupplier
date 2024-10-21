@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 use Nnjeim\World\Models\City;
 use Nnjeim\World\Models\Country;
@@ -40,12 +41,12 @@ class CountryDropdown extends Component
         }
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.country-dropdown');
     }
 
-    public function updatedSelectedCountry($country)
+    public function updatedSelectedCountry($country): void
     {
         $this->states = State::whereHas('country', function ($query) use ($country) {
             $query->where('name', $country);
@@ -55,7 +56,7 @@ class CountryDropdown extends Component
         $this->selectedCity = null;
     }
 
-    public function updatedSelectedState($state)
+    public function updatedSelectedState($state): void
     {
         $this->cities = City::whereHas('state', function ($query) use ($state) {
             $query->where('name', $state);

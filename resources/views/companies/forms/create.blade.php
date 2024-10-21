@@ -1,4 +1,6 @@
-@php use App\Services\User\UserServiceInterface; @endphp
+@php
+    use App\Services\User\UserServiceInterface;
+@endphp
 <x-app-layout>
     <section class="bg-gray-50">
         <div class="flex flex-col items-center justify-center">
