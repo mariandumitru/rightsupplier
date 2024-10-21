@@ -1,22 +1,23 @@
 @php
-    use Nnjeim\World\Models\Country;
-        $codeToFlagMap = [
-            'en' => Country::where('iso2', 'GB')->first()->emoji,
-            'ro' => Country::where('iso2', 'RO')->first()->emoji,
-        ];
+    use App\Models\Country;
 
-        $codeToLanguageMap = [
-            'en' => 'English',
-            'ro' => 'Română',
-        ];
+    $codeToFlagMap = [
+        'en' => Country::where('iso2', 'GB')->first()->emoji,
+        'ro' => Country::where('iso2', 'RO')->first()->emoji,
+    ];
 
-        $flags = [];
+    $codeToLanguageMap = [
+        'en' => 'English',
+        'ro' => 'Română',
+    ];
 
-        foreach ($codeToFlagMap as $code => $flag) {
-            $flags[$code] = $flag;
-        }
+    $flags = [];
 
-        $sessionLanguage = session('language');
+    foreach ($codeToFlagMap as $code => $flag) {
+        $flags[$code] = $flag;
+    }
+
+    $sessionLanguage = session('language');
 @endphp
 
 <div id="filter-section-2">

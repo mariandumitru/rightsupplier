@@ -2,8 +2,8 @@
 
 namespace App\Services\Mail;
 
+use App\Models\Country;
 use Illuminate\Support\Facades\Validator;
-use Nnjeim\World\Models\Country;
 
 class MailService implements MailServiceInterface
 {

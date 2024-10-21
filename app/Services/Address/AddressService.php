@@ -3,7 +3,7 @@
 namespace App\Services\Address;
 
 use App\Models\Address;
-use Nnjeim\World\Models\Country;
+use App\Models\Country;
 
 class AddressService implements AddressServiceInterface
 {
