@@ -5,14 +5,20 @@ namespace App\Services\Company;
 use App\Models\Company;
 use App\Models\User;
 use App\Traits\AuthUser;
+use Illuminate\Support\Str;
 
 class CompanyService implements CompanyServiceInterface
 {
     use AuthUser;
+
     public function create(array $validated): Company
     {
-        $validated['name'] = $validated['name'] ?? $this->authUser()->getFullName();
+        $validated['name']  = $validated['name'] ?? $this->authUser()->getFullName();
         $validated['phone'] = sprintf('%s%s', $validated['phone_code'], trim($validated['phone']));
+
+        if (!Str::startsWith($validated['website'], 'https://')) {
+            $validated['website'] = sprintf('https://%s', $validated['website']);
+        }
         $company = Company::create($validated);
 
         $this->assignCompanyToAuthUser($company->id);
@@ -20,7 +26,7 @@ class CompanyService implements CompanyServiceInterface
         $company->update(
             [
                 'has_details_completed' => true,
-                'credits' => self::SIGNUP_BONUS_CREDITS,
+                'credits'               => self::SIGNUP_BONUS_CREDITS,
             ]
         );
 
