@@ -36,9 +36,17 @@
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('login') }}">
                         @csrf
                         <div>
-                            <x-input-label for="email" value="{{ __('messages.email') }}" />
-                            <x-text-input id="email" type="email" name="email" :value="old('email')" autofocus
-                                          autocomplete="email" />
+                            <x-input-label
+                                for="email"
+                                value="{{ __('messages.email') }}"
+                            />
+                            <x-text-input id="email"
+                                          type="email"
+                                          name="email"
+                                          value="{{ old('email') }}"
+                                          autofocus
+                                          autocomplete="email"
+                            />
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
                         <div x-data="{ show: false }" class="relative">

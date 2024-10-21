@@ -95,13 +95,17 @@
                         </div>
 
                         <div x-data="{ show: false }" class="relative">
-                            <x-input-label for="password" value="{{ __('messages.password') }}" />
+                            <x-input-label for="password"
+                                           value="{{ __('messages.password') }}"
+                            />
                             <x-text-input id="password"
                                           x-bind:type="show ? 'text' : 'password'"
                                           name="password"
-                                          :value="old('password')"
+                                          value="{{ old('password') }}"
                                           class="block w-full px-4 py-2 border rounded-lg bg-gray-100 focus:outline-none"
-                                          autofocus autocomplete="password" />
+                                          autofocus
+                                          autocomplete="password"
+                            />
                             <svg class="m-auto w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                                  height="24" fill="none" viewBox="0 0 24 24">
                             </svg>
@@ -128,15 +132,20 @@
 
                             <x-input-error :messages="$errors->get('password')" class="mt-2" />
                         </div>
+
                         <div x-data="{ show: false }" class="relative">
                             <x-input-label for="password_confirmation"
-                                           value="{{ __('messages.password_confirmation') }}" />
+                                           value="{{ __('messages.password_confirmation') }}"
+                            />
                             <x-text-input id="password_confirmation"
                                           x-bind:type="show ? 'text' : 'password'"
                                           name="password_confirmation"
-                                          :value="old('password_confirmation')"
+                                          value="{{ old('password_confirmation') }}"
                                           class="block w-full px-4 py-2 border rounded-lg bg-gray-100 focus:outline-none"
-                                          autofocus autocomplete="password_confirmation" />
+                                          autofocus
+                                          autocomplete="password_confirmation"
+                            />
+
                             <svg class="m-auto w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                                  height="24" fill="none" viewBox="0 0 24 24">
                             </svg>
@@ -163,6 +172,7 @@
 
                             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
                         </div>
+
                         <x-primary-button>
                             {{ __('messages.create_account') }}
                         </x-primary-button>
