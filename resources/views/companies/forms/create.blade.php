@@ -1,4 +1,4 @@
-@php use App\Helpers\CompanyNameExtractor; @endphp
+@php use App\Helpers\CompanyNameExtractor;use App\Services\User\UserServiceInterface;use Illuminate\Support\Facades\Auth; @endphp
 <p class="text-gray-500 dark:text-gray-400">{{ __('dashboard.no_company_details') }}</p>
 <!-- Modal toggle -->
 <button data-modal-target="create-company" data-modal-toggle="create-company"
@@ -16,7 +16,6 @@
         </ul>
     </div>
 @endif
-
 
 <!-- Main modal -->
 <div id="create-company" tabindex="-1" aria-hidden="true"
@@ -45,53 +44,93 @@
                     <div class="mb-6">
                         <x-input-label for="email" value="Email" />
                         <x-text-input id="email" type="email" name="email"
-                                      value="{{ \Illuminate\Support\Facades\Auth::user()->email }}" autofocus
+                                      value="{{ old('email', Auth::user()->email) }}"
+                                      autofocus
                                       autocomplete="email"
                                       placeholder="you@company.com" />
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
+
                     <div class="mb-6">
                         <x-input-label for="name"
-                                       value="{{ __('company.name') }} {{ $user->hasRole(\App\Services\User\UserServiceInterface::ROLE_BUYER) ? '(optional)' : '' }}" />
-                        <x-text-input id="name" type="text" name="name" :value="old('name')" autofocus
+                                       value="{{ __('company.name') }} {{ $user->hasRole(UserServiceInterface::ROLE_BUYER) ? '(optional)' : '' }}"
+                        />
+                        <x-text-input id="name"
+                                      type="text"
+                                      name="name"
+                                      value="{{ old('name', CompanyNameExtractor::getCompanyName($user->email) ?? '') }}"
+                                      autofocus
                                       autocomplete="name"
-                                      value="{{ CompanyNameExtractor::getCompanyName($user->email) ?? '' }}" />
+                        />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
+
                     <div class="mb-6">
-                        <x-input-label for="phone" value="{{ __('company.phone') }}" />
-                        <x-text-input id="phone" type="text" name="phone" :value="old('phone')" autofocus
+                        <x-input-label for="phone"
+                                       value="{{ __('company.phone') }}"
+                        />
+                        <x-text-input id="phone"
+                                      type="text"
+                                      name="phone"
+                                      value="{{ old('phone') }}"
+                                      autofocus
                                       autocomplete="phone"
-                                      placeholder="phone" />
+                                      placeholder="Add with country prefix"
+                        />
                         <x-input-error :messages="$errors->get('phone')" class="mt-2" />
                     </div>
 
                     <div class="mb-6 max-w-sm mx-auto">
-                        <x-input-label for="description" value="{{__('messages.short_description') }} (optional)" />
-                        <textarea id="description" name="description" rows="4"
-                                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"></textarea>
+                        <x-input-label for="description"
+                                       value="{{__('messages.short_description') }} (optional)"
+                        />
+                        <textarea id="description"
+                                  name="description"
+                                  rows="4"
+                                  autocomplete="description"
+                                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">{{ old('description') }}</textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
 
                     <div class="mb-6 max-w-sm mx-auto">
-                        <x-input-label for="locations" value="{{ __('company.locations') }}" />
-                        <textarea id="locations" name="locations" rows="4"
-                                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                  placeholder="Location A, Location B ..."></textarea>
+                        <x-input-label for="locations" value="{{ __('company.locations') }}"
+                        />
+                        <textarea id="locations"
+                                  name="locations"
+                                  rows="4"
+                                  autocomplete="locations"
+                                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">{{ old('locations') }}</textarea>
                         <x-input-error :messages="$errors->get('locations')" class="mt-2" />
                     </div>
+
                     <div class="mb-6">
-                        <x-input-label for="website" value="{{ __('company.website') }}" />
-                        <x-text-input id="website" type="text" name="website" :value="old('website')" autofocus
-                                      autocomplete="website" placeholder="Website or social media page URL" />
+                        <x-input-label for="website"
+                                       value="{{ __('company.website') }}"
+                        />
+                        <x-text-input id="website"
+                                      type="text"
+                                      name="website"
+                                      value="{{ old('website') }}"
+                                      autofocus
+                                      autocomplete="website"
+                                      placeholder="Add with https:// prefix" />
                         <x-input-error :messages="$errors->get('website')" class="mt-2" />
                     </div>
+
                     <livewire:country-dropdown />
+
                     <div class="mb-6">
-                        <x-text-input id="address" type="text" name="address" :value="old('address')" autofocus
-                                      autocomplete="address" placeholder="Address" />
+                        <x-text-input id="address"
+                                      type="text"
+                                      name="address"
+                                      value="{{ old('address') }}"
+                                      autofocus
+                                      autocomplete="address"
+                                      placeholder="Address"
+                        />
                         <x-input-error :messages="$errors->get('v')" class="mt-2" />
                     </div>
+
                     <x-primary-button class="mb-10">
                         {{ __('buttons.save') }}
                     </x-primary-button>
