@@ -6,7 +6,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use Nnjeim\World\Models\Country;
 
 class LayoutServiceProvider extends ServiceProvider
 {
