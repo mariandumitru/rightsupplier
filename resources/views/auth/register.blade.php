@@ -37,32 +37,63 @@
                         <div class="mb-6">
                             <x-input-label for="role" :value="__('messages.role')" />
                             <select id="role" name="role"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            >
                                 <option selected>{{ __('messages.choose_role') }}</option>
                                 @foreach($roles as $role)
-                                    <option value="{{ $role }}">{{ __('messages.' . $role) }}</option>
+                                    <option value="{{ $role }}" {{ old('role') == $role ? 'selected' : '' }}>
+                                        {{ __('messages.' . $role) }}
+                                    </option>
                                 @endforeach
                             </select>
                             <x-input-error :messages="$errors->get('role')" class="mt-2" />
                         </div>
+
                         <div>
-                            <x-input-label for="first_name" value="{{__('messages.first_name')}}" />
-                            <x-text-input id="first_name" type="text" name="first_name" :value="old('first_name')"
-                                          autofocus autocomplete="name" class="w-full" />
+                            <x-input-label for="first_name"
+                                           value="{{__('messages.first_name')}}"
+                            />
+                            <x-text-input id="first_name"
+                                          type="text"
+                                          name="first_name"
+                                          value="{{ old('first_name') }}"
+                                          autofocus
+                                          autocomplete="name"
+                                          class="w-full"
+                            />
                             <x-input-error :messages="$errors->get('first_name')" class="mt-2" />
                         </div>
+
                         <div>
-                            <x-input-label for="last_name" value="{{__('messages.last_name')}}" />
-                            <x-text-input id="last_name" type="text" name="last_name" :value="old('last_name')"
-                                          autofocus autocomplete="last_name" class="w-full" />
+                            <x-input-label for="last_name"
+                                           value="{{__('messages.last_name')}}"
+                            />
+                            <x-text-input id="last_name"
+                                          type="text"
+                                          name="last_name"
+                                          value="{{ old('last_name') }}"
+                                          autofocus
+                                          autocomplete="last_name"
+                                          class="w-full"
+                            />
                             <x-input-error :messages="$errors->get('last_name')" class="mt-2" />
                         </div>
+
                         <div>
-                            <x-input-label for="email" value="Email" />
-                            <x-text-input id="email" type="email" name="email" :value="old('email')" autofocus
-                                          autocomplete="email" class="w-full" />
+                            <x-input-label for="email"
+                                           value="Email"
+                            />
+                            <x-text-input id="email"
+                                          type="email"
+                                          name="email"
+                                          value="{{ old('email') }}"
+                                          autofocus
+                                          autocomplete="email"
+                                          class="w-full"
+                            />
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
+
                         <div x-data="{ show: false }" class="relative">
                             <x-input-label for="password" value="{{ __('messages.password') }}" />
                             <x-text-input id="password"
