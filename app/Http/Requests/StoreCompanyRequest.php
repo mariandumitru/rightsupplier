@@ -23,14 +23,16 @@ class StoreCompanyRequest extends FormRequest
         return [
             'name'        => [$required, 'string', 'max:256'],
             'email'       => ['required', 'email', 'unique:companies'],
-            'phone'       => ['required', 'regex:/^(?:\+|\b00)[1-9]\d{8,}$/'],
+            //'phone'       => ['required', 'regex:/^(?:\+|\b00)[1-9]\d{8,}$/'],
+            'phone'       => ['required', 'integer', 'regex:/^[0-9]+$/', 'min:9'],
+            'phone_code'  => ['required_with:phone', 'string'],
             'country'     => ['required', 'string', 'max:256'],
             'city'        => ['required', 'string', 'max:256'],
             'state'       => ['nullable', 'string', 'max:256'],
             'address'     => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
-            'website'     => ['nullable', 'url'],
-            'locations'     => ['nullable', 'string'],
+            'website'     => ['nullable', 'string'],
+            'locations'   => ['nullable', 'string'],
         ];
     }
 

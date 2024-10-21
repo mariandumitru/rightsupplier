@@ -14,4 +14,6 @@ return [
     'add_details' => 'You will be able to manage your :entity once you add your company details',
     "add_company_details"    => "Add company details",
     'edit_company_details' => 'Edit company details',
+    'phone_prefix' => 'Choose country code prefix',
+    'phone_code' => 'Phone code'
 ];
