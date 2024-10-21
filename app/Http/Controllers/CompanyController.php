@@ -7,6 +7,7 @@ use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
 use App\Jobs\NotifyUser;
 use App\Models\Company;
+use App\Models\Country;
 use App\Notifications\SendSignupBonusReceivedNotification;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
@@ -24,11 +25,14 @@ class CompanyController extends Controller
     {
         $user = $this->authUser();
         $nameFromEmail = CompanyNameExtractor::getCompanyName($user->email);
+        $countries = Country::all();
+
         return view(
             'companies.forms.create',
             [
                 'user' => $user,
                 'nameFromEmail' => $nameFromEmail,
+                'countries' => $countries,
             ]
         );
     }

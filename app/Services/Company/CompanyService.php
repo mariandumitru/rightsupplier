@@ -12,6 +12,7 @@ class CompanyService implements CompanyServiceInterface
     public function create(array $validated): Company
     {
         $validated['name'] = $validated['name'] ?? $this->authUser()->getFullName();
+        $validated['phone'] = sprintf('%s%s', $validated['phone_code'], trim($validated['phone']));
         $company = Company::create($validated);
 
         $this->assignCompanyToAuthUser($company->id);

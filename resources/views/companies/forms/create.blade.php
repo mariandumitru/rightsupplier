@@ -11,61 +11,70 @@
                     </h1>
                     <form method="POST" action="{{ route('company.store') }}" class="space-y-4 md:space-y-6">
                         @csrf
-                        <div class="flex">
-                            <div class="mb-6 mr-2">
-                                <x-input-label for="email" value="Email" />
-                                <x-text-input id="email" type="email" name="email"
-                                              value="{{ old('email', Auth::user()->email) }}"
-                                              autofocus
-                                              autocomplete="email"
-                                              placeholder="you@company.com" />
-                                <x-input-error :messages="$errors->get('email')" class="mt-2" />
-                            </div>
+                        <div class="mb-6">
+                            <x-input-label for="email" value="Email" />
+                            <x-text-input id="email" type="email" name="email"
+                                          value="{{ old('email', Auth::user()->email) }}"
+                                          autofocus
+                                          autocomplete="email"
+                                          placeholder="you@company.com" />
+                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                        </div>
 
-                            <div class="mb-6 ml-2">
-                                <x-input-label for="name"
-                                               value="{{ __('company.name') }} {{ $user->hasRole(UserServiceInterface::ROLE_BUYER) ? '(optional)' : '' }}"
-                                />
-                                <x-text-input id="name"
-                                              type="text"
-                                              name="name"
-                                              value="{{ old('name', $nameFromEmail ?? '') }}"
-                                              autofocus
-                                              autocomplete="name"
-                                />
-                                <x-input-error :messages="$errors->get('name')" class="mt-2" />
-                            </div>
+                        <div class="mb-6">
+                            <x-input-label for="name"
+                                           value="{{ __('company.name') }} {{ $user->hasRole(UserServiceInterface::ROLE_BUYER) ? '(optional)' : '' }}"
+                            />
+                            <x-text-input id="name"
+                                          type="text"
+                                          name="name"
+                                          value="{{ old('name', $nameFromEmail ?? '') }}"
+                                          autofocus
+                                          autocomplete="name"
+                            />
+                            <x-input-error :messages="$errors->get('name')" class="mt-2" />
                         </div>
 
                         <div class="flex">
-                            <div class="mb-6 mr-2">
-                                <x-input-label for="phone"
-                                               value="{{ __('company.phone') }}"
-                                />
-                                <x-text-input id="phone"
-                                              type="text"
-                                              name="phone"
-                                              value="{{ old('phone') }}"
-                                              autofocus
-                                              autocomplete="phone"
-                                              placeholder="Add with country prefix"
-                                />
-                                <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+                            <div class="mb-6 mr-2 w-2/5">
+                                <x-input-label for="phone_code" :value="__('company.phone_code')" />
+                                <select id="phone_code" name="phone_code"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                >
+                                    @foreach($countries as $country)
+                                        <option value="{{ $country->phone_code }}" {{ old('phone_code') == $country->phone_code ? 'selected' : '' }}>
+                                            {{ $country->emoji }}  {{ $country->phone_code }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
+                        <div class="mb-6 ml-2 w-3/5">
+                            <x-input-label for="phone"
+                                           value="{{ __('company.phone') }}"
+                            />
+                            <x-text-input id="phone"
+                                          type="text"
+                                          name="phone"
+                                          value="{{ old('phone') }}"
+                                          autofocus
+                                          autocomplete="phone"
+                            />
+                            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+                        </div>
+                        </div>
 
-                            <div class="mb-6 ml-2">
-                                <x-input-label for="website"
-                                               value="{{ __('company.website') }}"
-                                />
-                                <x-text-input id="website"
-                                              type="text"
-                                              name="website"
-                                              value="{{ old('website') }}"
-                                              autofocus
-                                              autocomplete="website"
-                                              placeholder="Add with https:// prefix" />
-                                <x-input-error :messages="$errors->get('website')" class="mt-2" />
-                            </div>
+                        <div class="mb-6">
+                            <x-input-label for="website"
+                                           value="{{ __('company.website') }}"
+                            />
+                            <x-text-input id="website"
+                                          type="text"
+                                          name="website"
+                                          value="{{ old('website') }}"
+                                          autofocus
+                                          autocomplete="website"
+                                          placeholder="Add with https:// prefix" />
+                            <x-input-error :messages="$errors->get('website')" class="mt-2" />
                         </div>
 
                         <div class="mb-6 max-w-sm mx-auto">

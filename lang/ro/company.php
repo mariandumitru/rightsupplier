@@ -14,4 +14,6 @@ return [
     'add_details' => 'Vei putea crea :entity dupa ce vei adauga datele companiei.',
     "add_company_details"    => "Adauga datele companiei",
     'edit_company_details' => 'Editeaza datele companiei',
+    'phone_prefix' => 'Alege prefix',
+    'phone_code' => 'Prefix'
 ];
