@@ -147,7 +147,6 @@ return [
     'quantity'               => 'Cantitate',
     'add'                    => 'Adauga',
     'is_already_added'       => 'se afla deja in lista',
-    "add_company_details"    => "Adauga datele companiei",
     "rightsupplier_connects" => "Conectăm antreprenorii din industria ospitalitatii cu furnizorii potriviti",
     "perfect_match"          => "Obtineti potrivirea perfectă pentru nevoile afacerii dvs fără efort",
 
