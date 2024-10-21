@@ -42,25 +42,27 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 >
                                     @foreach($countries as $country)
-                                        <option value="{{ $country->phone_code }}" {{ old('phone_code') == $country->phone_code ? 'selected' : '' }}>
+                                        <option
+                                            value="{{ $country->phone_code }}" {{ old('phone_code') == $country->phone_code ? 'selected' : '' }}>
                                             {{ $country->emoji }}  {{ $country->phone_code }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
-                        <div class="mb-6 ml-2 w-3/5">
-                            <x-input-label for="phone"
-                                           value="{{ __('company.phone') }}"
-                            />
-                            <x-text-input id="phone"
-                                          type="text"
-                                          name="phone"
-                                          value="{{ old('phone') }}"
-                                          autofocus
-                                          autocomplete="phone"
-                            />
-                            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
-                        </div>
+                            <div class="mb-6 ml-2 w-3/5">
+                                <x-input-label for="phone"
+                                               value="{{ __('company.phone') }}"
+                                />
+                                <x-text-input id="phone"
+                                              type="text"
+                                              name="phone"
+                                              value="{{ old('phone') }}"
+                                              autofocus
+                                              autocomplete="phone"
+                                              placeholder="Add with country prefix"
+                                />
+                                <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+                            </div>
                         </div>
 
                         <div class="mb-6">

@@ -56,8 +56,15 @@ class CompanyController extends Controller
     public function edit(int $id): View
     {
         $company = Company::findOrFail($id);
+        $countries = Country::all();
 
-        return view('companies.forms.edit', ['company' => $company]);
+        return view(
+            'companies.forms.edit',
+            [
+                'company' => $company,
+                'countries' => $countries,
+            ]
+        );
     }
 
     public function update(
