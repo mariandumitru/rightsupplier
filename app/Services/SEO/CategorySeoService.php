@@ -16,11 +16,15 @@ class CategorySeoService implements CategorySeoServiceInterface
         $metaDescription = $this->getIndexDescription();
         $metaKeywords    = $this->getIndexKeywords();
         $metaTitle       = $this->getIndexTitle($title);
+        $ogImage         = 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/categories/catgeories.webp';
+        $ogUrl           = 'https://rightsupplier.eu/categories';
 
         return [
             'metaDescription' => $metaDescription,
             'metaKeywords'    => $metaKeywords,
             'metaTitle'       => $metaTitle,
+            'ogImage'         => $ogImage,
+            'ogUrl'           => $ogUrl,
         ];
     }
 
@@ -54,17 +58,21 @@ class CategorySeoService implements CategorySeoServiceInterface
         $metaDescription = $this->getShowDescription($category);
         $metaKeywords    = $this->getShowKeywords($category);
         $metaTitle       = $this->getShowTitle($category);
+        $ogImage         = $category->image_url;
+        $ogUrl           = sprintf('https://rightsupplier.eu/categories/%s', $category->slug);
 
         return [
             'metaDescription' => $metaDescription,
             'metaKeywords'    => $metaKeywords,
             'metaTitle'       => $metaTitle,
+            'ogImage'         => $ogImage,
+            'ogUrl'           => $ogUrl,
         ];
     }
 
     public function getShowTitle(Category $category): string
     {
-        return sprintf('%s - %s RightSupplier', $category->name, $category->name_ro);
+        return sprintf('Best suppliers for %s - Cei mai buni furnizori pentru %s | RightSupplier', $category->name, $category->name_ro);
     }
 
     public function getShowDescription(Category $category): string
