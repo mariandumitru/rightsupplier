@@ -29,7 +29,6 @@
                                 <x-text-input type="number"
                                               id="quantity"
                                               name="quantity"
-                                              placeholder="Minimum quantity needed"
                                               class="w-full"
                                 />
                                 <x-input-error :messages="$errors->get('quantity')" class="mt-2" />
@@ -72,7 +71,7 @@
                             <x-input-label for="certifications" value="{{__('demand.certifications') }} (optional)" />
                             <textarea id="certifications" name="certifications" rows="4"
                                       class="text-gray-900 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                            >HACCP, ISO 22000, EU Ecolabel etc</textarea>
+                            ></textarea>
                             <x-input-error :messages="$errors->get('certifications')" class="mt-2" />
                         </div>
                         <div class="mb-3">
