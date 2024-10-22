@@ -5,7 +5,7 @@
                 <h2 class="mb-4 text-xl md:text-2xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('signup_invitation.greeting') }},</h2>
             </div>
             <div class="mx-auto max-w-screen-md text-left mb-8 lg:mb-12">
-                <h2 class="mb-4 md:text-xl tracking-tight font-extrabold text-gray-900 dark:text-white">{!! __('signup_invitation.title', ['link' => '<a href="https://www.rightsupplier.eu" class="text-blue-500 underline">RightSupplier</a>']) !!}</h2>
+                <h2 class="mb-4 md:text-xl tracking-tight font-extrabold text-gray-900 dark:text-white">{!! __('signup_invitation.title', ['link' => '<a href="https://rightsupplier.eu" class="text-blue-500 underline">RightSupplier</a>']) !!}</h2>
                 <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.subtitle') }}</p>
                 <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.description') }}</p>
             </div>

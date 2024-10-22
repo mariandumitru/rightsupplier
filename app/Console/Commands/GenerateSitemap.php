@@ -30,27 +30,54 @@ class GenerateSitemap extends Command
     {
         $sitemap = Sitemap::create()
                           ->add(
-                              Url::create(route('categories.index'))
+                              Url::create('https://rightsupplier.eu/categories')
                                  ->setPriority(1)
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
                           )
-                          ->add(Url::create(route('pages.home'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS))
-                          ->add(Url::create(route('pricing'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY))
-                          ->add(Url::create(route('pages.credits'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY))
-                          ->add(Url::create(route('how_it_works'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS))
-                          ->add(Url::create(route('how_it_works.sellers'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY))
-                          ->add(Url::create(route('how_it_works.buyers'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS))
-                          ->add(Url::create(route('about'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY))
-                          ->add(Url::create(route('contact'))->setPriority(1)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY));
+                          ->add(
+                              Url::create('https://rightsupplier.eu')
+                                 ->setPriority(1)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/pricing')
+                                 ->setPriority(0.5)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/credits')
+                                 ->setPriority(0.5)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/how-it-works/sellers')
+                                 ->setPriority(0.7)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/how-it-works/buyers')
+                                 ->setPriority(0.7)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/about')
+                                 ->setPriority(0.5)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/contact')
+                                 ->setPriority(0.5)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
+                          );
 
         foreach (Category::all() as $category) {
             $sitemap->add(
-                Url::create(route('categories.show', ['slug' => $category->slug]))
+                Url::create(sprintf('https://rightsupplier.eu/categories/%s', $category->slug))
                    ->setLastModificationDate($category->updated_at)
                    ->setPriority(1)
                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
             );
         }
-        $sitemap->writeToFile(public_path('rs-sitemap-v1.xml'));
+        $sitemap->writeToFile(public_path('rs-sitemap-v2.xml'));
     }
 }
