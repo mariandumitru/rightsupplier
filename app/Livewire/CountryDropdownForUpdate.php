@@ -8,7 +8,7 @@ use App\Models\State;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
-class CountryDropdown extends Component
+class CountryDropdownForUpdate extends Component
 {
     public $countries;
     public $states;
@@ -43,7 +43,7 @@ class CountryDropdown extends Component
 
     public function render(): View
     {
-        return view('livewire.country-dropdown');
+        return view('livewire.country-dropdown-for-update');
     }
 
     public function updatedSelectedCountry($country): void
