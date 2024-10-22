@@ -7,6 +7,8 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
+        <title>{!! $metaTitle !!}</title>
+
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQKQGJ0PV7"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
@@ -25,6 +27,7 @@
             gtag('set', { 'user_status' : 'unauthenticated' });
             @endif
         </script>
+
         <!-- Google Tag Manager -->
         <script>(function (w, d, s, l, i) {
                 w[ l ] = w[ l ] || [];
@@ -48,8 +51,8 @@
 
         <meta name="description" content="{!! $metaDescription !!}">
         <meta name="keywords" content="{!! $metaKeywords !!}">
-        <title>{!! $metaTitle !!}</title>
 
+        <link rel="canonical" href="https://rightsupplier.eu{{ request()->getPathInfo() }}">
 
         <link rel="icon" type="image/png" sizes="48x48" href="{{ url('/images/rs.png') }}">
         @vite(['resources/css/app.css','resources/js/app.js'])
