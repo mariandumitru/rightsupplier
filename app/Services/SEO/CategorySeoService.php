@@ -31,7 +31,7 @@ class CategorySeoService implements CategorySeoServiceInterface
     public function getIndexTitle(?string $title = null): string
     {
         if (empty($title)) {
-            return 'RightSupplier';
+            return 'RightSupplier - Best Suppliers for HoReCa and Hospitality Businesses';
         }
 
         return sprintf('RightSupplier %s', $title);
