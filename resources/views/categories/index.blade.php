@@ -2,6 +2,8 @@
     :metaTitle="$metaTitle"
     :metaDescription="$metaDescription"
     :metaKeywords="$metaKeywords"
+    :ogImage="$ogImage"
+    :ogUrl="$ogUrl"
 >
     <section class="bg-white dark:bg-gray-900">
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">

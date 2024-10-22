@@ -2,6 +2,8 @@
     :metaTitle="$metaTitle"
     :metaDescription="$metaDescription"
     :metaKeywords="$metaKeywords"
+    :ogImage="$ogImage"
+    :ogUrl="$ogUrl"
 >
 
     <section class="bg-white dark:bg-gray-900">
