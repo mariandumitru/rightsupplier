@@ -15,6 +15,7 @@ use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class CompanyController extends Controller
@@ -74,10 +75,17 @@ class CompanyController extends Controller
         CompanyServiceInterface $companyService
     ): RedirectResponse
     {
-        $validated = $request->validated();
-        $companyService->update($validated);
+        try {
+            $validated = $request->validated();
+            $companyService->update($validated);
 
-        return redirect()->route('pages.dashboard');
+            return redirect()->route('pages.dashboard');
+        } catch (\Exception $e) {
+            list($field, $message) = explode('|', $e->getMessage());
+            Log::error('Error: Unable to edit company ' . $e->getMessage());
+
+            return redirect()->back()->withErrors([$field => $message])->withInput();
+        }
     }
 
     public function uploadLogo(Request $request, FileServiceInterface $fileService): RedirectResponse

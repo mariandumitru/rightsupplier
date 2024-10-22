@@ -3,8 +3,10 @@
 namespace App\Services\Company;
 
 use App\Models\Company;
+use App\Models\Country;
 use App\Models\User;
 use App\Services\Address\AddressServiceInterface;
+use App\Services\PhoneServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Str;
 
@@ -12,14 +14,17 @@ class CompanyService implements CompanyServiceInterface
 {
     use AuthUser;
 
-    public function __construct(private readonly AddressServiceInterface $addressService)
+    public function __construct(
+        private readonly AddressServiceInterface $addressService,
+        private readonly PhoneServiceInterface $phoneService,
+    )
     {
     }
 
     public function create(array $validated): Company
     {
         $validated['name'] = $this->getName($validated['name']);
-        $validated['phone'] = $this->getPhone($validated);
+        $validated['phone'] = $this->phoneService->getWithPrefix($validated['phone_code'], $validated['phone']);
         $validated['website'] = $this->getWebsite($validated['website']);
 
         $company = Company::create($validated);
@@ -40,6 +45,11 @@ class CompanyService implements CompanyServiceInterface
     {
         $company = $this->authUserCompany();
         $this->addressService->update($company->address, $validated);
+        $validated['website'] = $this->getWebsite($validated['website']);
+
+        $phoneCode  = $company->address->getCountry()->phone_code;
+        $validated['phone'] = $this->phoneService->getWithPrefix($phoneCode, $validated['phone']);
+
         $company->update($validated);
     }
 
@@ -59,35 +69,6 @@ class CompanyService implements CompanyServiceInterface
     private function getName(?string $name = null): string
     {
         return $name ?? $this->authUser()->getFullName();
-    }
-
-    private function getPhone(array $data): string
-    {
-        $prefix = $data['phone_code'];
-        $phone = $data['phone'];
-        $withPlus = '+40';
-        $withDoubleZero = '0040';
-        $withZero = '0';
-
-        if ($prefix === '+40') {
-            if (Str::startsWith($phone, $withPlus)) {
-                return $phone;
-            }
-
-            if (Str::startsWith($phone, $withDoubleZero)) {
-                return Str::replaceStart($withDoubleZero, $prefix, $phone);
-            }
-
-            if (Str::startsWith($phone, $withZero)) {
-                return Str::replaceStart($withZero, $prefix, $phone);
-            }
-
-            if (Str::startsWith($phone, '7') && Str::length($phone) === 9) {
-                return sprintf('%s%s', $prefix, $phone);
-            }
-        }
-
-        return sprintf('%s%s', $data['phone_code'], trim($data['phone']));
     }
 
     private function getWebsite(?string $website): ?string

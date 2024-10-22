@@ -15,5 +15,6 @@ return [
     "add_company_details"    => "Add company details",
     'edit_company_details' => 'Edit company details',
     'phone_prefix' => 'Choose country code prefix',
-    'phone_code' => 'Phone code'
+    'phone_code' => 'Phone code',
+    'ro_phone_format' => 'phone|Romanian phone number format error',
 ];
