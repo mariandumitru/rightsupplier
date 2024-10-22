@@ -28,6 +28,8 @@ use App\Services\Pages\PagesService;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\Payment\PaymentService;
 use App\Services\Payment\PaymentServiceInterface;
+use App\Services\PhoneService;
+use App\Services\PhoneServiceInterface;
 use App\Services\Purchase\PurchaseService;
 use App\Services\Purchase\PurchaseServiceInterface;
 use App\Services\Search\SearchService;
@@ -66,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CategorySeoServiceInterface::class, CategorySeoService::class);
         $this->app->bind(CategoryServiceInterface::class, CategoryService::class);
         $this->app->bind(MailServiceInterface::class, MailService::class);
+        $this->app->bind(PhoneServiceInterface::class, PhoneService::class);
     }
 
     /**

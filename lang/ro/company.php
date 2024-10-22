@@ -15,5 +15,6 @@ return [
     "add_company_details"    => "Adauga datele companiei",
     'edit_company_details' => 'Editeaza datele companiei',
     'phone_prefix' => 'Alege prefix',
-    'phone_code' => 'Prefix'
+    'phone_code' => 'Prefix',
+    'ro_phone_format' => 'phone|Format incorect',
 ];

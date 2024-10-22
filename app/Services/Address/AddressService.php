@@ -16,11 +16,11 @@ class AddressService implements AddressServiceInterface
                 'company_id'   => $companyId,
                 'country'      => $validated['country'],
                 'country_code' => $country->iso2,
-                'state'        => $validated['state'],
-                'city'         => $validated['city'],
+                'state'        => $validated['state'] ?? null,
+                'city'         => $validated['city'] ?? null,
                 'continent'    => $country->region,
                 'region'       => $country->subregion ?? null,
-                'address'      => $validated['address'],
+                'address'      => $validated['address'] ?? null,
             ]
         );
     }
