@@ -22,20 +22,27 @@ class CompanyController extends Controller
 {
     use AuthUser;
 
+    public function show(int $id): View
+    {
+        $company = Company::findOrFail($id);
+
+        return view('companies.show', ['company' => $company]);
+    }
+
     public function create(): View
     {
-        $user = $this->authUser();
+        $user          = $this->authUser();
         $nameFromEmail = CompanyNameExtractor::getCompanyName($user->email);
-        $countries = Country::all();
-        $firstCountry = Country::where('iso2', 'RO')->first();
+        $countries     = Country::all();
+        $firstCountry  = Country::where('iso2', 'RO')->first();
 
         return view(
             'companies.forms.create',
             [
-                'user' => $user,
+                'user'          => $user,
                 'nameFromEmail' => $nameFromEmail,
-                'countries' => $countries,
-                'firstCountry' => $firstCountry,
+                'countries'     => $countries,
+                'firstCountry'  => $firstCountry,
             ]
         );
     }
@@ -46,9 +53,9 @@ class CompanyController extends Controller
         AddressServiceInterface $addressService
     ): RedirectResponse
     {
-        $user = $this->authUser();
+        $user      = $this->authUser();
         $validated = $request->validated();
-        $company = $companyService->create($validated);
+        $company   = $companyService->create($validated);
         $addressService->create($validated, $company->id);
 
         NotifyUser::dispatch($user, new SendSignupBonusReceivedNotification());
@@ -58,20 +65,20 @@ class CompanyController extends Controller
 
     public function edit(int $id): View
     {
-        $company = Company::findOrFail($id);
+        $company   = Company::findOrFail($id);
         $countries = Country::all();
 
         return view(
             'companies.forms.edit',
             [
-                'company' => $company,
+                'company'   => $company,
                 'countries' => $countries,
             ]
         );
     }
 
     public function update(
-        UpdateCompanyRequest $request,
+        UpdateCompanyRequest    $request,
         CompanyServiceInterface $companyService
     ): RedirectResponse
     {
@@ -81,7 +88,7 @@ class CompanyController extends Controller
 
             return redirect()->route('pages.dashboard');
         } catch (\Exception $e) {
-            list($field, $message) = explode('|', $e->getMessage());
+            [$field, $message] = explode('|', $e->getMessage());
             Log::error('Error: Unable to edit company ' . $e->getMessage());
 
             return redirect()->back()->withErrors([$field => $message])->withInput();
