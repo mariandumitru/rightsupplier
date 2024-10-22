@@ -2,11 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Models\City;
+use App\Models\Country;
+use App\Models\State;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
-use Nnjeim\World\Models\City;
-use Nnjeim\World\Models\Country;
-use Nnjeim\World\Models\State;
 
 class CountryDropdown extends Component
 {
@@ -20,7 +20,7 @@ class CountryDropdown extends Component
 
     public function mount(): void
     {
-        $this->countries = Country::where('region', 'Europe')->get();
+        $this->countries = Country::all();
 
         $address = auth()->user()->company->address ?? null;
         if ($address) {
