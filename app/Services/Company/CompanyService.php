@@ -96,6 +96,10 @@ class CompanyService implements CompanyServiceInterface
             return null;
         }
 
+        if (Str::startsWith($website, 'http://')) {
+            return $website;
+        }
+
         if (!Str::startsWith($website, 'https://')) {
             return sprintf('https://%s', $website);
         }

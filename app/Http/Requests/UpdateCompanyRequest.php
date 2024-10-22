@@ -22,7 +22,7 @@ class UpdateCompanyRequest extends FormRequest
         return [
             'name'        => ['nullable', 'string', Rule::unique('companies')->ignore($company)],
             'email'       => ['nullable', 'email', Rule::unique('companies', 'name')->ignore($company->email)],
-            'phone'       => ['nullable', 'regex:/^([0-9\s\-\+\(\)]*)$/', 'min:10'],
+            'phone'       => ['nullable', 'numeric', 'min:10'],
             'country'     => ['nullable', 'string', 'max:256'],
             'city'        => ['nullable', 'string', 'max:256'],
             'state'       => ['nullable', 'string', 'max:256'],
