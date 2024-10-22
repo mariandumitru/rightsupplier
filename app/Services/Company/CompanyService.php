@@ -4,12 +4,17 @@ namespace App\Services\Company;
 
 use App\Models\Company;
 use App\Models\User;
+use App\Services\Address\AddressServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Str;
 
 class CompanyService implements CompanyServiceInterface
 {
     use AuthUser;
+
+    public function __construct(private readonly AddressServiceInterface $addressService)
+    {
+    }
 
     public function create(array $validated): Company
     {
@@ -34,7 +39,7 @@ class CompanyService implements CompanyServiceInterface
     public function update(array $validated): void
     {
         $company = $this->authUserCompany();
-        $company->address->update($validated);
+        $this->addressService->update($company->address, $validated);
         $company->update($validated);
     }
 

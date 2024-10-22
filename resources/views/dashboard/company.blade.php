@@ -109,9 +109,12 @@
                                 </p>
                             </div>
                             <div class="inline-flex items-center">
-                                <p class="text-sm font-small text-gray-500">
-                                   {{ $company->address->country }}, {{ $company->address->city }}, {{ $company->address->address }}
-                                </p>
+                                <ul class="text-sm font-small text-gray-500">
+                                   <li>{{ $company->address->country }}</li>
+                                    <li>{{ $company->address->state }}</li>
+                                    <li>{{ $company->address->city }}</li>
+                                    <li>{{ $company->address->address }}</li>
+                                </ul>
                             </div>
                         </div>
                     </li>

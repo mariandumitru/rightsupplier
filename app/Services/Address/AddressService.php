@@ -13,15 +13,24 @@ class AddressService implements AddressServiceInterface
 
         Address::create(
             [
-                'company_id' => $companyId,
-                'country' => $validated['country'],
+                'company_id'   => $companyId,
+                'country'      => $validated['country'],
                 'country_code' => $country->iso2,
-                'state' => $validated['state'],
-                'city' => $validated['city'],
-                'continent' => $country->region,
-                'region' => $country->subregion ?? null,
-                'address' => $validated['address'],
+                'state'        => $validated['state'],
+                'city'         => $validated['city'],
+                'continent'    => $country->region,
+                'region'       => $country->subregion ?? null,
+                'address'      => $validated['address'],
             ]
         );
+    }
+
+    public function update(Address $address, array $validated): Address
+    {
+        $validated['state'] = $validated['state'] ?? null;
+        $validated['city']  = $validated['city'] ?? null;
+        $address->update($validated);
+
+        return $address;
     }
 }
