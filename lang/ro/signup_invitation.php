@@ -25,6 +25,6 @@ return [
         'greeting'       => "Cu stima",
         'from' => 'Echipa',
         'phone' => '+40754461659',
-        'website' => 'https://www.rightsupplier.eu'
+        'website' => 'https://rightsupplier.eu'
     ]
 ];

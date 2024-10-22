@@ -25,6 +25,6 @@ return [
         'greeting'       => "Sincerely",
         'from' => 'Team',
         'phone' => '+40754461659',
-        'website' => 'https://www.rightsupplier.eu'
+        'website' => 'https://rightsupplier.eu'
     ]
 ];
