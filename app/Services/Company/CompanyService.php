@@ -13,12 +13,10 @@ class CompanyService implements CompanyServiceInterface
 
     public function create(array $validated): Company
     {
-        $validated['name']  = $validated['name'] ?? $this->authUser()->getFullName();
-        $validated['phone'] = sprintf('%s%s', $validated['phone_code'], trim($validated['phone']));
+        $validated['name'] = $this->getName($validated['name']);
+        $validated['phone'] = $this->getPhone($validated);
+        $validated['website'] = $this->getWebsite($validated['website']);
 
-        if (!Str::startsWith($validated['website'], 'https://')) {
-            $validated['website'] = sprintf('https://%s', $validated['website']);
-        }
         $company = Company::create($validated);
 
         $this->assignCompanyToAuthUser($company->id);
@@ -51,5 +49,52 @@ class CompanyService implements CompanyServiceInterface
     {
         $user = $this->authUser();
         $user->update(['company_id' => $companyId]);
+    }
+
+    private function getName(?string $name = null): string
+    {
+        return $name ?? $this->authUser()->getFullName();
+    }
+
+    private function getPhone(array $data): string
+    {
+        $prefix = $data['phone_code'];
+        $phone = $data['phone'];
+        $withPlus = '+40';
+        $withDoubleZero = '0040';
+        $withZero = '0';
+
+        if ($prefix === '+40') {
+            if (Str::startsWith($phone, $withPlus)) {
+                return $phone;
+            }
+
+            if (Str::startsWith($phone, $withDoubleZero)) {
+                return Str::replaceStart($withDoubleZero, $prefix, $phone);
+            }
+
+            if (Str::startsWith($phone, $withZero)) {
+                return Str::replaceStart($withZero, $prefix, $phone);
+            }
+
+            if (Str::startsWith($phone, '7') && Str::length($phone) === 9) {
+                return sprintf('%s%s', $prefix, $phone);
+            }
+        }
+
+        return sprintf('%s%s', $data['phone_code'], trim($data['phone']));
+    }
+
+    private function getWebsite(?string $website): ?string
+    {
+        if (is_null($website)) {
+            return null;
+        }
+
+        if (!Str::startsWith($website, 'https://')) {
+            return sprintf('https://%s', $website);
+        }
+
+        return $website;
     }
 }

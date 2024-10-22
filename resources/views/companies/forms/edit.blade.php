@@ -1,3 +1,6 @@
+@php
+    use Illuminate\Support\Facades\Auth;
+@endphp
 <x-app-layout>
     <section class="bg-gray-50 m-10">
         <div class="flex flex-col items-center justify-center">
@@ -16,7 +19,7 @@
                             <div class="mb-6 mr-2">
                                 <x-input-label for="email" :value="__('company.email')" />
                                 <x-text-input id="email" type="email" name="email"
-                                              value="{{ \Illuminate\Support\Facades\Auth::user()->email }}" autofocus
+                                              value="{{ Auth::user()->email }}" autofocus
                                               autocomplete="email"
                                               placeholder="you@company.com" />
                                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
@@ -64,7 +67,7 @@
                             <x-input-error :messages="$errors->get('locations')" class="mt-2" />
                         </div>
 
-                        <livewire:country-dropdown />
+                        <livewire:country-dropdown-for-update />
 
                         <div class="mb-6">
                             <x-input-label for="address" :value="__('company.address')" />
