@@ -41,6 +41,9 @@
                                 <select id="phone_code" name="phone_code"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 >
+                                    <option value="{{ $firstCountry->phone_code }}" selected>
+                                        {{ $firstCountry->emoji }}  {{ $firstCountry->phone_code }}
+                                    </option>
                                     @foreach($countries as $country)
                                         <option
                                             value="{{ $country->phone_code }}" {{ old('phone_code') == $country->phone_code ? 'selected' : '' }}>
@@ -59,7 +62,6 @@
                                               value="{{ old('phone') }}"
                                               autofocus
                                               autocomplete="phone"
-                                              placeholder="Add with country prefix"
                                 />
                                 <x-input-error :messages="$errors->get('phone')" class="mt-2" />
                             </div>
@@ -75,7 +77,7 @@
                                           value="{{ old('website') }}"
                                           autofocus
                                           autocomplete="website"
-                                          placeholder="Add with https:// prefix" />
+                            />
                             <x-input-error :messages="$errors->get('website')" class="mt-2" />
                         </div>
 
@@ -102,7 +104,7 @@
                             <x-input-error :messages="$errors->get('locations')" class="mt-2" />
                         </div>
 
-                        <livewire:country-dropdown />
+                        <livewire:country-dropdown-for-create />
 
                         <div class="mb-6">
                             <x-text-input id="address"

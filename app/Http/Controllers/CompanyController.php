@@ -26,6 +26,7 @@ class CompanyController extends Controller
         $user = $this->authUser();
         $nameFromEmail = CompanyNameExtractor::getCompanyName($user->email);
         $countries = Country::all();
+        $firstCountry = Country::where('iso2', 'RO')->first();
 
         return view(
             'companies.forms.create',
@@ -33,6 +34,7 @@ class CompanyController extends Controller
                 'user' => $user,
                 'nameFromEmail' => $nameFromEmail,
                 'countries' => $countries,
+                'firstCountry' => $firstCountry,
             ]
         );
     }
