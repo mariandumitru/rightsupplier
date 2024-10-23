@@ -42,12 +42,12 @@
                                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                                         <div class="md:mt-4 flex justify-between">
                                             <div>
-                                                <h3 class="text-xs md:text-md md:font-bold text-gray-700">
+                                                <h3 class="text-xs md:text-md md:font-bold text-gray-700 dark:text-white">
                                                     {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }}
                                                 </h3>
-                                                <p class="hidden sm:block mt-1 text-sm text-gray-500">{{ $demand->description ? : '' }}</p>
+                                                <p class="hidden sm:block mt-1 text-sm text-gray-500 dark:text-white">{{ $demand->description ? : '' }}</p>
+                                                <p class="hidden sm:block mt-1 text-sm text-gray-500 dark:text-white">{{ $demand->quantity ? __('demand.quantity') . ': ' . $demand->quantity : '' }}</p>
                                             </div>
-                                            <p class="hidden sm:block mt-1 text-sm text-gray-500">{{ $demand->quantity ? 'Quantity: ' . $demand->quantity : '' }}</p>
                                         </div>
                                         <div
                                             class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">

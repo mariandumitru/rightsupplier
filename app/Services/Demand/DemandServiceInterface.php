@@ -15,11 +15,13 @@ interface DemandServiceInterface
         self::LOW_PRIORITY
     ];
 
+    public const string ORDER_FREQUENCY_ONE_TIME_ONLY = 'one_time_only';
     public const string ORDER_FREQUENCY_DAILY = 'daily';
     public const string ORDER_FREQUENCY_WEEKLY = 'weekly';
     public const string ORDER_FREQUENCY_TWICE_A_MONTH = 'twice_a_month';
     public const string ORDER_FREQUENCY_MONTHLY = 'monthly';
     public const array ORDER_FREQUENCIES = [
+        self::ORDER_FREQUENCY_ONE_TIME_ONLY,
         self::ORDER_FREQUENCY_DAILY,
         self::ORDER_FREQUENCY_WEEKLY,
         self::ORDER_FREQUENCY_TWICE_A_MONTH,
