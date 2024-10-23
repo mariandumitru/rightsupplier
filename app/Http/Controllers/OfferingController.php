@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOfferingRequest;
 use App\Models\Category;
 use App\Models\Offering;
-use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
@@ -59,7 +58,7 @@ class OfferingController extends Controller
     public function store(
         StoreOfferingRequest      $request,
         OfferingsServiceInterface $service,
-    ): RedirectResponse|View
+    ): RedirectResponse
     {
         $company   = $this->authUserCompany();
         $validated = $request->validated();
@@ -72,7 +71,7 @@ class OfferingController extends Controller
         } catch (\Exception $e) {
             Log::error('ERROR: Unable to create offering: ' . $e->getMessage());
 
-            return view('errors.generic');
+            return redirect()->route('error.generic');
         }
 
 

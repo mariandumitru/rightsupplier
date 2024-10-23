@@ -60,6 +60,7 @@ Route::post('/contact-message', [ContactMessageController::class, 'store'])->nam
 
 Route::group(['prefix' => '/errors'], function () {
     Route::get('/register', [PagesController::class, 'showRegisterError'])->name('register.error');
+    Route::get('/generic', [PagesController::class, 'showGenericError'])->name('error.generic');
 });
 
 Route::post('/language-switch', [LanguageController::class, 'switchLanguage'])->name('language.switch');

@@ -22,7 +22,7 @@ class SearchController extends Controller
         return view('admin.search.index', ['searches' => $searches, 'topKeywords' => $topKeywords]);
     }
 
-    public function globalSearch(SearchRequest $request): RedirectResponse|View
+    public function globalSearch(SearchRequest $request): RedirectResponse
     {
         try {
             $validated = $request->validated();
@@ -32,11 +32,11 @@ class SearchController extends Controller
         } catch (\Exception $e) {
             Log::error(sprintf('global serach ERROR: %s', $e->getMessage()));
 
-            return view('errors.generic');
+            return redirect()->route('error.generic');
         }
     }
 
-    public function showResults(Request $request, SearchServiceInterface $service): View
+    public function showResults(Request $request, SearchServiceInterface $service): View|RedirectResponse
     {
         try {
             $keyword = $request->query('keyword');
@@ -50,7 +50,7 @@ class SearchController extends Controller
         } catch (\Exception $e) {
             Log::error(sprintf('Show search results ERROR: %s', $e->getMessage()));
 
-            return view('errors.generic');
+            return redirect()->route('error.generic');
         }
     }
 }

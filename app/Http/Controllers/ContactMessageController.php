@@ -29,7 +29,7 @@ class ContactMessageController extends Controller
         return view('pages.contact-message-sent');
     }
 
-    public function store(StoreContactMessageRequest $request): RedirectResponse|View
+    public function store(StoreContactMessageRequest $request): RedirectResponse
     {
         try {
             $validated = $request->validated();
@@ -40,7 +40,7 @@ class ContactMessageController extends Controller
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: contact message could not be stored. Got: %s', $e->getMessage()));
 
-            return view('errors.generic');
+            return redirect()->route('error.generic');
         }
     }
 }
