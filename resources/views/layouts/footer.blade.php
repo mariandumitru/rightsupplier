@@ -81,6 +81,5 @@
                 </ul>
             </div>
         </div>
-        @include('layouts._low_footer')
     </div>
 </footer>
