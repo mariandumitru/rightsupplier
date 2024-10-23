@@ -53,7 +53,7 @@ class SocialLoginController extends Controller
 
         Auth::login($user);
 
-        return redirect(RouteServiceProvider::DASHBOARD);
+        return redirect('pages.dashboard');
     }
 
     public function chooseRole(int $userId): View
@@ -70,6 +70,6 @@ class SocialLoginController extends Controller
         $role = Role::firstOrCreate(['name' => $validated['role']]);
         $user->assignRole($role);
 
-        return redirect()->route(RouteServiceProvider::DASHBOARD);
+        return redirect()->route('pages.dashboard');
     }
 }
