@@ -100,4 +100,9 @@ class PagesController extends Controller
     {
         return view('mail.signup_invitation');
     }
+
+    public function showGenericError(): View
+    {
+        return view('errors.generic');
+    }
 }

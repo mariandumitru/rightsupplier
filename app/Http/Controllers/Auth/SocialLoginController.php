@@ -7,6 +7,7 @@ use App\Http\Requests\StoreRoleRequest;
 use App\Models\User;
 use App\Notifications\SendAccountDetailsNotification;
 use App\Services\User\UserServiceInterface;
+use Exception;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -19,56 +20,68 @@ class SocialLoginController extends Controller
 {
     public function redirectToGoogle(): RedirectResponse
     {
-        return Socialite::driver('google')->redirect();
+        try {
+            return Socialite::driver('google')->redirect();
+        } catch (Exception $e) {
+            Log::error(sprintf('Error redirect to google: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
+        }
+
     }
 
     public function handleGoogleCallback(UserServiceInterface $userService): RedirectResponse
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-        } catch (\Exception $e) {
-            Log::error($e->getMessage());
+            $user       = User::where('email', $googleUser->email)->first();
 
-            return redirect()->route('login')->withErrors(['user' => 'Something went wrong']);
-        }
-
-        $user = User::where('email', $googleUser->email)->first();
-
-        if (!$user instanceof User) {
-            try {
+            if (!$user instanceof User) {
                 $user = $userService->createFromGoogle($googleUser);
                 $pass = $userService->getPlainPassword($googleUser);
                 $user->notify(new SendAccountDetailsNotification($pass));
                 event(new Registered($user));
                 Auth::login($user);
-            } catch (\Exception $e) {
-                Log::error($e->getMessage());
 
-                return redirect()->route('login')->withErrors(['user' => 'Something went wrong']);
+                return redirect()->route('choose.role', ['userId' => $user->id]);
             }
 
-            return redirect()->route('choose.role', ['userId' => $user->id]);
+            Auth::login($user);
+
+            return redirect('pages.dashboard');
+        } catch (Exception $e) {
+            Log::error(sprintf('Error handle google callback: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
         }
-
-        Auth::login($user);
-
-        return redirect('pages.dashboard');
     }
 
-    public function chooseRole(int $userId): View
+    public function chooseRole(int $userId): View|RedirectResponse
     {
-        $roles = [UserServiceInterface::ROLE_SELLER, UserServiceInterface::ROLE_BUYER];
+        try {
+            $roles = [UserServiceInterface::ROLE_SELLER, UserServiceInterface::ROLE_BUYER];
 
-        return view('auth.choose-role', ['userId' => $userId, 'roles' => $roles]);
+            return view('auth.choose-role', ['userId' => $userId, 'roles' => $roles]);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Error choose role view after google auth: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
+        }
     }
 
     public function storeRole(StoreRoleRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-        $user = User::findOrFail($validated['user_id']);
-        $role = Role::firstOrCreate(['name' => $validated['role']]);
-        $user->assignRole($role);
+        try {
+            $validated = $request->validated();
+            $user      = User::findOrFail($validated['user_id']);
+            $role      = Role::firstOrCreate(['name' => $validated['role']]);
+            $user->assignRole($role);
 
-        return redirect()->route('pages.dashboard');
+            return redirect()->route('pages.dashboard');
+        } catch (\Exception $e) {
+            Log::error(sprintf('Error store role after google auth: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
+        }
     }
 }
