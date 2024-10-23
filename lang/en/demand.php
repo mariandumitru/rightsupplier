@@ -25,10 +25,12 @@ return [
     'urgent' => 'Urgent',
     'low_priority' => 'Low priority',
     'specifications_placeholder' => 'Technical specifications, dimensions, units of measurement etc',
+    DemandServiceInterface::ORDER_FREQUENCY_ONE_TIME_ONLY => 'One time only',
     DemandServiceInterface::ORDER_FREQUENCY_DAILY => 'Daily',
     DemandServiceInterface::ORDER_FREQUENCY_WEEKLY => 'Weekly',
     DemandServiceInterface::ORDER_FREQUENCY_TWICE_A_MONTH => 'Twice a month',
     DemandServiceInterface::ORDER_FREQUENCY_MONTHLY => 'Monthly',
     'add_demand_details' => "Add demand details",
     'my_demands' => 'My demands',
+    'back_to_demands' => 'Back to my demands',
 ];

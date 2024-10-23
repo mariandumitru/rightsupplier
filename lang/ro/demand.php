@@ -25,10 +25,12 @@ return [
     'urgent' => 'Urgent',
     'low_priority' => 'Prioritate redusa',
     'specifications_placeholder' => 'Specificatii tehnice, dimensiuni, unitati de masura etc',
+    DemandServiceInterface::ORDER_FREQUENCY_ONE_TIME_ONLY => 'O singura data',
     DemandServiceInterface::ORDER_FREQUENCY_DAILY => 'Zilnic',
     DemandServiceInterface::ORDER_FREQUENCY_WEEKLY => 'Saptmanal',
     DemandServiceInterface::ORDER_FREQUENCY_TWICE_A_MONTH => 'De doua ori pe luna',
     DemandServiceInterface::ORDER_FREQUENCY_MONTHLY => 'Lunar',
     'add_demand_details' => "Adauga detaliile cererii",
     'my_demands' => 'Cererile mele',
+    'back_to_demands' => 'Inapoi la cererile mele',
 ];
