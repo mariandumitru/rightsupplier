@@ -19,5 +19,6 @@ return [
     'no_company_offerings' => "You will be able to manage your offerings once you add your company details",
     'no_company_leads' => "You will be able to manage your leads once you add your company details",
     'no_company_credits_bonus' => "Add your company details and get your 20 credits signup bonus",
+    'back_to_dashboard' => 'back to dashboard',
 ];
 

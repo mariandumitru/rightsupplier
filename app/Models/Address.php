@@ -5,13 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property string $city
  * @property string $country
  * @property string $state
  * @property string $country_code
+ * @property string  $address
  */
 class Address extends Model
 {
@@ -36,5 +36,10 @@ class Address extends Model
     public function getCountry(): Country
     {
         return Country::where('name', $this->country)->firstOrFail();
+    }
+
+    public function getFull(): string
+    {
+        return sprintf('%s, %s, %s, %s', $this->address, $this->city, $this->state, $this->country);
     }
 }
