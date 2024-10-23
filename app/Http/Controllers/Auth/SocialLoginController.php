@@ -48,7 +48,7 @@ class SocialLoginController extends Controller
 
             Auth::login($user);
 
-            return redirect('pages.dashboard');
+            return redirect()->route('pages.dashboard');
         } catch (Exception $e) {
             Log::error(sprintf('Error handle google callback: %s', $e->getMessage()));
 
