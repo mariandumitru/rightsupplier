@@ -13,7 +13,7 @@ return [
     "access_network"                  => "Accesează o vastă rețea de furnizori care acoperă diverse categorii specializate pentru HoReCa.",
     "streamlined_collaboration"       => "Colaborare Eficientizată",
     "seamless_communication"          => "Unelte de comunicare fără probleme asigură o colaborare lină cu furnizorii aleși.",
-    "transform_horeca_business"       => "Pregătit să transformi afacerea ta HoReCa",
+    "transform_horeca_business"       => "Esti pregătit să transformi afacerea ta HoReCa",
     "join_our_platform"               => "Alătură-te astăzi platformei noastre și conectează-te cu furnizorii potriviti.",
     "company"                         => "Companie",
     "help_center"                     => "CENTRUL DE AJUTOR",
