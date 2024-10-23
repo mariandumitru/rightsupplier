@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRoleRequest;
 use App\Models\User;
 use App\Notifications\SendAccountDetailsNotification;
-use App\Providers\RouteServiceProvider;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
