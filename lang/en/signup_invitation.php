@@ -18,7 +18,10 @@ return [
         'title'       => "Free credits",
         'description' => "To begin with, you have a number of 20 free credits with which you can view the contact details of a client you are interested in offering.",
     ],
-    'occasion'       => "It's an opportunity to grow your business, reach more leads looking for your products or services and turn them into opportunities!",
+    'fourth_benefit'  => [
+        'title'       => "Real opportunities",
+        'description' => "It's an opportunity to grow your business, reach more leads looking for your products or services and turn them into opportunities!",
+    ],
     'quick_signup'   => "Signing up is quick and easy, and the benefits are numerous.",
     'need_help'      => "If you need assistance or additional questions, we are happy to help.",
     'signature' => [
