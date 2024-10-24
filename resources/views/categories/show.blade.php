@@ -17,9 +17,6 @@
                         >
                             {{ __('categories.go_to_all_categories') }}
                         </a>
-                        <h1 class="mr-4 text-white bg-green-500 focus:ring-4 focus:outline-none focus:ring-green-300 md:font-medium rounded-lg md:text-sm px-1 md:px-5 md:py-2.5 text-center inline-flex items-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">
-                            {{ $category->name }}
-                        </h1>
                     </div>
                 </div>
             </section>
