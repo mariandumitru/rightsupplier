@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Subcategory;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\SEO\CategorySeoServiceInterface;
 use App\Traits\AuthUser;
