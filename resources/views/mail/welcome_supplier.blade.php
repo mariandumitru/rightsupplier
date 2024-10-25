@@ -59,7 +59,7 @@
                 <p style="color: #6b7280; font-size: 14px;">{{ __('welcome_email_supplier.privacy') }}</p>
 
                 <p style="color: #6b7280; font-size: 14px;">© {{\Carbon\Carbon::now()->year}} <a
-                        href="https://rightsupplier.eu">RightSupplier™</a>. {{ __('welcomed_email.rights_reserved') }}
+                        href="https://rightsupplier.eu">RightSupplier™</a>. {{ __('welcomed_email_supplier.rights_reserved') }}
                 </p>
             </footer>
         </section>
