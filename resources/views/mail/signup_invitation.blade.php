@@ -1,60 +1,6 @@
-{{--<x-mail-layout>--}}
-{{--    <section class="bg-white dark:bg-gray-900">--}}
-{{--        <div class="mx-auto max-w-screen-xl">--}}
-{{--            <div class="mx-auto max-w-screen-md text-left mb-8 lg:mb-12">--}}
-{{--                <h2 class="mb-4 text-xl md:text-2xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('signup_invitation.greeting') }},</h2>--}}
-{{--            </div>--}}
-{{--            <div class="mx-auto max-w-screen-md text-left mb-8 lg:mb-12">--}}
-{{--                <h2 class="mb-4 md:text-xl tracking-tight font-extrabold text-gray-900 dark:text-white">{!! __('signup_invitation.title', ['link' => '<a href="https://rightsupplier.eu" class="text-blue-500 underline">RightSupplier</a>']) !!}</h2>--}}
-{{--                <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.subtitle') }}</p>--}}
-{{--                <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.description') }}</p>--}}
-{{--            </div>--}}
-{{--            <div class="mx-auto max-w-screen-md text-left mb-8 grid grid-cols-3 space-x-2">--}}
-{{--                <div--}}
-{{--                    class="px-2 flex flex-col mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-2 dark:bg-gray-800 dark:text-white">--}}
-{{--                    <h3 class="mb-2 font-semibold">{{ __('signup_invitation.first_benefit.title') }}</h3>--}}
-{{--                    <p class="text-gray-500 dark:text-gray-400">{{ __('signup_invitation.first_benefit.description') }}</p>--}}
-{{--                </div>--}}
-{{--                <div--}}
-{{--                    class="px-2 flex flex-col mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-2 dark:bg-gray-800 dark:text-white">--}}
-{{--                    <h3 class="mb-2 font-semibold">{{ __('signup_invitation.second_benefit.title') }}</h3>--}}
-{{--                    <p class="text-gray-500 dark:text-gray-400">{{ __('signup_invitation.second_benefit.description') }}</p>--}}
-{{--                </div>--}}
-{{--                <div--}}
-{{--                    class="px-2 flex flex-col mx-auto max-w-lg text-left text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-2 dark:bg-gray-800 dark:text-white">--}}
-{{--                    <h3 class="mb-2 font-semibold">{{ __('signup_invitation.third_benefit.title') }}</h3>--}}
-{{--                    <p class="text-gray-500 dark:text-gray-400">{{ __('signup_invitation.third_benefit.description') }}</p>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--            <div class="px-2 m-4 mx-auto max-w-screen-md text-left mb-8 lg:mb-12">--}}
-{{--                <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.occasion') }}</p>--}}
-{{--                <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.quick_signup') }}</p>--}}
-{{--                <p class="mb-5 dark:text-gray-400">{{ __('signup_invitation.need_help') }}</p>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </section>--}}
-{{--    <section class="bg-white dark:bg-gray-900">--}}
-{{--        <div class="mx-auto max-w-screen-xl">--}}
-{{--            <div class="px-2 m-4 mx-auto max-w-screen-md text-left mb-8 lg:mb-12">--}}
-{{--                <p class="mb-1 font-light text-gray-700 dark:text-gray-400">{{ __('signup_invitation.signature.greeting') }},</p>--}}
-{{--                <p class="mb-1 font-light text-gray-700 dark:text-gray-400">{{ __('signup_invitation.signature.from') }} RightSupplier</p>--}}
-{{--                <p class="mb-1 font-light text-gray-700 dark:text-gray-400">{{ __('signup_invitation.signature.phone') }}</p>--}}
-{{--                <p class="mb-1 font-light text-blue-500 underline dark:text-gray-400">--}}
-{{--                    <a href="{{ route('pages.home') }}">{{ __('signup_invitation.signature.website') }}</a>--}}
-{{--                </p>--}}
-{{--                <a href="{{ route('pages.home') }}" class="flex items-center">--}}
-{{--                    <img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png"--}}
-{{--                         class="w-12 h-12 md:w-36 md:h-36 m-0"--}}
-{{--                         alt="RightSupplier Logo"--}}
-{{--                    />--}}
-{{--                </a>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </section>--}}
-{{--</x-mail-layout>--}}
-
-    <!DOCTYPE HTML>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml" dir="ltr" lang="en-us">
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:v="urn:schemas-microsoft-com:vml" dir="ltr" lang="en-us">
     <head>
 
         <!--[if gte mso 9]>
@@ -69,14 +15,16 @@
         <meta name="HandheldFriendly" content="true" />
         <meta name="x-apple-disable-message-reformatting" />
         <title>RightSupplier - best platform for hospitality suppliers</title>
-        <link rel="canonical" href="/content/campaigns/microsoft-365-consumer/en-us/8689ffrdu_copilot_announcementfy25inactive-us-rowcopilot/rediscover-copilot-smart-answers-fast-responses-and-more-personal-results.html" />
+        <link rel="canonical"
+              href="/content/campaigns/microsoft-365-consumer/en-us/8689ffrdu_copilot_announcementfy25inactive-us-rowcopilot/rediscover-copilot-smart-answers-fast-responses-and-more-personal-results.html" />
         <link rel="shortcut icon" href="/apps/settings/wcm/designs/default/favicon.ico" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="format-detection" content="date=no" />
         <meta name="format-detection" content="address=no" />
         <meta name="format-detection" content="email=no" />
-        <link rel="stylesheet" href="/etc.clientlibs/microsoft_email/clientlibs/clientlib-dependencies.min.css" type="text/css">
+        <link rel="stylesheet" href="/etc.clientlibs/microsoft_email/clientlibs/clientlib-dependencies.min.css"
+              type="text/css">
         <link rel="stylesheet" href="/etc.clientlibs/microsoft_email/clientlibs/clientlib-site.min.css" type="text/css">
         <script src="/etc.clientlibs/microsoft_email/clientlibs/clientlib-dependencies.min.js"></script>
         <script src="/etc.clientlibs/microsoft_email/clientlibs/clientlib-site.min.js"></script>
@@ -89,67 +37,83 @@
             .desktop-block {
                 display: block;
             }
+
             .rtl-template,
             .rtl-template td {
                 direction: rtl !important;
                 text-align: right !important;
             }
+
             .rtl-template .text-rtl-center td,
             .rtl-template .hero-text-center {
                 text-align: center !important
             }
+
             .rtl-template .btn-rtl th {
                 direction: rtl !important;
             }
+
             .rtl-template ul {
                 margin: 0 !important;
                 padding-right: 22px !important;
                 text-align: right !important;
                 direction: rtl !important;
             }
+
             .rtl-template ol {
                 margin-top: 0 !important;
                 margin-bottom: 0 !important;
                 padding-right: 22px !important;
                 text-align: right !important;
             }
+
             .rtl-template .social-icons {
                 padding-left: 12px !important;
                 padding-right: 0 !important;
             }
+
             .rtl-template .text-align-right th {
                 text-align: right !important;
                 padding-right: 0px !important;
                 padding-left: 3px !important;
             }
+
             .rtl-template .txt-align-right,
             .rtl-template .block-text-align-right {
                 text-align: right !important;
             }
+
             .rtl-template li {
                 padding: 0 12px 8px 0 !important;
             }
+
             .rtl-template .rating-thumbs-up {
                 padding-left: 30px;
                 padding-right: 0;
             }
+
             .rtl-template .reward-tile-card {
                 padding-left: 20px;
                 padding-right: 0;
             }
+
             .rtl-template .ribbon-cta .block-max-width {
                 text-align: left !important;
             }
+
             .rtl-template .block-max-width,
             .rtl-template .btn-block-right {
                 text-align: right !important;
             }
+
             .rtl-template .block-max-width-center {
                 text-align: center !important;
             }
-            u+.rtl-template a {
+
+            u + .rtl-template a {
                 color: #0067B8 !important;
             }
+
             .rtl-template .table-ruler td,
             .rtl-template .table-ruler th,
             .rtl-template .table-zebra td,
@@ -159,112 +123,141 @@
                 padding: 20px 20px 20px 0 !important;
                 text-align: right !important;
             }
+
             .rtl-template .table-ruler-mobile th,
             .rtl-template .table-zebra-mobile th {
                 text-align: right !important;
             }
+
             .rtl-template .text-rtl-center td {
                 text-align: center !important;
             }
+
             .rtl-template .text-rtl-center .img-wrapper img {
                 display: block;
                 margin: 0 auto;
             }
+
             .email-table .text-center p,
             .email-table .text-center td {
                 text-align: center !important;
             }
+
             .email-table .text-center img {
                 Margin: 0 auto;
                 margin: 0 auto;
             }
+
             .email-table .text-left p,
             .email-table .text-left td {
                 text-align: left !important;
             }
+
             .email-table .text-right p,
             .email-table .text-right td {
                 text-align: right !important;
             }
+
             .rtl-template .email-table .text-center p,
             .rtl-template .email-table .text-center td {
                 direction: rtl !important;
                 text-align: center !important;
             }
+
             .rtl-template .btn-rtl th {
                 direction: rtl !important;
             }
+
             .rtl-template .tile-headline,
             .rtl-template .tile-paragraph {
                 padding: 0 20px 0 20px;
             }
+
             .rtl-template .small-tile-image {
                 padding: 20px 20px 0px 20px;
             }
+
             .rtl-template .tile-button {
                 padding: 0 20px 20px 20px;
             }
+
             .rtl-template .padd-left-right-40 {
                 padding: 0 40px 0 40px !important;
             }
+
             .rtl-template .padd-left-20 {
                 padding-left: 20px !important;
                 padding-right: 0 !important;
             }
+
             .rtl-template .intro-tile-image {
                 padding: 10px 10px 10px 20px
             }
+
             .rtl-template .intro-tile-text {
                 padding: 0 0 0 10px
             }
+
             .rtl-template .image-tile-10 {
                 padding: 10px 10px 0px 0px !important;
             }
+
             .rtl-template .image-tile-20 {
                 padding: 20px 20px 0px 0px !important;
             }
+
             .footer-address-center td,
             .footer-address-center td p,
             .footer-address-center td p a {
                 text-align: center !important;
                 direction: ltr !important;
             }
+
             table.groupthree a {
                 text-decoration: underline !important;
             }
+
             .txt-center ul li,
             .txt-center ol li {
                 text-align: center !important;
                 list-style-position: inside;
             }
+
             body {
                 margin: 0;
                 padding: 0;
             }
+
             table td {
                 border-collapse: collapse;
                 margin: 0;
                 padding: 0;
             }
+
             table td p {
                 margin: 0;
                 padding: 0;
             }
+
             table td p a {
                 color: #0067B8;
                 text-decoration: underline;
                 font-weight: normal;
             }
+
             table th {
                 font-weight: normal !important;
             }
+
             .table-width {
                 width: 200px !important;
                 height: 27px !important;
             }
+
             .mobile-social-padd-right {
                 padding-right: 40px;
             }
+
             .desktopHidden,
             .desktop-hidden,
             .autopreview,
@@ -273,76 +266,97 @@
             .table-zebra-mobile {
                 display: none !important;
             }
+
             .gutter {
                 padding: 0 30px;
             }
+
             .tile-pad-large-4 {
                 padding-left: 50px !important;
                 padding-right: 50px !important;
             }
+
             .tile-pad-large {
                 padding-left: 30px !important;
                 padding-right: 30px !important;
             }
+
             .tile-pad-small-v1 {
                 padding-left: 50px !important;
                 padding-right: 50px !important;
             }
+
             .tile-pad-small-v2 {
                 padding-left: 84px !important;
                 padding-right: 84px !important;
             }
+
             .tile-pad-small-v3 {
                 padding-left: 119px !important;
                 padding-right: 119px !important;
             }
+
             .tile-pad-small-v5 {
                 padding-left: 154px !important;
                 padding-right: 154px !important;
             }
+
             .padd-left-right-40 {
                 padding: 0 40px 0 40px !important;
             }
+
             .padd-left-right-20 {
                 padding: 0 20px 0 20px !important;
             }
+
             .padd-left-right-10 {
                 padding: 0 10px 0 10px !important;
             }
+
             .padd-left-right-28 {
                 padding: 0 28px 0 28px !important;
             }
+
             .padd-right-26 {
                 padding: 0 26px 0 0 !important;
             }
+
             .padd-left-26 {
                 padding: 0 0 0 26px !important;
             }
+
             .tile-small-box .btn-block {
                 vertical-align: top
             }
+
             .tile-image {
                 padding: 10px 20px 10px 10px;
             }
+
             .reward-tile-card {
                 padding-right: 20px;
             }
+
             .lg-tile-image,
             .lg-tile-headline,
             .lg-tile-paragraph,
             .lg-tile-button {
                 padding: 0 40px 0 40px;
             }
+
             .tile-headline,
             .tile-paragraph {
                 padding: 0 20px 0 20px;
             }
+
             .small-tile-image {
                 padding: 20px 20px 0px 20px;
             }
+
             .tile-button {
                 padding: 0 20px 20px 20px;
             }
+
             .tile-txt-small {
                 font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
                 font-size: 12px;
@@ -356,6 +370,7 @@
                 word-wrap: break-word;
                 word-break: break-all;
             }
+
             .tile-txt-large {
                 font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
                 font-size: 14px;
@@ -369,44 +384,55 @@
                 word-wrap: break-word;
                 word-break: break-all;
             }
+
             .boxed-list-wrapper {
                 padding: 20px 30px 0;
             }
+
             .block-padd-top-30 {
                 padding-top: 0px;
             }
+
             .rating-thumbs-up {
                 padding-right: 30px;
             }
+
             .text-card-padding {
                 padding: 0 80px 0px 80px;
             }
+
             .rte-spacer-20 p,
             .rte-spacer-20 ul,
             .rte-spacer-20 ol {
                 padding-bottom: 20px !important;
             }
+
             .rte-spacer-10 p,
             .rte-spacer-10 ul,
             .rte-spacer-10 ol {
                 padding-bottom: 10px !important;
             }
+
             .rte-footerspacer-10 p,
             .rte-footerspacer-10 ul,
             .rte-footerspacer-10 ol {
                 padding-top: 10px !important;
             }
+
             .semibold {
                 font-weight: 600;
             }
+
             .strikethrough {
                 text-decoration: line-through;
             }
+
             /* Tabular Data Start */
             .spacer-ln-ht-0 {
                 line-height: 0px;
                 font-size: 0px;
             }
+
             .table-ruler-mobile td,
             .table-ruler-mobile th,
             .table-zebra-mobile td,
@@ -419,6 +445,7 @@
                 word-wrap: break-word !important;
                 overflow-wrap: break-word !important;
             }
+
             .table-ruler th,
             .table-ruler td {
                 height: 30px !important;
@@ -427,6 +454,7 @@
                 word-wrap: break-word !important;
                 overflow-wrap: break-word !important;
             }
+
             .table-zebra th,
             .table-zebra td {
                 height: 30px !important;
@@ -435,6 +463,7 @@
                 word-wrap: break-word !important;
                 overflow-wrap: break-word !important;
             }
+
             .table-ruler th,
             .table-ruler td,
             .table-ruler-mobile th,
@@ -442,52 +471,66 @@
             .table-hr-icon td {
                 border-bottom: 1px solid #E0E0E0 !important;
             }
+
             .table-zebra-mobile th,
             .table-zebra-mobile td {
                 border-bottom: 1px solid #ffffff !important;
             }
+
             .table-ruler-mobile,
             .table-hr-icon {
                 border-top: 1px solid #E0E0E0;
             }
+
             .table-ruler-mobile th,
             .table-zebra-mobile th {
                 font-weight: 600 !important;
             }
+
             .table-zebra-icon .odd-row td,
             .table-zebra .odd-row td,
             .table-zebra-mobile .odd-row td {
                 background-color: #F6F6F6;
             }
+
             .table-zebra th,
             .table-zebra-mobile th {
                 background-color: #e7e7e7;
             }
+
             .hero-text-center {
                 text-align: center !important;
                 padding: 0 30px !important;
             }
+
             .intro-tile-image {
                 padding: 10px 20px 10px 10px !important;
             }
+
             .intro-tile-text {
                 padding: 0 10px 0 0
             }
+
             .intro-tile-text-20 {
                 padding: 0 20px 0 0;
             }
+
             .intro-tile-image-20 {
                 padding: 20px 20px 20px 20px !important;
             }
+
             .image-tile-10 {
                 padding: 10px 0px 0px 10px !important;
             }
+
             .image-tile-20 {
                 padding: 20px 0px 0px 20px !important;
             }
+
             .email-table th table td {
                 font-weight: 600 !important;
             }
+
             /* Tabular Data Ends */
             @media only screen and (max-width: 640px) {
                 .mobileHide {
@@ -499,6 +542,7 @@
                     width: 0;
                 }
             }
+
             /* Responsive classes for mobile starts here */
             @media only screen and (max-width: 480px) {
                 .wrapper,
@@ -507,73 +551,90 @@
                 .email-table {
                     width: 100% !important;
                 }
+
                 /* Stack */
                 .text-card-padding {
                     padding: 0px 40px 0px 40px !important;
                 }
+
                 img.photo {
                     display: block !important;
                     width: 100% !important;
                     height: auto !important;
                 }
+
                 .block,
                 .block-text-align-right,
                 .desktopHidden {
                     width: 100% !important;
                     display: block !important;
                 }
+
                 .blockLast {
                     width: 100% !important;
                     display: block !important;
                     padding-bottom: 20px !important;
                 }
+
                 .app-download-block th,
                 .btn-block,
                 .btn-block-right {
                     display: block !important;
                     width: auto !important;
                 }
+
                 .block-max-width,
                 .block-max-width-center {
                     max-width: none !important;
                     display: block !important;
                     width: auto !important;
                 }
+
                 .addressText {
                     font-size: 10px !important;
                 }
+
                 .mobileHidden,
                 .table-ruler,
                 .table-zebra {
                     display: none !important;
                 }
+
                 .mobileBody {
                     width: 288px !important;
                 }
+
                 .mobileBodyPadding {
                     padding: 10px 20px 35px 20px !important;
                     width: 288px !important;
                 }
+
                 .mobileNoPadding {
                     padding: 0 !important;
                 }
+
                 .mobileGutter {
                     width: 15px !important;
                 }
+
                 .mobile-block-padd-top-30 {
                     display: block !important;
                     padding-top: 30px;
                     width: 100%;
                 }
+
                 .mobileCTA {
                     width: 258px !important;
                 }
+
                 .mobileCTABody {
                     margin: 0 auto !important;
                 }
+
                 .mobileHeight {
                     height: auto !important;
                 }
+
                 .mobileOnly,
                 .mobileOnly img,
                 .mobileOnly,
@@ -589,242 +650,310 @@
                     top: 0px !important;
                     border-bottom: 1px solid #1e90ff;
                 }
+
                 .mobileTopPad5 {
                     padding-top: 5px !important;
                 }
+
                 .mobileTopPad10 {
                     padding-top: 10px !important;
                 }
+
                 .mobileWidthAdj {
                     width: 70px !important;
                 }
+
                 .mobileBody {
                     width: 288px !important;
                 }
+
                 .hide {
                     display: none;
                 }
+
                 .show {
                     display: none;
                 }
+
                 .desktophide {
                     display: block !important;
                 }
+
                 .mobileFont {
                     font-size: 30px !important;
                     line-height: 30px !important;
                 }
+
                 .mobilepadding-right {
                     padding-right: 40px;
                 }
+
                 .icon-top-padding {
                     padding-top: 40px !important;
                 }
+
                 .w-100p {
                     width: 100% !important;
                 }
+
                 .p-0 {
                     padding: 0 !important;
                 }
+
                 .flex {
                     display: block !important;
                     width: 100% !important;
                     box-sizing: border-box !important;
                 }
+
                 .thold {
                     display: table !important;
                     width: 100% !important;
                 }
+
                 .thead {
                     display: table-header-group !important;
                     width: 100% !important;
                 }
+
                 .trow {
                     display: table-row !important;
                     width: 100% !important;
                 }
+
                 .tfoot {
                     display: table-footer-group !important;
                     width: 100% !important;
                 }
+
                 .pr-24 {
                     padding-right: 24px !important;
                 }
+
                 .mobile-padding-20 {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
+
                 .mobile-padding-rght-20 {
                     padding-left: 0px !important;
                     padding-right: 20px !important;
                 }
+
                 .mobile-social-table {
                     text-align: center !important;
                 }
+
                 .mobile-social-padd-btm {
                     padding-bottom: 35px !important;
                 }
+
                 .mobile-social-padd-btm-top {
                     padding-bottom: 35px !important;
                 }
+
                 .mobile-social-marg-btm {
                     margin-top: 20px !important;
                 }
+
                 .mobile-social-inline {
                     display: inline-block !important;
                     padding-right: 2px !important;
                 }
+
                 .mobile-social-margin-lft {
                     margin-left: 10px !important;
                 }
+
                 .logo-mobile-img {
                     width: 85px !important;
                     height: 18px !important;
                 }
+
                 .mobile-monthly-padd-left {
                     padding-left: 20px !important;
                 }
+
                 .secondary-logo-padd-left {
                     padding-left: 0px !important;
                 }
+
                 .secondary-logo-padd-left-20 {
                     padding-left: 20px !important;
                 }
+
                 .mobile-txt-center {
                     text-align: center !important;
                 }
+
                 .social-text-pad-rght {
                     padding-right: 20px !important;
                     padding-bottom: 0px !important;
                 }
+
                 .followus-pad-top {
                     padding-top: 20px !important;
                 }
+
                 .banner-image-txt-only {
                     max-height: 48.4% !important;
                 }
+
                 .banner-hero-imghgt-mobile {
                     height: 160px !important;
                 }
+
                 .card-padding {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                     padding-top: 40px !important;
                     padding-bottom: 40px !important;
                 }
+
                 .thead {
                     display: table-header-group !important;
                     width: 100% !important;
                 }
+
                 .mobile-card-table {
                     width: 100% !important;
                 }
+
                 .mobile-txt-center {
                     text-align: center !important;
                 }
+
                 .mobile-card-img-size {
                     width: 100% !important;
                 }
+
                 .tfoot {
                     display: table-footer-group !important;
                     width: 100% !important;
                 }
+
                 .mobile-card-padding-top-padd {
                     padding-top: 40px !important;
                 }
+
                 .mobile-card-margin-btm40 {
                     margin-bottom: 40px !important;
                 }
+
                 .mobile-card-margin-btm30 {
                     margin-bottom: 40px !important;
                 }
+
                 .mobile-cta-padd-bottom {
                     padding-bottom: 40px !important;
                 }
+
                 .tile-pad-large-4 {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
+
                 .tile-pad-large {
                     padding-left: 60px !important;
                     padding-right: 60px !important;
                 }
+
                 .tile-pad-small-v1 {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
+
                 .tile-pad-small-v2 {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
+
                 .tile-pad-small-v3 {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
+
                 .tile-pad-small-v5 {
                     padding-left: 55px !important;
                     padding-right: 55px !important;
                 }
+
                 .mob-padd-top-zero {
                     padding-top: 0px !important;
                 }
+
                 .boxed-list-wrapper {
                     padding: 20px 20px 0 !important;
                 }
+
                 .gutter {
                     padding: 0 20px !important;
                 }
+
                 .mobile-padding-left-20 {
                     padding-left: 24px;
                 }
+
                 .mobile-text-only-pad {
                     padding-left: 0px !important;
                 }
+
                 .mob-gutter {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
+
                 .block-padd-top-30 {
                     display: block !important;
                     padding-top: 30px;
                 }
+
                 .mobile-bottom-padding-20 {
                     padding: 0 0 20px 0 !important;
                 }
+
                 .learn-more-img {
                     padding-top: 40px;
                     width: 100%;
                 }
+
                 .hero-mobile {
                     width: 100% !important;
                     max-width: 100% !important;
                     height: auto !important;
                 }
+
                 .hero-text-center {
                     padding: 0 20px !important;
                 }
+
                 /*Tabular Data Starts */
                 .spacer-mob-30 {
                     height: 30px !important;
                 }
+
                 .spacer-mob-20 {
                     height: 20px !important;
                 }
+
                 .table-zebra-mobile,
                 .table-ruler-mobile {
                     display: table !important;
                 }
+
                 .table-ruler-mobile td,
                 .table-zebra-mobile td,
                 .table-ruler-mobile th,
                 .table-zebra-mobile th {
                     padding: 20px !important;
                 }
+
                 .table-hr-icon td,
                 .table-zebra-icon td {
                     min-width: 16px !important;
                     max-width: 150px !important;
                 }
+
                 /*Tabular Data Ends */
                 .hero-xl-mobile,
                 .hero-custom,
@@ -835,51 +964,62 @@
                     max-width: 100% !important;
                     height: auto !important;
                 }
+
                 .rtl-template .block-text-align-right {
                     text-align: right !important;
                 }
+
                 .thold {
                     display: table !important;
                     width: 100% !important;
                 }
+
                 .thead {
                     display: table-header-group !important;
                     width: 100% !important;
                 }
+
                 .tfoot {
                     display: table-footer-group !important;
                     width: 100% !important;
                 }
+
                 .email-banner-image {
                     display: block !important;
                     margin-left: auto;
                     margin-right: auto
                 }
+
                 .email-banner-padding {
                     padding-left: 20px !important;
                     padding-right: 20px !important;
                 }
             }
+
             /* Responsive classes for mobile Ends here */
             ul {
                 margin: 0 !important;
                 padding-left: 22px !important;
                 text-align: left !important;
             }
+
             ol {
                 margin-top: 0 !important;
                 margin-bottom: 0 !important;
                 padding-left: 22px !important;
                 text-align: left !important;
             }
+
             li {
                 padding: 0 0 8px 12px !important;
                 margin: 0 !important;
             }
+
             li a {
                 text-decoration: underline;
                 color: #0067B8;
             }
+
             *[class].gmailfix {
                 display: none;
                 display: none !important;
@@ -888,109 +1028,131 @@
 
         <!--[if gte mso 16]>
         <style type="text/css">
-            p { mso-hyphenate: none;}
+            p {
+                mso-hyphenate: none;
+            }
+
             .rtl-template,
-            .rtl-template td{
+            .rtl-template td {
                 direction: ltr !important;
                 text-align: right !important;
             }
+
             .rtl-template p {
                 direction: rtl !important;
                 text-align: right !important;
             }
+
             .text-rtl-center .list-item-right p {
                 text-align: right !important;
                 direction: rtl !important;
             }
+
             .rtl-template .email-header p {
                 direction: rtl !important;
                 text-align: left !important;
             }
+
             .email-table th table td {
-                font-weight:600 !important;
+                font-weight: 600 !important;
             }
+
             .text-rtl-center p,
             .rtl-template .email-table .text-center p,
             .rtl-template .email-table .text-center td {
                 direction: rtl !important;
                 text-align: center !important;
             }
+
             .email-table .text-center p,
             .email-table .text-center td {
-                text-align:center !important;
+                text-align: center !important;
             }
+
             .email-table .text-left p,
             .email-table .text-left td {
-                text-align:left !important;
+                text-align: left !important;
             }
+
             .footer-address-center td,
             .footer-address-center td p,
-            .footer-address-center td p a{
-                text-align:center !important;
-                direction:ltr !important;
+            .footer-address-center td p a {
+                text-align: center !important;
+                direction: ltr !important;
             }
-            .cta-button{
-                font-weight:normal !important;
+
+            .cta-button {
+                font-weight: normal !important;
             }
-            li
-            {
+
+            li {
                 margin: 0 0 8px 0 !important;
                 text-align: left !important;
             }
+
             div.list ul li {
                 mso-special-format: bullet;
             }
+
             div.list {
                 margin: 0 0 0 -20px;
             }
-            div li.list-bottom{
+
+            div li.list-bottom {
                 margin-bottom: 28px !important;
             }
-            .rtl-template li
-            {
+
+            .rtl-template li {
                 margin: 0 0 8px 0 !important;
                 text-align: right !important;
-                direction : rtl !important;
+                direction: rtl !important;
             }
-            .rtl-template div.list
-            {
+
+            .rtl-template div.list {
                 Margin: 0 -20px 0 0;
             }
+
             .rtl-template .footeraddressrtl p,
-            .rtl-template .footeraddressrtl  {
+            .rtl-template .footeraddressrtl {
                 direction: ltr !important;
-                text-align:right !important;
+                text-align: right !important;
             }
+
             .footeraddressrtl {
                 mso-padding-alt: 0 30px !important;
             }
+
             .text-rtl-center .footeraddressrtl p,
-            .rtl-template .footeraddressrtl  {
+            .rtl-template .footeraddressrtl {
                 direction: ltr !important;
-                text-align:center !important;
+                text-align: center !important;
             }
+
             .text-rtl-center .txt-align-right td {
-                text-align:right !important;
+                text-align: right !important;
             }
+
             .txt-center ul li,
-            .txt-center ol li
-            {
-                text-align:center !important;
+            .txt-center ol li {
+                text-align: center !important;
             }
-            .rte-spacer-20 p
-            {
+
+            .rte-spacer-20 p {
                 mso-margin-bottom-alt: 20px;
             }
-            .rte-spacer-10 p
-            {
+
+            .rte-spacer-10 p {
                 mso-margin-bottom-alt: 10px;
             }
+
             .rte-footerspacer-10 p {
                 mso-margin-top-alt: 10px;
             }
+
             .rtl-template th.tileimage {
                 direction: ltr !important;
             }
+
             .table-hr-icon td,
             .table-zebra-icon td,
             .table-zebra td,
@@ -1000,17 +1162,19 @@
             .table-ruler td,
             .table-ruler th,
             .table-ruler-mobile td,
-            .table-ruler-mobile th
-            {
+            .table-ruler-mobile th {
                 mso-padding-alt: 20px 0 20px 20px !important;
             }
+
             .rtl-template .table-ruler th,
             .rtl-template .table-zebra th {
                 direction: rtl !important;
             }
+
             .rtl-template .rating-thumbs-down {
-                padding-left:1px;
+                padding-left: 1px;
             }
+
             table {
                 border-spacing: 0;
                 mso-margin-bottom-alt: 0;
@@ -1018,23 +1182,30 @@
                 mso-table-lspace: 0pt;
                 mso-table-rspace: 0pt;
             }
-            td ,th {
+
+            td, th {
                 mso-table-lspace: 0pt !important;
                 mso-table-rspace: 0pt !important;
             }
+
             .mso-line-ht-rule {
                 mso-line-height-rule: exactly;
             }
-            .hero-text-center p{
+
+            .hero-text-center p {
                 text-align: center !important;
             }
         </style>
         <![endif]-->
     </head>
-    <body dir="ltr" style="font-family:Segoe UI, Helvetica, Arial, sans-serif; font-size:12px; color:#4d4d4d; background-color:#ffffff; line-height:20px; -webkit-text-size-adjust: none;">
+    <body dir="ltr"
+          style="font-family:Segoe UI, Helvetica, Arial, sans-serif; font-size:12px; color:#4d4d4d; background-color:#ffffff; line-height:20px; -webkit-text-size-adjust: none;">
         <div class="root container responsivegrid">
-            <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;">Signup on RightSupplier - the best platform for hospitality suppliers</div>
-            <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;">
+            <div
+                style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;">Signup on RightSupplier - the best platform for hospitality suppliers
+            </div>
+            <div
+                style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;">
                 &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp;&#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp;&#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp;&#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp;&#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp;
             </div>
 
@@ -1045,7 +1216,8 @@
             </div>
 
             <!--PARENT TABLE Starts Here -->
-            <table border="0" cellpadding="0" cellspacing="0" width="660" align="center" class="wrapper" style="width:660px; margin:0 auto;" role="presentation">
+            <table border="0" cellpadding="0" cellspacing="0" width="660" align="center" class="wrapper"
+                   style="width:660px; margin:0 auto;" role="presentation">
                 <tbody>
                     <tr>
                         <td>
@@ -1053,24 +1225,34 @@
                             <!--SECONDARY TABLE FOR OTHER COMPONENT Starts here -->
 
                             <!--[if gte mso 16]>
-                            <table cellspacing="0" cellpadding="0" class="" align="" style="width:660px; margin:0 auto; margin-top:2px;">
+                            <table cellspacing="0" cellpadding="0" class="" align=""
+                                   style="width:660px; margin:0 auto; margin-top:2px;">
                             <![endif]-->
 
                             <!--[if !mso]>
 
               <!-->
-                            <table cellspacing="0" cellpadding="0" class=" wrapper" style="width:660px; margin:0 auto; margin-top:2px;" role="presentation">
+                            <table cellspacing="0" cellpadding="0" class=" wrapper"
+                                   style="width:660px; margin:0 auto; margin-top:2px;" role="presentation">
                                 <tbody>
                                     <tr>
                                         <td>
-                                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FCF9F2" role="presentation">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                                                   style="background-color: #FCF9F2" role="presentation">
                                                 <tbody>
                                                     <tr>
                                                         <td>
-                                                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: ;" role="presentation">
+                                                            <table border="0" cellpadding="0" cellspacing="0"
+                                                                   width="100%" style="background-color: ;"
+                                                                   role="presentation">
                                                                 <tr>
                                                                     <td>
-                                                                        <a href="https://rightsupplier.eu/"><img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png" alt="RightSupplier" style="width: 50%;vertical-align:bottom;max-height:300px;" border="0" class="hero-mobile" height="auto" width="150" />
+                                                                        <a href="https://rightsupplier.eu/"><img
+                                                                                src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png"
+                                                                                alt="RightSupplier"
+                                                                                style="width: 50%;vertical-align:bottom;max-height:300px;"
+                                                                                border="0" class="hero-mobile"
+                                                                                height="auto" width="150" />
                                                                         </a>
                                                                     </td>
                                                                 </tr>
@@ -1079,27 +1261,39 @@
                                                     </tr>
                                                     <tr>
                                                         <td>
-                                                            <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                                            <table border="0" cellpadding="0" cellspacing="0"
+                                                                   width="100%" role="presentation">
                                                                 <tr>
-                                                                    <td height="10" style="font-size:0px;line-height:0px" class="spacer-ln-ht-0">&#xA0;</td>
+                                                                    <td height="10"
+                                                                        style="font-size:0px;line-height:0px"
+                                                                        class="spacer-ln-ht-0">&#xA0;
+                                                                    </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td class="hero-text-center" align="center">
-                                                                        <p style="color:#303030;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:400; font-size:42px;line-height:56px;letter-spacing:-0.02em;margin:0; padding:0;" role="heading" aria-level="3">
+                                                                        <p style="color:#303030;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:400; font-size:42px;line-height:56px;letter-spacing:-0.02em;margin:0; padding:0;"
+                                                                           role="heading" aria-level="3">
                                                                             {{ __('signup_invitation.greeting') }},
                                                                         </p>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="txt-center" style="padding-top:30px; padding-bottom:0px;" align="center">
-                                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" class="rte-spacer-20" role="presentation">
+                                                                    <td class="txt-center"
+                                                                        style="padding-top:30px; padding-bottom:0px;"
+                                                                        align="center">
+                                                                        <table border="0" cellspacing="0"
+                                                                               cellpadding="0" width="100%"
+                                                                               class="rte-spacer-20"
+                                                                               role="presentation">
                                                                             <tr>
-                                                                                <td class="hero-text-center" style="color:#303030;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-size:24px; font-style:normal;line-height:24px;letter-spacing: -0.02em;" align="center">
+                                                                                <td class="hero-text-center"
+                                                                                    style="color:#303030;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-size:24px; font-style:normal;line-height:24px;letter-spacing: -0.02em;"
+                                                                                    align="center">
 
                                                                                     <div class="list">
-                                                                                    <p>
-                                                                                        {!! __('signup_invitation.title', ['link' => '<a href="https://rightsupplier.eu" class="text-blue-500 underline">RightSupplier</a>']) !!}
-                                                                                    </p>
+                                                                                        <p>
+                                                                                            {!! __('signup_invitation.title', ['link' => '<a href="https://rightsupplier.eu" class="text-blue-500 underline">RightSupplier</a>']) !!}
+                                                                                        </p>
                                                                                     </div>
                                                                                 </td>
                                                                             </tr>
@@ -1108,19 +1302,31 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="text-align:center;" align="center">
-                                                                        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FCF9F2;" role="presentation">
+                                                                        <table border="0" cellpadding="0"
+                                                                               cellspacing="0" width="100%"
+                                                                               style="background-color: #FCF9F2;"
+                                                                               role="presentation">
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td class="gutter">
-                                                                                        <table border="0" cellspacing="0" cellpadding="0" align="center" role="presentation">
+                                                                                        <table border="0"
+                                                                                               cellspacing="0"
+                                                                                               cellpadding="0"
+                                                                                               align="center"
+                                                                                               role="presentation">
                                                                                             <tr>
                                                                                                 <td>
-                                                                                                    <table border="0" cellspacing="0" cellpadding="0" align="center" role="presentation">
+                                                                                                    <table border="0"
+                                                                                                           cellspacing="0"
+                                                                                                           cellpadding="0"
+                                                                                                           align="center"
+                                                                                                           role="presentation">
                                                                                                         <tbody>
                                                                                                             <tr>
 
                                                                                                                 <!--[if mso]>
-                                                                                                                <td class="btn-block" width="100%">
+                                                                                                                <td class="btn-block"
+                                                                                                                    width="100%">
                                                                                                                 <![endif]-->
 
                                                                                                                 <!-- hide from outlook -->
@@ -1129,13 +1335,34 @@
                                                                                                                 <td class="btn-block">
 
                                                                                                                     <!-- <![endif]-->
-                                                                                                                    <table class="btn-rtl" border="0" cellspacing="0" cellpadding="0" align="center" role="presentation">
+                                                                                                                    <table
+                                                                                                                        class="btn-rtl"
+                                                                                                                        border="0"
+                                                                                                                        cellspacing="0"
+                                                                                                                        cellpadding="0"
+                                                                                                                        align="center"
+                                                                                                                        role="presentation">
                                                                                                                         <tbody>
                                                                                                                             <tr>
                                                                                                                                 <td>
-                                                                                                                                    <table border="0" cellspacing="0" cellpadding="0" width="100%" dir="ltr" role="presentation">
-                                                                                                                                        <th class="block-max-width-center" align="center" style="border-radius:2px; font-family:Segoe UI, Helvetica, Arial, sans-serif; font-style: normal; font-weight:600 !important; font-size:18px; line-height:24px; mso-line-height-rule: exactly; padding:8px 20px; min-width:100px; border: 1px solid #0078D4;" bgcolor="#0078D4">
-                                                                                                                                            <a href="https://rightsupplier.eu/register" title="Signup on RightSupplier" style="text-decoration:none; ; color : #ffffff;" aria-label="Signup on RightSupplier, opens a new window" target="_blank"><strong class="cta-button" style="color : #ffffff; font-weight:600;">{{ __('auth.register') }}</strong>
+                                                                                                                                    <table
+                                                                                                                                        border="0"
+                                                                                                                                        cellspacing="0"
+                                                                                                                                        cellpadding="0"
+                                                                                                                                        width="100%"
+                                                                                                                                        dir="ltr"
+                                                                                                                                        role="presentation">
+                                                                                                                                        <th class="block-max-width-center"
+                                                                                                                                            align="center"
+                                                                                                                                            style="border-radius:2px; font-family:Segoe UI, Helvetica, Arial, sans-serif; font-style: normal; font-weight:600 !important; font-size:18px; line-height:24px; mso-line-height-rule: exactly; padding:8px 20px; min-width:100px; border: 1px solid #0078D4;"
+                                                                                                                                            bgcolor="#0078D4">
+                                                                                                                                            <a href="https://rightsupplier.eu/register"
+                                                                                                                                               title="Signup on RightSupplier"
+                                                                                                                                               style="text-decoration:none; ; color : #ffffff;"
+                                                                                                                                               aria-label="Signup on RightSupplier, opens a new window"
+                                                                                                                                               target="_blank"><strong
+                                                                                                                                                    class="cta-button"
+                                                                                                                                                    style="color : #ffffff; font-weight:600;">{{ __('auth.register') }}</strong>
                                                                                                                                             </a>
                                                                                                                                         </th>
                                                                                                                                     </table>
@@ -1164,7 +1391,8 @@
                                                     </tr>
                                                 </tbody>
                                             </table>
-                                            <table class="tile-small-box" border="0" cellspacing="0" cellpadding="0" width="100%" style="background-color: #FCF9F2;" role="presentation">
+                                            <table class="tile-small-box" border="0" cellspacing="0" cellpadding="0"
+                                                   width="100%" style="background-color: #FCF9F2;" role="presentation">
                                                 <tbody>
                                                     <tr>
                                                         <td height="40">&#xA0;</td>
@@ -1173,28 +1401,43 @@
                                                     <!-- Multifield Starts -->
                                                     <tr>
                                                         <td class="gutter">
-                                                            <table class="btn-rtl" border="0" cellspacing="0" cellpadding="0" width="100%" role="presentation">
+                                                            <table class="btn-rtl" border="0" cellspacing="0"
+                                                                   cellpadding="0" width="100%" role="presentation">
                                                                 <tr>
                                                                     <td>
-                                                                        <table class="btn-rtl" border="0" cellspacing="0" cellpadding="0" width="100%" role="presentation">
+                                                                        <table class="btn-rtl" border="0"
+                                                                               cellspacing="0" cellpadding="0"
+                                                                               width="100%" role="presentation">
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <th width="290" class="btn-block" align="center" bgcolor="#FCF9F2" style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
-                                                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" style="background-color: #FCF9F2; text-align:center;" role="presentation">
+                                                                                    <th width="290" class="btn-block"
+                                                                                        align="center" bgcolor="#FCF9F2"
+                                                                                        style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
+                                                                                        <table border="0"
+                                                                                               cellspacing="0"
+                                                                                               cellpadding="0"
+                                                                                               width="100%"
+                                                                                               style="background-color: #FCF9F2; text-align:center;"
+                                                                                               role="presentation">
                                                                                             <tbody>
                                                                                                 <tr>
                                                                                                     <td style="padding-top:0px !important;mso-padding-top-alt:0px">
                                                                                                         <p style="color:#113337;
-                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;" role="heading" aria-level="7">{{ __('signup_invitation.first_benefit.title') }}</p>
+                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;"
+                                                                                                           role="heading"
+                                                                                                           aria-level="7">{{ __('signup_invitation.first_benefit.title') }}</p>
                                                                                                     </td>
                                                                                                 </tr>
                                                                                                 <tr>
                                                                                                     <td style="color:#113337;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; margin:0; padding-top:20px !important; padding-bottom:20px !important;mso-padding-top-alt:20px;mso-padding-bottom-alt:20px">
 
                                                                                                         <!--[if mso]>
-                                                                                                        <div class="list">
+                                                                                                        <div
+                                                                                                            class="list">
                                                                                                         <![endif]-->
-                                                                                                        <p><span style="color: #303030">{{ __('signup_invitation.first_benefit.description') }}</span></p>
+                                                                                                        <p><span
+                                                                                                                style="color: #303030">{{ __('signup_invitation.first_benefit.description') }}</span>
+                                                                                                        </p>
 
                                                                                                         <!--[if mso]>
                                                                                                         </div>
@@ -1205,24 +1448,39 @@
                                                                                             </tbody>
                                                                                         </table>
                                                                                     </th>
-                                                                                    <th class="mobileHidden" style="padding-right: 20px;"></th>
-                                                                                    <th class="desktopHidden" height="20">&#xA0;</th>
-                                                                                    <th width="290" class="btn-block" align="center" bgcolor="#FCF9F2" style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
-                                                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" style="background-color: #FCF9F2; text-align:center;" role="presentation">
+                                                                                    <th class="mobileHidden"
+                                                                                        style="padding-right: 20px;"></th>
+                                                                                    <th class="desktopHidden"
+                                                                                        height="20">&#xA0;
+                                                                                    </th>
+                                                                                    <th width="290" class="btn-block"
+                                                                                        align="center" bgcolor="#FCF9F2"
+                                                                                        style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
+                                                                                        <table border="0"
+                                                                                               cellspacing="0"
+                                                                                               cellpadding="0"
+                                                                                               width="100%"
+                                                                                               style="background-color: #FCF9F2; text-align:center;"
+                                                                                               role="presentation">
                                                                                             <tbody>
                                                                                                 <tr>
                                                                                                     <td style="padding-top:0px !important;mso-padding-top-alt:0px">
                                                                                                         <p style="color:#113337;
-                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;" role="heading" aria-level="7"> {{ __('signup_invitation.second_benefit.title') }} </p>
+                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;"
+                                                                                                           role="heading"
+                                                                                                           aria-level="7"> {{ __('signup_invitation.second_benefit.title') }} </p>
                                                                                                     </td>
                                                                                                 </tr>
                                                                                                 <tr>
                                                                                                     <td style="color:#113337;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; margin:0; padding-top:20px !important; padding-bottom:20px !important;mso-padding-top-alt:20px;mso-padding-bottom-alt:20px">
 
                                                                                                         <!--[if mso]>
-                                                                                                        <div class="list">
+                                                                                                        <div
+                                                                                                            class="list">
                                                                                                         <![endif]-->
-                                                                                                        <p><span style="color: #303030">{{ __('signup_invitation.second_benefit.description') }}</span></p>
+                                                                                                        <p><span
+                                                                                                                style="color: #303030">{{ __('signup_invitation.second_benefit.description') }}</span>
+                                                                                                        </p>
 
                                                                                                         <!--[if mso]>
                                                                                                         </div>
@@ -1246,28 +1504,43 @@
                                                     </tr>
                                                     <tr>
                                                         <td class="gutter">
-                                                            <table class="btn-rtl" border="0" cellspacing="0" cellpadding="0" width="100%" role="presentation">
+                                                            <table class="btn-rtl" border="0" cellspacing="0"
+                                                                   cellpadding="0" width="100%" role="presentation">
                                                                 <tr>
                                                                     <td>
-                                                                        <table class="btn-rtl" border="0" cellspacing="0" cellpadding="0" width="100%" role="presentation">
+                                                                        <table class="btn-rtl" border="0"
+                                                                               cellspacing="0" cellpadding="0"
+                                                                               width="100%" role="presentation">
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <th width="290" class="btn-block" align="center" bgcolor="#FCF9F2" style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
-                                                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" style="background-color: #FCF9F2; text-align:center;" role="presentation">
+                                                                                    <th width="290" class="btn-block"
+                                                                                        align="center" bgcolor="#FCF9F2"
+                                                                                        style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
+                                                                                        <table border="0"
+                                                                                               cellspacing="0"
+                                                                                               cellpadding="0"
+                                                                                               width="100%"
+                                                                                               style="background-color: #FCF9F2; text-align:center;"
+                                                                                               role="presentation">
                                                                                             <tbody>
                                                                                                 <tr>
                                                                                                     <td style="padding-top:20px !important;mso-padding-top-alt:20px">
                                                                                                         <p style="color:#113337;
-                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;" role="heading" aria-level="3"> {{ __('signup_invitation.third_benefit.title') }} </p>
+                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;"
+                                                                                                           role="heading"
+                                                                                                           aria-level="3"> {{ __('signup_invitation.third_benefit.title') }} </p>
                                                                                                     </td>
                                                                                                 </tr>
                                                                                                 <tr>
                                                                                                     <td style="color:#113337;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; margin:0; padding-top:20px !important; padding-bottom:0px !important;mso-padding-top-alt:20px;mso-padding-bottom-alt:0px">
 
                                                                                                         <!--[if mso]>
-                                                                                                        <div class="list">
+                                                                                                        <div
+                                                                                                            class="list">
                                                                                                         <![endif]-->
-                                                                                                        <p><span style="color: #303030">{{ __('signup_invitation.third_benefit.description') }}</span></p>
+                                                                                                        <p><span
+                                                                                                                style="color: #303030">{{ __('signup_invitation.third_benefit.description') }}</span>
+                                                                                                        </p>
 
                                                                                                         <!--[if mso]>
                                                                                                         </div>
@@ -1278,24 +1551,39 @@
                                                                                             </tbody>
                                                                                         </table>
                                                                                     </th>
-                                                                                    <th class="mobileHidden" style="padding-right: 20px;"></th>
-                                                                                    <th class="desktopHidden" height="20">&#xA0;</th>
-                                                                                    <th width="290" class="btn-block" align="center" bgcolor="#FCF9F2" style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
-                                                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" style="background-color: #FCF9F2; text-align:center;" role="presentation">
+                                                                                    <th class="mobileHidden"
+                                                                                        style="padding-right: 20px;"></th>
+                                                                                    <th class="desktopHidden"
+                                                                                        height="20">&#xA0;
+                                                                                    </th>
+                                                                                    <th width="290" class="btn-block"
+                                                                                        align="center" bgcolor="#FCF9F2"
+                                                                                        style=" #000000; word-break:break-word; word-wrap:break-word; overflow-wrap:break-word;">
+                                                                                        <table border="0"
+                                                                                               cellspacing="0"
+                                                                                               cellpadding="0"
+                                                                                               width="100%"
+                                                                                               style="background-color: #FCF9F2; text-align:center;"
+                                                                                               role="presentation">
                                                                                             <tbody>
                                                                                                 <tr>
                                                                                                     <td style="padding-top:20px !important;mso-padding-top-alt:20px">
                                                                                                         <p style="color:#113337;
-                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;" role="heading" aria-level="3">{{ __('signup_invitation.fourth_benefit.title') }}</p>
+                        font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:600; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;"
+                                                                                                           role="heading"
+                                                                                                           aria-level="3">{{ __('signup_invitation.fourth_benefit.title') }}</p>
                                                                                                     </td>
                                                                                                 </tr>
                                                                                                 <tr>
                                                                                                     <td style="color:#113337;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; margin:0; padding-top:20px !important; padding-bottom:0px !important;mso-padding-top-alt:20px;mso-padding-bottom-alt:0px">
 
                                                                                                         <!--[if mso]>
-                                                                                                        <div class="list">
+                                                                                                        <div
+                                                                                                            class="list">
                                                                                                         <![endif]-->
-                                                                                                        <p><span style="color: #303030">{{ __('signup_invitation.fourth_benefit.description') }}</span></p>
+                                                                                                        <p><span
+                                                                                                                style="color: #303030">{{ __('signup_invitation.fourth_benefit.description') }}</span>
+                                                                                                        </p>
 
                                                                                                         <!--[if mso]>
                                                                                                         </div>
@@ -1320,30 +1608,48 @@
                                                     </tr>
                                                 </tbody>
                                             </table>
-                                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #DEF0BE" role="presentation">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                                                   style="background-color: #DEF0BE" role="presentation">
                                                 <tbody>
                                                     <tr>
                                                         <td>
-                                                            <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                                            <table border="0" cellpadding="0" cellspacing="0"
+                                                                   width="100%" role="presentation">
                                                                 <tr>
                                                                     <td height="40">&#xA0;</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td class="hero-text-center" align="center">
                                                                         <p style="color:#000000;
-         font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:400; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;" role="heading" aria-level="3">{{ __('signup_invitation.quick_signup') }}</p>
+         font-family:Segoe UI, Helvetica, Arial, sans-serif;font-style: normal;font-weight:400; font-size:32px;line-height:40px;letter-spacing:-0.02em;margin:0; padding:0;"
+                                                                           role="heading"
+                                                                           aria-level="3">{{ __('signup_invitation.quick_signup') }}</p>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="txt-center" style="padding-top:20px; padding-bottom:0px;" align="center">
-                                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" class="rte-spacer-20" role="presentation">
+                                                                    <td class="txt-center"
+                                                                        style="padding-top:20px; padding-bottom:0px;"
+                                                                        align="center">
+                                                                        <table border="0" cellspacing="0"
+                                                                               cellpadding="0" width="100%"
+                                                                               class="rte-spacer-20"
+                                                                               role="presentation">
                                                                             <tr>
-                                                                                <td class="hero-text-center" style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-size:20px; font-style:normal;line-height:24px;letter-spacing: -0.02em;" align="center">
+                                                                                <td class="hero-text-center"
+                                                                                    style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif; font-size:20px; font-style:normal;line-height:24px;letter-spacing: -0.02em;"
+                                                                                    align="center">
 
                                                                                     <!--[if mso]>
                                                                                     <div class="list">
                                                                                     <![endif]-->
-                                                                                    <p>{{ __('signup_invitation.need_help') }}<br><br><span style="color: #0078D4"><a href="https://rightsupplier.eu/register" target="_blank" class="ms-rte-link" style="color:#0078D4" >{{ __('auth.register') }}</a></span></p>
+                                                                                    <p>{{ __('signup_invitation.need_help') }}
+                                                                                        <br><br><span
+                                                                                            style="color: #0078D4"><a
+                                                                                                href="https://rightsupplier.eu/register"
+                                                                                                target="_blank"
+                                                                                                class="ms-rte-link"
+                                                                                                style="color:#0078D4">{{ __('auth.register') }}</a></span>
+                                                                                    </p>
 
                                                                                     <!--[if mso]>
                                                                                     </div>
@@ -1354,19 +1660,25 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td height="10" style="font-size:0px;line-height:0px" class="spacer-ln-ht-0">&#xA0;</td>
+                                                                    <td height="10"
+                                                                        style="font-size:0px;line-height:0px"
+                                                                        class="spacer-ln-ht-0">&#xA0;
+                                                                    </td>
                                                                 </tr>
                                                             </table>
                                                         </td>
                                                     </tr>
                                                 </tbody>
                                             </table>
-                                            <link rel="stylesheet" href="/libs/cq/experience-fragments/components/xfpage/content.min.css" type="text/css">
+                                            <link rel="stylesheet"
+                                                  href="/libs/cq/experience-fragments/components/xfpage/content.min.css"
+                                                  type="text/css">
 
                                             <style>
                                                 .xf-content-height {
                                                     margin: 0;
                                                 }
+
                                                 .xf-content-height .newpar {
                                                     margin: 0;
                                                     height: 100%;
@@ -1378,17 +1690,23 @@
                                     <!-- FOOTER SECTION STARTS HERE -->
                                     <tr>
                                         <td>
-                                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #FFFFFF;" role="presentation">
+                                            <table width="100%" border="0" cellspacing="0" cellpadding="0"
+                                                   style="background-color: #FFFFFF;" role="presentation">
                                                 <tbody>
                                                     <tr>
                                                         <td height="0" class="spacer-ln-ht-0">&#xA0;</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="txt-align-right" align="left">
-                                                            <table border="0" cellspacing="0" cellpadding="0" width="100%" class="rte-footerspacer-10" role="presentation">
+                                                            <table border="0" cellspacing="0" cellpadding="0"
+                                                                   width="100%" class="rte-footerspacer-10"
+                                                                   role="presentation">
                                                                 <tr>
-                                                                    <td class="gutter" style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-size:18px;line-height:18px;letter-spacing:-0.02em;font-style:normal;">
-                                                                        <p><span style="color: #000000">{{ __('signup_invitation.signature.greeting') }},</span></p>
+                                                                    <td class="gutter"
+                                                                        style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-size:18px;line-height:18px;letter-spacing:-0.02em;font-style:normal;">
+                                                                        <p><span
+                                                                                style="color: #000000">{{ __('signup_invitation.signature.greeting') }},</span>
+                                                                        </p>
                                                                     </td>
                                                                 </tr>
                                                             </table>
@@ -1396,10 +1714,15 @@
                                                     </tr>
                                                     <tr>
                                                         <td class="txt-align-right" align="left">
-                                                            <table border="0" cellspacing="0" cellpadding="0" width="100%" class="rte-footerspacer-10" role="presentation">
+                                                            <table border="0" cellspacing="0" cellpadding="0"
+                                                                   width="100%" class="rte-footerspacer-10"
+                                                                   role="presentation">
                                                                 <tr>
-                                                                    <td class="gutter" style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-size:18px;line-height:18px;letter-spacing:-0.02em;font-style:normal;">
-                                                                        <p><span style="color: #000000">{{ __('signup_invitation.signature.from') }} RightSupplier</span></p>
+                                                                    <td class="gutter"
+                                                                        style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-size:18px;line-height:18px;letter-spacing:-0.02em;font-style:normal;">
+                                                                        <p><span
+                                                                                style="color: #000000">{{ __('signup_invitation.signature.from') }} RightSupplier</span>
+                                                                        </p>
                                                                     </td>
                                                                 </tr>
                                                             </table>
@@ -1407,10 +1730,15 @@
                                                     </tr>
                                                     <tr>
                                                         <td class="txt-align-right" align="left">
-                                                            <table border="0" cellspacing="0" cellpadding="0" width="100%" class="rte-footerspacer-10" role="presentation">
+                                                            <table border="0" cellspacing="0" cellpadding="0"
+                                                                   width="100%" class="rte-footerspacer-10"
+                                                                   role="presentation">
                                                                 <tr>
-                                                                    <td class="gutter" style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-size:18px;line-height:18px;letter-spacing:-0.02em;font-style:normal;">
-                                                                        <p><span style="color: #000000">{{ __('signup_invitation.signature.phone') }}</span></p>
+                                                                    <td class="gutter"
+                                                                        style="color:#000000;font-family:Segoe UI, Helvetica, Arial, sans-serif;font-size:18px;line-height:18px;letter-spacing:-0.02em;font-style:normal;">
+                                                                        <p><span
+                                                                                style="color: #000000">{{ __('signup_invitation.signature.phone') }}</span>
+                                                                        </p>
                                                                     </td>
                                                                 </tr>
                                                             </table>
@@ -1425,21 +1753,28 @@
                                     </tr>
                                     <tr>
                                         <td>
-                                            <table border="0" cellspacing="0" cellpadding="0" width="100%" style="background-color:#FFFFFF;" role="presentation">
+                                            <table border="0" cellspacing="0" cellpadding="0" width="100%"
+                                                   style="background-color:#FFFFFF;" role="presentation">
                                                 <tbody>
                                                     <tr>
                                                         <td>
-                                                            <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                                                            <table border="0" cellspacing="0" cellpadding="0"
+                                                                   width="100%">
                                                                 <tr>
                                                                     <td height="20">&#xA0;</td>
                                                                 </tr>
 
                                                                 <tr>
-                                                                    <td height="5" style="font-size:0px;line-height:5px">&#xA0;</td>
+                                                                    <td height="5"
+                                                                        style="font-size:0px;line-height:5px">&#xA0;
+                                                                    </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="line-height:1px; mso-line-height-rule:exactly;">
-                                                                        <img border="0" src="https://cam-pixel-tracker-prod.azure-api.net/api/p78/track.png" height="1" width="1" style="display:block;height:1px;">
+                                                                        <img border="0"
+                                                                             src="https://cam-pixel-tracker-prod.azure-api.net/api/p78/track.png"
+                                                                             height="1" width="1"
+                                                                             style="display:block;height:1px;">
                                                                     </td>
                                                                 </tr>
                                                             </table>
@@ -1450,10 +1785,16 @@
                                                         <td height="20">&#xA0;</td>
                                                     </tr>
                                                     <td>
-                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%" role="presentation">
+                                                        <table border="0" cellspacing="0" cellpadding="0" width="100%"
+                                                               role="presentation">
                                                             <tr>
-                                                                <td class="gutter" width="100" style="line-height:14px;">
-                                                                    <img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png" alt="RightSupplier Logo" style="display:block; height:100px;" height="50" />
+                                                                <td class="gutter" width="100"
+                                                                    style="line-height:14px;">
+                                                                    <img
+                                                                        src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png"
+                                                                        alt="RightSupplier Logo"
+                                                                        style="display:block; height:100px;"
+                                                                        height="50" />
                                                                 </td>
                                                             </tr>
                                                         </table>

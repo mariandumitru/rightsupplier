@@ -19,7 +19,7 @@ interface UserServiceInterface
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void;
 
     public function create(array $validated): User;
-    public function createFromGoogle(GoogleUser $googleUser): User;
+    public function createFromGoogle(GoogleUser $googleUser, string $language): User;
     public function getPlainPassword(GoogleUser $googleUser): string;
     public function getUsersWithoutCompany(string $targetDate): Collection;
 }

@@ -98,7 +98,7 @@ class PagesController extends Controller
 
     public function testPage(): View
     {
-        return view('mail.signup_invitation');
+        return view('mail.welcome_suppliers');
     }
 
     public function showGenericError(): View

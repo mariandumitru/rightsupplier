@@ -2,9 +2,12 @@
 
 namespace App\Jobs;
 
-use App\Mail\SignupInvitation;
+use App\Mail\Welcome;
+use App\Services\Mail\MailServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class SendEmail implements ShouldQueue
@@ -15,8 +18,9 @@ class SendEmail implements ShouldQueue
      * Create a new job instance.
      */
     public function __construct(
-        private array  $emails,
-        private string $language,
+        private string $recipient,
+        private array $params,
+        private string $template
     )
     {
     }
@@ -26,9 +30,25 @@ class SendEmail implements ShouldQueue
      */
     public function handle(): void
     {
-        foreach ($this->emails as $email) {
-            Mail::to($email)->send(new SignupInvitation($this->language));
+        $template  = $this->getTemplate($this->params, $this->template);
+
+        if (!$template instanceof Mailable) {
+            Log::error(sprintf('Could not find any template called %s', $this->template));
+            return;
         }
 
+        try {
+            Mail::to($this->recipient)->send($template);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Error sending email template %s, got: %s', $this->template, $e->getMessage()));
+        }
+    }
+
+    private function getTemplate(array $params, string $templateName): ?Mailable
+    {
+        return match ($templateName) {
+            MailServiceInterface::WELCOME_TEMPLATE => new Welcome($params),
+            default => null,
+        };
     }
 }

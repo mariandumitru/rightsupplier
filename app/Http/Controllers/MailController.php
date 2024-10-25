@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SendEmailsRequest;
-use App\Jobs\SendEmail;
+use App\Jobs\SendSignupInvitations;
 use App\Services\Mail\MailServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Bus;
@@ -32,7 +32,7 @@ class MailController extends Controller
         $emailsData = $mailService->getEmails($validated);
 
         collect($emailsData['valid_emails'])->chunk(10)->each(function ($chunk) use ($validated) {
-            Bus::dispatch(new SendEmail($chunk->all(), $validated['language']));
+            Bus::dispatch(new SendSignupInvitations($chunk->all(), $validated['language']));
         });
 
         $message = $mailService->getMessage($emailsData);
