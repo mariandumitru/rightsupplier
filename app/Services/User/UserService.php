@@ -2,13 +2,19 @@
 
 namespace App\Services\User;
 
+use App\Jobs\CreateLanguageSetting;
+use App\Jobs\NotifyAdmins;
+use App\Jobs\SendEmail;
 use App\Models\NotificationHistory;
 use App\Models\User;
+use App\Notifications\NewUserRegisteredNotification;
+use App\Services\Mail\MailServiceInterface;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 use Laravel\Socialite\Contracts\User as GoogleUser;
@@ -43,7 +49,7 @@ class UserService implements UserServiceInterface
     /**
      * @throws Exception
      */
-    public function createFromGoogle(GoogleUser $googleUser): User
+    public function createFromGoogle(GoogleUser $googleUser, string $language): User
     {
         $name      = explode(" ", $googleUser->name);
         $firstName = $name[0];
@@ -63,6 +69,18 @@ class UserService implements UserServiceInterface
         if (!$user instanceof User) {
             throw new Exception('Unable to create user.');
         }
+
+            Bus::chain(
+                [
+                    new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                    new SendEmail(
+                        recipient: $user->email,
+                        params:    ['user' => $user, 'language' => $language],
+                        template:  MailServiceInterface::WELCOME_TEMPLATE,
+                    ),
+                    new CreateLanguageSetting($user, $language),
+                ]
+            )->dispatch();
 
         return $user;
     }

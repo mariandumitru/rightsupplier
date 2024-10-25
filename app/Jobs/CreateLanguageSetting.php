@@ -14,7 +14,10 @@ class CreateLanguageSetting implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(private readonly User $user)
+    public function __construct(
+        private readonly User $user,
+        private string $language
+    )
     {
     }
 
@@ -23,7 +26,6 @@ class CreateLanguageSetting implements ShouldQueue
      */
     public function handle(): void
     {
-        $languageCode = session('language') ?? request()->getPreferredLanguage(['en', 'ro']);
-        Setting::create(['user_id' => $this->user->id, 'name' => 'language', 'value' => $languageCode]);
+        Setting::create(['user_id' => $this->user->id, 'name' => 'language', 'value' => $this->language]);
     }
 }

@@ -9,6 +9,7 @@ use App\Notifications\SendAccountDetailsNotification;
 use App\Services\User\UserServiceInterface;
 use Exception;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -33,14 +34,16 @@ class SocialLoginController extends Controller
     public function handleGoogleCallback(UserServiceInterface $userService): RedirectResponse
     {
         try {
+            $language  = App::getLocale();
             $googleUser = Socialite::driver('google')->user();
             $user       = User::where('email', $googleUser->email)->first();
 
             if (!$user instanceof User) {
-                $user = $userService->createFromGoogle($googleUser);
+                $user = $userService->createFromGoogle($googleUser, $language);
                 $pass = $userService->getPlainPassword($googleUser);
+
                 $user->notify(new SendAccountDetailsNotification($pass));
-                event(new Registered($user));
+
                 Auth::login($user);
 
                 return redirect()->route('choose.role', ['userId' => $user->id]);
