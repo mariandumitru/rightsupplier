@@ -6,6 +6,7 @@ use App\Models\Demand;
 use App\Services\Lead\LeadsServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
 
 class CreateLeadFromDemand implements ShouldQueue
 {
@@ -17,6 +18,10 @@ class CreateLeadFromDemand implements ShouldQueue
 
     public function handle(LeadsServiceInterface $leadsService): void
     {
-        $leadsService->bulkCreateFromDemand($this->demand);
+        try {
+            $leadsService->bulkCreateFromDemand($this->demand);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not create bulk leads from demand. Got : %s', $e->getMessage()));
+        }
     }
 }

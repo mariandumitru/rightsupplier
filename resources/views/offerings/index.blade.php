@@ -42,7 +42,6 @@
                                                 <h3 class="text-xs md:text-md md:font-bold text-gray-700">
                                                     {{ App::isLocale('ro') ? $offering->subcategory->name_ro : $offering->subcategory->name }}
                                                 </h3>
-                                                <p class="hidden sm:block mt-1 text-sm text-gray-500">{{ $offering->subcategory->description ? __('categories.' . $offering->subcategory->description) : '' }}</p>
                                             </div>
                                         </div>
                                         <div

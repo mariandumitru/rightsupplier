@@ -33,8 +33,8 @@ class ContactMessageController extends Controller
     {
         try {
             $validated = $request->validated();
-            ContactMessage::create($validated);
-            NotifyAdmins::dispatch(new SendContactMessageCreatedNotification());
+            $message = ContactMessage::create($validated);
+            NotifyAdmins::dispatch(new SendContactMessageCreatedNotification($message));
 
             return redirect()->route('contact.message.sent');
         } catch (\Exception $e) {
