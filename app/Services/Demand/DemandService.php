@@ -3,10 +3,9 @@
 namespace App\Services\Demand;
 
 use App\Jobs\CreateLeadFromDemand;
-use App\Jobs\NotifyAdmindAboutDemandCreated;
 use App\Jobs\NotifyAdmins;
 use App\Models\Demand;
-use App\Notifications\DemandCreatedNotification;
+use App\Notifications\Admins\DemandCreatedNotification;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;

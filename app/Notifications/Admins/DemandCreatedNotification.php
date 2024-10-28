@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Notifications;
+namespace App\Notifications\Admins;
 
 use App\Models\Demand;
 use Illuminate\Bus\Queueable;

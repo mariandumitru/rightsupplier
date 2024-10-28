@@ -6,11 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
-use App\Jobs\NotifyUser;
 use App\Jobs\SendEmail;
 use App\Models\User;
-use App\Notifications\NewUserRegisteredNotification;
-use App\Notifications\WelcomeEmail;
+use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Providers\RouteServiceProvider;
 use App\Services\Mail\MailServiceInterface;
 use App\Services\User\UserServiceInterface;
@@ -32,8 +30,10 @@ class RegisteredUserController extends Controller
         return view('auth.register', ['roles' => $roles]);
     }
 
-    public function store(RegisterRequest $request, UserServiceInterface $userService): RedirectResponse
-    {
+    public function store(
+        RegisterRequest $request,
+        UserServiceInterface $userService
+    ): RedirectResponse {
         try {
             $validated = $request->validated();
             $user      = $userService->create($validated);

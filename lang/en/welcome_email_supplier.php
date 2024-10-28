@@ -13,12 +13,5 @@ return [
     ],
     'login' => ':login_start Login here :login_end to complete your setup. For a full overview of how RightSupplier works, check out our :how_start How It Works section :how_end.',
     'privacy' => 'We prioritize your privacy, and all information shared on our platform is handled with the highest level of confidentiality, fully compliant with data protection standards.',
-    'signature' => [
-        'greeting'       => "Sincerely",
-        'from' => 'Team RightSupplier',
-        'phone' => '+40754461659',
-        'website' => 'https://rightsupplier.eu'
-    ],
-    'rights_reserved' => 'All Rights Reserved.',
 ];
 

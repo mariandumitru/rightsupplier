@@ -14,11 +14,4 @@ return [
     ],
     'login'           => ':login_start Login here :login_end to set up your profile and submit your first demand. For more details on how RightSupplier works, check out our :how_start How It Works section :how_end.',
     'privacy'         => 'We respect your privacy, and your information remains confidential throughout the matching process. Only when a match is confirmed will your contact details be shared with the supplier.',
-    'signature'       => [
-        'greeting' => "Thank you",
-        'from'     => 'The RightSupplier Team',
-        'phone'    => '+40754461659',
-        'website'  => 'https://rightsupplier.eu'
-    ],
-    'rights_reserved' => 'All Rights Reserved.',
 ];

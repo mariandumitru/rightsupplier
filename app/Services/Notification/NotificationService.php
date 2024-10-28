@@ -7,9 +7,7 @@ use App\Dto\NotificationHistoryDto;
 use App\Models\MembershipInvitation;
 use App\Models\MembershipInvitation as MembershipInvitationHistory;
 use App\Models\NotificationHistory;
-use App\Models\User;
 use App\Notifications\MembershipInvitationNotification;
-use App\Notifications\WelcomeEmail;
 use Carbon\Carbon;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Collection;
@@ -17,11 +15,6 @@ use Illuminate\Support\Facades\Log;
 
 class NotificationService implements NotificationServiceInterface
 {
-    public function sendWelcomeEmail(User $user): void
-    {
-        $user->notify(new WelcomeEmail());
-    }
-
     public function createBulkMembershipInvitation(Collection $emailsChunks): void
     {
         foreach ($emailsChunks as $chunk) {

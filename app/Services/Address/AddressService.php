@@ -9,20 +9,24 @@ class AddressService implements AddressServiceInterface
 {
     public function create(array $validated, int $companyId): void
     {
-        $country = Country::where('name', $validated['country'])->first();
+        try {
+            $country = Country::where('name', $validated['country'])->first();
 
-        Address::create(
-            [
-                'company_id'   => $companyId,
-                'country'      => $validated['country'],
-                'country_code' => $country->iso2,
-                'state'        => $validated['state'] ?? null,
-                'city'         => $validated['city'] ?? null,
-                'continent'    => $country->region,
-                'region'       => $country->subregion ?? null,
-                'address'      => $validated['address'] ?? null,
-            ]
-        );
+            Address::create(
+                [
+                    'company_id'   => $companyId,
+                    'country'      => $validated['country'],
+                    'country_code' => $country->iso2,
+                    'state'        => $validated['state'] ?? null,
+                    'city'         => $validated['city'] ?? null,
+                    'continent'    => $country->region,
+                    'region'       => $country->subregion ?? null,
+                    'address'      => $validated['address'] ?? null,
+                ]
+            );
+        } catch (\Exception $e) {
+            throw $e;
+        }
     }
 
     public function update(Address $address, array $validated): Address

@@ -22,20 +22,24 @@ class CompanyService implements CompanyServiceInterface
 
     public function create(array $validated): Company
     {
-        $validated['name'] = $this->getName($validated['name']);
-        $validated['phone'] = $this->phoneService->getWithPrefix($validated['phone_code'], $validated['phone']);
-        $validated['website'] = $this->getWebsite($validated['website']);
+        try {
+            $validated['name'] = $this->getName($validated['name']);
+            $validated['phone'] = $this->phoneService->getWithPrefix($validated['phone_code'], $validated['phone']);
+            $validated['website'] = $this->getWebsite($validated['website']);
 
-        $company = Company::create($validated);
+            $company = Company::create($validated);
 
-        $this->assignCompanyToAuthUser($company->id);
+            $this->assignCompanyToAuthUser($company->id);
 
-        $company->update(
-            [
-                'has_details_completed' => true,
-                'credits'               => self::SIGNUP_BONUS_CREDITS,
-            ]
-        );
+            $company->update(
+                [
+                    'has_details_completed' => true,
+                    'credits'               => self::SIGNUP_BONUS_CREDITS,
+                ]
+            );
+        } catch (\Exception $e) {
+            throw $e;
+        }
 
         return $company;
     }

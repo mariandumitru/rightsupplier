@@ -7,7 +7,7 @@
             <div class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
                 <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
                     <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
-                        {{ __('user.edit_user') }}
+                        {{ __('company.add_company_details') }}
                     </h1>
                     <form method="POST" action="{{ route('company.store') }}" class="space-y-4 md:space-y-6">
                         @csrf
