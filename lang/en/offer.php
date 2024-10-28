@@ -5,7 +5,7 @@ return [
     'add' => 'Add to offers',
     'created_notification'    => [
         'subject'  => 'Adding :offer in your offer was approved..',
-        'greeting' => 'Good news, :company! :offer is now part of your offer.',
+        'greeting' => 'Good news, :user! :offer is now part of your offer.',
         'line'     => 'Now wait for the match to happen with the right customer and your next lead will be available.',
     ],
     "view_your_categories"   => "View all your products and services categories",

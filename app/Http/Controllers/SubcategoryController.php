@@ -95,6 +95,7 @@ class SubcategoryController extends Controller
     public function delete(int $id): RedirectResponse
     {
         $subcategory = Subcategory::findOrFail($id);
+
         if (Demand::where('subcategory_id', $id)->get()->count() > 0) {
             return redirect()->back()->withErrors(['error' => 'This subcategory cannot be deleted. There are demands and offerings based on it']);
         }

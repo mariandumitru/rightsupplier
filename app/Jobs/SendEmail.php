@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Mail\CompanyDetailsBonus;
 use App\Mail\NewLead;
+use App\Mail\PendingOfferCreated;
 use App\Mail\Welcome;
 use App\Services\Mail\MailServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -52,6 +53,7 @@ class SendEmail implements ShouldQueue
             MailServiceInterface::WELCOME_TEMPLATE => new Welcome($params),
             MailServiceInterface::COMPANY_DETAILS_BONUS_TEMPLATE => new CompanyDetailsBonus($params),
             MailServiceInterface::NEW_LEAD_TEMPLATE => new NewLead($params),
+            MailServiceInterface::PENDING_OFFER_CREATED => new PendingOfferCreated($params),
             default => null,
         };
     }

@@ -2,15 +2,16 @@
 
 namespace App\Services\Subcategory;
 
+use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Offering;
 use App\Models\PendingSubcategory;
 use App\Models\Subcategory;
 use App\Models\User;
 use App\Notifications\PendingDemandApprovedNotification;
-use App\Notifications\OfferCreatedNotification;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Mail\MailServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use Illuminate\Support\Facades\Log;
 
@@ -20,7 +21,9 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
         private LeadsServiceInterface     $leadsService,
         private DemandServiceInterface    $demandService,
         private OfferingsServiceInterface $offeringsService
-    ){}
+    )
+    {
+    }
 
     /**
      * @throws \Exception
@@ -63,15 +66,15 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
         try {
             return Subcategory::create(
                 [
-                    'category_id' => $validated['category_id'],
-                    'name' => $validated['name'],
-                    'name_ro' => $validated['name_ro'],
-                    'description' => $validated['description'],
+                    'category_id'    => $validated['category_id'],
+                    'name'           => $validated['name'],
+                    'name_ro'        => $validated['name_ro'],
+                    'description'    => $validated['description'],
                     'description_ro' => $validated['description_ro'] ?? null,
                 ]
             );
         } catch (\Exception $e) {
-            Log::error(sprintf('ERROR: could not create subcategory. Got: %s',$e->getMessage()));
+            Log::error(sprintf('ERROR: could not create subcategory. Got: %s', $e->getMessage()));
             throw $e;
         }
     }
@@ -89,9 +92,9 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
     {
         try {
             $companyId = $validated['company_id'];
-            $demand = $this->demandService->createDemand($this->leadsService, $validated);
+            $demand    = $this->demandService->createDemand($this->leadsService, $validated);
         } catch (\Exception $e) {
-            Log::error(sprintf('ERROR: could not create demand. Got: %s',$e->getMessage()));
+            Log::error(sprintf('ERROR: could not create demand. Got: %s', $e->getMessage()));
 
             throw $e;
         }
@@ -103,19 +106,28 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
 
     private function createOffer(array $validated, int $subcategoryId): void
     {
-        $companyId = $validated['company_id'];
-        $offerData = [
-            'category_id' => $validated['category_id'],
-            'company_id' => $companyId,
-            'subcategories_ids' => [$subcategoryId],
-        ];
+        try {
+            $companyId = $validated['company_id'];
+            $offerData = [
+                'category_id'       => $validated['category_id'],
+                'company_id'        => $companyId,
+                'subcategories_ids' => [$subcategoryId],
+            ];
 
-        $this->offeringsService->createOffering($offerData);
+            $this->offeringsService->createOffering($offerData);
 
-        $offering = Offering::where(['company_id' => $companyId, 'subcategory_id' => $subcategoryId])->first();
+            $offering = Offering::where(['company_id' => $companyId, 'subcategory_id' => $subcategoryId])->first();
 
-        /** @var User $user */
-        $user = Company::find($companyId)->user;
-        $user->notify(new OfferCreatedNotification($offering));
+            /** @var User $user */
+            $user = $offering->company->user;
+
+            SendEmail::dispatch(
+                recipient: $user->email,
+                params:    ['user' => $user, 'offering' => $offering],
+                template:  MailServiceInterface::PENDING_OFFER_CREATED,
+            );
+        } catch (\Exception $e) {
+            throw $e;
+        }
     }
 }

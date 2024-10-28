@@ -39,8 +39,7 @@
                         <textarea id="description" name="description" rows="4"
                                   class="text-gray-900 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
                                   placeholder="{{ __('demand.description_placeholder') }}"
-                        >
-                        </textarea>
+                        ></textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
                     <x-primary-button class="ml-4">
