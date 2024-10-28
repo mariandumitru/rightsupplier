@@ -4,63 +4,70 @@ namespace App\Services\Notification;
 
 use App\Dto\MembershipInvitationDto;
 use App\Dto\NotificationHistoryDto;
+use App\Jobs\SendSignupInvitations;
 use App\Models\MembershipInvitation;
 use App\Models\MembershipInvitation as MembershipInvitationHistory;
 use App\Models\NotificationHistory;
-use App\Notifications\MembershipInvitationNotification;
 use Carbon\Carbon;
-use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
 
 class NotificationService implements NotificationServiceInterface
 {
     public function createBulkMembershipInvitation(Collection $emailsChunks): void
     {
-        foreach ($emailsChunks as $chunk) {
-            foreach ($chunk as $emailData) {
-                if (is_null($emailData['email'])) {
-                    continue;
+        try {
+            foreach ($emailsChunks as $chunk) {
+                foreach ($chunk as $emailData) {
+                    if (is_null($emailData['email'])) {
+                        continue;
+                    }
+
+                    $existingInvitation = MembershipInvitation::where(
+                        [
+                            'name'           => self::MEMBERSHIP_INVITATION,
+                            'receiver_email' => $emailData['email'],
+                        ]
+                    )->first();
+
+                    if (!is_null($existingInvitation)) {
+                        continue;
+                    }
+
+                    $notificationDto = new MembershipInvitationDto(
+                        emailData:        $emailData,
+                        notificationName: 'user_company_reminder',
+                    );
+
+                    $this->createMembershipInvitation($notificationDto);
                 }
-
-                $existingInvitation = MembershipInvitation::where(
-                    [
-                        'name'           => self::MEMBERSHIP_INVITATION,
-                        'receiver_email' => $emailData['email'],
-                    ]
-                )->first();
-
-                if (!is_null($existingInvitation)) {
-                    continue;
-                }
-
-                $notificationDto = new MembershipInvitationDto(
-                    emailData:        $emailData,
-                    notificationName: 'user_company_reminder',
-                );
-
-                $this->createMembershipInvitation($notificationDto);
             }
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not create bulk membership invitations: %s', $e->getMessage()));
         }
+
     }
 
     public function sendAutomatedMembershipInvitations(): void
     {
-        MembershipInvitation::where(
-            [
-                'name'    => self::MEMBERSHIP_INVITATION,
-                'channel' => self::CHANNEL_EMAIL,
-                'status'  => self::STATUS_PENDING,
-            ]
-        )->chunk(self::MEMBERSHIP_INVITATION_BATCH_LIMIT, function ($unsentInvitations) {
-            foreach ($unsentInvitations as $invitation) {
-                $notifiable = new AnonymousNotifiable;
-                $notifiable->route('mail', $invitation->receiver_email);
-                $notifiable->notify(new MembershipInvitationNotification($invitation->receiver_name));
-
-                $invitation->update(['status' => self::STATUS_SENT]);
-            }
-        });
+        try {
+            MembershipInvitation::where(
+                [
+                    'name'    => self::MEMBERSHIP_INVITATION,
+                    'channel' => self::CHANNEL_EMAIL,
+                    'status'  => self::STATUS_PENDING,
+                ]
+            )->chunk(self::MEMBERSHIP_INVITATION_BATCH_LIMIT, function ($unsentInvitations) {
+                $emails = $unsentInvitations->pluck('email')->toArray();
+                Bus::dispatch(new SendSignupInvitations($emails, 'ro'));
+                foreach ($unsentInvitations as $invitation) {
+                    $invitation->update(['status' => self::STATUS_SENT]);
+                }
+            });
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not send automated memebership invitations: %s', $e->getMessage()));
+        }
     }
 
     public function createNotificationHistory(NotificationHistoryDto $dto): void
@@ -79,13 +86,13 @@ class NotificationService implements NotificationServiceInterface
             } else {
                 NotificationHistory::create(
                     [
-                        'user_id'  => $dto->getUser()->id,
-                        'name'     => $dto->getNotificationName(),
-                        'country'  => $dto->getCountry(),
-                        'channel'  => $dto->getChannel(),
-                        'status'   => $dto->getStatus(),
-                        'start_at' => $dto->getStartAt(),
-                        'end_at'   => $dto->getEndAt(),
+                        'user_id'    => $dto->getUser()->id,
+                        'name'       => $dto->getNotificationName(),
+                        'country'    => $dto->getCountry(),
+                        'channel'    => $dto->getChannel(),
+                        'status'     => $dto->getStatus(),
+                        'start_at'   => $dto->getStartAt(),
+                        'end_at'     => $dto->getEndAt(),
                         'created_at' => Carbon::now(),
                         'updated_at' => Carbon::now(),
                     ]

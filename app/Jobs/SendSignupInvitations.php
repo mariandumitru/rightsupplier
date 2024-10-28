@@ -26,9 +26,6 @@ class SendSignupInvitations implements ShouldQueue
      */
     public function handle(): void
     {
-        foreach ($this->emails as $email) {
-            Mail::to($email)->send(new SignupInvitation($this->language));
-        }
-
+        Mail::to($this->emails)->send(new SignupInvitation($this->language));
     }
 }
