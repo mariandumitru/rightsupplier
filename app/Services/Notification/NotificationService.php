@@ -66,7 +66,7 @@ class NotificationService implements NotificationServiceInterface
                 }
             });
         } catch (\Exception $e) {
-            Log::error(sprintf('Could not send automated memebership invitations: %s', $e->getMessage()));
+            throw $e;
         }
     }
 
