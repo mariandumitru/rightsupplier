@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Models\ContactMessage;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -13,9 +14,8 @@ class SendContactMessageCreatedNotification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct(private ContactMessage $message)
     {
-        //
     }
 
     /**
@@ -34,10 +34,14 @@ class SendContactMessageCreatedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-                    ->subject('New contact message')
-                    ->line('We have a new contact message!.')
-                    ->action('Check the messages', route('contact.messages.admin.index'))
-                    ->line('Thank you for using our application!');
+            ->subject('New contact message')
+            ->line('We have a new contact message!.')
+            ->line(sprintf('full_name: %s', $this->message->full_name))
+            ->line(sprintf('company: %s', $this->message->company))
+            ->line(sprintf('email: %s', $this->message->email))
+            ->line(sprintf('subject: %s', $this->message->subject))
+            ->line(sprintf('message: %s', $this->message->message))
+            ->action('Check the messages in admin dashboard', route('contact.messages.admin.index'));
     }
 
     /**
