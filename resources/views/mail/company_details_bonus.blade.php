@@ -26,8 +26,9 @@
                      src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/campaigns/20-credits.webp"
                      alt="">
 
-                {{--                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">{{ __('company_details_bonus.greeting') }}, {{ $user->getFullName() }},</h2>--}}
-                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">{{ __('company_details_bonus.greeting') }}, VASILE,</h2>
+                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">
+                    {{ __('company_details_bonus.greeting') }}, {{ $user->first_name }},
+                </h2>
 
                 <p style="font-size: 16px; margin-top: 14px; color: #4b5563; line-height: 24px;">{{ __('company_details_bonus.good_news') }}</p>
                 <p style="font-size: 16px; margin-top: 14px; color: #4b5563; line-height: 24px;">{{ __('company_details_bonus.unlock_leads') }}</p>

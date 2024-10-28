@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -28,7 +29,7 @@ class CompanyDetailsBonus extends Mailable
         App::setLocale($this->params['language']);
 
         return new Envelope(
-            subject: 'Company Details Bonus',
+            subject: __('company_details_bonus.subject'),
         );
     }
 
@@ -37,8 +38,14 @@ class CompanyDetailsBonus extends Mailable
      */
     public function content(): Content
     {
+        App::setLocale($this->params['language']);
+
+        /** @var  User $user */
+        $user = $this->params['user'];
+
         return new Content(
-            view: 'view.name',
+            view: 'mail.company_details_bonus',
+            with: ['user' => $user]
         );
     }
 
