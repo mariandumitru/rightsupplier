@@ -3,14 +3,14 @@
 namespace App\Services\Lead;
 
 use App\Jobs\DeleteDemandFromLeads;
-use App\Jobs\NotifyUser;
+use App\Jobs\SendEmail;
 use App\Jobs\SendLeadNotification;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
-use App\Notifications\LeadNotification;
 use App\Services\Demand\DemandServiceInterface;
+use App\Services\Mail\MailServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
 
@@ -47,22 +47,31 @@ class LeadsService implements LeadsServiceInterface
 
     public function bulkCreateFromDemand(Demand $demand): void
     {
-        $subcategoryId = $demand->subcategory->id;
-        Company::whereHas('offerings', function ($query) use ($subcategoryId) {
-            $query->where('subcategory_id', $subcategoryId);
-        })->with(['offerings'])
-               ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($demand) {
-                   /** @var Company $supplier */
-                   foreach ($suppliers as $supplier) {
-                       if ($supplier->id === $demand->buyer->id) {
-                           continue;
+        try {
+            $subcategoryId = $demand->subcategory->id;
+            Company::whereHas('offerings', function ($query) use ($subcategoryId) {
+                $query->where('subcategory_id', $subcategoryId);
+            })->with(['offerings'])
+                   ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($demand) {
+                       /** @var Company $supplier */
+                       foreach ($suppliers as $supplier) {
+                           if ($supplier->id === $demand->buyer->id) {
+                               continue;
+                           }
+
+                           $this->create($demand, $supplier->id);
+
+                           SendEmail::dispatch(
+                               recipient: $supplier->email,
+                               params:    ['user' => $supplier->user, 'language' => $supplier->user->getLanguage()],
+                               template:  MailServiceInterface::NEW_LEAD_TEMPLATE,
+                           );
                        }
+                   });
+        } catch (\Exception $e) {
+            throw $e;
+        }
 
-                       $this->create($demand, $supplier->id);
-
-                       NotifyUser::dispatch($supplier->user, new LeadNotification($supplier->name) );
-                   }
-               });
     }
 
     public function bulkCreateFromOffering(Offering $offering): void
@@ -91,7 +100,11 @@ class LeadsService implements LeadsServiceInterface
             $this->create($demand, $company->id);
         }
 
-        $company->user->notify(new LeadNotification($company->name));
+        SendEmail::dispatch(
+            recipient: $company->email,
+            params:    ['user' => $company->user, 'language' => $company->user->getLanguage()],
+            template:  MailServiceInterface::NEW_LEAD_TEMPLATE,
+        );
     }
 
     public function getLeads(): Collection

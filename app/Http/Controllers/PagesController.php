@@ -105,6 +105,6 @@ class PagesController extends Controller
     #TEST
     public function testPage(): View
     {
-        return view('mail.company_details_bonus');
+        return view('mail.new_lead');
     }
 }
