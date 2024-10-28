@@ -44,9 +44,9 @@
                 </p>
 
                 <div style="margin-top: 30px;">
-                    <p style="color: #4b5563; line-height: 16px;">{{ __('welcome_email_supplier.signature.greeting') }},</p>
-                    <p style="color: #4b5563; line-height: 16px;">{{ __('welcome_email_supplier.signature.from') }}</p>
-                    <p style="color: #4b5563; line-height: 16px;">{{ __('welcome_email_supplier.signature.phone') }}</p>
+                    <p style="color: #4b5563; line-height: 16px;">{{ __('common.signature.greeting') }},</p>
+                    <p style="color: #4b5563; line-height: 16px;">{{ __('common.signature.from') }}</p>
+                    <p style="color: #4b5563; line-height: 16px;">{{ __('common.signature.phone') }}</p>
                     <a href="https://rightsupplier.eu">
                         <img style="width: 100px; height: auto;"
                              src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png" alt="RightSupplier Logo"
@@ -59,7 +59,7 @@
                 <p style="color: #6b7280; font-size: 14px;">{{ __('welcome_email_supplier.privacy') }}</p>
 
                 <p style="color: #6b7280; font-size: 14px;">© {{\Carbon\Carbon::now()->year}} <a
-                        href="https://rightsupplier.eu">RightSupplier™</a>. {{ __('welcomed_email_supplier.rights_reserved') }}
+                        href="https://rightsupplier.eu">RightSupplier™</a>. {{ __('common.rights_reserved') }}
                 </p>
             </footer>
         </section>

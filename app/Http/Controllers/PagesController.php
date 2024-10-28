@@ -96,13 +96,15 @@ class PagesController extends Controller
         return view('pages.tc_and_policies.terms_conditions');
     }
 
-    public function testPage(): View
-    {
-        return view('mail.welcome_suppliers');
-    }
-
     public function showGenericError(): View
     {
         return view('errors.generic');
+    }
+
+
+    #TEST
+    public function testPage(): View
+    {
+        return view('mail.company_details_bonus');
     }
 }

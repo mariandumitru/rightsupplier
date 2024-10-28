@@ -31,20 +31,27 @@ class CompanyController extends Controller
 
     public function create(): View
     {
-        $user          = $this->authUser();
-        $nameFromEmail = CompanyNameExtractor::getCompanyName($user->email);
-        $countries     = Country::all();
-        $firstCountry  = Country::where('iso2', 'RO')->first();
+        try {
+            $user          = $this->authUser();
+            $nameFromEmail = CompanyNameExtractor::getCompanyName($user->email);
+            $countries     = Country::all();
+            $firstCountry  = Country::where('iso2', 'RO')->first();
 
-        return view(
-            'companies.forms.create',
-            [
-                'user'          => $user,
-                'nameFromEmail' => $nameFromEmail,
-                'countries'     => $countries,
-                'firstCountry'  => $firstCountry,
-            ]
-        );
+            return view(
+                'companies.forms.create',
+                [
+                    'user'          => $user,
+                    'nameFromEmail' => $nameFromEmail,
+                    'countries'     => $countries,
+                    'firstCountry'  => $firstCountry,
+                ]
+            );
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not  access "create company view". Error: %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
+
     }
 
     public function store(
@@ -53,14 +60,21 @@ class CompanyController extends Controller
         AddressServiceInterface $addressService
     ): RedirectResponse
     {
-        $user      = $this->authUser();
-        $validated = $request->validated();
-        $company   = $companyService->create($validated);
-        $addressService->create($validated, $company->id);
+        try {
+            $user      = $this->authUser();
+            $validated = $request->validated();
+            $company   = $companyService->create($validated);
+            $addressService->create($validated, $company->id);
 
-        NotifyUser::dispatch($user, new SendSignupBonusReceivedNotification());
+            NotifyUser::dispatch($user, new SendSignupBonusReceivedNotification());
 
-        return redirect()->route('pages.dashboard');
+            return redirect()->route('pages.dashboard');
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not store company. Error: %s', $e->getMessage()));
+
+            return redirect()->error('error.generic');
+        }
+
     }
 
     public function edit(int $id): View

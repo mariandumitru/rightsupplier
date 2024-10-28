@@ -18,7 +18,6 @@ interface NotificationServiceInterface
 
     public const int MEMBERSHIP_INVITATION_BATCH_LIMIT = 10;
 
-    public function sendWelcomeEmail(User $user): void;
     public function createBulkMembershipInvitation(Collection $emailsChunks): void;
     public function sendAutomatedMembershipInvitations(): void;
     public function createNotificationHistory(NotificationHistoryDto $dto): void;

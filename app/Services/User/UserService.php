@@ -5,9 +5,8 @@ namespace App\Services\User;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
-use App\Models\NotificationHistory;
 use App\Models\User;
-use App\Notifications\NewUserRegisteredNotification;
+use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Services\Mail\MailServiceInterface;
 use Carbon\Carbon;
 use Exception;
@@ -16,8 +15,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Role;
 use Laravel\Socialite\Contracts\User as GoogleUser;
+use Spatie\Permission\Models\Role;
 
 class UserService implements UserServiceInterface
 {
