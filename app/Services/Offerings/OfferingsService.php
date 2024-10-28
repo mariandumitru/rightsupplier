@@ -22,40 +22,44 @@ class OfferingsService implements OfferingsServiceInterface
 
     public function createOffering(array $validated): void
     {
-        $company          = Company::find($validated['company_id']);
-        $subCategoriesIds = $validated['subcategories_ids'] ?? null;
-        $categoryId       = $validated['category_id'];
+        try {
+            $company          = Company::find($validated['company_id']);
+            $subCategoriesIds = $validated['subcategories_ids'] ?? null;
+            $categoryId       = $validated['category_id'];
 
-        $existingSubcategoriesIds = $this->getExistingSubcategoriesIds($categoryId, $validated['company_id']);
+            $existingSubcategoriesIds = $this->getExistingSubcategoriesIds($categoryId, $validated['company_id']);
 
-        if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
-            DeleteRemovedOfferings::dispatch($existingSubcategoriesIds, $company->id);
+            if (is_null($subCategoriesIds) && count($existingSubcategoriesIds) > 0) {
+                DeleteRemovedOfferings::dispatch($existingSubcategoriesIds, $company->id);
 
-            return;
-        }
-
-        foreach ($subCategoriesIds as $subcategoryId) {
-            $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
-
-            if (is_null($offering)) {
-                $offering = Offering::create(
-                    [
-                        'subcategory_id' => $subcategoryId,
-                        'company_id'     => $company->id,
-                    ]
-                );
-
-                CreateLeadFromOffering::dispatch($offering);
+                return;
             }
-        }
 
-        $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
-        DeleteDetachedSubcategoriesAndOffering::dispatch(
-            $updatedExistingSubcategoriesIds,
-            $subCategoriesIds,
-            $categoryId,
-            $company->id
-        );
+            foreach ($subCategoriesIds as $subcategoryId) {
+                $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
+
+                if (is_null($offering)) {
+                    $offering = Offering::create(
+                        [
+                            'subcategory_id' => $subcategoryId,
+                            'company_id'     => $company->id,
+                        ]
+                    );
+
+                    CreateLeadFromOffering::dispatch($offering);
+                }
+            }
+
+            $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
+            DeleteDetachedSubcategoriesAndOffering::dispatch(
+                $updatedExistingSubcategoriesIds,
+                $subCategoriesIds,
+                $categoryId,
+                $company->id
+            );
+        } catch (\Exception $e) {
+            throw $e;
+        }
     }
 
     public function delete(Offering $offering): void

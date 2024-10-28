@@ -63,7 +63,7 @@ class LeadsService implements LeadsServiceInterface
 
                            SendEmail::dispatch(
                                recipient: $supplier->email,
-                               params:    ['user' => $supplier->user, 'language' => $supplier->user->getLanguage()],
+                               params:    ['user' => $supplier->user],
                                template:  MailServiceInterface::NEW_LEAD_TEMPLATE,
                            );
                        }
@@ -102,7 +102,7 @@ class LeadsService implements LeadsServiceInterface
 
         SendEmail::dispatch(
             recipient: $company->email,
-            params:    ['user' => $company->user, 'language' => $company->user->getLanguage()],
+            params:    ['user' => $company->user],
             template:  MailServiceInterface::NEW_LEAD_TEMPLATE,
         );
     }

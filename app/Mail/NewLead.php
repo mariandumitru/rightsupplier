@@ -26,10 +26,10 @@ class NewLead extends Mailable
      */
     public function envelope(): Envelope
     {
-        App::setLocale($this->params['language']);
-
         /** @var  User $user */
         $user = $this->params['user'];
+
+        App::setLocale($user->getLanguage());
 
         return new Envelope(
             subject: __('lead_notification.subject', ['company' => $user->company->name]),
@@ -41,9 +41,10 @@ class NewLead extends Mailable
      */
     public function content(): Content
     {
-        App::setLocale($this->params['language']);
         /** @var  User $user */
         $user = $this->params['user'];
+
+        App::setLocale($user->getLanguage());
 
         return new Content(
             view: 'mail.new_lead',

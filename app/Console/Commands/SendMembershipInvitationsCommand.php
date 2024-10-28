@@ -9,9 +9,8 @@ use Illuminate\Support\Facades\Log;
 
 class SendMembershipInvitationsCommand extends Command
 {
-    private NotificationServiceInterface $notificationService;
-    protected                            $signature   = 'send:membership-invitations';
-    protected                            $description = 'Send membership invitation emails in batches';
+    protected $signature   = 'send:membership-invitations';
+    protected $description = 'Send membership invitation emails in batches';
 
     public function handle(NotificationServiceInterface $notificationService): void
     {

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
-use App\Notifications\MembershipInvitationNotification;
+use App\Mail\SignupInvitation;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
 
 class AdminController extends Controller
 {
@@ -33,7 +33,7 @@ class AdminController extends Controller
         $user = $this->authUser();
 
         try {
-            $user->notify(new MembershipInvitationNotification($user->company->name));
+            Mail::to($user->email)->send(new SignupInvitation('ro'));
         } catch (Exception $e) {
             return view('error', ['error' => $e->getMessage()]);
         }

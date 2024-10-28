@@ -7,6 +7,7 @@ interface MailServiceInterface
     public const string WELCOME_TEMPLATE = 'welcome';
     public const string COMPANY_DETAILS_BONUS_TEMPLATE = 'company_details_bonus';
     public const string NEW_LEAD_TEMPLATE = 'new_lead';
+    public const string PENDING_OFFER_CREATED = 'pending_offer_created';
 
     public function getLanguageData(): array;
     public function getEmails(array $validated): array;
