@@ -9,7 +9,7 @@
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
-                    <h2 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.title') }}:</h2>
+                    <h1 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.title') }}:</h1>
                 </div>
             </section>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
