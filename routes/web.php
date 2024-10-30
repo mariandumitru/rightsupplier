@@ -82,6 +82,12 @@ Route::group(['prefix' => '/categories'], function () {
     Route::get('/{slug}', [CategoryController::class, 'show'])->name('categories.show');
 });
 
+Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
+Route::group(['prefix' => '/offerings'], function () {
+    Route::get('/create/{categorySlug}', [OfferingController::class, 'create'])->name('offerings.create');
+    Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
+});
+
 Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/user'], function () {
         Route::get('/edit', [UserController::class, 'edit'])->name('user.edit');
@@ -123,8 +129,6 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/offerings'], function () {
         Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
-        Route::get('/create/{categorySlug}', [OfferingController::class, 'create'])->name('offerings.create');
-        Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
         Route::delete('/{id}', [OfferingController::class, 'delete'])->name('offering.delete');
     });
 
@@ -167,7 +171,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('/demand-categories', [CategoryController::class, 'demandIndex'])->name('demand_categories');
-    Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
 
     //ADMIN
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');

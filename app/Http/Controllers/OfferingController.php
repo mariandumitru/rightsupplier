@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOfferingRequest;
 use App\Models\Category;
+use App\Models\Company;
 use App\Models\Offering;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
@@ -42,14 +43,20 @@ class OfferingController extends Controller
         $category                  = Category::where('slug', $categorySlug)->firstOrFail();
         $company                   = $this->authUserCompany();
         $categories                = Category::all();
-        $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
+
+        $offeringsSubcategoriesIds = null;
+
+        if ($company instanceof Company) {
+            $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
+        }
+
 
         return view(
             'offerings.create',
             [
                 'allCategories'             => $categories,
-                'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
-                'company'                   => $company,
+                'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds ?? null,
+                'company'                   => $company ?? null,
                 'category'                  => $category,
             ]
         );
