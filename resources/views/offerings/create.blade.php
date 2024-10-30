@@ -31,15 +31,18 @@
                 <input type="hidden" name="category_id" value="{{ $category->id }}" />
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-8">
                     @foreach($category->subcategories as $subcategory)
-                        <div
-                            class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                        <div class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
+                        >
                             <input type="hidden" name="company_id" value="{{ $company?->id }}">
+
+                            <div class="flex">
                             <input type="checkbox" name="subcategories_ids[]" value="{{ $subcategory->id }}"
                                    {{ !is_null($offeringsSubcategoriesIds) && in_array($subcategory->id, $offeringsSubcategoriesIds) ? 'checked' : '' }}
                                    class="rounded mb-2" />
-                            <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold">
+                            <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold ml-2">
                                 {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}
                             </h2>
+                            </div>
                             <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
                             <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ? __('categories.' . $subcategory->description) : '' }}</p>
                         </div>
