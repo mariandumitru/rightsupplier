@@ -33,7 +33,7 @@
                     @foreach($category->subcategories as $subcategory)
                         <div
                             class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                            <input type="hidden" name="company_id" value="{{ $company->id }}">
+                            <input type="hidden" name="company_id" value="{{ $company?->id }}">
                             <input type="checkbox" name="subcategories_ids[]" value="{{ $subcategory->id }}"
                                    {{ in_array($subcategory->id, $offeringsSubcategoriesIds) ? 'checked' : '' }}
                                    class="rounded mb-2" />
@@ -54,6 +54,6 @@
     </section>
     @include(
         'pending_subcategories.create_for_offering',
-        ['type' => 'offer', 'companyId' => $company->id, 'categoryId' => $category->id]
+        ['type' => 'offer', 'companyId' => $company?->id, 'categoryId' => $category->id]
     )
 </x-app-layout>

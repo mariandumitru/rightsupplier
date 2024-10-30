@@ -1,4 +1,3 @@
-@php use App\Services\Demand\DemandServiceInterface; @endphp
 <section class="bg-gray-50">
     <div class="flex flex-col items-center justify-center px-6 py-8">
         <div
