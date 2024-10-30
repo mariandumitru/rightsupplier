@@ -10,4 +10,6 @@ return [
     ],
     "view_your_categories"   => "View all your products and services categories",
     "offerings_list_empty" => "You have not added any offers yet",
+    'complete_offer' => "Complete your offer",
+    'go_to_your_offer' => "Go to your offer",
 ];

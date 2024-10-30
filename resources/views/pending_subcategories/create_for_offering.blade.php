@@ -25,15 +25,12 @@
                 <x-auth-session-status class="mb-4" :status="session('status')" />
                 <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('pending-subcategory.store') }}">
                     @csrf
-
-                    @if($companyId)
-                        <input type="hidden" name="company_id" value="{{ $companyId }}">
-                    @endif
-
                     <input type="hidden" name="category_id" value="{{ $categoryId }}">
                     <input type="hidden" name="type" value="{{ $type }}">
 
-                    @if(!\Illuminate\Support\Facades\Auth::check())
+                    @if($companyId)
+                        <input type="hidden" name="company_id" value="{{ $companyId }}">
+                    @else
                         <div>
                             <x-input-label for="email" value="{{ __('messages.email') }}" />
                             <x-text-input id="email" type="email" name="email" :value="old('email')"
@@ -41,6 +38,7 @@
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
                     @endif
+
                     <div>
                         <x-input-label for="name" value="{{ __('messages.name') }}" />
                         <x-text-input id="name" type="text" name="name" :value="old('name')" autocomplete="name" />

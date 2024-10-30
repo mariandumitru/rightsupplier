@@ -41,9 +41,16 @@ class CategoryController extends Controller
 
     public function offeringIndex(): View
     {
-        return view('categories.offering_categories', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
-    }
+        $company = $this->authUserCompany();
 
+        return view(
+            'categories.offering_categories',
+            [
+                'allCategories' => Category::orderBy('position', 'asc')->get(),
+                'company' => $company,
+            ]
+        );
+    }
 
     // -------------------------- ADMIN ----------------------------------------------
 

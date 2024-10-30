@@ -20,16 +20,22 @@ class CompanyService implements CompanyServiceInterface
     {
     }
 
-    public function create(array $validated): Company
+    public function create(array $validated, ?User $user = null): Company
     {
         try {
             $validated['name'] = $this->getName($validated['name']);
-            $validated['phone'] = $this->phoneService->getWithPrefix($validated['phone_code'], $validated['phone']);
-            $validated['website'] = $this->getWebsite($validated['website']);
+
+            if (!empty($validated['phone'])) {
+                $validated['phone'] = $this->phoneService->getWithPrefix($validated['phone_code'], $validated['phone']);
+            }
+
+            if (!empty($validated['website'])) {
+                $validated['website'] = $this->getWebsite($validated['website']);
+            }
 
             $company = Company::create($validated);
 
-            $this->assignCompanyToAuthUser($company->id);
+            $this->assignCompanyToAuthUser($company->id, $user);
 
             $company->update(
                 [
@@ -63,9 +69,9 @@ class CompanyService implements CompanyServiceInterface
         $company->save();
     }
 
-    private function assignCompanyToAuthUser(int $companyId): void
+    private function assignCompanyToAuthUser(int $companyId, ?User $user = null): void
     {
-        $user = $this->authUser();
+        $userToUpdate = $user ?? $this->authUser();
         $user->update(['company_id' => $companyId]);
     }
 

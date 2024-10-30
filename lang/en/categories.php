@@ -179,6 +179,7 @@ return [
     'laundry_detergents'     => 'Laundry detergents',
 
     "go_to_all_categories" => "Go to all categories",
+    "add_from_more_categories" => "Add from more categories",
     "add_to_demands" => "Add to demands",
     'is_already_added'       => 'is already added',
     'category' => 'Category',
