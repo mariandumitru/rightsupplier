@@ -19,7 +19,10 @@ class PagesController extends Controller
 
     public function showHomepage(CategorySeoServiceInterface $seoService): View
     {
-        return view('pages.home.main', $seoService->getIndexMetaTags());
+        $categories = Category::orderBy('position', 'asc')->limit(6)->get();
+        $data = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
+
+        return view('pages.landing.suppliers.index', $data);
     }
 
     public function showCredits(): View
@@ -102,11 +105,12 @@ class PagesController extends Controller
         return view('errors.generic');
     }
 
-    public function showLandingPage(): View
+    public function showLandingPage(CategorySeoServiceInterface $seoService): View
     {
         $categories = Category::orderBy('position', 'asc')->limit(6)->get();
+        $data = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
-        return view('pages.landing.suppliers.index',['categories' => $categories]);
+        return view('pages.landing.suppliers.index', $data);
     }
     #TEST
     public function testPage(): View

@@ -1,4 +1,8 @@
-<x-guest-layout>
+<x-guest-layout
+    :metaTitle="$metaTitle"
+    :metaDescription="$metaDescription"
+    :metaKeywords="$metaKeywords"
+>
     @include('pages.landing.suppliers._header')
     @include('pages.landing.suppliers._benefits')
     @include('pages.landing.suppliers._categories')
