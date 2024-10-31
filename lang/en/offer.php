@@ -12,4 +12,6 @@ return [
     "offerings_list_empty" => "You have not added any offers yet",
     'complete_offer' => "Complete your offer",
     'go_to_your_offer' => "Go to your offer",
+    'signup' => "Sign up with your email and password to connect with clients and create leads!",
+    'company_name' => "Company Name",
 ];
