@@ -10,4 +10,8 @@ return [
     ],
     "view_your_categories"   => "Vizualizeaza-ti intreaga lista de produse si servicii",
     "offerings_list_empty" => "Inca nu ai adaugat nicio oferta",
+    'complete_offer' => "Finalizeaza-ti oferta",
+    'go_to_your_offer' => "Mergi la ofertele tale",
+    'signup' => "Înregistrează-te cu emailul și parola pentru a te conecta cu clienți și a crea lead-uri!",
+    'company_name' => "Nume companie",
 ];

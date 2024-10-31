@@ -26,6 +26,7 @@ use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SubcategoryController;
+use App\Http\Controllers\TempOfferingController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use App\Http\Middleware\RedirectIfUserNotClient;
@@ -41,6 +42,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+Route::get('/landing', [PagesController::class, 'showLandingPage']);
 
 Route::get('/robots.txt', [RobotsController::class, 'index']);
 
@@ -81,6 +84,16 @@ Route::group(['prefix' => '/categories'], function () {
     Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/{slug}', [CategoryController::class, 'show'])->name('categories.show');
 });
+
+//GUEST OFFER
+Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
+Route::group(['prefix' => '/offerings'], function () {
+    Route::get('/create/{categorySlug}', [OfferingController::class, 'create'])->name('offerings.create');
+    Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
+});
+
+Route::get('/temp-offers', [OfferingController::class, 'tempIndex'])->name('offering.temp.index');
+Route::post('/offers-from-temp', [OfferingController::class, 'storeFromTemp'])->name('offerings.store.from-temp');
 
 Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/user'], function () {
@@ -123,8 +136,6 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/offerings'], function () {
         Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
-        Route::get('/create/{categorySlug}', [OfferingController::class, 'create'])->name('offerings.create');
-        Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
         Route::delete('/{id}', [OfferingController::class, 'delete'])->name('offering.delete');
     });
 
@@ -167,7 +178,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('/demand-categories', [CategoryController::class, 'demandIndex'])->name('demand_categories');
-    Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
 
     //ADMIN
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');

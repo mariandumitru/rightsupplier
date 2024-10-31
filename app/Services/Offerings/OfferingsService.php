@@ -4,13 +4,17 @@ namespace App\Services\Offerings;
 
 use App\Jobs\CreateLeadFromOffering;
 use App\Jobs\DeleteDetachedSubcategoriesAndOffering;
+use App\Jobs\DeleteDetachedTempOffering;
 use App\Jobs\DeleteRemovedOfferings;
+use App\Jobs\DeleteRemovedTempOfferings;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Offering;
+use App\Models\TempOffering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Session;
 
 class OfferingsService implements OfferingsServiceInterface
 {
@@ -35,20 +39,7 @@ class OfferingsService implements OfferingsServiceInterface
                 return;
             }
 
-            foreach ($subCategoriesIds as $subcategoryId) {
-                $offering = $this->getOfferingBySubcategory($subcategoryId, $company->id);
-
-                if (is_null($offering)) {
-                    $offering = Offering::create(
-                        [
-                            'subcategory_id' => $subcategoryId,
-                            'company_id'     => $company->id,
-                        ]
-                    );
-
-                    CreateLeadFromOffering::dispatch($offering);
-                }
-            }
+            $this->bulkCreateOffering($subCategoriesIds, $validated['company_id']);
 
             $updatedExistingSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
             DeleteDetachedSubcategoriesAndOffering::dispatch(
@@ -60,6 +51,60 @@ class OfferingsService implements OfferingsServiceInterface
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    public function bulkCreateOffering(array $subCategoriesIds, int $companyId): void
+    {
+        foreach ($subCategoriesIds as $subcategoryId) {
+            $offering = $this->getOfferingBySubcategory($subcategoryId, $companyId);
+
+            if (is_null($offering)) {
+                $offering = Offering::create(
+                    [
+                        'subcategory_id' => $subcategoryId,
+                        'company_id'     => $companyId,
+                    ]
+                );
+
+                CreateLeadFromOffering::dispatch($offering);
+            }
+        }
+    }
+
+    public function createTempOffering(array $validated): void
+    {
+        $categoryId                = $validated['category_id'];
+        $existingOfferings         = $this->getExistingTempOfferingSubcategoryIds($categoryId);
+        $validatedSubCategoriesIds = $validated['subcategories_ids'] ?? null;
+        $uuid                      = Session::get(self::TEMP_OFFERING_SESSION_KEY);
+
+        if (empty($validatedSubCategoriesIds) && count($existingOfferings) > 0) {
+            DeleteRemovedTempOfferings::dispatch($existingOfferings, $uuid);
+
+            return;
+        }
+
+        foreach ($validatedSubCategoriesIds as $subcategoryId) {
+            $tempOffering = TempOffering::where(['uuid' => $uuid, 'subcategory_id' => $subcategoryId])->first();
+
+            if (is_null($tempOffering)) {
+                TempOffering::create(
+                    [
+                        'category_id' => $categoryId,
+                        'subcategory_id' => $subcategoryId,
+                        'uuid'           => $uuid,
+                    ]
+                );
+            }
+        }
+
+        $newTempOfferings = $this->getExistingTempOfferingSubcategoryIds($categoryId);
+
+        DeleteDetachedTempOffering::dispatch(
+            existingSubcategoriesIds: $newTempOfferings,
+            subCategoriesIds:         $validatedSubCategoriesIds,
+            uuid:                     $uuid
+        );
     }
 
     public function delete(Offering $offering): void
@@ -77,12 +122,33 @@ class OfferingsService implements OfferingsServiceInterface
     {
         $company = $this->authUserCompany();
 
-        return $company->offerings
-            ->mapToGroups(function ($offering) {
-                $categoryId = $offering->subcategory->category->id;
+        return $company->offerings->mapToGroups(function ($offering) {
+            $categoryId = $offering->subcategory->category->id;
 
-                return [$categoryId => $offering];
-            });
+            return [$categoryId => $offering];
+        });
+    }
+
+    public function getExistingTempOfferingSubcategoryIds(int $categoryId): array
+    {
+        return TempOffering::where(
+            [
+                'uuid'        => Session::get(self::TEMP_OFFERING_SESSION_KEY),
+                'category_id' => $categoryId,
+            ]
+
+        )->pluck('subcategory_id')
+                           ->toArray();
+    }
+
+    public function getTempOfferingSubcategoryIds(): array
+    {
+        return TempOffering::where('uuid', Session::get(self::TEMP_OFFERING_SESSION_KEY))->pluck('subcategory_id')->toArray();
+    }
+
+    public function getTempOfferings(): Collection
+    {
+        return TempOffering::where('uuid', Session::get(self::TEMP_OFFERING_SESSION_KEY))->get();
     }
 
     private function getOfferingBySubcategory(int $subcategoryId, int $companyId): ?Offering

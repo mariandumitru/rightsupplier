@@ -7,9 +7,14 @@ use Illuminate\Support\Collection;
 
 interface OfferingsServiceInterface
 {
+    public const string TEMP_OFFERING_SESSION_KEY = 'temp_offer_uuid';
+
     public function createOffering(array $validated): void;
-
+    public function createTempOffering(array $validated): void;
+    public function bulkCreateOffering(array $subCategoriesIds, int $companyId): void;
     public function delete(Offering $offering): void;
-
     public function getOfferingsGroupedByCategory(): Collection;
+    public function getExistingTempOfferingSubcategoryIds(int $categoryId): array;
+    public function getTempOfferingSubcategoryIds(): array;
+    public function getTempOfferings(): Collection;
 }

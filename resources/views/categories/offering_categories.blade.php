@@ -1,12 +1,25 @@
-<x-app-layout>
+<x-guest-layout>
     <section class="bg-white dark:bg-gray-900">
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
-                    <h2 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_offer') }}:</h2>
-                    <div class="bg-green-50">
-                        <h3 class="mb-4 text-xs md:text-2xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_offer_category') }}</h3>
+                    <h1 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_offer') }}:</h1>
+                    <div class="bg-green-50 dark:bg-gray-900">
+                        <h2 class="mb-4 text-xs md:text-xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_offer_category') }}</h2>
                     </div>
+                    @if($company)
+                        <a href="{{ route('offerings.index') }}"
+                           class="m-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 py-1 md:py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                        >
+                            {{ __('offer.go_to_your_offer') }}
+                        </a>
+                        @else
+                        <a href="{{ route('offering.temp.index') }}"
+                           class="m-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 py-1 md:py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                        >
+                            {{ __('offer.complete_offer') }}
+                        </a>
+                    @endif
                 </div>
             </section>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
@@ -14,13 +27,14 @@
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <a href="{{ route('offerings.create', ['categorySlug' => $category->slug]) }}">
-                            <h1 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold m-2 p-2">{{ App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
+                            <h3 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold m-2 p-2">{{ App::isLocale('ro') ? $category->name_ro : $category->name}}</h3>
                             <img class="w-full h-auto object-cover" src="{{ $category->image_url }}"
-                                 alt="image for {{ App::isLocale('ro') ? $category->name_ro : $category->name}}" />
+                                 alt="image for {{ App::isLocale('ro') ? $category->name_ro : $category->name}}"
+                            />
                         </a>
                     </div>
                 @endforeach
             </div>
         </div>
     </section>
-</x-app-layout>
+</x-guest-layout>

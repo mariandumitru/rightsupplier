@@ -2,7 +2,6 @@
 
 return [
     "connect_business_with_suppliers" => "RightSupplier conecteaza intr-un mod rapid si eficient clientii din industria HoReCa cu furnizorii potriviti",
-    "why_choose_platform"             => "De ce să alegi RightSupplier",
     "diverse_network"                 => "Rețea Diversă",
     "list_demands"                    => "Listeaza nevoile afacerii tale HoReCa si lasa cele mai bune oferte să te găsească.",
     "discover_suppliers"              => "Descopera, conecteaza-te și colaboreaza cu cei mai buni furnizori, potriviti pentru nevoile tale unice.",

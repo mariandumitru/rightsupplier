@@ -131,6 +131,7 @@ return [
     'cleaning_equipment'                     => 'Echipament curatenie',
 
     "go_to_all_categories" => "Inapoi la toate categoriile",
+    "add_from_more_categories" => "Adauga din mai multe categorii",
     "add_to_demands" => "Adauga cerere",
     'is_already_added'       => 'Deja adaugat',
     "services" => "Servicii",

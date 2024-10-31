@@ -72,7 +72,8 @@
                     <div class="p-6">
                         <img
                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/homepage/homepage_supply.webp"
-                            alt="Feature 3" class="mb-6">
+                            alt="Feature 3" class="mb-6"
+                        >
                         <h3 class="text-xl font-bold mb-4 text-left ml-4">{{ __('messages.suppliers') }}</h3>
                         <ul role="list" class="mt-8 leading-6 text-gray-600">
                             <li class="flex gap-x-3 py-2 text-left">

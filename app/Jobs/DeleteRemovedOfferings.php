@@ -27,7 +27,7 @@ class DeleteRemovedOfferings implements ShouldQueue
                 ]
             )->first();
 
-            DeleteOfferings::dispatch($offering);
+            $offering->delete();
         }
     }
 }
