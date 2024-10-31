@@ -99,7 +99,6 @@ return [
     'quantity'               => 'Quantity',
     'add'                    => 'Add',
     "add_company_details"    => "Add your company's details",
-    "rightsupplier_connects" => "RightSupplier connects hospitality entrepreneurs with the right suppliers",
     "perfect_match"          => "Find the perfect match for your business needs, effortlessly.",
 
     "hospitality_owners" => "Hospitality business owners",

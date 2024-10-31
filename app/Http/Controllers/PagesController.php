@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\SEO\CategorySeoServiceInterface;
 use App\Traits\AuthUser;
@@ -101,7 +102,12 @@ class PagesController extends Controller
         return view('errors.generic');
     }
 
+    public function showLandingPage(): View
+    {
+        $categories = Category::orderBy('position', 'asc')->limit(6)->get();
 
+        return view('pages.landing.suppliers.index',['categories' => $categories]);
+    }
     #TEST
     public function testPage(): View
     {
