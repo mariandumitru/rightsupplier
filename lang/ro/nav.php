@@ -6,8 +6,10 @@ return [
     'home' => 'Acasă',
     'contact' => 'Contact',
     'about' => 'Despre noi',
-    'pricing' => 'Cât costă?',
+    'lead_cost' => 'Cât costă?',
     'login' => 'Login',
     'register' => 'înregistrare',
     'how_it_works' => 'Cum funcționează?',
+    'categories' => 'Categorii',
+    'buy_credits' => "Cumpără credite",
 ];

@@ -166,12 +166,8 @@ return [
     "details_remain_private"   => "Beneficiaza de un proces de conectare discret și selectiv. Detaliile tale. rămân private până când se realizează o potrivire.",
     "save_time"                => "Economiseste timp și resurse eliminând necesitatea de a căuta furnizori. Algoritmul nostru avansat aliniaza nevoile tale cu ofertele furnizorilor.",
 
-    "home"         => "Acasa",
     "how_it_works" => "Cum functioneaza",
-    "about"        => "Despre noi",
     "buy_credits"  => "Cumpara credite",
-    "contact"      => "Contact",
-    "help"         => "Ajutor",
 
     "register_get_bonus" => "Inregistreaza-te acum si obtine 20 de credite in mod gratuit",
 

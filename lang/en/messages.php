@@ -118,12 +118,8 @@ return [
     "details_remain_private"   => "Benefit from a discreet and selective matching process. Your details remain private until a match is made.",
     "save_time"                => "Save time and resources by eliminating the need to search for suppliers. Our advanced algorithm aligns your needs with suppliers' offers.",
 
-    "home"         => "Home",
     "how_it_works" => "How it works",
-    "about"        => "About",
     "buy_credits"  => "Buy credits",
-    "contact"      => "Contact",
-    "help"         => "Help",
 
     "register_get_bonus" => "Register now and get 20 credits for free",
 

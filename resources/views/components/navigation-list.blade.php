@@ -3,31 +3,31 @@
         <li>
             <a href="{{ route('categories.index') }}"
                class="block py-2 pl-3 pr-4 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                {{ __('categories.nav_title') }}
+                {{ __('nav.categories') }}
             </a>
         </li>
         <li>
             <a href="{{ route('pages.credits') }}"
                class="block py-2 pl-3 pr-4 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                {{ __('messages.buy_credits') }}
+                {{ __('nav.buy_credits') }}
             </a>
         </li>
         <li>
             <a href="{{ route('pricing') }}"
                class="block py-2 pl-3 pr-4 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                {{ __('messages.lead_cost') }}?
+                {{ __('nav.lead_cost') }}
             </a>
         </li>
         <li>
             <a href="{{ route('how_it_works') }}"
                class="block py-2 pl-3 pr-4 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                {{ __('messages.how_it_works') }}?
+                {{ __('nav.how_it_works') }}
             </a>
         </li>
         <li>
             <a href="{{ route('contact') }}"
                class="block py-2 pl-3 pr-4 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                {{ __('messages.contact') }}
+                {{ __('nav.contact') }}
             </a>
         </li>
     </ul>
