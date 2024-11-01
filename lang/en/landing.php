@@ -14,9 +14,7 @@ return [
         'benefit_1' => "At RightSupplier, we automatically match you with hospitality businesses actively searching for products like yours, ensuring every lead is relevant.",
         'benefit_2' => "Simply add your offerings to our platform with minimal setup, and let us handle the rest. You’ll receive a notification whenever you have a new lead, so you can focus on your core business while we work to bring clients directly to you.",
         'benefit_3' => "Pay only for the leads that match your offerings.",
-        'benefit_4' => "To demonstrate our commitment to saving you time and maximizing your results,",
-        'offering_20_credits' => "we’re offering 20 free credits",
-        'unlock_opportunities' => "to unlock your first leads—no risk, just real opportunities",
+        'benefit_4' => "To demonstrate our commitment to saving you time and maximizing your results, we’re offering 20 free credits to unlock your first leads—no risk, just real opportunities.",
     ],
     'categories' => [
         'title' => "We Support a Range of Hospitality Categories:",
