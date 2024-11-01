@@ -8,7 +8,7 @@ return [
     'how_it_works' => 'Cum functionează?',
     'receive_bonus' => "Creează-ti oferta și intră in posesia bonusului de 20 de credite pentru a debloca lead-uri gratuit.",
     'start_today' => "Incepe astăzi și primești bonusul de 20 credite",
-    'video' => "Nu mai zpierzi mult timp căutând clienți. Facem noi asta pentru tine în timp real.",
+    'video' => "Nu mai pierzi mult timp căutând clienți. Facem noi asta pentru tine în timp real.",
     'benefits' => [
         'title' => "De ce să alegi RightSupplier?",
         'benefit_1' => "La RightSupplier, te conectăm automat cu afaceri din industria ospitalității care caută  produsele tale, asigurându-ne că fiecare lead este relevant.",
