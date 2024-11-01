@@ -35,25 +35,25 @@
                     <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
                         <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">{{ App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
-                            @foreach($categoryOfferings as $offering)
+                            @foreach($categoryOfferings as $temp)
                                 <div
                                     class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden p-2"
                                 >
                                     <div class="md:mt-4 flex justify-between">
                                         <div>
                                             <h3 class="text-xs md:text-md md:font-bold text-gray-700 dark:text-white m-2">
-                                                {{ App::isLocale('ro') ? $offering->subcategory->name_ro : $offering->subcategory->name }}
+                                                {{ App::isLocale('ro') ? $temp->subcategory->name_ro : $temp->subcategory->name }}
                                             </h3>
                                         </div>
                                     </div>
                                     <div
                                         class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
-                                        <img src="{{ url($offering->subcategory->image_url) }}"
-                                             alt="{{ $offering->subcategory->name }} image"
+                                        <img src="{{ url($temp->subcategory->image_url) }}"
+                                             alt="{{ $temp->subcategory->name }} image"
                                              class="h-full w-full object-cover object-center lg:h-full lg:w-full">
                                     </div>
                                     <div class="m-2">
-                                        @include('offerings._delete_modal')
+                                        @include('offerings._delete_temp_modal')
                                     </div>
                                 </div>
                             @endforeach
