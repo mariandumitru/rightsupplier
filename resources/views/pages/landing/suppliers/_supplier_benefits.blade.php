@@ -2,7 +2,6 @@
     <div class="text-gray-500 sm:text-lg dark:text-gray-400">
         <h2 class="mb-4 text-xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">{{ __('landing.benefits.title') }}</h2>
         <img class="block md:hidden w-full mb-4 rounded-lg" src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/landing/supplier_2.webp" alt="dashboard feature image">
-        <p class="mb-8 font-bold lg:text-xl">{{ __('landing.benefits.subtitle') }}</p>
 
         <ul role="list" class="pt-8 space-y-5 border-t border-gray-200 my-7 dark:border-gray-700">
             <li class="flex space-x-3">

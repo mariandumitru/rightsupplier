@@ -1,4 +1,5 @@
 <?php
+$diacritics = ["ă", "â", "î", "ș", "ț",];
 
 return [
     'already_in_list' => "Deja in lista de oferte",
@@ -14,4 +15,5 @@ return [
     'go_to_your_offer' => "Mergi la ofertele tale",
     'signup' => "Înregistrează-te cu emailul și parola pentru a te conecta cu clienți și a crea lead-uri!",
     'company_name' => "Nume companie",
+    'has_leads' => 'Vești bune! Deja avem lead-uri pregătite pentru tine, așa că finalizează-ți contul și folosește cele de 20 credite gratuite pentru a le debloca!'
 ];

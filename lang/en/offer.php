@@ -14,4 +14,5 @@ return [
     'go_to_your_offer' => "Go to your offer",
     'signup' => "Sign up with your email and password to connect with clients and create leads!",
     'company_name' => "Company Name",
+    'has_leads' => 'Greate news! We already have leads ready for you, so complete your account and use your 20 free credits to unlock them!'
 ];

@@ -1,8 +1,8 @@
 <x-app-layout>
     <section class="bg-white dark:bg-gray-900">
-        <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
-            <div class="text-center mb-5 md:mb-16">
-                <h1 class="mb-4 text-sm md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('offer.view_your_categories') }}</h1>
+        <div class="py-4 px-4 mx-auto max-w-screen-xl">
+            <div class="text-center">
+                <h1 class="mb-4 text-sm md:text-2xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('offer.view_your_categories') }}</h1>
             </div>
             @if($offerings->count() === 0)
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
@@ -17,15 +17,24 @@
                 </div>
 
             @else
-                <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md flex">
-                    <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
+                @if($couldHaveLeads)
+                <section class="bg-white dark:bg-gray-900">
+                    <div class="py-4 px-4 mx-auto max-w-screen-md text-center">
+                            <div class="bg-green-50">
+                                <h3 class="mb-4 text-xs md:text-2xl tracking-tight font-bold text-red-500 dark:text-white">{{ __('offer.has_leads') }}</h3>
+                            </div>
+                    </div>
+                </section>
+                @endif
+                <div class="py-4 px-4 mx-auto max-w-screen-md flex">
+                    <p class="mb-4 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
                         <a href="{{ route('offering_categories') }}"
                            class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 py-1 md:py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
                         >
                             {{ __('categories.add_from_more_categories') }}
                         </a>
                     </p>
-                    <p class="mb-6 lg:mb-6 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
+                    <p class="mb-4 text-center text-gray-500 dark:text-gray-400 sm:text-xl">
                         @include('offerings._create_account')
                     </p>
                 </div>
@@ -34,7 +43,7 @@
                     @php $category = \App\Models\Category::find($categoryId); @endphp
                     <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
                         <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">{{ App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">
                             @foreach($categoryOfferings as $temp)
                                 <div
                                     class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden p-2"

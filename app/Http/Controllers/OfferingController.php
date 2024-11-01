@@ -14,6 +14,7 @@ use App\Models\TempOffering;
 use App\Models\User;
 use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Services\Company\CompanyServiceInterface;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Services\User\UserServiceInterface;
@@ -117,15 +118,21 @@ class OfferingController extends Controller
 
     //TEMP
 
-    public function tempIndex(OfferingsServiceInterface $service): View
+    public function tempIndex(
+        OfferingsServiceInterface $service,
+        LeadsServiceInterface $leadsService,
+    ): View
     {
-        $offerings = $service->getTempOfferings()->mapToGroups(function ($offering) {
+        $tempOfferings = $service->getTempOfferings();
+        $tempOfferingsGrouped = $tempOfferings->mapToGroups(function ($offering) {
             $categoryId = $offering->subcategory->category->id;
 
             return [$categoryId => $offering];
         });
 
-        return view('offerings.temp_index', ['offerings' => $offerings]);
+        $couldHaveLeads = $leadsService->couldHaveLeads($tempOfferings);
+
+        return view('offerings.temp_index', ['offerings' => $tempOfferingsGrouped, 'couldHaveLeads' => $couldHaveLeads]);
     }
 
     public function storeFromTemp(
@@ -193,6 +200,10 @@ class OfferingController extends Controller
             Session::remove(OfferingsServiceInterface::TEMP_OFFERING_SESSION_KEY);
 
             Auth::login($user);
+
+            if ($company->hasLeads()) {
+                return redirect()->route('leads.index');
+            }
 
             return redirect()->route('offerings.index');
         } catch (\Exception $e) {
