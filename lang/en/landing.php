@@ -8,9 +8,9 @@ return [
     'receive_bonus' => "Add your offer and receive our 20 credits bonus to unlock leads.",
     'start_today' => "Start today and get you 20 credits bonus",
     'how_it_works' => 'How it works?',
+    'video' => "We’re not just another client database that requires endless searching.",
     'benefits' => [
         'title' => "Get Matched with Active Buyers—Effortlessly",
-        'subtitle' => "We’re not just another client database that requires endless searching.",
         'benefit_1' => "At RightSupplier, we automatically match you with hospitality businesses actively searching for products like yours, ensuring every lead is relevant.",
         'benefit_2' => "Simply add your offerings to our platform with minimal setup, and let us handle the rest. You’ll receive a notification whenever you have a new lead, so you can focus on your core business while we work to bring clients directly to you.",
         'benefit_3' => "Pay only for the leads that match your offerings.",

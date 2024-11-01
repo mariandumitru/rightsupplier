@@ -4,11 +4,11 @@ namespace App\Services\Lead;
 
 use App\Jobs\DeleteDemandFromLeads;
 use App\Jobs\SendEmail;
-use App\Jobs\SendLeadNotification;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
+use App\Models\TempOffering;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use App\Traits\AuthUser;
@@ -142,6 +142,20 @@ class LeadsService implements LeadsServiceInterface
             $categoriesCount >= 11 => 30,
             default => 0,
         };
+    }
+
+    public function couldHaveLeads(Collection $tempOfferings): bool
+    {
+        foreach ($tempOfferings as $offering) {
+            $demand = Demand::where('subcategory_id', $offering->subcategory->id)
+                  ->first();
+
+            if ($demand instanceof Demand) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function getLeadsByDemandId(int $demandId): Collection

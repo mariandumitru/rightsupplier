@@ -78,6 +78,11 @@ class Company extends Model
         return $this->hasMany(Lead::class, 'supplier_id');
     }
 
+    public function hasLeads(): bool
+    {
+        return $this->leads->isNotEmpty();
+    }
+
     /**
      * transactions
      */
@@ -98,4 +103,5 @@ class Company extends Model
     {
         return $this->hasMany(PendingSubcategory::class);
     }
+
 }

@@ -16,16 +16,11 @@ interface LeadsServiceInterface
 
 
     public function create(Demand $demand, int $supplierId): Lead;
-
     public function bulkCreateFromDemand(Demand $demand): void;
-
     public function bulkCreateFromOffering(Offering $offering): void;
-
     public function getLeads(): Collection;
-
     public function updateStatus(int $leadId): void;
-
     public function deleteDemandFromLeads(int $demandId): void;
-
     public function getPricePerTier(int $categoriesCount): int;
+    public function couldHaveLeads(Collection $tempOfferings): bool;
 }
