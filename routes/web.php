@@ -92,8 +92,14 @@ Route::group(['prefix' => '/offerings'], function () {
     Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
 });
 
-Route::get('/temp-offers', [OfferingController::class, 'tempIndex'])->name('offering.temp.index');
-Route::post('/offers-from-temp', [OfferingController::class, 'storeFromTemp'])->name('offerings.store.from-temp');
+Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
+
+Route::group(['prefix' => '/temp-offers'], function () {
+    Route::get('/', [OfferingController::class, 'tempIndex'])->name('offering.temp.index');
+    Route::post('/', [OfferingController::class, 'storeFromTemp'])->name('offerings.store.from-temp');
+    Route::delete('/{id}', [OfferingController::class, 'deleteTemp'])->name('offerings.delete.temp');
+});
+
 
 Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/user'], function () {

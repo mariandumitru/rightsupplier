@@ -9,8 +9,8 @@ use App\Jobs\DeleteTempOfferings;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
 use App\Models\Category;
-use App\Models\Company;
 use App\Models\Offering;
+use App\Models\TempOffering;
 use App\Models\User;
 use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Services\Company\CompanyServiceInterface;
@@ -37,17 +37,6 @@ class OfferingController extends Controller
         $groupedOfferings = $service->getOfferingsGroupedByCategory();
 
         return view('offerings.index', ['offerings' => $groupedOfferings]);
-    }
-
-    public function tempIndex(OfferingsServiceInterface $service): View
-    {
-        $offerings = $service->getTempOfferings()->mapToGroups(function ($offering) {
-            $categoryId = $offering->subcategory->category->id;
-
-            return [$categoryId => $offering];
-        });
-
-        return view('offerings.temp_index', ['offerings' => $offerings]);
     }
 
     /**
@@ -115,6 +104,28 @@ class OfferingController extends Controller
 
             return redirect()->route('error.generic');
         }
+    }
+
+    public function delete(OfferingsServiceInterface $service, int $id): RedirectResponse
+    {
+        $offering = Offering::find($id);
+        $service->delete($offering);
+
+        return redirect()->route('offerings.index');
+    }
+
+
+    //TEMP
+
+    public function tempIndex(OfferingsServiceInterface $service): View
+    {
+        $offerings = $service->getTempOfferings()->mapToGroups(function ($offering) {
+            $categoryId = $offering->subcategory->category->id;
+
+            return [$categoryId => $offering];
+        });
+
+        return view('offerings.temp_index', ['offerings' => $offerings]);
     }
 
     public function storeFromTemp(
@@ -191,11 +202,11 @@ class OfferingController extends Controller
         }
     }
 
-    public function delete(OfferingsServiceInterface $service, int $id): RedirectResponse
+    public function deleteTemp(int $id): RedirectResponse
     {
-        $offering = Offering::find($id);
-        $service->delete($offering);
+        $temp = TempOffering::findOrFail($id);
+        $temp->delete();
 
-        return redirect()->route('offerings.index');
+        return redirect()->back();
     }
 }

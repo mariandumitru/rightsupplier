@@ -1,11 +1,13 @@
 <?php
 
+$diacritics = ["ă", "â", "î", "î", "ș", "ț",];
+
 return [
-    'home' => 'Acasa',
+    'home' => 'Acasă',
     'contact' => 'Contact',
     'about' => 'Despre noi',
-    'pricing' => 'Cat costa?',
+    'pricing' => 'Cât costă?',
     'login' => 'Login',
-    'register' => 'Inregistrare',
-    'how_it_works' => 'Cum functioneaza?',
+    'register' => 'înregistrare',
+    'how_it_works' => 'Cum funcționează?',
 ];
