@@ -1,4 +1,4 @@
-<div class="items-center gap-8 lg:grid lg:grid-cols-2 xl:gap-16">
+<div class="items-center gap-2 lg:grid lg:grid-cols-2">
     <div class="text-gray-500 sm:text-lg dark:text-gray-400">
         <h2 class="mb-4 text-xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">{{ __('landing.benefits.title') }}</h2>
         <img class="block md:hidden w-full mb-4 rounded-lg" src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/landing/supplier_2.webp" alt="dashboard feature image">

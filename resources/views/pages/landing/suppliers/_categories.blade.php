@@ -1,11 +1,11 @@
 <section class="bg-white dark:bg-gray-900">
-    <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
+    <div class="px-4 mx-auto max-w-screen-xl">
         <section class="bg-white dark:bg-gray-900">
-            <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
+            <div class="py-5 px-4 mx-auto max-w-screen-md text-center">
                 <h1 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('landing.categories.title') }}</h1>
             </div>
         </section>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
             @foreach($categories as $category)
                 <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                     <a href="{{ route('categories.show', ['slug' => $category->slug]) }}">
