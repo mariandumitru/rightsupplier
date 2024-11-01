@@ -10,11 +10,11 @@ return [
     'start_today' => "Incepe astăzi și primești bonusul de 20 credite",
     'benefits' => [
         'title' => "De ce să alegi RightSupplier?",
-        'subtitle' => "Nu suntem doar o altă bază de date de clienți care necesită căutări nesfârșite.",
+        'subtitle' => "Suntem mai mult decât o plaformă în care pierzi mult timp căutând clienți. Facem noi asta pentru tine în timp real.",
         'benefit_1' => "La RightSupplier, te conectăm automat cu afaceri din industria ospitalității care caută  produsele tale, asigurându-ne că fiecare lead este relevant.",
         'benefit_2' => "Adaugă-ți ofertele pe platforma noastră în doar câțiva pași simpli, iar noi ne ocupăm de restul. Vei primi o notificare de fiecare dată când ai un lead nou, astfel încât să te poți concentra pe afacerea ta principală, în timp ce noi aducem clienți direct către tine.",
         'benefit_3' => "Plătești doar pentru lead-urile care se potrivesc ofertei tale.",
-        'benefit_4' => "Pentru a demonstra angajamentul nostru de a-ți economisi timpul și a-ți maximiza rezultatele, îți oferim 20 de credite gratuite pentru a debloca primele lead-uri fără riscuri, doar oportunități reale",
+        'benefit_4' => "Pentru a demonstra angajamentul nostru de a-ți economisi timpul și a-ți maximiza rezultatele, îți oferim 20 de credite gratuite pentru a debloca primele lead-uri fără riscuri, doar oportunități reale.",
         'offering_20_credits' => "îți oferim 20 de credite gratuite",
     ],
     'categories' => [

@@ -1,7 +1,7 @@
 <section class="bg-white dark:bg-gray-900">
     <div class="grid max-w-screen-xl px-4 mx-auto xl:gap-0 lg:grid-cols-12">
         <div class="mr-auto place-self-center lg:col-span-7">
-            <h1 class="max-w-2xl mb-4 text-xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl dark:text-white">{{ __('landing.headline') }}</h1>
+            <h1 class="max-w-2xl mb-4 text-xl font-extrabold leading-none tracking-tight md:text-4xl xl:text-5xl dark:text-white">{{ __('landing.headline') }}</h1>
             <p class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-4 md:text-lg lg:text-xl dark:text-gray-400">{{ __('landing.description') }}</p>
             <div class="space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                 <a href="{{ route('offering_categories') }}"
