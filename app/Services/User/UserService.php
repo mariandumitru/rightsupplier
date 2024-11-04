@@ -15,12 +15,15 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Contracts\User as GoogleUser;
 use Spatie\Permission\Models\Role;
 
 class UserService implements UserServiceInterface
 {
+    public function getBy(string $criteria, mixed $value): ?User
+    {
+        return User::where($criteria, $value)->first();
+    }
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void
     {
         $user->deleted_at = $deletedAt;

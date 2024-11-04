@@ -14,6 +14,7 @@ interface UserServiceInterface
     public const string ROLE_ADMIN = 'admin';
     public const array  ROLES      = [self::ROLE_SELLER, self::ROLE_BUYER, self::ROLE_ADMIN];
 
+    public function getBy(string $criteria, mixed $value): ?User;
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void;
     public function create(array $validated): User;
     public function createFromGoogle(GoogleUser $googleUser, string $language): User;

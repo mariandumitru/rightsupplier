@@ -6,11 +6,15 @@
                     <h1 class="mb-4 text-sm md:text-3xl text-center tracking-tight font-extrabold text-gray-900 dark:text-white">
                         {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}
                     </h1>
-                    <a href="{{ route('offering_categories') }}"
-                       class="mr-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 py-1 md:py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                    >
-                        {{ __('categories.add_from_more_categories') }}
-                    </a>
+
+                    <p class="text-center text-gray-500 dark:text-gray-400">
+                        <a href="{{ route('offering_categories') }}" class="inline-flex items-center font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                            {{ __('categories.browse_more_categories') }}
+                            <svg class="w-4 h-4 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                            </svg>
+                        </a>
+                    </p>
                 </div>
                 @if (session('message'))
                     <div
@@ -50,9 +54,16 @@
                     @endforeach
                     <x-input-error :messages="$errors->get('subcategories_ids')" class="mt-2" />
                 </div>
-                <button type="submit"
-                        class="mt-4 px-4 py-2 bg-blue-500 text-white rounded w-3/5">{{ __('messages.add') }}
-                </button>
+                <div class="fixed bottom-4" data-tooltip-target="tooltip-add">
+                    <button type="submit" class="bg-blue-600 text-white py-3 px-6 rounded-full shadow-lg hover:bg-blue-700">
+                        {{ __('offer.add') }}
+                    </button>
+                </div>
+
+                <div id="tooltip-add" role="tooltip" class="inline-block absolute invisible z-10 py-2 px-3 text-sm font-medium text-white bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip">
+                    {{ __('offer.save_to_offer') }}
+                    <div class="tooltip-arrow" data-popper-arrow></div>
+                </div>
             </form>
         </div>
     </section>

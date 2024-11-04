@@ -3,6 +3,7 @@
 namespace App\Services\Company;
 
 use App\Helpers\CompanyNameExtractor;
+use App\Models\Address;
 use App\Models\Company;
 use App\Models\User;
 use App\Services\Address\AddressServiceInterface;
@@ -75,11 +76,20 @@ class CompanyService implements CompanyServiceInterface
     public function update(array $validated): void
     {
         $company = $this->authUserCompany();
-        $this->addressService->update($company->address, $validated);
-        $validated['website'] = $this->getWebsite($validated['website']);
+        $phoneCode = '+40';
 
-        $phoneCode          = $company->address->getCountry()->phone_code;
-        $validated['phone'] = $this->phoneService->getWithPrefix($phoneCode, $validated['phone']);
+        if ($company->address instanceof Address) {
+            $this->addressService->update($company->address, $validated);
+            $phoneCode          = $company->address->getCountry()->phone_code;
+        }
+
+        if (!empty($validated['phone'])) {
+            $validated['phone'] = $this->phoneService->getWithPrefix($phoneCode, $validated['phone']);
+        }
+
+        if (!empty($validated['website'])) {
+            $validated['website'] = $this->getWebsite($validated['website']);
+        }
 
         $company->update($validated);
     }
