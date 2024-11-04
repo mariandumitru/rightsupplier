@@ -30,7 +30,6 @@
             @endif
         </script>
 
-        <!-- Google Tag Manager -->
         <script>(function (w, d, s, l, i) {
                 w[ l ] = w[ l ] || [];
                 w[ l ].push({
@@ -50,13 +49,22 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="google-site-verification" content="et7jNwFFATul7XdKscbz7EmFuGwsTcsnR2D8DstM7FU" />
         <meta name="robots" content="index, follow">
+        <meta name="robots" content="max-image-preview:large">
 
         <meta name="description" content="{!! $metaDescription !!}">
         <meta name="keywords" content="{!! $metaKeywords !!}">
 
+        <meta property="og:locale" content="ro_RO" />
+        <meta property="og:locale:alternate" content="en_GB" />
+        <meta property="og:locale:alternate" content="en_US" />
+        <meta property="og:site_name" content="RightSupplier" />
+        <meta property="og:video" content="https://rightsupplier.eu/videos/tutorial.mp4" />
         <meta property="og:title" content="{!! $metaTitle !!}">
         <meta property="og:description" content="{!! $metaDescription !!}">
-        <meta property="og:image" content=""{!! $ogImage !!}">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="{!! $ogImage !!}">
+        <meta property="og:image:width" content="2048">
+        <meta property="og:image:height" content="1500">
         <meta property="og:url" content="{!! $ogUrl !!}">
 
 
