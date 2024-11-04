@@ -34,7 +34,7 @@ class SocialLoginController extends Controller
     public function handleGoogleCallback(UserServiceInterface $userService): RedirectResponse
     {
         try {
-            $language  = App::getLocale();
+            $language   = App::getLocale();
             $googleUser = Socialite::driver('google')->user();
             $user       = User::where('email', $googleUser->email)->first();
 

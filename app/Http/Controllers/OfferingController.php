@@ -178,7 +178,7 @@ class OfferingController extends Controller
 
         try {
             $validated['name'] = $validated['company_name'];
-            $company = $companyService->create($validated, $user);
+            $company = $companyService->createLite($user);
         } catch (\Exception $e) {
             Log::error('ERROR: Unable to create company while store offer temp: ' . $e->getMessage());
 

@@ -18,12 +18,9 @@ class StoreCompanyRequest extends FormRequest
 
     public function rules(): array
     {
-        $required = $this->authUser()->hasRole(UserServiceInterface::ROLE_SELLER) ? 'required' : 'nullable';
-
         return [
-            'name'        => [$required, 'string', 'max:256'],
+            'name'        => ['required', 'string', 'max:256'],
             'email'       => ['required', 'email', 'unique:companies'],
-            //'phone'       => ['required', 'regex:/^(?:\+|\b00)[1-9]\d{8,}$/'],
             'phone'       => ['nullable', 'numeric', 'min:9'],
             'phone_code'  => ['required_with:phone', 'string'],
             'country'     => ['nullable', 'string', 'max:256'],

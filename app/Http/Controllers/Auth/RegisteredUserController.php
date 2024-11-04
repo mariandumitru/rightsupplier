@@ -10,6 +10,7 @@ use App\Jobs\SendEmail;
 use App\Models\User;
 use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Providers\RouteServiceProvider;
+use App\Services\Company\CompanyServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
@@ -32,7 +33,8 @@ class RegisteredUserController extends Controller
 
     public function store(
         RegisterRequest $request,
-        UserServiceInterface $userService
+        UserServiceInterface $userService,
+        CompanyServiceInterface $companyService,
     ): RedirectResponse {
         try {
             $validated = $request->validated();
@@ -54,6 +56,10 @@ class RegisteredUserController extends Controller
             }
 
             Auth::login($user);
+
+            if ($user->isSupplier()) {
+                $companyService->createLite($user);
+            }
 
             return redirect(RouteServiceProvider::DASHBOARD);
         } catch (\Exception $e) {

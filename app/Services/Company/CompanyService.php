@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\User;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\PhoneServiceInterface;
+use App\Services\User\UserServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Str;
 
@@ -15,12 +16,13 @@ class CompanyService implements CompanyServiceInterface
 
     public function __construct(
         private readonly AddressServiceInterface $addressService,
-        private readonly PhoneServiceInterface $phoneService,
+        private readonly PhoneServiceInterface   $phoneService,
+        private readonly UserServiceInterface $userService,
     )
     {
     }
 
-    public function create(array $validated, ?User $user = null): Company
+    public function create(array $validated): Company
     {
         try {
             $validated['name'] = $this->getName($validated['name']);
@@ -35,17 +37,25 @@ class CompanyService implements CompanyServiceInterface
 
             $company = Company::create($validated);
 
-            $this->assignCompanyToAuthUser($company->id, $user);
+            $this->userService->update($this->authUser(), 'company_id', $company->id);
 
-            $company->update(
-                [
-                    'has_details_completed' => true,
-                    'credits'               => self::SIGNUP_BONUS_CREDITS,
-                ]
-            );
+            $company->update(['has_details_completed' => true]);
         } catch (\Exception $e) {
             throw $e;
         }
+
+        return $company;
+    }
+
+    public function createLite(User $user): Company
+    {
+        $company = Company::create(
+            [
+                'name' => $user->getFullName()
+            ]
+        );
+
+        $this->userService->update($user, 'company_id', $company->id);
 
         return $company;
     }
@@ -56,7 +66,7 @@ class CompanyService implements CompanyServiceInterface
         $this->addressService->update($company->address, $validated);
         $validated['website'] = $this->getWebsite($validated['website']);
 
-        $phoneCode  = $company->address->getCountry()->phone_code;
+        $phoneCode          = $company->address->getCountry()->phone_code;
         $validated['phone'] = $this->phoneService->getWithPrefix($phoneCode, $validated['phone']);
 
         $company->update($validated);
@@ -67,12 +77,6 @@ class CompanyService implements CompanyServiceInterface
         $company            = $user->company;
         $company->is_active = $activate;
         $company->save();
-    }
-
-    private function assignCompanyToAuthUser(int $companyId, ?User $user = null): void
-    {
-        $userToUpdate = $user ?? $this->authUser();
-        $user->update(['company_id' => $companyId]);
     }
 
     private function getName(?string $name = null): string

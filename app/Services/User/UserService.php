@@ -115,4 +115,9 @@ class UserService implements UserServiceInterface
                              ->orWhereDate('updated_at', '<=', $targetDate);
                    })->get();
     }
+
+    public function update(User $user, string $key, mixed $value): void
+    {
+        $user->update([$key => $value]);
+    }
 }
