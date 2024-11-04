@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRoleRequest;
 use App\Models\User;
 use App\Notifications\SendAccountDetailsNotification;
+use App\Services\Company\CompanyServiceInterface;
 use App\Services\User\UserServiceInterface;
 use Exception;
 use Illuminate\Support\Facades\App;
@@ -30,8 +31,10 @@ class SocialLoginController extends Controller
 
     }
 
-    public function handleGoogleCallback(UserServiceInterface $userService): RedirectResponse
-    {
+    public function handleGoogleCallback(
+        UserServiceInterface $userService,
+        CompanyServiceInterface $companyService,
+    ): RedirectResponse {
         try {
             $language   = App::getLocale();
             $googleUser = Socialite::driver('google')->user();
@@ -49,6 +52,12 @@ class SocialLoginController extends Controller
             }
 
             Auth::login($user);
+
+            if ($user->isSupplier()) {
+                $companyService->createLite($user);
+
+                return redirect()->route('offering_categories');
+            }
 
             return redirect()->route('pages.dashboard');
         } catch (Exception $e) {
