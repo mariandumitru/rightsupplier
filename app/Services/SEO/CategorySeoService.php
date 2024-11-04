@@ -28,31 +28,6 @@ class CategorySeoService implements CategorySeoServiceInterface
         ];
     }
 
-    public function getIndexTitle(?string $title = null): string
-    {
-        if (empty($title)) {
-            return 'RightSupplier - Best Suppliers for HoReCa and Hospitality Businesses';
-        }
-
-        return sprintf('RightSupplier %s', $title);
-    }
-
-    public function getIndexDescription(): string
-    {
-        return sprintf(
-            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
-            $this->categoryService->getAllNamesAsString()
-        );
-    }
-
-    public function getIndexKeywords(): string/**/
-    {
-        return sprintf(
-            '%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
-            $this->categoryService->getAllNamesAsString()
-        );
-    }
-
     public function getShowMetaTags(Category $category): array
     {
         $metaDescription = $this->getShowDescription($category);
@@ -90,6 +65,31 @@ class CategorySeoService implements CategorySeoServiceInterface
             '%s, %s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
             $category->name,
             $category->name_ro,
+        );
+    }
+
+    public function getIndexTitle(?string $title = null): string
+    {
+        if (empty($title)) {
+            return 'RightSupplier - Best Suppliers for HoReCa and Hospitality Businesses';
+        }
+
+        return sprintf('RightSupplier %s', $title);
+    }
+
+    public function getIndexDescription(): string
+    {
+        return sprintf(
+            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
+            $this->categoryService->getAllNamesAsString()
+        );
+    }
+
+    public function getIndexKeywords(): string/**/
+    {
+        return sprintf(
+            '%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
+            $this->categoryService->getAllNamesAsString()
         );
     }
 }
