@@ -63,7 +63,7 @@ class CompanyController extends Controller
         try {
             $user      = $this->authUser();
             $validated = $request->validated();
-            $company   = $companyService->create($validated);
+            $company   = $companyService->create($validated, $user);
             $addressService->create($validated, $company->id);
 
             if ($user->isSupplier()) {
