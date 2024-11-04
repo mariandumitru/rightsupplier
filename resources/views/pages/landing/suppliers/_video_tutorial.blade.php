@@ -6,7 +6,7 @@
             </div>
         </section>
         <section class="bg-white dark:bg-gray-900">
-            <video class="w-full h-4/6 max-w-full" autoplay controls>
+            <video class="w-full h-4/6 max-w-full border-4 border-yellow-400 rounded-lg" autoplay muted loop playsinline>
                 <source src="{{ url('videos/tutorial.mp4') }}" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
