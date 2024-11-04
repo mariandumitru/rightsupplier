@@ -1,10 +1,10 @@
 <?php
+$diacritics = ["ă", "â", "î", "î", "ș", "ț",];
 
 return [
     "title" => "Categoriile RightSupplier",
     "nav_title" => "Categorii",
     "tableware_subtitle" => "Îmbunătățeste-ti experiența culinară cu selecția noastră de veselă, cu totul, de la design clasic la stiluri contemporane.",
-    "update_offer" => "Actualizeaza-ti oferta",
     "update_demand" => "Actualizeaza-ti lista de cereri",
     "click_on_offer_category" => "Clic pe oricare dintre categorie și selecteaza subcategorii de produse sau servicii pe care doresti sa le adaugi in oferta.",
     "click_on_demand_category" => "Click pe oricare dintre categorii și selecteaza subcategorii de produse sau servicii pe care doresti sa le adaugi in lista de cereri.",

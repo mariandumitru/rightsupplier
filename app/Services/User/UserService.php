@@ -12,22 +12,15 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Contracts\User as GoogleUser;
 use Spatie\Permission\Models\Role;
 
 class UserService implements UserServiceInterface
 {
-    public function setCompany(int $companyId): void
-    {
-        /** @var User $user */
-        $user             = Auth::user();
-        $user->company_id = $companyId;
-        $user->save();
-    }
-
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void
     {
         $user->deleted_at = $deletedAt;
@@ -69,17 +62,23 @@ class UserService implements UserServiceInterface
             throw new Exception('Unable to create user.');
         }
 
-        Bus::chain(
-            [
-                new NotifyAdmins(new NewUserRegisteredNotification($user)),
-                new SendEmail(
-                    recipient: $user->email,
-                    params:    ['user' => $user, 'language' => $language],
-                    template:  MailServiceInterface::WELCOME_TEMPLATE,
-                ),
-                new CreateLanguageSetting($user, $language),
-            ]
-        )->dispatch();
+        $this->dispatchUserCreatedJobs($user);
+
+        return $user;
+    }
+
+    public function createSupplierUserFromLandingPage(array $validated): User
+    {
+        try {
+            $validated['first_name'] = $validated['company_name'];
+            $validated['last_name']  = $validated['company_name'];
+            $validated['role']       = UserServiceInterface::ROLE_SELLER;
+            $user                    = $this->create($validated);
+
+            $this->dispatchUserCreatedJobs($user);
+        } catch (\Exception $e) {
+            throw new Exception(sprintf('Unable to create supplier user from landing page: %s', $e->getMessage()));
+        }
 
         return $user;
     }
@@ -119,5 +118,21 @@ class UserService implements UserServiceInterface
     public function update(User $user, string $key, mixed $value): void
     {
         $user->update([$key => $value]);
+    }
+
+    private function dispatchUserCreatedJobs(User $user): void
+    {
+        $language = App::getLocale();
+        Bus::chain(
+            [
+                new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                new SendEmail(
+                    recipient: $user->email,
+                    params:    ['user' => $user, 'language' => $language],
+                    template:  MailServiceInterface::WELCOME_TEMPLATE,
+                ),
+                new CreateLanguageSetting($user, $language),
+            ]
+        )->dispatch();
     }
 }

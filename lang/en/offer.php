@@ -1,6 +1,8 @@
 <?php
 
 return [
+    "create_offer" => "Create your offer",
+    "update_offer" => "Update your offer",
     'already_in_list' => "Already in offers list",
     'add' => 'Add to offers',
     'created_notification'    => [

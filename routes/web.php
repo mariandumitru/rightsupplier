@@ -92,8 +92,6 @@ Route::group(['prefix' => '/offerings'], function () {
     Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
 });
 
-Route::get('/offering-categories', [CategoryController::class, 'offeringIndex'])->name('offering_categories');
-
 Route::group(['prefix' => '/temp-offers'], function () {
     Route::get('/', [OfferingController::class, 'tempIndex'])->name('offering.temp.index');
     Route::post('/', [OfferingController::class, 'storeFromTemp'])->name('offerings.store.from-temp');

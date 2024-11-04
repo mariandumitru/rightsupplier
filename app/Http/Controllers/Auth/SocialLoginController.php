@@ -8,7 +8,6 @@ use App\Models\User;
 use App\Notifications\SendAccountDetailsNotification;
 use App\Services\User\UserServiceInterface;
 use Exception;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;

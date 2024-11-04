@@ -72,7 +72,7 @@
                         <div class="mb-6">
                             <x-input-label for="address" :value="__('company.address')" />
                             <x-text-input id="address" type="text" name="address"
-                                          value="{{ $company->address->address }}"
+                                          value="{{ $company?->address?->address }}"
                                           autofocus
                                           autocomplete="address" />
                             <x-input-error :messages="$errors->get('v')" class="mt-2" />

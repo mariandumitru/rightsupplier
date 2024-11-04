@@ -2,6 +2,8 @@
 $diacritics = ["ă", "â", "î", "ș", "ț",];
 
 return [
+    "create_offer" => "Creează-ți oferta",
+    "update_offer" => "Actualizeaza-ți oferta",
     'already_in_list' => "Deja in lista de oferte",
     'add' => 'Adauga la oferta',
     'created_notification'    => [

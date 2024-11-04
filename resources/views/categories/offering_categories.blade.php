@@ -3,7 +3,7 @@
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
-                    <h1 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.update_offer') }}:</h1>
+                    <h1 class="mb-4 text-xs md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{  __('offer.update_offer') }}:</h1>
                     <div class="bg-green-50 dark:bg-gray-900">
                         <h2 class="mb-4 text-xs md:text-xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('categories.click_on_offer_category') }}</h2>
                     </div>

@@ -59,6 +59,8 @@ class RegisteredUserController extends Controller
 
             if ($user->isSupplier()) {
                 $companyService->createLite($user);
+
+                return redirect()->route('offering_categories');
             }
 
             return redirect(RouteServiceProvider::DASHBOARD);

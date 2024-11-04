@@ -2,6 +2,7 @@
 
 namespace App\Services\Company;
 
+use App\Helpers\CompanyNameExtractor;
 use App\Models\Company;
 use App\Models\User;
 use App\Services\Address\AddressServiceInterface;
@@ -47,17 +48,28 @@ class CompanyService implements CompanyServiceInterface
         return $company;
     }
 
-    public function createLite(User $user): Company
+    public function createLite(User $user, ?string $name = null): Company
     {
-        $company = Company::create(
-            [
-                'name' => $user->getFullName()
-            ]
-        );
+        try {
+            $companyName = $name;
 
-        $this->userService->update($user, 'company_id', $company->id);
+            if (is_null($companyName)) {
+                $companyName = CompanyNameExtractor::getCompanyName($user->email) ?? $user->getFullName();
+            }
 
-        return $company;
+            $company = Company::create(
+                [
+                    'email' => $user->email,
+                    'name' => $companyName,
+                ]
+            );
+
+            $this->userService->update($user, 'company_id', $company->id);
+
+            return $company;
+        } catch (\Exception $e) {
+            throw new \Exception(sprintf('Unable to create lite company: %s', $e->getMessage()));
+        }
     }
 
     public function update(array $validated): void
