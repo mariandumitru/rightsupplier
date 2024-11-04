@@ -69,17 +69,17 @@ class UserService implements UserServiceInterface
             throw new Exception('Unable to create user.');
         }
 
-            Bus::chain(
-                [
-                    new NotifyAdmins(new NewUserRegisteredNotification($user)),
-                    new SendEmail(
-                        recipient: $user->email,
-                        params:    ['user' => $user, 'language' => $language],
-                        template:  MailServiceInterface::WELCOME_TEMPLATE,
-                    ),
-                    new CreateLanguageSetting($user, $language),
-                ]
-            )->dispatch();
+        Bus::chain(
+            [
+                new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                new SendEmail(
+                    recipient: $user->email,
+                    params:    ['user' => $user, 'language' => $language],
+                    template:  MailServiceInterface::WELCOME_TEMPLATE,
+                ),
+                new CreateLanguageSetting($user, $language),
+            ]
+        )->dispatch();
 
         return $user;
     }
@@ -108,6 +108,7 @@ class UserService implements UserServiceInterface
     public function getUsersWithoutCompany(string $targetDate): Collection
     {
         return User::where('is_admin', false)
+                   ->orWhere('company_id', null)
                    ->doesntHave('notifications')
                    ->orWhereHas('notifications', function (Builder $query) use ($targetDate) {
                        $query->whereNull('updated_at')
