@@ -7,6 +7,7 @@ use App\Jobs\DeleteDetachedSubcategoriesAndOffering;
 use App\Jobs\DeleteDetachedTempOffering;
 use App\Jobs\DeleteRemovedOfferings;
 use App\Jobs\DeleteRemovedTempOfferings;
+use App\Jobs\DeleteTempOfferings;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Offering;
@@ -52,23 +53,15 @@ class OfferingsService implements OfferingsServiceInterface
             throw $e;
         }
     }
-
-    public function bulkCreateOffering(array $subCategoriesIds, int $companyId): void
+    public function createOfferingsFromTemp(int $companyId): void
     {
-        foreach ($subCategoriesIds as $subcategoryId) {
-            $offering = $this->getOfferingBySubcategory($subcategoryId, $companyId);
+        $tempSubcategoriesIds = $this->getTempOfferingSubcategoryIds();
+        DeleteTempOfferings::dispatch();
 
-            if (is_null($offering)) {
-                $offering = Offering::create(
-                    [
-                        'subcategory_id' => $subcategoryId,
-                        'company_id'     => $companyId,
-                    ]
-                );
+        Session::remove(OfferingsServiceInterface::TEMP_OFFERING_SESSION_KEY);
 
-                CreateLeadFromOffering::dispatch($offering);
-            }
-        }
+        $this->bulkCreateOffering($tempSubcategoriesIds, $companyId);
+
     }
 
     public function createTempOffering(array $validated): void
@@ -159,6 +152,24 @@ class OfferingsService implements OfferingsServiceInterface
                 'company_id'     => $companyId,
             ]
         )->first();
+    }
+
+    private function bulkCreateOffering(array $subCategoriesIds, int $companyId): void
+    {
+        foreach ($subCategoriesIds as $subcategoryId) {
+            $offering = $this->getOfferingBySubcategory($subcategoryId, $companyId);
+
+            if (is_null($offering)) {
+                $offering = Offering::create(
+                    [
+                        'subcategory_id' => $subcategoryId,
+                        'company_id'     => $companyId,
+                    ]
+                );
+
+                CreateLeadFromOffering::dispatch($offering);
+            }
+        }
     }
 
     private function getExistingSubcategoriesIds(int $categoryId, int $companyId): ?array

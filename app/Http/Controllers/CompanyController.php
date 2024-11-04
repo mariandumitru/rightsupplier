@@ -61,18 +61,9 @@ class CompanyController extends Controller
     ): RedirectResponse
     {
         try {
-            $user      = $this->authUser();
             $validated = $request->validated();
-            $company   = $companyService->create($validated, $user);
+            $company   = $companyService->create($validated);
             $addressService->create($validated, $company->id);
-
-            if ($user->isSupplier()) {
-                SendEmail::dispatch(
-                    recipient: $user->email,
-                    params:    ['user' => $user, 'language' => $user->getLanguage()],
-                    template:  MailServiceInterface::COMPANY_DETAILS_BONUS_TEMPLATE,
-                );
-            }
 
             return redirect()->route('pages.dashboard');
         } catch (\Exception $e) {

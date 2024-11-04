@@ -3,7 +3,6 @@
 return [
     "title" => "RightSupplier Categories",
     "tableware_subtitle" => "Enhance your dining experience with our selection of tableware, featuring everything from classic designs to contemporary styles.",
-    "update_offer" => "Update your offer",
     "update_demand" => "Update your demands",
     "click_on_offer_category" => "Click on any category and select product or services subcategories that you offer.",
     "click_on_demand_category" => "Click on any category and select product or services subcategories that you need.",

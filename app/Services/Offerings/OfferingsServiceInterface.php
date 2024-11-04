@@ -11,7 +11,7 @@ interface OfferingsServiceInterface
 
     public function createOffering(array $validated): void;
     public function createTempOffering(array $validated): void;
-    public function bulkCreateOffering(array $subCategoriesIds, int $companyId): void;
+    public function createOfferingsFromTemp(int $companyId): void;
     public function delete(Offering $offering): void;
     public function getOfferingsGroupedByCategory(): Collection;
     public function getExistingTempOfferingSubcategoryIds(int $categoryId): array;
