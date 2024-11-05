@@ -170,7 +170,7 @@
                                                             </tbody>
                                                         </table>
                                                         <div class="spacer_block block-2"
-                                                             style="height:31px;line-height:31px;font-size:1px"> 
+                                                             style="height:31px;line-height:31px;font-size:1px">
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -244,7 +244,7 @@
                                                                                     <center dir="false"
                                                                                             style="color:#e4ffce;font-family:Arial, sans-serif;font-size:15px">
                                                                             <![endif]-->
-                                                                            <a href="https://rightsupplier.test/leads"
+                                                                            <a href="{{ route('leads.index') }}"
                                                                                style="background-color:#0b353b;border-bottom:0px solid transparent;border-left:0px solid transparent;border-radius:28px;border-right:0px solid transparent;border-top:0px solid transparent;color:#e4ffce;display:inline-block;font-family:&#39;Helvetica Neue&#39;, Helvetica, Arial, sans-serif;font-size:15px;font-weight:700;mso-border-alt:none;padding-bottom:10px;padding-top:10px;text-align:center;text-decoration:none;width:auto;word-break:keep-all;"><span
                                                                                     style="padding-left:25px;padding-right:25px;font-size:15px;display:inline-block;letter-spacing:1px;"><span
                                                                                         style="word-break: break-word; line-height: 22.5px;">{{ __('lead_notification.link') }}</span></span></a>
@@ -270,7 +270,7 @@
                                                             </tbody>
                                                         </table>
                                                         <div class="spacer_block block-5"
-                                                             style="height:16px;line-height:16px;font-size:1px"> 
+                                                             style="height:16px;line-height:16px;font-size:1px">
                                                         </div>
                                                     </td>
                                                 </tr>
