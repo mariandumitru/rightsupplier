@@ -20,18 +20,23 @@ class UserController extends Controller
 {
     public function index(): View
     {
-        $buyerRoleExists = Role::where('name', 'buyer')->exists();
-        $sellerRoleExists = Role::where('name', 'seller')->exists();
-        $buyers  = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
-        $sellers = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
+        try {
+            $buyerRoleExists = Role::where('name', 'buyer')->exists();
+            $sellerRoleExists = Role::where('name', 'seller')->exists();
+            $buyers  = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
+            $sellers = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
 
-        return view(
-            'admin.users.index',
-            [
-                'buyers' => $buyers,
-                'sellers' => $sellers,
-            ]
-        );
+            return view(
+                'admin.users.index',
+                [
+                    'buyers' => $buyers,
+                    'sellers' => $sellers,
+                ]
+            );
+        } catch (\Exception $e) {
+            return view('errors.detailed', ['exception' => $e]);
+        }
+
     }
 
     public function uploadProfileImage(Request $request, FileServiceInterface $fileService): RedirectResponse

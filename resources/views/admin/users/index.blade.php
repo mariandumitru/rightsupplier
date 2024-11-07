@@ -57,8 +57,12 @@
                                         {{ $buyer->company ? $buyer->company->phone : ''}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $buyer->company ? $buyer->company->address->city : ''}},
-                                        {{ $buyer->company ? $buyer->company->address->country : ''}}
+                                        @if($buyer->company instanceof \App\Models\Company && $buyer->company->address instanceof \App\Models\Address)
+                                            {{ $buyer->company ? $buyer->company->address->city : ''}},
+                                            {{ $buyer->company ? $buyer->company->address->country : ''}}
+                                        @else
+                                            -
+                                        @endif
                                     </td>
                                     <td>
                                         @if($buyer->company)

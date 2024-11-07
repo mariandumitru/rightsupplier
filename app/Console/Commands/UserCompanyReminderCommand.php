@@ -25,6 +25,7 @@ class UserCompanyReminderCommand extends Command
     protected $description = 'Command description';
 
     private const int DAYS_AGO = 7;
+    private const bool IS_ACTIVE = false;
 
     public function __construct(private readonly UserServiceInterface $userService)
     {
@@ -36,6 +37,10 @@ class UserCompanyReminderCommand extends Command
      */
     public function handle(): void
     {
+        if (self::IS_ACTIVE === false) {
+            return;
+        }
+
         $targetDate    = Carbon::now()->subDays(self::DAYS_AGO)->startOfDay()->format('Y-m-d H:i:s');
         $usersToNotify = $this->userService->getUsersWithoutCompany($targetDate);
 
