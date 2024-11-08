@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Country;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\SEO\CategorySeoServiceInterface;
 use App\Traits\AuthUser;
@@ -12,17 +13,21 @@ class PagesController extends Controller
 {
     use AuthUser;
 
-    public function showDashboard(PagesServiceInterface $service): View
-    {
-        return view('dashboard', $service->getDashboardData());
-    }
-
     public function showHomepage(CategorySeoServiceInterface $seoService): View
     {
+        $countries = Country::all();
+        $country = fake()->randomElement($countries);
+        $state = $country->states->random();
+
         $categories = Category::orderBy('position', 'asc')->limit(6)->get();
         $data = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
         return view('pages.landing.suppliers.index', $data);
+    }
+
+    public function showDashboard(PagesServiceInterface $service): View
+    {
+        return view('dashboard', $service->getDashboardData());
     }
 
     public function showCredits(): View

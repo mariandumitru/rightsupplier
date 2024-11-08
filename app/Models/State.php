@@ -6,7 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
+/**
+ * @property Collection<City> $cities
+ * @property int $country_id
+ * @property string $name
+ * @property string $country_code
+ */
 class State extends Model
 {
     use HasFactory;

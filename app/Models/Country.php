@@ -6,9 +6,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Collection;
 
 /**
+ * @property Collection<State> $states
+ * @property Collection<City> $cities
+ * @property string $iso2
+ * @property string $name
+ * @property string $status
  * @property string $phone_code
+ * @property string $region
+ * @property string $subregion
+ * @property string $emoji
  */
 class Country extends Model
 {
