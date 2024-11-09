@@ -141,8 +141,8 @@
                                         {{ $seller->company ? $seller->company->phone : ''}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        @if($buyer->company instanceof \App\Models\Company && $buyer->company->address instanceof \App\Models\Address)
-                                            {{ $seller->company ? $seller->company->address->city : ''}}, {{ $seller->company ? $seller->company->address->country : ''}}
+                                        @if($seller->company instanceof \App\Models\Company && $seller->company->address instanceof \App\Models\Address)
+                                            {{ $seller->company->address->city }}, {{ $seller->company->address->country }}
                                         @else
                                             -
                                         @endif
