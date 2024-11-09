@@ -8,7 +8,6 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
-use App\Models\TempOffering;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use App\Traits\AuthUser;
@@ -109,15 +108,17 @@ class LeadsService implements LeadsServiceInterface
 
     public function getLeads(): Collection
     {
-        $leads = $this->authUserCompany()->leads;
-        $leads->map(function ($item) {
-            $cost              = $this->getPricePerTier(count($item->demands_ids));
-            $item->price       = $cost;
-            $item->creditsCost = $cost;
-            $item->demands     = $this->demandService->getDemands($item->demands_ids);
+        $leads = $this->authUserCompany()->leads->chunk(1000);
+        $leads->each(function ($leadBatch) {
+            $leadBatch->map(function ($item) {
+                $cost              = $this->getPricePerTier(count($item->demands_ids));
+                $item->price       = $cost;
+                $item->creditsCost = $cost;
+                $item->demands     = $this->demandService->getDemands($item->demands_ids);
+            });
         });
 
-        return $leads;
+        return $leads->flatten();
     }
 
     public function updateStatus(int $leadId): void
