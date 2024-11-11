@@ -24,7 +24,7 @@ class CategoryService implements CategoryServiceInterface
         return array_merge($seoData, ['category' => $category]);
     }
 
-    public function getAllNamesAsString(): string
+    public static function getAllNamesAsString(): string
     {
         return implode(",", self::NAMES);
     }

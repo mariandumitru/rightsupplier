@@ -26,7 +26,6 @@ use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SubcategoryController;
-use App\Http\Controllers\TempOfferingController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use App\Http\Middleware\RedirectIfUserNotClient;

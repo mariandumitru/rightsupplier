@@ -7,9 +7,9 @@ use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
 use App\Services\Category\CategoryServiceInterface;
 use App\Services\File\FileServiceInterface;
-use App\Services\SEO\SeoServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -19,7 +19,13 @@ class CategoryController extends Controller
 
     public function index(CategoryServiceInterface $service): View
     {
-        return view('categories.index', $service->getIndexData());
+        try {
+            return view('categories.index', $service->getIndexData());
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not render categories: %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
     }
 
     public function show(CategoryServiceInterface $service, string $slug): View
