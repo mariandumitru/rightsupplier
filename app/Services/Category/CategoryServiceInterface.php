@@ -85,5 +85,5 @@ interface CategoryServiceInterface
 
     public function getIndexData(): array;
     public function getShowData(Category $category, string $slug): array;
-    public function getAllNamesAsString(): string;
+    public static function getAllNamesAsString(): string;
 }
