@@ -2,6 +2,8 @@
 
 namespace App\Services\Category;
 
+use App\Models\Category;
+
 interface CategoryServiceInterface
 {
     public const array NAMES_EN = [
@@ -81,5 +83,7 @@ interface CategoryServiceInterface
         "Bacanie",
     ];
 
+    public function getIndexData(): array;
+    public function getShowData(Category $category, string $slug): array;
     public function getAllNamesAsString(): string;
 }

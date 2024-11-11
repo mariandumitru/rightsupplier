@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Services\Category\CategoryServiceInterface;
 use App\Services\File\FileServiceInterface;
-use App\Services\SEO\CategorySeoServiceInterface;
+use App\Services\SEO\SeoServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
@@ -16,22 +17,16 @@ class CategoryController extends Controller
 {
     use AuthUser;
 
-    public function index(CategorySeoServiceInterface $seoService): View
+    public function index(CategoryServiceInterface $service): View
     {
-        $seoData    = $seoService->getIndexMetaTags('Categories');
-        $categories = Category::orderBy('position', 'asc')->get();
-        $data       = array_merge($seoData, ['allCategories' => $categories]);
-
-        return view('categories.index', $data);
+        return view('categories.index', $service->getIndexData());
     }
 
-    public function show(CategorySeoServiceInterface $seoService, string $slug): View
+    public function show(CategoryServiceInterface $service, string $slug): View
     {
         $category = Category::where('slug', $slug)->firstOrFail();
-        $seoData  = $seoService->getShowMetaTags($category);
-        $data     = array_merge($seoData, ['category' => $category]);
 
-        return view('categories.show', $data);
+        return view('categories.show', $service->getShowData($category, $slug));
     }
 
     public function demandIndex(): View

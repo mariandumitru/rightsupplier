@@ -2,10 +2,27 @@
 
 namespace App\Services\Category;
 
-use App\Services\Category\CategoryServiceInterface;
+use App\Models\Category;
+use App\Services\SEO\SeoServiceInterface;
 
 class CategoryService implements CategoryServiceInterface
 {
+    public function __construct(private readonly SeoServiceInterface $seoService)
+    {
+    }
+
+    public function getIndexData(): array
+    {
+        $seoData    = $this->seoService->getIndexMetaTags('Categories');
+        $categories = Category::orderBy('position', 'asc')->get();
+        return array_merge($seoData, ['allCategories' => $categories]);
+    }
+
+    public function getShowData(Category $category, string $slug): array
+    {
+        $seoData  = $this->seoService->getShowMetaTags($category);
+        return array_merge($seoData, ['category' => $category]);
+    }
 
     public function getAllNamesAsString(): string
     {

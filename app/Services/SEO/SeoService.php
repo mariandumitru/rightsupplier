@@ -5,7 +5,7 @@ namespace App\Services\SEO;
 use App\Models\Category;
 use App\Services\Category\CategoryServiceInterface;
 
-class CategorySeoService implements CategorySeoServiceInterface
+class SeoService implements SeoServiceInterface
 {
     public function __construct(private readonly CategoryServiceInterface $categoryService)
     {
