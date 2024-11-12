@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ToggleRoleRequest;
 use App\Http\Requests\ToggleUserActiveRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Models\Company;
 use App\Models\User;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\File\FileServiceInterface;
@@ -103,5 +104,18 @@ class UserController extends Controller
         $user->update($validated);
 
         return redirect()->route('pages.dashboard');
+    }
+
+    public function delete(UserServiceInterface $service, int $id): RedirectResponse
+    {
+        try {
+            /** @var User $user */
+            $user = User::findOrFail($id);
+            $service->delete($user);
+
+            return redirect()->route('admin.users.index');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
     }
 }

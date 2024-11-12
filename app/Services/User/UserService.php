@@ -5,6 +5,7 @@ namespace App\Services\User;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
+use App\Models\Company;
 use App\Models\User;
 use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Services\Mail\MailServiceInterface;
@@ -24,6 +25,7 @@ class UserService implements UserServiceInterface
     {
         return User::where($criteria, $value)->first();
     }
+
     public function toggleActive(User $user, bool $activate, string $deletedAt = null): void
     {
         $user->deleted_at = $deletedAt;
@@ -121,6 +123,33 @@ class UserService implements UserServiceInterface
     public function update(User $user, string $key, mixed $value): void
     {
         $user->update([$key => $value]);
+    }
+
+    public function delete(User $user): void
+    {
+        if ($user->company instanceof Company) {
+            if (!empty($user->company->demands)) {
+                $user->company->demands()->delete();
+            }
+
+            if (!empty($user->company->offerings)) {
+                $user->company->offerings()->delete();
+            }
+
+            if (!empty($user->company->leads)) {
+                $user->company->leads()->delete();
+            }
+
+            if (!empty($user->company->address)) {
+                $user->company->address()->delete();
+            }
+
+            $user->company->delete();
+        }
+
+        $user->settings()->delete();
+        $user->roles()->detach();
+        $user->delete();
     }
 
     private function dispatchUserCreatedJobs(User $user): void

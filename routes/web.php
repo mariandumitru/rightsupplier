@@ -183,7 +183,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/demand-categories', [CategoryController::class, 'demandIndex'])->name('demand_categories');
 
     //ADMIN
-    Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
+    Route::group(['prefix' => '/users'],
+        function () {
+            Route::get('/', [UserController::class, 'index'])->name('admin.users.index');
+            Route::delete('users/{id}', [UserController::class, 'delete'])->name('admin.users.delete');
+        }
+    );
 
     Route::group(
         [
