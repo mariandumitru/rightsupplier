@@ -18,6 +18,7 @@ class SignupInvitation extends Mailable
      */
     public function __construct(private string $language)
     {
+        App::setLocale($this->language);
     }
 
     /**
@@ -36,8 +37,6 @@ class SignupInvitation extends Mailable
      */
     public function content(): Content
     {
-        App::setLocale($this->language);
-
         return new Content(
             view: 'mail.signup_invitation',
         );
