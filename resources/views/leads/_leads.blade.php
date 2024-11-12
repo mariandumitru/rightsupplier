@@ -4,7 +4,7 @@
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.locations') }}: {{ $lead->buyer->locations }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $lead->buyer->description }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: {{ $lead->buyer->email }}, Phone: {{ $lead->buyer->phone }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer->address->country }}, {{ $lead->buyer->address->state }}, {{ $lead->buyer->address->city }}, {{ $lead->buyer->address->address }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
     @else
 
         <div class="flex">
@@ -25,7 +25,7 @@
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.locations') }}: *****</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $lead->buyer->description }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: *****, Phone: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer->address->country }}, {{ $lead->buyer->address->state }}, *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, *****</h2>
     @endif
     <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
         @foreach($lead->demands as $demand)

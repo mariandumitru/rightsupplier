@@ -22,4 +22,5 @@ interface UserServiceInterface
     public function getPlainPassword(GoogleUser $googleUser): string;
     public function getUsersWithoutCompany(string $targetDate): Collection;
     public function update(User $user, string $key, mixed $value): void;
+    public function delete(User $user): void;
 }

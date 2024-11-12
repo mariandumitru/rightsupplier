@@ -3,14 +3,10 @@
 namespace App\Services\SEO;
 
 use App\Models\Category;
-use App\Services\Category\CategoryServiceInterface;
+use App\Services\Category\CategoryService;
 
-class CategorySeoService implements CategorySeoServiceInterface
+class SeoService implements SeoServiceInterface
 {
-    public function __construct(private readonly CategoryServiceInterface $categoryService)
-    {
-    }
-
     public function getIndexMetaTags(?string $title = null): array
     {
         $metaDescription = $this->getIndexDescription();
@@ -81,7 +77,7 @@ class CategorySeoService implements CategorySeoServiceInterface
     {
         return sprintf(
             'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
-            $this->categoryService->getAllNamesAsString()
+            CategoryService::getAllNamesAsString()
         );
     }
 
@@ -89,7 +85,7 @@ class CategorySeoService implements CategorySeoServiceInterface
     {
         return sprintf(
             '%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
-            $this->categoryService->getAllNamesAsString()
+            CategoryService::getAllNamesAsString()
         );
     }
 }

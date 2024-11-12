@@ -4,20 +4,27 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Services\Pages\PagesServiceInterface;
-use App\Services\SEO\CategorySeoServiceInterface;
+use App\Services\SEO\SeoServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PagesController extends Controller
 {
     use AuthUser;
 
-    public function showHomepage(CategorySeoServiceInterface $seoService): View
+    public function showHomepage(SeoServiceInterface $seoService): View
     {
-        $categories = Category::orderBy('position', 'asc')->limit(6)->get();
-        $data = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
+        try {
+            $categories = Category::orderBy('position', 'asc')->limit(6)->get();
+            $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
-        return view('pages.landing.suppliers.index', $data);
+            return view('pages.landing.suppliers.index', $data);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not render home page: %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
     }
 
     public function showDashboard(PagesServiceInterface $service): View
@@ -105,13 +112,14 @@ class PagesController extends Controller
         return view('errors.generic');
     }
 
-    public function showLandingPage(CategorySeoServiceInterface $seoService): View
+    public function showLandingPage(SeoServiceInterface $seoService): View
     {
         $categories = Category::orderBy('position', 'asc')->limit(6)->get();
-        $data = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
+        $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
         return view('pages.landing.suppliers.index', $data);
     }
+
     #TEST
     public function testPage(): View
     {
