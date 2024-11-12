@@ -25,6 +25,8 @@ class SignupInvitation extends Mailable
      */
     public function envelope(): Envelope
     {
+        App::setLocale($this->language);
+
         return new Envelope(
             from:    'sales@rightsupplier.eu',
             subject: __('signup_invitation.subject'),
