@@ -6,7 +6,7 @@
     'ogImage' => 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png'
 ])
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <title>{!! $metaTitle !!}</title>
@@ -39,8 +39,8 @@
                             });
                 var f                          = d.getElementsByTagName(s)[ 0 ],
                     j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-                j.async = true;
-                j.src =
+                j.async                        = true;
+                j.src                          =
                     'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
                 f.parentNode.insertBefore(j, f);
             })(window, document, 'script', 'dataLayer', 'GTM-PNPFLHJZ');</script>
@@ -48,8 +48,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="google-site-verification" content="et7jNwFFATul7XdKscbz7EmFuGwsTcsnR2D8DstM7FU" />
-        <meta name="robots" content="index, follow">
-        <meta name="robots" content="max-image-preview:large">
+
+        @if(env('APP_ENV') === 'production')
+            <meta name="robots" content="index, follow">
+            <meta name="robots" content="max-image-preview:large">
+        @else
+            <meta name="robots" content="noindex, nofollow">
+        @endif
 
         <meta name="description" content="{!! $metaDescription !!}">
         <meta name="keywords" content="{!! $metaKeywords !!}">
@@ -66,7 +71,6 @@
         <meta property="og:image:width" content="2048">
         <meta property="og:image:height" content="1500">
         <meta property="og:url" content="{!! $ogUrl !!}">
-
 
         <link rel="canonical" href="https://rightsupplier.eu{{ request()->getPathInfo() }}">
 
