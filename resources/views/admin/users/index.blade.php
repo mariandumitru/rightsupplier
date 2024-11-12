@@ -64,16 +64,18 @@
                                             -
                                         @endif
                                     </td>
-                                    <td>
+                                    <td class="flex">
                                         @if($buyer->company)
                                             <a href="{{ route('admin.categories.index', ['is_demand' => true, 'company_id' => $buyer->company->id]) }}"
-                                               class="text-indigo-500 font-bold"
+                                               class="text-indigo-500 font-bold mr-2"
                                             >
                                                 Add demands
                                             </a>
                                         @else
                                             <span class="text-red-500 font-bold">Company missing</span>
                                         @endif
+
+                                        @include('admin.users._delete_modal', ['user' => $buyer])
                                     </td>
                                 </tr>
                             @endforeach
@@ -147,13 +149,14 @@
                                             -
                                         @endif
                                     </td>
-                                    <td class="px-5 py-4">
+                                    <td class="px-5 py-4 mr-2 flex">
                                         @if($seller->company)
                                             <a href="{{ route('admin.categories.index', ['is_offer' => true, 'company_id' => $seller->company->id]) }}"
                                                class="text-indigo-500 font-bold">Add offer</a>
                                         @else
                                             <span class="text-red-500 font-bold">Company missing</span>
                                         @endif
+                                        @include('admin.users._delete_modal', ['user' => $seller])
                                     </td>
                                 </tr>
                             @endforeach
