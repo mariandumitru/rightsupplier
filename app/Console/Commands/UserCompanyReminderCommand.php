@@ -39,16 +39,6 @@ class UserCompanyReminderCommand extends Command
      */
     public function handle(): void
     {
-        $users = User::all();
-
-        foreach ($users->chunk(1000) as $chunk) {
-            foreach ($chunk as $user) {
-                $role = Role::firstOrCreate(['name' => fake()->randomElement([UserServiceInterface::ROLE_SELLER, UserServiceInterface::ROLE_BUYER])]);
-                $user->assignRole($role);
-            }
-        }
-
-        return;
         if (self::IS_ACTIVE === false) {
             return;
         }
