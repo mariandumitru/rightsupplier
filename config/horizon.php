@@ -206,6 +206,16 @@ return [
                 'timeout' => 90,
             ],
         ],
+        'staging' => [
+            'supervisor-1' => [
+                'connection' => 'redis',
+                'maxProcesses' => 5,
+                'balanceMaxShift' => 1,
+                'balanceCooldown' => 3,
+                'memory' => 256,
+                'timeout' => 90,
+            ],
+        ],
 
         'local' => [
             'supervisor-1' => [
