@@ -1,0 +1,30 @@
+# Dependency directories
+node_modules
+vendor
+
+# Laravel storage (logs, caches, etc.)
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+public/storage
+
+# Environment files
+.env
+.env.*
+
+# Debugging and editor files
+npm-debug.log
+yarn-error.log
+.vscode/
+.idea/
+
+# Docker-specific files
+docker-compose.override.yml
+.dockerignore
+
+# Other unnecessary files
+tests/
+coverage/
+*.log
+*.swp

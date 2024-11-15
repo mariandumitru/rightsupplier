@@ -1,0 +1,86 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/php-fpm/Dockerfile
+        image: rightsupplier_app
+        container_name: rightsupplier_app
+        restart: unless-stopped
+        working_dir: /var/www/html
+        volumes:
+            - .:/var/www/html
+        networks:
+            - app-network
+        depends_on:
+            - redis
+        environment:
+            - APP_ENV=local
+            - DB_CONNECTION=${DB_CONNECTION}
+            - DB_HOST=${DB_HOST}
+            - DB_PORT=${DB_PORT}
+            - DB_DATABASE=${DB_DATABASE}
+            - DB_USERNAME=${DB_USERNAME}
+            - DB_PASSWORD=${DB_PASSWORD}
+
+
+    webserver:
+        image: nginx:1.25-alpine
+        container_name: rightsupplier_webserver
+        restart: unless-stopped
+        ports:
+            - "81:80"
+        volumes:
+            - .:/var/www/html
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - app-network
+        depends_on:
+            - app
+
+#    db:
+#        image: mysql:8.0
+#        container_name: rightsupplier_db
+#        restart: unless-stopped
+#        environment:
+#            MYSQL_DATABASE: rightsupplier
+#            MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+#        volumes:
+#            - dbdata:/var/lib/mysql
+#        networks:
+#            - app-network
+#        healthcheck:
+#            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+#            interval: 10s
+#            timeout: 5s
+#            retries: 3
+
+    redis:
+        image: redis:7-alpine
+        container_name: rightsupplier_redis
+        restart: unless-stopped
+        ports:
+            - "6379:6379"
+        networks:
+            - app-network
+
+    node:
+        image: node:18-alpine
+        container_name: rightsupplier_node
+        working_dir: /var/www/html
+        volumes:
+            - .:/var/www/html
+            - node_modules_data:/var/www/html/node_modules
+        command: sh -c "npm install && npm run dev"
+        ports:
+            - "5173:5173"
+        networks:
+            - app-network
+        depends_on:
+            - app
+
+volumes:
+    dbdata:
+    node_modules_data:
+
+networks:
+    app-network:
