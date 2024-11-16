@@ -48,7 +48,7 @@ class CategoryController extends Controller
             'categories.offering_categories',
             [
                 'allCategories' => Category::orderBy('position', 'asc')->get(),
-                'company' => $company,
+                'company'       => $company,
             ]
         );
     }
@@ -99,6 +99,11 @@ class CategoryController extends Controller
         if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
             $fileService->uploadCategoryImage($category);
         }
+
+        if (!empty($validated['name'])) {
+            $validated['slug'] = Str::slug($validated['name']);
+        }
+
         $category->update($validated);
 
         return redirect()->route('admin.categories.index');
