@@ -48,7 +48,7 @@ class CategoryController extends Controller
             'categories.offering_categories',
             [
                 'allCategories' => Category::orderBy('position', 'asc')->get(),
-                'company' => $company,
+                'company'       => $company,
             ]
         );
     }
