@@ -40,6 +40,7 @@ use App\Services\Subcategory\SubcategoryService;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use App\Services\User\UserService;
 use App\Services\User\UserServiceInterface;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -77,6 +78,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         URL::forceRootUrl(config('app.url'));
-        URL::forceScheme('https');
+
+        if (App::environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 }

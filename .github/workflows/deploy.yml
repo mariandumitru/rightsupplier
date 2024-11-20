@@ -44,4 +44,3 @@ jobs:
               php artisan optimize:clear
             "
           fi
-
