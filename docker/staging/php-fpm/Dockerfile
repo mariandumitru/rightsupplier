@@ -1,9 +1,7 @@
-# Use the official PHP 8.3 FPM image as the base
 FROM php:8.3-fpm
 
 WORKDIR /var/www/html
 
-# Install necessary system dependencies and PHP extensions
 RUN apt-get update && apt-get install -y \
     curl \
     libpng-dev \
@@ -31,14 +29,16 @@ RUN apt-get update && apt-get install -y \
     pcntl && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Copy application code
+RUN git config --global --add safe.directory /var/www/html
+
 COPY . /var/www/html
 
-# Set permissions for Laravel directories
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
     chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Expose PHP-FPM port
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
+    composer install --no-dev --optimize-autoloader
+
 EXPOSE 9000
 
 CMD ["php-fpm"]
