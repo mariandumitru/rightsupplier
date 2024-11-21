@@ -48,7 +48,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
     npm install && \
     npm run build
 
-RUN php artisan config:clear
+RUN php artisan optimize:clear
 
 EXPOSE 9000
 
