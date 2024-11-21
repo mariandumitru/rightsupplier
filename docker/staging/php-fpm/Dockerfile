@@ -44,9 +44,11 @@ RUN mkdir -p /var/www/html/storage/framework/{cache,sessions,views} && \
 COPY docker/staging/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
-    composer install --no-dev --optimize-autoloader && \
+    composer install --no-dev --optimize-autoloader --no-scripts && \
     npm install && \
     npm run build
+
+RUN php artisan config:clear
 
 EXPOSE 9000
 
