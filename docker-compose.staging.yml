@@ -1,0 +1,85 @@
+services:
+  rs_php_fpm:
+    build:
+      dockerfile: docker/staging/php-fpm/Dockerfile
+    container_name: rs_php_fpm
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    networks:
+      - rs_network
+    depends_on:
+      - rs_mysql
+      - rs_redis
+
+  rs_nginx:
+    build:
+      dockerfile: docker/staging/nginx/Dockerfile
+    container_name: rs_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - .:/var/www/html:ro
+      - certs:/etc/nginx/certs:ro
+      - certs-data:/var/lib/letsencrypt:ro
+    networks:
+      - rs_network
+    depends_on:
+      - rs_php_fpm
+
+  rs_certbot:
+    image: certbot/certbot
+    container_name: rs_certbot
+    volumes:
+      - certs:/etc/nginx/certs
+      - certs-data:/var/lib/letsencrypt
+      - certs-data:/etc/letsencrypt
+    command: certonly --webroot -w /var/www/html/public -d staging.rightsupplier.eu
+    networks:
+      - rs_network
+
+  rs_mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    container_name: rs_mysql
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - rs_network
+
+  rs_redis:
+    image: redis:7-alpine
+    container_name: rs_redis
+    restart: unless-stopped
+    networks:
+      - rs_network
+
+  rs_horizon:
+    build:
+      dockerfile: docker/staging/php-fpm/Dockerfile
+    container_name: rs_horizon
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: php artisan horizon
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - rs_redis
+      - rs_mysql
+    networks:
+      - rs_network
+
+volumes:
+  mysql_data:
+  certs:
+  certs-data:
+
+networks:
+  rs_network:
+    name: rightsupplier_rs_network
+    driver: bridge
