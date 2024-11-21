@@ -31,16 +31,15 @@ jobs:
               npm install &&
               npm run build &&
               php artisan optimize:clear
-          "
+            "
           elif [ "${{ github.ref_name }}" == "staging" ]; then
             ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
               cd /var/www/staging_rightsupplier &&
-              git stash &&
-              git pull origin staging &&
-              composer install --no-dev --optimize-autoloader &&
-              php artisan migrate --force &&
-              npm install &&
-              npm run build &&
-              php artisan optimize:clear
+              docker compose -f docker-compose.staging.yml down &&
+              docker compose -f docker-compose.staging.yml pull &&
+              docker compose -f docker-compose.staging.yml build --no-cache &&
+              docker compose -f docker-compose.staging.yml up -d &&
+              docker exec rs_php_fpm php artisan migrate --force &&
+              docker exec rs_php_fpm php artisan optimize:clear
             "
           fi
