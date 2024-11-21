@@ -38,7 +38,7 @@ RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 RUN npm install && npm run build
 
 # Copy Supervisor configuration
-COPY docker/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY docker/local/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # Expose PHP-FPM port
 EXPOSE 9000

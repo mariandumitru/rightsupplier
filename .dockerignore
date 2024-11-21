@@ -7,7 +7,6 @@ storage/framework/sessions
 storage/framework/views
 public/storage
 
-.env
 .env.example
 
 npm-debug.log
