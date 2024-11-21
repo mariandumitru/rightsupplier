@@ -59,6 +59,21 @@ services:
     networks:
       - rs_network
 
+  rs_horizon:
+    build:
+      dockerfile: docker/staging/php-fpm/Dockerfile
+    container_name: rs_horizon
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: php artisan horizon
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - rs_redis
+      - rs_mysql
+    networks:
+      - rs_network
+
 volumes:
   mysql_data:
   certs:
