@@ -11,6 +11,7 @@ services:
       - rs_staging_network
     depends_on:
       - rs_staging_redis
+    user: "www-data"
 
   rs_staging_nginx:
     build:

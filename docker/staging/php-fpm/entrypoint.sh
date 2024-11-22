@@ -2,16 +2,15 @@
 
 set -e
 
-echo "Running Composer Install"
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
 composer install --no-dev --optimize-autoloader
 
-echo "Running NPM Install and Build"
 npm install && npm run build
 
-echo "Clearing and Optimizing Cache"
 php artisan optimize:clear
 
-echo "Running the migrations"
 php artisan migrate --force
 
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
