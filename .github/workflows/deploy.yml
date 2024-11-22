@@ -37,7 +37,7 @@ jobs:
               docker compose -f docker-compose.staging.yml down --remove-orphans &&
               docker compose -f docker-compose.staging.yml build --no-cache &&
               docker compose -f docker-compose.staging.yml up -d &&
-              docker exec rs_php_fpm php artisan migrate --force &&
-              docker exec rs_php_fpm php artisan optimize:clear
+              docker exec rs_staging_php_fpm php artisan migrate --force &&
+              docker exec rs_staging_php_fpm php artisan optimize:clear
             "
           fi
