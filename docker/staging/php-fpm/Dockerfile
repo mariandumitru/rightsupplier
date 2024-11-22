@@ -32,23 +32,19 @@ RUN apt-get update && apt-get install -y \
     pcntl && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN git config --global --add safe.directory /var/www/html
-
 COPY . /var/www/html
 
-RUN mkdir -p /var/www/html/storage/framework/cache/data
-RUN mkdir -p /var/www/html/storage/framework/sessions
-RUN mkdir -p /var/www/html/storage/framework/views
-
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
+RUN mkdir -p /var/www/html/storage/framework/{cache/data,sessions,views} && \
+    mkdir -p /var/www/html/bootstrap/cache && \
+    chown -R www-data:www-data /var/www/html && \
     chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-COPY docker/staging/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
-    composer install --no-dev --optimize-autoloader --no-scripts && \
-    npm install && \
-    npm run build
+    composer install --no-dev --optimize-autoloader
+
+RUN npm install && npm run build
+
+COPY docker/staging/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 EXPOSE 9000
 
