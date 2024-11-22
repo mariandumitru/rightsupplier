@@ -34,10 +34,13 @@ RUN apt-get update && apt-get install -y \
 
 COPY . /var/www/html
 
-RUN mkdir -p /var/www/html/storage/framework/{cache/data,sessions,views} && \
-    mkdir -p /var/www/html/bootstrap/cache && \
-    chown -R www-data:www-data /var/www/html && \
+RUN mkdir -p /var/www/html/storage/framework/cache/data
+RUN mkdir -p /var/www/html/storage/framework/sessions
+RUN mkdir -p /var/www/html/storage/framework/views
+
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
     chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
     composer install --no-dev --optimize-autoloader
