@@ -36,10 +36,10 @@ RUN git config --global --add safe.directory /var/www/html
 
 COPY . /var/www/html
 
-RUN mkdir -p /var/www/html/storage/framework/{cache,sessions,views} && \
-    mkdir -p /var/www/html/bootstrap/cache && \
-    chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
-    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+#RUN mkdir -p /var/www/html/storage/framework/{cache,sessions,views} && \
+#    mkdir -p /var/www/html/bootstrap/cache && \
+#    chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
+#    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
 COPY docker/staging/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
