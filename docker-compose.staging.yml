@@ -22,8 +22,7 @@ services:
       - "8443:443"
     volumes:
       - .:/var/www/html:ro
-      - certs:/etc/nginx/certs:ro
-      - certs-data:/var/lib/letsencrypt:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     networks:
       - rs_staging_network
     depends_on:
