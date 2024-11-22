@@ -41,6 +41,9 @@ COPY . /var/www/html
 #    chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
 #    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache && \
+    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
 COPY docker/staging/php-fpm/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && \
