@@ -34,7 +34,7 @@ jobs:
               cd /var/www/staging_rightsupplier &&
               git stash &&
               git pull origin staging &&
-              docker compose -f docker-compose.staging.yml down &&
+              docker compose -f docker-compose.staging.yml down --remove-orphans &&
               docker compose -f docker-compose.staging.yml build --no-cache &&
               docker compose -f docker-compose.staging.yml up -d &&
               docker exec rs_php_fpm php artisan migrate --force &&

@@ -10,7 +10,6 @@ services:
     networks:
       - rs_staging_network
     depends_on:
-      - rs_staging_mysql
       - rs_staging_redis
 
   rs_staging_nginx:
@@ -32,23 +31,12 @@ services:
 
   rs_staging_certbot:
     image: certbot/certbot
-    container_name: rrs_staging_certbot
+    container_name: rs_staging_certbot
     volumes:
       - certs:/etc/nginx/certs
       - certs-data:/var/lib/letsencrypt
       - certs-data:/etc/letsencrypt
     command: certonly --webroot -w /var/www/html/public -d staging.rightsupplier.eu
-    networks:
-      - rs_staging_network
-
-  rs_staging_mysql:
-    image: mysql:8.0
-    environment:
-      MYSQL_DATABASE: ${DB_DATABASE}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-    container_name: rs_staging_mysql
-    volumes:
-      - mysql_data:/var/lib/mysql
     networks:
       - rs_staging_network
 
@@ -70,12 +58,10 @@ services:
       - .:/var/www/html
     depends_on:
       - rs_staging_redis
-      - rs_staging_mysql
     networks:
       - rs_staging_network
 
 volumes:
-  mysql_data:
   certs:
   certs-data:
 
