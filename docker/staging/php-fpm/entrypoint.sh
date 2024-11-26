@@ -4,9 +4,13 @@ set -e
 
 git config --global --add safe.directory /var/www/html
 
-chown -R www-data:www-data /var/www/html/.git
+chown -R www-data:www-data /var/www/.gitconfig || true
+chown -R www-data:www-data /var/www/html/.git || true
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
+export GIT_CONFIG_GLOBAL=/var/www/html/.gitconfig
+git config --global --add safe.directory /var/www/html
 
 composer install --no-dev --optimize-autoloader
 
