@@ -33,7 +33,7 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
 
-COPY . /var/www/html
+COPY --exclude=.env.* . /var/www/html
 
 RUN mkdir -p /var/www/html/storage/framework/{cache/data,sessions,views}
 
