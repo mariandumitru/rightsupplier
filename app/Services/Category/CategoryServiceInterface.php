@@ -83,7 +83,9 @@ interface CategoryServiceInterface
         "Bacanie",
     ];
 
+    public static function getAllNamesAsString(): string;
+
     public function getIndexData(): array;
     public function getShowData(Category $category, string $slug): array;
-    public static function getAllNamesAsString(): string;
+    public function create(array $validated): Category;
 }

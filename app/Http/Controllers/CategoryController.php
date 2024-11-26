@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Services\Category\CategoryServiceInterface;
 use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
+use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -21,7 +22,7 @@ class CategoryController extends Controller
     {
         try {
             return view('categories.index', $service->getIndexData());
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error(sprintf('Could not render categories: %s', $e->getMessage()));
 
             return view('errors.generic');
@@ -73,18 +74,27 @@ class CategoryController extends Controller
         return view('admin.categories.create');
     }
 
-    public function store(StoreCategoryRequest $request, FileServiceInterface $fileService): RedirectResponse
+    public function store(
+        StoreCategoryRequest     $request,
+        FileServiceInterface     $fileService,
+        CategoryServiceInterface $service
+    ): RedirectResponse
     {
-        $validated         = $request->validated();
-        $slug              = Str::slug(strtolower($validated['name']));
-        $validated['slug'] = $slug;
-        $category          = Category::create($validated);
 
-        if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
-            $fileService->uploadCategoryImage($category);
+        try {
+            $validated = $request->validated();
+            $category  = $service->create($validated);
+
+            if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
+                $fileService->uploadCategoryImage($category);
+            }
+
+            return redirect()->route('subcategory.create', ['categoryId' => $category->id]);
+        } catch (Exception $e) {
+            Log::error(sprintf('Could not store category: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
         }
-
-        return redirect()->route('subcategory.create', ['categoryId' => $category->id]);
     }
 
     public function update(
