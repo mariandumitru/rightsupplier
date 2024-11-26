@@ -1,0 +1,71 @@
+services:
+  rs_staging_php_fpm:
+    build:
+      dockerfile: docker/staging/php-fpm/Dockerfile
+    container_name: rs_staging_php_fpm
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    networks:
+      - rs_staging_network
+    depends_on:
+      - rs_staging_redis
+    user: "www-data"
+
+  rs_staging_nginx:
+    build:
+      dockerfile: docker/staging/nginx/Dockerfile
+    container_name: rs_staging_nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - .:/var/www/html:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - rs_staging_network
+    depends_on:
+      - rs_staging_php_fpm
+
+  rs_staging_certbot:
+    image: certbot/certbot
+    container_name: rs_staging_certbot
+    volumes:
+      - certs:/etc/nginx/certs
+      - certs-data:/var/lib/letsencrypt
+      - certs-data:/etc/letsencrypt
+    command: certonly --webroot -w /var/www/html/public -d staging.rightsupplier.eu
+    networks:
+      - rs_staging_network
+
+  rs_staging_redis:
+    image: redis:7-alpine
+    container_name: rs_staging_redis
+    restart: unless-stopped
+    networks:
+      - rs_staging_network
+
+  rs_staging_horizon:
+    build:
+      dockerfile: docker/staging/php-fpm/Dockerfile
+    container_name: rs_staging_horizon
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: php artisan horizon
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - rs_staging_redis
+    networks:
+      - rs_staging_network
+
+volumes:
+  certs:
+  certs-data:
+
+networks:
+  rs_staging_network:
+    name: rightsupplier_rs_staging_network
+    driver: bridge
