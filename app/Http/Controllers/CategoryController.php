@@ -80,7 +80,6 @@ class CategoryController extends Controller
         CategoryServiceInterface $service
     ): RedirectResponse
     {
-
         try {
             $validated = $request->validated();
             $category  = $service->create($validated);
