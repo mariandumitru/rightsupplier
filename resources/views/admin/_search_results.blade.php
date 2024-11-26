@@ -3,7 +3,7 @@
     <a href="{{ route('searches.index') }}">
         <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">Searches with no results</h1>
         <img class="w-full h-auto object-cover"
-             src="https://cezagora.fra1.cdn.digitaloceanspaces.com/admin/search.png"
+             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/admin/search.webp"
              alt="campaigns">
     </a>
 </div>
