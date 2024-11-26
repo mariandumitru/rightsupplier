@@ -4,6 +4,7 @@ namespace App\Services\Category;
 
 use App\Models\Category;
 use App\Services\SEO\SeoServiceInterface;
+use Illuminate\Support\Str;
 
 class CategoryService implements CategoryServiceInterface
 {
@@ -15,17 +16,33 @@ class CategoryService implements CategoryServiceInterface
     {
         $seoData    = $this->seoService->getIndexMetaTags('Categories');
         $categories = Category::orderBy('position', 'asc')->get();
+
         return array_merge($seoData, ['allCategories' => $categories]);
     }
 
     public function getShowData(Category $category, string $slug): array
     {
-        $seoData  = $this->seoService->getShowMetaTags($category);
+        $seoData = $this->seoService->getShowMetaTags($category);
+
         return array_merge($seoData, ['category' => $category]);
     }
 
     public static function getAllNamesAsString(): string
     {
         return implode(",", self::NAMES);
+    }
+
+    public function create(array $validated): Category
+    {
+        $slug              = Str::slug(strtolower($validated['name']));
+        $validated['slug'] = $slug;
+
+        if (empty($validated['position'])) {
+            $maxExistingPosition = Category::orderBy('position', 'desc')->first()->position;
+
+            $validated['position'] = $maxExistingPosition + 1;
+        }
+
+        return Category::create($validated);
     }
 }
