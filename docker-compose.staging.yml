@@ -12,6 +12,11 @@ services:
     depends_on:
       - rs_staging_redis
     user: "www-data"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9000" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
 
   rs_staging_nginx:
     build:
@@ -27,7 +32,8 @@ services:
     networks:
       - rs_staging_network
     depends_on:
-      - rs_staging_php_fpm
+      rs_staging_php_fpm:
+        condition: service_healthy
 
   rs_staging_certbot:
     image: certbot/certbot

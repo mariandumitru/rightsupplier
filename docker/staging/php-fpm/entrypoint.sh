@@ -5,7 +5,9 @@ set -e
 git config --global --add safe.directory /var/www/html
 
 chown -R www-data:www-data /var/www/.gitconfig || true
-chown -R www-data:www-data /var/www/html/.git || true
+if [ -d "/var/www/html/.git" ]; then
+    chown -R www-data:www-data /var/www/html/.git || echo "Skipping .git ownership adjustment"
+fi
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 

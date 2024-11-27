@@ -37,8 +37,15 @@ COPY . /var/www/html
 
 RUN mkdir -p /var/www/html/storage/framework/{cache/data,sessions,views}
 
-RUN chown -R www-data:www-data /var/www && \
-    chmod -R 775 /var/www
+RUN mkdir -p /var/www/html/public/build && \
+    chown -R www-data:www-data /var/www/html/public/build && \
+    chmod -R 775 /var/www/html/public/build
+
+
+RUN find /var/www -type d -exec chmod 775 {} \; && \
+    find /var/www -type f -exec chmod 664 {} \; && \
+    chown -R www-data:www-data /var/www
+
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
