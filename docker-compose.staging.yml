@@ -7,6 +7,7 @@ services:
     working_dir: /var/www/html
     volumes:
       - /var/www/staging_rightsupplier:/var/www/html
+      - /var/www/.gitconfig:/var/www/html/.gitconfig
     networks:
       - rs_staging_network
     depends_on:
