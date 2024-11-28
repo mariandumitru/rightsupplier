@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     working_dir: /var/www/html
     volumes:
-      - .:/var/www/html
+      - /var/www/staging_rightsupplier:/var/www/html
     networks:
       - rs_staging_network
     depends_on:
@@ -27,7 +27,7 @@ services:
       - "8080:80"
       - "8443:443"
     volumes:
-      - .:/var/www/html:ro
+      - /var/www/staging_rightsupplier:/var/www/html:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
     networks:
       - rs_staging_network
@@ -61,7 +61,7 @@ services:
     working_dir: /var/www/html
     command: php artisan horizon
     volumes:
-      - .:/var/www/html
+      - /var/www/staging_rightsupplier:/var/www/html
     depends_on:
       - rs_staging_redis
     networks:
