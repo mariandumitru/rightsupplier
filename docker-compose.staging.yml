@@ -12,11 +12,6 @@ services:
     depends_on:
       - rs_staging_redis
     user: "www-data"
-    healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:9000" ]
-      interval: 10s
-      timeout: 5s
-      retries: 3
 
   rs_staging_nginx:
     build:
@@ -32,8 +27,7 @@ services:
     networks:
       - rs_staging_network
     depends_on:
-      rs_staging_php_fpm:
-        condition: service_healthy
+      - rs_staging_php_fpm
 
   rs_staging_certbot:
     image: certbot/certbot
@@ -50,20 +44,6 @@ services:
     image: redis:7-alpine
     container_name: rs_staging_redis
     restart: unless-stopped
-    networks:
-      - rs_staging_network
-
-  rs_staging_horizon:
-    build:
-      dockerfile: docker/staging/php-fpm/Dockerfile
-    container_name: rs_staging_horizon
-    restart: unless-stopped
-    working_dir: /var/www/html
-    command: php artisan horizon
-    volumes:
-      - /var/www/staging_rightsupplier:/var/www/html
-    depends_on:
-      - rs_staging_redis
     networks:
       - rs_staging_network
 
