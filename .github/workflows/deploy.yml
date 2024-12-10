@@ -35,7 +35,7 @@ jobs:
           elif [ "${{ github.ref_name }}" == "staging" ]; then
             ssh -o StrictHostKeyChecking=no marian@188.166.194.21 "
               sudo chown -R 1000:1000 /var/www/staging_rightsupplier &&
-              cd /var/www/staging_rightsupplier &&
+              cd /var/www/rs_staging &&
               git stash &&
               git pull origin staging &&
               docker compose -f docker-compose.staging.yml down &&
