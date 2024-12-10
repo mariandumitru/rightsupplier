@@ -34,7 +34,7 @@ jobs:
           "
           elif [ "${{ github.ref_name }}" == "staging" ]; then
             ssh -o StrictHostKeyChecking=no marian@188.166.194.21 "
-              sudo chown -R 1000:1000 /var/www/rs_staging &&
+              sudo chown -R $USER:$USER /var/www/rs_staging &&
               cd /var/www/rs_staging &&
               git stash &&
               git pull origin staging &&
