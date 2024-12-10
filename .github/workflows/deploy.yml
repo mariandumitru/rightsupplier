@@ -22,7 +22,7 @@ jobs:
       - name: Deploy to Droplet
         run: |
           if [ "${{ github.ref_name }}" == "main" ]; then
-            ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
+            ssh -o StrictHostKeyChecking=no marian@209.38.195.196 "
               cd /var/www/rightsupplier &&
               git stash &&
               git pull origin main &&
@@ -33,13 +33,13 @@ jobs:
               php artisan optimize:clear
           "
           elif [ "${{ github.ref_name }}" == "staging" ]; then
-            ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
+            ssh -o StrictHostKeyChecking=no marian@188.166.194.21 "
               sudo chown -R 1000:1000 /var/www/staging_rightsupplier &&
               cd /var/www/staging_rightsupplier &&
               git stash &&
               git pull origin staging &&
-              docker compose -f docker-compose.staging.yml down --remove-orphans &&
-              docker compose -f docker-compose.staging.yml build --no-cache &&
+              docker compose -f docker-compose.staging.yml down &&
+              docker compose -f docker-compose.staging.yml build &&
               docker compose -f docker-compose.staging.yml up -d
             "
           fi
