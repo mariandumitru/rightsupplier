@@ -35,6 +35,7 @@ jobs:
           elif [ "${{ github.ref_name }}" == "staging" ]; then
             ssh -o StrictHostKeyChecking=no root@188.166.194.21 "
               cd /var/www/rs_staging &&
+              git config --global --add safe.directory /var/www/rs_staging &&
               git stash &&
               git pull origin staging &&
               docker compose -f docker-compose.staging.yml down &&
