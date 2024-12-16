@@ -54,6 +54,7 @@ class CategoryController extends Controller
         );
     }
 
+
     // -------------------------- ADMIN ----------------------------------------------
 
     public function indexForAmin(): View
