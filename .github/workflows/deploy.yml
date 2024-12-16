@@ -33,7 +33,7 @@ jobs:
               php artisan optimize:clear
           "
           elif [ "${{ github.ref_name }}" == "staging" ]; then
-            ssh -o StrictHostKeyChecking=no root@188.166.194.21 "
+            ssh -o StrictHostKeyChecking=no marian@188.166.194.21 "
               cd /var/www/rs_staging &&
               git stash &&
               git pull origin staging &&
