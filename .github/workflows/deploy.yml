@@ -22,7 +22,7 @@ jobs:
       - name: Deploy to Droplet
         run: |
           if [ "${{ github.ref_name }}" == "main" ]; then
-            ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
+            ssh -A -o StrictHostKeyChecking=no root@209.38.195.196 "
               cd /var/www/rightsupplier &&
               git stash &&
               git pull origin main &&
