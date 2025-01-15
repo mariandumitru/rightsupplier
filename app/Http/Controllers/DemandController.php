@@ -9,9 +9,12 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class DemandController extends Controller
@@ -32,6 +35,13 @@ class DemandController extends Controller
         $category                = Category::where('slug', $categorySlug)->firstOrFail();
         $company                 = $this->authUserCompany();
         $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+
+        $tempDemandUuid = Session::get(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY);
+
+        if (is_null($tempDemandUuid)) {
+            $tempDemandUuid = Str::uuid()->toString();
+            Session::put(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY, $tempDemandUuid);
+        }
 
         return view(
             'demands.create',

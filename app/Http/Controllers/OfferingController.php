@@ -54,6 +54,7 @@ class OfferingController extends Controller
         $existingTempOfferings     = $service->getExistingTempOfferingSubcategoryIds($category->id);
 
         $tempOfferUuid = Session::get(OfferingsServiceInterface::TEMP_OFFERING_SESSION_KEY);
+
         if (is_null($tempOfferUuid)) {
             $tempOfferUuid = Str::uuid()->toString();
             Session::put(OfferingsServiceInterface::TEMP_OFFERING_SESSION_KEY, $tempOfferUuid);
@@ -112,6 +113,12 @@ class OfferingController extends Controller
 
     //TEMP
 
+
+    /**
+     * list temporary stored offerings of an unauthenticated user
+     * useful when allowing unauthenticated users to add offers in teh first place,
+     * and just after that redirect to create account
+     */
     public function tempIndex(
         OfferingsServiceInterface $service,
         LeadsServiceInterface $leadsService,
@@ -129,6 +136,9 @@ class OfferingController extends Controller
         return view('offerings.temp_index', ['offerings' => $tempOfferingsGrouped, 'couldHaveLeads' => $couldHaveLeads]);
     }
 
+    /**
+     * create offerings from the temporary ones stored from the unauthenticated users
+     */
     public function storeFromTemp(
         StoreOfferingFromTmpRequest $request,
         OfferingsServiceInterface   $service,

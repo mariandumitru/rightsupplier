@@ -17,9 +17,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
-class RegisteredUserController extends Controller
+class RegisterController extends Controller
 {
     /**
      * Display the registration view.
@@ -65,7 +66,9 @@ class RegisteredUserController extends Controller
 
             return redirect(RouteServiceProvider::DASHBOARD);
         } catch (\Exception $e) {
-            return redirect()->route('register.error', ['error' => $e->getMessage()]);
+            Log::error(sprintf('Register went wrong: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
         }
     }
 }

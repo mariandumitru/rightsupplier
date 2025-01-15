@@ -53,6 +53,7 @@ class OfferingsService implements OfferingsServiceInterface
             throw $e;
         }
     }
+
     public function createOfferingsFromTemp(int $companyId): void
     {
         $tempSubcategoriesIds = $this->getTempOfferingSubcategoryIds();
@@ -83,7 +84,7 @@ class OfferingsService implements OfferingsServiceInterface
             if (is_null($tempOffering)) {
                 TempOffering::create(
                     [
-                        'category_id' => $categoryId,
+                        'category_id'    => $categoryId,
                         'subcategory_id' => $subcategoryId,
                         'uuid'           => $uuid,
                     ]
@@ -130,8 +131,7 @@ class OfferingsService implements OfferingsServiceInterface
                 'category_id' => $categoryId,
             ]
 
-        )->pluck('subcategory_id')
-                           ->toArray();
+        )->pluck('subcategory_id')->toArray();
     }
 
     public function getTempOfferingSubcategoryIds(): array

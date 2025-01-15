@@ -8,6 +8,8 @@ use Illuminate\Support\Collection;
 
 interface DemandServiceInterface
 {
+    public const string TEMP_DEMAND_SESSION_KEY = 'temp_demand_uuid';
+
     public const string URGENT = 'urgent';
     public const string LOW_PRIORITY = 'low_priority';
     public const array URGENCIES = [

@@ -14,6 +14,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Spatie\Permission\Models\Role;
 
@@ -45,6 +46,8 @@ class UserController extends Controller
         try {
             $fileService->uploadProfilePicture($request);
         } catch (\Exception $e) {
+            Log::error(sprintf('Upload image went wrong: %s', $e->getMessage()));
+
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
 
