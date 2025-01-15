@@ -12,6 +12,7 @@ use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
@@ -26,15 +27,17 @@ class DemandController extends Controller
         $demands = $service->getDemandsGroupedByCategory();
 
         return view(
-            'demands.index', ['demandsGrouped' => $demands]
+            'demands.index',
+            ['demandsGrouped' => $demands]
         );
     }
 
-    public function create(string $categorySlug): View
+    public function create(DemandServiceInterface $service, string $categorySlug): View
     {
         $category                = Category::where('slug', $categorySlug)->firstOrFail();
         $company                 = $this->authUserCompany();
-        $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+        $demandsSubcategoriesIds = $company?->demands()->pluck('subcategory_id')->toArray();
+        $existingTempDemands     = $service->getExistingTempDemandSubcategoryIds($category->id);
 
         $tempDemandUuid = Session::get(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY);
 
@@ -46,8 +49,9 @@ class DemandController extends Controller
         return view(
             'demands.create',
             [
-                'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
-                'company'                 => $company,
+                'demandsSubcategoriesIds' => $demandsSubcategoriesIds ?? null,
+                'existingTempDemands'     => $existingTempDemands ?? null,
+                'company'                 => $company ?? null,
                 'category'                => $category,
             ]
         );
@@ -60,6 +64,13 @@ class DemandController extends Controller
     ): RedirectResponse|View
     {
         $validated = $request->validated();
+
+        if (Auth::guest()) {
+            $service->createTempDemand($validated);
+
+            return redirect()->route('demand_categories');
+        }
+
         $service->createDemand($leadsService, $validated);
 
         if (isset($validated['keyword'])) {
@@ -141,7 +152,7 @@ class DemandController extends Controller
                 'admin.demands.create',
                 [
                     'categoryId' => $validated['category_id'],
-                    'companyId' => $validated['company_id'],
+                    'companyId'  => $validated['company_id'],
                 ]
             );
         } catch (\Exception $e) {

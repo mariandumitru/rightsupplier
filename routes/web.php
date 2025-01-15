@@ -99,6 +99,18 @@ Route::group(['prefix' => '/temp-offers'], function () {
     Route::delete('/{id}', [OfferingController::class, 'deleteTemp'])->name('offerings.delete.temp');
 });
 
+// GUEST DEMANDS
+Route::group(['prefix' => '/demands'], function () {
+    Route::get('/create/{categorySlug}', [DemandController::class, 'create'])->name('demands.create');
+    Route::post('/', [DemandController::class, 'store'])->name('demand.store');
+});
+
+Route::group(['prefix' => '/temp-demands'], function () {
+    Route::get('/', [DemandController::class, 'tempIndex'])->name('demand.temp.index');
+    Route::post('/', [DemandController::class, 'storeFromTemp'])->name('demand.store.from-temp');
+    Route::delete('/{id}', [DemandController::class, 'deleteTemp'])->name('demand.delete.temp');
+});
+
 Route::middleware('auth')->group(function () {
     Route::group(['prefix' => '/user'], function () {
         Route::get('/edit', [UserController::class, 'edit'])->name('user.edit');
@@ -132,9 +144,7 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => '/demands'], function () {
         Route::get('/', [DemandController::class, 'index'])->name('demands.index');
-        Route::get('/create/{categorySlug}', [DemandController::class, 'create'])->name('demands.create');
         Route::patch('/{id}', [DemandController::class, 'update'])->name('demand.update');
-        Route::post('/', [DemandController::class, 'store'])->name('demand.store');
         Route::delete('/{id}', [DemandController::class, 'delete'])->name('demand.delete');
     });
 

@@ -12,7 +12,7 @@
             </section>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-8">
                 @foreach($category->subcategories as $subcategory)
-                    @if(in_array($subcategory->id, $demandsSubcategoriesIds))
+                    @if(!empty($demandsSubcategoriesIds) && in_array($subcategory->id, $demandsSubcategoriesIds))
                         <div
                             class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                             <h2 class="text-gray-900 dark:text-white text-xs md:text-xl font-bold">
@@ -41,6 +41,6 @@
     </section>
     @include(
         'pending_subcategories.create_for_demand',
-        ['type' => 'demand', 'companyId' => $company->id, 'categoryId' => $category->id]
+        ['type' => 'demand', 'companyId' => $company->id ?? null, 'categoryId' => $category->id]
     )
 </x-app-layout>

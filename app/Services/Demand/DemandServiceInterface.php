@@ -33,4 +33,6 @@ interface DemandServiceInterface
     public function createDemand(LeadsServiceInterface $leadsService, array $validated): Demand;
     public function getDemandsGroupedByCategory(): Collection;
     public function getDemands(array $demandsIds): Collection;
+    public function getExistingTempDemandSubcategoryIds(int $categoryId): array;
+    public function createTempDemand(array $validated): void;
 }
