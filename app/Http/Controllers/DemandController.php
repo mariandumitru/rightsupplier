@@ -9,7 +9,6 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
-use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -34,10 +33,10 @@ class DemandController extends Controller
 
     public function create(DemandServiceInterface $service, string $categorySlug): View
     {
-        $category                = Category::where('slug', $categorySlug)->firstOrFail();
-        $company                 = $this->authUserCompany();
-        $demandsSubcategoriesIds = $company?->demands()->pluck('subcategory_id')->toArray();
-        $existingTempDemands     = $service->getExistingTempDemandSubcategoryIds($category->id);
+        $category                            = Category::where('slug', $categorySlug)->firstOrFail();
+        $company                             = $this->authUserCompany();
+        $demandsSubcategoriesIds             = $company?->demands()->pluck('subcategory_id')->toArray();
+        $existingTempDemandsSubcategoriesIds = $service->getExistingTempDemandSubcategoryIds($category->id);
 
         $tempDemandUuid = Session::get(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY);
 
@@ -49,10 +48,10 @@ class DemandController extends Controller
         return view(
             'demands.create',
             [
-                'demandsSubcategoriesIds' => $demandsSubcategoriesIds ?? null,
-                'existingTempDemands'     => $existingTempDemands ?? null,
-                'company'                 => $company ?? null,
-                'category'                => $category,
+                'demandsSubcategoriesIds'             => $demandsSubcategoriesIds ?? null,
+                'existingTempDemandsSubcategoriesIds' => $existingTempDemandsSubcategoriesIds ?? null,
+                'company'                             => $company ?? null,
+                'category'                            => $category,
             ]
         );
     }
