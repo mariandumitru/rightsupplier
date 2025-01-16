@@ -38,7 +38,15 @@ class CategoryController extends Controller
 
     public function demandIndex(): View
     {
-        return view('categories.demand_categories', ['allCategories' => Category::orderBy('position', 'asc')->get()]);
+        $company = $this->authUserCompany();
+
+        return view(
+            'categories.demand_categories',
+            [
+                'allCategories' => Category::orderBy('position', 'asc')->get(),
+                'company' => $company,
+            ]
+        );
     }
 
     public function offeringIndex(): View

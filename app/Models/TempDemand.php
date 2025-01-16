@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TempDemand extends Model
 {
@@ -21,4 +22,9 @@ class TempDemand extends Model
         'urgency_level',
         'order_frequency',
     ];
+
+    public function subcategory(): BelongsTo
+    {
+        return $this->belongsTo(Subcategory::class, 'subcategory_id', 'id');
+    }
 }

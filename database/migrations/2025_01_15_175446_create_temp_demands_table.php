@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Demand\DemandServiceInterface;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,13 +17,13 @@ return new class extends Migration
             $table->uuid();
             $table->foreignId('category_id');
             $table->foreignId('subcategory_id');
-            $table->string('description');
-            $table->string('quantity');
-            $table->string('budget');
-            $table->string('certifications');
-            $table->string('specifications');
-            $table->string('urgency_level');
-            $table->string('order_frequency');
+            $table->text('description');
+            $table->unsignedBigInteger('quantity')->nullable();
+            $table->unsignedBigInteger('budget')->default(0);
+            $table->text('certifications')->nullable();
+            $table->text('specifications')->nullable();
+            $table->string('urgency_level')->default(DemandServiceInterface::LOW_PRIORITY);
+            $table->string('order_frequency')->default(DemandServiceInterface::ORDER_FREQUENCY_MONTHLY);
             $table->timestamps();
 
             $table->index('uuid');

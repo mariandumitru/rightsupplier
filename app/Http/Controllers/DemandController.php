@@ -9,6 +9,7 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Offerings\OfferingsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -99,6 +100,26 @@ class DemandController extends Controller
         $demand->delete();
 
         return redirect()->route('demands.index');
+    }
+
+    /**
+     * list temporary stored offerings of an unauthenticated user
+     * useful when allowing unauthenticated users to add offers in teh first place,
+     * and just after that redirect to create account
+     */
+    public function tempIndex(
+        DemandServiceInterface $service,
+        LeadsServiceInterface $leadsService,
+    ): View
+    {
+        $tempDemands = $service->getTempDemands();
+        $tempDemandsGrouped = $tempDemands->mapToGroups(function ($demand) {
+            $categoryId = $demand->category_id;
+
+            return [$categoryId => $demand];
+        });
+
+        return view('demands.temp_index', ['demands' => $tempDemandsGrouped]);
     }
 
 

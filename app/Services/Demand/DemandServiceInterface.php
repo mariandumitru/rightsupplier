@@ -35,4 +35,5 @@ interface DemandServiceInterface
     public function getDemands(array $demandsIds): Collection;
     public function getExistingTempDemandSubcategoryIds(int $categoryId): array;
     public function createTempDemand(array $validated): void;
+    public function getTempDemands(): Collection;
 }

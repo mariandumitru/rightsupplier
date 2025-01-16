@@ -131,7 +131,7 @@ class OfferingController extends Controller
             return [$categoryId => $offering];
         });
 
-        $couldHaveLeads = $leadsService->couldHaveLeads($tempOfferings);
+        $couldHaveLeads = $leadsService->checkIfTempOfferingCouldHaveLeads($tempOfferings);
 
         return view('offerings.temp_index', ['offerings' => $tempOfferingsGrouped, 'couldHaveLeads' => $couldHaveLeads]);
     }

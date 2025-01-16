@@ -22,5 +22,5 @@ interface LeadsServiceInterface
     public function updateStatus(int $leadId): void;
     public function deleteDemandFromLeads(int $demandId): void;
     public function getPricePerTier(int $categoriesCount): int;
-    public function couldHaveLeads(Collection $tempOfferings): bool;
+    public function checkIfTempOfferingCouldHaveLeads(Collection $tempOfferings): bool;
 }

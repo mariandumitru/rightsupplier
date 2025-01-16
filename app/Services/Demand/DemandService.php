@@ -88,4 +88,9 @@ class DemandService implements DemandServiceInterface
             TempDemand::create($data);
         }
     }
+
+    public function getTempDemands(): Collection
+    {
+        return TempDemand::where('uuid', Session::get(self::TEMP_DEMAND_SESSION_KEY))->get();
+    }
 }

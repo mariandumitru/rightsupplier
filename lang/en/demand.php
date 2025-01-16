@@ -33,4 +33,5 @@ return [
     'add_demand_details' => "Add demand details",
     'my_demands' => 'My demands',
     'back_to_demands' => 'Back to my demands',
+    'complete_demand' => "Complete your demand",
 ];

@@ -64,4 +64,9 @@ class Subcategory extends Model implements HasMedia
     {
         return $this->hasMany(Demand::class);
     }
+
+    public function tempDemands(): HasMany
+    {
+        return $this->hasMany(TempDemand::class);
+    }
 }
