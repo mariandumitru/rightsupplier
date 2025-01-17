@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreOfferingFromTmpRequest extends FormRequest
+class StoreSupplierFromTmpOfferingRequest extends FormRequest
 {
     public function authorize(): bool
     {

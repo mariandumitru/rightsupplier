@@ -3,6 +3,7 @@
 namespace App\Services\Demand;
 
 use App\Jobs\CreateLeadFromDemand;
+use App\Jobs\DeleteTempDemands;
 use App\Jobs\NotifyAdmins;
 use App\Models\Demand;
 use App\Models\TempDemand;
@@ -67,7 +68,7 @@ class DemandService implements DemandServiceInterface
         return Demand::whereIn('id', $demandsIds)->get();
     }
 
-    public function getExistingTempDemandSubcategoryIds(int $categoryId): array
+    public function getExistingTempSubcategoryIds(int $categoryId): array
     {
         return TempDemand::where(
             [
@@ -92,5 +93,24 @@ class DemandService implements DemandServiceInterface
     public function getTempDemands(): Collection
     {
         return TempDemand::where('uuid', Session::get(self::TEMP_DEMAND_SESSION_KEY))->get();
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function createDemandsFromTemp(LeadsServiceInterface $leadsService, array $validated, int $companyId): void
+    {
+        $tempDemands = $this->getTempDemands();
+
+        /** @var TempDemand $tempDemand */
+        foreach ($tempDemands as $tempDemand) {
+            $temp = $tempDemand->toArray();
+            $temp['company_id'] = $companyId;
+            $this->createDemand($leadsService, $temp);
+        }
+
+        DeleteTempDemands::dispatch();
+
+        Session::remove(self::TEMP_DEMAND_SESSION_KEY);
     }
 }

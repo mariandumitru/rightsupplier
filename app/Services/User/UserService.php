@@ -72,17 +72,17 @@ class UserService implements UserServiceInterface
         return $user;
     }
 
-    public function createSupplierUserFromLandingPage(array $validated): User
+    public function createUserFromLandingPage(array $validated, string $role): User
     {
         try {
-            $validated['first_name'] = $validated['company_name'];
-            $validated['last_name']  = $validated['company_name'];
-            $validated['role']       = UserServiceInterface::ROLE_SELLER;
+            $validated['first_name'] = $validated['name'];
+            $validated['last_name']  = $validated['name'];
+            $validated['role']       = $role;
             $user                    = $this->create($validated);
 
             $this->dispatchUserCreatedJobs($user);
         } catch (\Exception $e) {
-            throw new Exception(sprintf('Unable to create supplier user from landing page: %s', $e->getMessage()));
+            throw new Exception(sprintf('Unable to create user from landing page: %s', $e->getMessage()));
         }
 
         return $user;

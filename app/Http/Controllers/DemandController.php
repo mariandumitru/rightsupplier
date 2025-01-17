@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreClientFromTempDemandsRequest;
 use App\Http\Requests\StoreDemandRequest;
 use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\Country;
 use App\Models\Demand;
+use App\Services\Address\AddressServiceInterface;
+use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
-use App\Services\Offerings\OfferingsServiceInterface;
+use App\Services\User\UserServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -37,7 +41,7 @@ class DemandController extends Controller
         $category                            = Category::where('slug', $categorySlug)->firstOrFail();
         $company                             = $this->authUserCompany();
         $demandsSubcategoriesIds             = $company?->demands()->pluck('subcategory_id')->toArray();
-        $existingTempDemandsSubcategoriesIds = $service->getExistingTempDemandSubcategoryIds($category->id);
+        $existingTempDemandsSubcategoriesIds = $service->getExistingTempSubcategoryIds($category->id);
 
         $tempDemandUuid = Session::get(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY);
 
@@ -109,19 +113,58 @@ class DemandController extends Controller
      */
     public function tempIndex(
         DemandServiceInterface $service,
-        LeadsServiceInterface $leadsService,
+        LeadsServiceInterface  $leadsService,
     ): View
     {
-        $tempDemands = $service->getTempDemands();
+        $tempDemands        = $service->getTempDemands();
         $tempDemandsGrouped = $tempDemands->mapToGroups(function ($demand) {
             $categoryId = $demand->category_id;
 
             return [$categoryId => $demand];
         });
 
-        return view('demands.temp_index', ['demands' => $tempDemandsGrouped]);
+        $countries     = Country::all();
+        $firstCountry  = Country::where('iso2', 'RO')->first();
+
+        return view(
+            'demands.temp_index',
+            [
+                'demands' => $tempDemandsGrouped,
+                'countries'     => $countries,
+                'firstCountry'  => $firstCountry,
+            ]
+        );
     }
 
+    public function storeFromTemp(
+        StoreClientFromTempDemandsRequest $request,
+        DemandServiceInterface            $service,
+        UserServiceInterface              $userService,
+        CompanyServiceInterface           $companyService,
+        AddressServiceInterface           $addressService,
+        LeadsServiceInterface             $leadsService
+    ): RedirectResponse
+    {
+        try {
+            $validated = $request->validated();
+            $user      = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_BUYER);
+
+            Auth::login($user);
+
+            $company   = $companyService->create($validated);
+            $addressService->create($validated, $company->id);
+            $user->company_id = $company->id;
+            $user->save();
+
+            $service->createDemandsFromTemp($leadsService, $validated, $company->id);
+
+            return redirect()->route('demands.index');
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to create bulk demands from temp: ' . $e->getMessage());
+
+            return redirect()->route('error.generic');
+        }
+    }
 
 //    --------------------------------- ADMIN ------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreOfferingFromTmpRequest;
+use App\Http\Requests\StoreSupplierFromTmpOfferingRequest;
 use App\Http\Requests\StoreOfferingRequest;
 use App\Jobs\GiveFreeCreditsBonus;
 use App\Models\Category;
@@ -140,14 +140,14 @@ class OfferingController extends Controller
      * create offerings from the temporary ones stored from the unauthenticated users
      */
     public function storeFromTemp(
-        StoreOfferingFromTmpRequest $request,
-        OfferingsServiceInterface   $service,
-        UserServiceInterface        $userService,
-        CompanyServiceInterface     $companyService,
+        StoreSupplierFromTmpOfferingRequest $request,
+        OfferingsServiceInterface           $service,
+        UserServiceInterface                $userService,
+        CompanyServiceInterface             $companyService,
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $user = $userService->createSupplierUserFromLandingPage($validated);
+        $user = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_SELLER);
         $company = $companyService->createLite($user, $validated['company_name']);
 
         try {
