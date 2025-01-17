@@ -54,7 +54,7 @@
                                              class="h-full w-full object-cover object-center lg:h-full lg:w-full">
                                     </div>
                                     <div class="m-2">
-                                        @include('offerings._delete_temp_modal')
+                                        @include('demands._delete_temp_modal')
                                     </div>
                                 </div>
                             @endforeach

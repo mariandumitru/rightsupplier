@@ -9,6 +9,8 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\Country;
 use App\Models\Demand;
+use App\Models\TempDemand;
+use App\Models\TempOffering;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
@@ -164,6 +166,14 @@ class DemandController extends Controller
 
             return redirect()->route('error.generic');
         }
+    }
+
+    public function deleteTemp(int $id): RedirectResponse
+    {
+        $temp = TempDemand::findOrFail($id);
+        $temp->delete();
+
+        return redirect()->back();
     }
 
 //    --------------------------------- ADMIN ------------------------------------------------------------------
