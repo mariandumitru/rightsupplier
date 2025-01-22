@@ -113,10 +113,7 @@ class DemandController extends Controller
      * useful when allowing unauthenticated users to add offers in teh first place,
      * and just after that redirect to create account
      */
-    public function tempIndex(
-        DemandServiceInterface $service,
-        LeadsServiceInterface  $leadsService,
-    ): View
+    public function tempIndex(DemandServiceInterface $service): View
     {
         $tempDemands        = $service->getTempDemands();
         $tempDemandsGrouped = $tempDemands->mapToGroups(function ($demand) {

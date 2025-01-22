@@ -1,25 +1,25 @@
-<div class="items-center gap-2 lg:grid lg:grid-cols-2">
+<div class="items-center gap-2 lg:grid lg:grid-cols-2 bg-gray-200 dark:bg-gray-800 rounded-r-lg p-5">
     <div class="text-gray-500 sm:text-lg dark:text-gray-400">
-        <h2 class="mb-4 text-xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">{{ __('landing.benefits.title') }}</h2>
+        <h2 class="mb-4 text-xl md:text-3xl font-extrabold tracking-tight text-teal-500 dark:text-white">{{ __('landing.supplier_benefits.title') }}</h2>
         <img class="block md:hidden w-full mb-4 rounded-lg" src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/landing/supplier_2.webp" alt="dashboard feature image">
 
         <ul role="list" class="pt-8 space-y-5 border-t border-gray-200 my-7 dark:border-gray-700">
             <li class="flex space-x-3">
-                <svg class="flex-shrink-0 w-5 h-5 text-purple-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">{{ __('landing.benefits.benefit_1') }}</span>
+                <svg class="flex-shrink-0 w-5 h-5 text-teal-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">{{ __('landing.supplier_benefits.benefit_1') }}</span>
             </li>
             <li class="flex space-x-3">
-                <svg class="flex-shrink-0 w-5 h-5 text-purple-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">{{ __('landing.benefits.benefit_2') }}</span>
+                <svg class="flex-shrink-0 w-5 h-5 text-teal-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">{{ __('landing.supplier_benefits.benefit_2') }}</span>
             </li>
             <li class="flex space-x-3">
-                <svg class="flex-shrink-0 w-5 h-5 text-purple-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">{{ __('landing.benefits.benefit_3') }}</span>
+                <svg class="flex-shrink-0 w-5 h-5 text-teal-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">{{ __('landing.supplier_benefits.benefit_3') }}</span>
             </li>
             <li class="flex space-x-3">
-                <svg class="flex-shrink-0 w-5 h-5 text-purple-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                <svg class="flex-shrink-0 w-5 h-5 text-teal-500 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                 <span class="text-base font-medium leading-tight text-gray-900 dark:text-white">
-                    {{ __('landing.benefits.benefit_4') }}
+                    {{ __('landing.supplier_benefits.benefit_4') }}
                 </span>
 
             </li>

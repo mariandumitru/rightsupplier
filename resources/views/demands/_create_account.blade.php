@@ -29,7 +29,7 @@
                           stroke-linejoin="round" stroke-width="2"
                           d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
-                <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">{{ __('offer.signup') }}</h3>
+                <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">{{ __('demand.signup') }}</h3>
 
                 <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('demand.store.from-temp') }}">
                     @csrf
