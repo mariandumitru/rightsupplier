@@ -145,7 +145,7 @@ class LeadsService implements LeadsServiceInterface
         };
     }
 
-    public function couldHaveLeads(Collection $tempOfferings): bool
+    public function checkIfTempOfferingCouldHaveLeads(Collection $tempOfferings): bool
     {
         foreach ($tempOfferings as $offering) {
             $demand = Demand::where('subcategory_id', $offering->subcategory->id)

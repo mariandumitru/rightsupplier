@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreOfferingFromTmpRequest;
+use App\Http\Requests\StoreSupplierFromTmpOfferingRequest;
 use App\Http\Requests\StoreOfferingRequest;
 use App\Jobs\GiveFreeCreditsBonus;
 use App\Models\Category;
@@ -54,6 +54,7 @@ class OfferingController extends Controller
         $existingTempOfferings     = $service->getExistingTempOfferingSubcategoryIds($category->id);
 
         $tempOfferUuid = Session::get(OfferingsServiceInterface::TEMP_OFFERING_SESSION_KEY);
+
         if (is_null($tempOfferUuid)) {
             $tempOfferUuid = Str::uuid()->toString();
             Session::put(OfferingsServiceInterface::TEMP_OFFERING_SESSION_KEY, $tempOfferUuid);
@@ -112,6 +113,12 @@ class OfferingController extends Controller
 
     //TEMP
 
+
+    /**
+     * list temporary stored offerings of an unauthenticated user
+     * useful when allowing unauthenticated users to add offers in teh first place,
+     * and just after that redirect to create account
+     */
     public function tempIndex(
         OfferingsServiceInterface $service,
         LeadsServiceInterface $leadsService,
@@ -124,20 +131,23 @@ class OfferingController extends Controller
             return [$categoryId => $offering];
         });
 
-        $couldHaveLeads = $leadsService->couldHaveLeads($tempOfferings);
+        $couldHaveLeads = $leadsService->checkIfTempOfferingCouldHaveLeads($tempOfferings);
 
         return view('offerings.temp_index', ['offerings' => $tempOfferingsGrouped, 'couldHaveLeads' => $couldHaveLeads]);
     }
 
+    /**
+     * create offerings from the temporary ones stored from the unauthenticated users
+     */
     public function storeFromTemp(
-        StoreOfferingFromTmpRequest $request,
-        OfferingsServiceInterface   $service,
-        UserServiceInterface        $userService,
-        CompanyServiceInterface     $companyService,
+        StoreSupplierFromTmpOfferingRequest $request,
+        OfferingsServiceInterface           $service,
+        UserServiceInterface                $userService,
+        CompanyServiceInterface             $companyService,
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $user = $userService->createSupplierUserFromLandingPage($validated);
+        $user = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_SELLER);
         $company = $companyService->createLite($user, $validated['company_name']);
 
         try {

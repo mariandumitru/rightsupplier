@@ -3,8 +3,10 @@
 namespace App\Services\Demand;
 
 use App\Jobs\CreateLeadFromDemand;
+use App\Jobs\DeleteTempDemands;
 use App\Jobs\NotifyAdmins;
 use App\Models\Demand;
+use App\Models\TempDemand;
 use App\Notifications\Admins\DemandCreatedNotification;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
@@ -12,6 +14,7 @@ use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
 
 class DemandService implements DemandServiceInterface
 {
@@ -25,7 +28,7 @@ class DemandService implements DemandServiceInterface
         try {
             $demand = Demand::where(
                 [
-                    'company_id'        => $validated['company_id'],
+                    'company_id'     => $validated['company_id'],
                     'subcategory_id' => $validated['subcategory_id'],
                 ]
             )->first();
@@ -35,7 +38,7 @@ class DemandService implements DemandServiceInterface
                 Bus::chain(
                     [
                         new CreateLeadFromDemand($demand),
-                        new NotifyAdmins(new DemandCreatedNotification($demand))
+                        new NotifyAdmins(new DemandCreatedNotification($demand)),
                     ]
                 )->dispatch();
             }
@@ -63,5 +66,51 @@ class DemandService implements DemandServiceInterface
     public function getDemands(array $demandsIds): Collection
     {
         return Demand::whereIn('id', $demandsIds)->get();
+    }
+
+    public function getExistingTempSubcategoryIds(int $categoryId): array
+    {
+        return TempDemand::where(
+            [
+                'uuid'        => Session::get(self::TEMP_DEMAND_SESSION_KEY),
+                'category_id' => $categoryId,
+            ]
+
+        )->pluck('subcategory_id')->toArray();
+    }
+
+    public function createTempDemand(array $validated): void
+    {
+        $uuid                      = Session::get(self::TEMP_DEMAND_SESSION_KEY);
+        $tempDemand = TempDemand::where(['uuid' => $uuid, 'subcategory_id' => $validated['subcategory_id']])->first();
+
+        if (is_null($tempDemand)) {
+            $data = array_merge($validated, ['uuid' => $uuid]);
+            TempDemand::create($data);
+        }
+    }
+
+    public function getTempDemands(): Collection
+    {
+        return TempDemand::where('uuid', Session::get(self::TEMP_DEMAND_SESSION_KEY))->get();
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function createDemandsFromTemp(LeadsServiceInterface $leadsService, array $validated, int $companyId): void
+    {
+        $tempDemands = $this->getTempDemands();
+
+        /** @var TempDemand $tempDemand */
+        foreach ($tempDemands as $tempDemand) {
+            $temp = $tempDemand->toArray();
+            $temp['company_id'] = $companyId;
+            $this->createDemand($leadsService, $temp);
+        }
+
+        DeleteTempDemands::dispatch();
+
+        Session::remove(self::TEMP_DEMAND_SESSION_KEY);
     }
 }

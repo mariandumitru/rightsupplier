@@ -8,6 +8,8 @@ use Illuminate\Support\Collection;
 
 interface DemandServiceInterface
 {
+    public const string TEMP_DEMAND_SESSION_KEY = 'temp_demand_uuid';
+
     public const string URGENT = 'urgent';
     public const string LOW_PRIORITY = 'low_priority';
     public const array URGENCIES = [
@@ -29,6 +31,10 @@ interface DemandServiceInterface
     ];
 
     public function createDemand(LeadsServiceInterface $leadsService, array $validated): Demand;
+    public function createDemandsFromTemp(LeadsServiceInterface $leadsService, array $validated, int $companyId): void;
     public function getDemandsGroupedByCategory(): Collection;
     public function getDemands(array $demandsIds): Collection;
+    public function getExistingTempSubcategoryIds(int $categoryId): array;
+    public function createTempDemand(array $validated): void;
+    public function getTempDemands(): Collection;
 }

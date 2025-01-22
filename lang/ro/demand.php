@@ -33,4 +33,6 @@ return [
     'add_demand_details' => "Adauga detaliile cererii",
     'my_demands' => 'Cererile mele',
     'back_to_demands' => 'Inapoi la cererile mele',
+    'complete_demand' => "Finalizează-ți cererea",
+    'signup' => 'Înregistrează-te pentru a putea fi contactat de furnizorii potriviti!'
 ];

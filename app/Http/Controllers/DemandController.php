@@ -2,16 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreClientFromTempDemandsRequest;
 use App\Http\Requests\StoreDemandRequest;
 use App\Http\Requests\UpdateDemandRequest;
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\Country;
 use App\Models\Demand;
+use App\Models\TempDemand;
+use App\Models\TempOffering;
+use App\Services\Address\AddressServiceInterface;
+use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\User\UserServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class DemandController extends Controller
@@ -23,22 +33,32 @@ class DemandController extends Controller
         $demands = $service->getDemandsGroupedByCategory();
 
         return view(
-            'demands.index', ['demandsGrouped' => $demands]
+            'demands.index',
+            ['demandsGrouped' => $demands]
         );
     }
 
-    public function create(string $categorySlug): View
+    public function create(DemandServiceInterface $service, string $categorySlug): View
     {
-        $category                = Category::where('slug', $categorySlug)->firstOrFail();
-        $company                 = $this->authUserCompany();
-        $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+        $category                            = Category::where('slug', $categorySlug)->firstOrFail();
+        $company                             = $this->authUserCompany();
+        $demandsSubcategoriesIds             = $company?->demands()->pluck('subcategory_id')->toArray();
+        $existingTempDemandsSubcategoriesIds = $service->getExistingTempSubcategoryIds($category->id);
+
+        $tempDemandUuid = Session::get(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY);
+
+        if (is_null($tempDemandUuid)) {
+            $tempDemandUuid = Str::uuid()->toString();
+            Session::put(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY, $tempDemandUuid);
+        }
 
         return view(
             'demands.create',
             [
-                'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
-                'company'                 => $company,
-                'category'                => $category,
+                'demandsSubcategoriesIds'             => $demandsSubcategoriesIds ?? null,
+                'existingTempDemandsSubcategoriesIds' => $existingTempDemandsSubcategoriesIds ?? null,
+                'company'                             => $company ?? null,
+                'category'                            => $category,
             ]
         );
     }
@@ -50,6 +70,13 @@ class DemandController extends Controller
     ): RedirectResponse|View
     {
         $validated = $request->validated();
+
+        if (Auth::guest()) {
+            $service->createTempDemand($validated);
+
+            return redirect()->route('demand_categories');
+        }
+
         $service->createDemand($leadsService, $validated);
 
         if (isset($validated['keyword'])) {
@@ -81,6 +108,70 @@ class DemandController extends Controller
         return redirect()->route('demands.index');
     }
 
+    /**
+     * list temporary stored offerings of an unauthenticated user
+     * useful when allowing unauthenticated users to add offers in teh first place,
+     * and just after that redirect to create account
+     */
+    public function tempIndex(DemandServiceInterface $service): View
+    {
+        $tempDemands        = $service->getTempDemands();
+        $tempDemandsGrouped = $tempDemands->mapToGroups(function ($demand) {
+            $categoryId = $demand->category_id;
+
+            return [$categoryId => $demand];
+        });
+
+        $countries     = Country::all();
+        $firstCountry  = Country::where('iso2', 'RO')->first();
+
+        return view(
+            'demands.temp_index',
+            [
+                'demands' => $tempDemandsGrouped,
+                'countries'     => $countries,
+                'firstCountry'  => $firstCountry,
+            ]
+        );
+    }
+
+    public function storeFromTemp(
+        StoreClientFromTempDemandsRequest $request,
+        DemandServiceInterface            $service,
+        UserServiceInterface              $userService,
+        CompanyServiceInterface           $companyService,
+        AddressServiceInterface           $addressService,
+        LeadsServiceInterface             $leadsService
+    ): RedirectResponse
+    {
+        try {
+            $validated = $request->validated();
+            $user      = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_BUYER);
+
+            Auth::login($user);
+
+            $company   = $companyService->create($validated);
+            $addressService->create($validated, $company->id);
+            $user->company_id = $company->id;
+            $user->save();
+
+            $service->createDemandsFromTemp($leadsService, $validated, $company->id);
+
+            return redirect()->route('demands.index');
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to create bulk demands from temp: ' . $e->getMessage());
+
+            return redirect()->route('error.generic');
+        }
+    }
+
+    public function deleteTemp(int $id): RedirectResponse
+    {
+        $temp = TempDemand::findOrFail($id);
+        $temp->delete();
+
+        return redirect()->back();
+    }
 
 //    --------------------------------- ADMIN ------------------------------------------------------------------
 
@@ -131,7 +222,7 @@ class DemandController extends Controller
                 'admin.demands.create',
                 [
                     'categoryId' => $validated['category_id'],
-                    'companyId' => $validated['company_id'],
+                    'companyId'  => $validated['company_id'],
                 ]
             );
         } catch (\Exception $e) {

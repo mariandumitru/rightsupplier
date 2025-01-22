@@ -18,7 +18,7 @@
                     </h1>
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('demand.store') }}">
                         @csrf
-                        <input type="hidden" name="company_id" value="{{ $company->id }}" />
+                        <input type="hidden" name="company_id" value="{{ $company?->id }}" />
                         <input type="hidden" name="category_id" value="{{ $subcategory->category->id }}" />
                         <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}" />
                         <input type="hidden" name="keyword" value="{{ $keyword ?? null}}" />
@@ -90,8 +90,7 @@
                             <x-input-label for="description" value="{{__('demand.short_description') }}" />
                             <textarea id="description" name="description" rows="4"
                                       class="text-gray-900 block p-2.5 w-full text-sm bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                            >
-                            </textarea>
+                            ></textarea>
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
                         <button type="submit"

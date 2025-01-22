@@ -2,7 +2,6 @@
 
 namespace App\Jobs;
 
-use App\Models\Subcategory;
 use App\Models\TempOffering;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -24,7 +23,6 @@ class DeleteDetachedTempOffering implements ShouldQueue
         $subcategoriesIdsToDetach = array_diff($this->existingSubcategoriesIds, $this->subCategoriesIds);
 
         foreach ($subcategoriesIdsToDetach as $key => $subcategoryId) {
-            $categoryId = Subcategory::find($subcategoryId)->category->id;
             $tempOffering = TempOffering::where(
                 [
                     'subcategory_id' => $subcategoryId,
