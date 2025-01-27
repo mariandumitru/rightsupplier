@@ -34,5 +34,6 @@ return [
     'my_demands' => 'My demands',
     'back_to_demands' => 'Back to my demands',
     'complete_demand' => "Complete your demand",
-    'signup' => 'Signup and let the right suppliers get in touch with you!'
+    'signup' => 'Signup and let the right suppliers get in touch with you!',
+    'delete_confirmation' => "Are you sure you want to delete this demand?",
 ];

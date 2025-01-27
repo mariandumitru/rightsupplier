@@ -33,11 +33,8 @@
 
                 <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('demand.store.from-temp') }}">
                     @csrf
-
                     <div>
-                        <x-input-label for="email"
-                                       value="Email"
-                        />
+                        <x-input-label for="email" value="Email" />
                         <x-text-input id="email"
                                       type="email"
                                       name="email"

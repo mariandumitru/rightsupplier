@@ -2,6 +2,8 @@
 
 use App\Services\Demand\DemandServiceInterface;
 
+$diacritics = ["ă", "â", "î", "ș", "ț",];
+
 return [
     'short_description'       => 'Scurta descriere a produselor sau a serviciilor',
     'description_placeholder' => 'Ex: 40 sticle de vin: 10 Château Lafite Rothschild, 10 Domaine Etienne Guigal, 20 Giuseppe Quintarelli. 30kg de carne de vita: 10 kg Wagyu, 20kg Angus.',
@@ -34,5 +36,6 @@ return [
     'my_demands' => 'Cererile mele',
     'back_to_demands' => 'Inapoi la cererile mele',
     'complete_demand' => "Finalizează-ți cererea",
-    'signup' => 'Înregistrează-te pentru a putea fi contactat de furnizorii potriviti!'
+    'signup' => 'Înregistrează-te pentru a putea fi contactat de furnizorii potriviti!',
+    'delete_confirmation' => "Ești sigur că vrei să ștergi această cerere?",
 ];
