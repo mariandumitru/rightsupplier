@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ToggleRoleRequest;
 use App\Http\Requests\ToggleUserActiveRequest;
 use App\Http\Requests\UpdateUserRequest;
-use App\Models\Company;
 use App\Models\User;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\File\FileServiceInterface;
@@ -48,7 +47,7 @@ class UserController extends Controller
         } catch (\Exception $e) {
             Log::error(sprintf('Upload image went wrong: %s', $e->getMessage()));
 
-            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+            return redirect()->back()->withErrors(['error' => 'Something went wrong']);
         }
 
         return redirect()->back()->with('success', 'Profile image uploaded successfully.');
