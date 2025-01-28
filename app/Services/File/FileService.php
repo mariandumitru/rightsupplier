@@ -30,22 +30,24 @@ class FileService implements FileServiceInterface
      */
     public function uploadProfilePicture(Request $request): void
     {
-        $user = $this->authUser();
+        try {
+            $user = $this->authUser();
 
-        if ($request->hasFile('profile_picture') && $request->file('profile_picture')->isValid()) {
-            if (!is_null($user->getMedia('profile_pictures'))) {
-                /** @var Media $media */
-                foreach ($user->getMedia('profile_pictures') as $media) {
-                    $media->delete();
+            if ($request->hasFile('profile_picture') && $request->file('profile_picture')->isValid()) {
+                if (!is_null($user->getMedia('profile_pictures'))) {
+                    /** @var Media $media */
+                    foreach ($user->getMedia('profile_pictures') as $media) {
+                        $media->delete();
+                    }
                 }
+
+                $user->addMediaFromRequest('profile_picture')->toMediaCollection('profile_pictures');
+
+                $user->save();
+
             }
-
-            $user->addMediaFromRequest('profile_picture')->toMediaCollection('profile_pictures');
-
-            $user->save();
-
-        } else {
-            throw new Exception('Your profile picture not uploaded.');
+        } catch (Exception $e) {
+            throw new $e;
         }
     }
 
