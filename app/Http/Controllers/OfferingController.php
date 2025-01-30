@@ -147,8 +147,15 @@ class OfferingController extends Controller
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $user = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_SELLER);
-        $company = $companyService->createLite($user, $validated['company_name']);
+
+        try {
+            $user = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_SELLER);
+            $company = $companyService->createLite($user, $validated['company_name']);
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to create create supplier: ' . $e->getMessage());
+
+            return redirect()->route('error.generic');
+        }
 
         try {
             $service->createOfferingsFromTemp($company->id);
