@@ -6,6 +6,7 @@
 
             <form action="{{ route('contact-message.store') }}" class="space-y-8" method="POST">
                 @csrf
+                <input type="text" name="favourite_restaurant" class="hidden">
                 @if(\Illuminate\Support\Facades\Auth::check() === false)
                     <div>
                         <label for="full_name"

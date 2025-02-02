@@ -32,7 +32,14 @@ class ContactMessageController extends Controller
     public function store(StoreContactMessageRequest $request): RedirectResponse
     {
         try {
+
             $validated = $request->validated();
+
+            // honeypot input. if this is filled, the message is sent by bots, do not save the message nor sent email
+            if (!is_null($validated['favourite_restaurant'])) {
+                return redirect()->route('contact.message.sent');
+            }
+
             $message = ContactMessage::create($validated);
             NotifyAdmins::dispatch(new SendContactMessageCreatedNotification($message));
 
