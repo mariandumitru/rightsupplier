@@ -22,11 +22,12 @@ class StoreContactMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'full_name' => ['string', 'required'],
-            'company'   => ['string', 'nullable'],
-            'email'     => ['email', 'required'],
-            'subject'   => ['string', 'required'],
-            'message'   => ['string', 'required'],
+            'full_name'            => ['required', 'string'],
+            'company'              => ['nullable', 'string'],
+            'email'                => ['required', 'email'],
+            'subject'              => ['required', 'string'],
+            'message'              => ['required', 'string'],
+            'favourite_restaurant' => ['nullable', 'string'], //keep it for bots as honeypot, do not store messages with this input filled
         ];
     }
 }
