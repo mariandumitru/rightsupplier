@@ -7,13 +7,12 @@
     {{ __('demand.add') }}
 </button>
 <div id="create-demand-modal-{{ __('messages.' . $subcategory->name) }}-{{ $subcategory->id }}" tabindex="-1"
-     class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+     class="hidden fixed inset-0 z-50 flex items-center justify-center overflow-y-auto">
     <section class="bg-gray-50">
         <div class="flex flex-col items-center justify-center px-6 py-8">
-            <div
-                class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
-                <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-                    <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+            <div class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0 max-h-[90vh] overflow-y-auto">
+                <div class="p-6 space-y-4 md:space-y-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+                <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                         {{ __('demand.add_demand_details') }}
                     </h1>
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('demand.store') }}">
