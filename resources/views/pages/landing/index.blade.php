@@ -3,10 +3,10 @@
     :metaDescription="$metaDescription"
     :metaKeywords="$metaKeywords"
 >
-    @include('pages.landing.suppliers._header')
+    @include('pages.landing._header')
     {{--    @include('pages.landing.suppliers._video_tutorial')--}}
-    @include('pages.landing.suppliers._benefits')
+    {{--    @include('pages.landing.suppliers._benefits')--}}
     @include('pages.landing.clients._benefits')
     {{--    @include('pages.landing.suppliers._get_bonus')--}}
-    @include('pages.landing.suppliers._categories')
+    @include('pages.landing._categories')
 </x-guest-layout>
