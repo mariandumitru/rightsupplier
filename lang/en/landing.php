@@ -3,7 +3,8 @@
 return [
     "headline" => "RightSupplier connects hospitality entrepreneurs with the right suppliers",
     'subheadline' => 'Reach Active Buyers in Hospitality',
-    'description' => 'RightSupplier connects you directly with businesses searching for your products—no cold outreach, no wasted time. Just relevant leads and real opportunities',
+    'suppliers_head_description' => 'RightSupplier connects you directly with businesses searching for your products—no cold outreach, no wasted time. Just relevant leads and real opportunities',
+    'clients_head_description' => 'RightSupplier instantly connects you with suppliers offering exactly what you need. No exhausting searches, no wasted time – just relevant offers and fast solutions for your business.',
     'add_offer' => 'Add products to your offer',
     'add_demand' => 'Create demand for products',
     'receive_bonus' => "Add your offer and receive our 20 credits bonus to unlock leads.",

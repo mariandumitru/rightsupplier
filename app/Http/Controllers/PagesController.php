@@ -19,7 +19,7 @@ class PagesController extends Controller
             $categories = Category::orderBy('position', 'asc')->limit(6)->get();
             $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
-            return view('pages.landing.suppliers.index', $data);
+            return view('pages.landing.index', $data);
         } catch (\Exception $e) {
             Log::error(sprintf('Could not render home page: %s', $e->getMessage()));
 
@@ -117,7 +117,7 @@ class PagesController extends Controller
         $categories = Category::orderBy('position', 'asc')->limit(6)->get();
         $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
-        return view('pages.landing.suppliers.index', $data);
+        return view('pages.landing.index', $data);
     }
 
     #TEST

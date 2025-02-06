@@ -3,7 +3,8 @@ $diacritics = ["ă", "â", "î", "ș", "ț",];
 return [
     "headline" => "Conectăm antreprenorii din industria ospitalității cu furnizorii potriviți in timp real",
     'subheadline' => 'Ajungi mai ușor la proprietari de restaurante și hoteluri',
-    'description' => 'RightSupplier te conectează automat cu proprietari de restaurante și hoteluri care caută activ produsele tale — Fără contacte reci, fără timp pierdut. Doar lead-uri relevante și oportunități reale.',
+    'suppliers_head_description' => 'RightSupplier te conectează automat cu proprietari de restaurante și hoteluri care caută activ produsele tale — Fără contacte reci, fără timp pierdut. Doar lead-uri relevante și oportunități reale.',
+    "clients_head_description" => "RightSupplier te conectează instant cu furnizori care oferă exact produsele de care ai nevoie. Fără căutări obositoare, fără pierdere de timp – doar oferte relevante și soluții rapide pentru afacerea ta.",
     'add_offer' => 'Creează-ti oferta chiar acum',
     'add_demand' => 'Adaugă o cerere',
     'how_it_works' => 'Cum functionează?',
