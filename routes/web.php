@@ -74,7 +74,6 @@ Route::get('/copyright-policy', [PagesController::class, 'showCopyright'])->name
 Route::get('/branding-policy', [PagesController::class, 'showBranding'])->name('branding');
 Route::get('/general-policies', [PagesController::class, 'showGeneralPolicies'])->name('general.policies');
 Route::get('/privacy-policy', [PagesController::class, 'showPrivacy'])->name('privacy');
-Route::get('/policies', [PagesController::class, 'showPolicies'])->name('policies');
 
 Route::get('/account-deactivated', [AccountController::class, 'showAccountDeactivatedConfirmationPage'])->name('account.deactivated.page');
 Route::get('/account-reactivated', [AccountController::class, 'showAccountReactivatedConfirmationPage'])->name('account.reactivated.page');

@@ -67,11 +67,6 @@ class PagesController extends Controller
         return view('pages.about');
     }
 
-    public function showPolicies(): View
-    {
-        return view('pages.help.policies');
-    }
-
     public function showAdvertising(): View
     {
         return view('pages.tc_and_policies.advertising.main');
