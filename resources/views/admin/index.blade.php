@@ -5,7 +5,9 @@
                 <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">RightSupplier Admin dashboard</h2>
                 <p class="font-light text-orange-300 lg:mb-16 sm:text-xl">This is where we push buttons to run the hospitality world</p>
             </div>
+
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">
+                @include('admin._stats')
                 @include('admin._buyers_and_sellers')
                 @include('admin._campaigns')
                 @include('admin._emails')
