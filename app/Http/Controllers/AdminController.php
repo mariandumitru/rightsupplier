@@ -3,6 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Mail\SignupInvitation;
+use App\Models\Company;
+use App\Models\Demand;
+use App\Models\Lead;
+use App\Models\Offering;
+use App\Models\User;
+use App\Services\Stats\StatsServiceInterface;
+use App\Services\User\UserServiceInterface;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -39,5 +46,10 @@ class AdminController extends Controller
         }
 
         return redirect()->route('dashboard');
+    }
+
+    public function displayStats(StatsServiceInterface $statsService): View
+    {
+        return view('admin.stats', ['data' => $statsService->getStatsForAdmin()]);
     }
 }

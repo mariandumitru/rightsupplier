@@ -268,6 +268,8 @@ Route::middleware('auth')->group(function () {
                 Route::get('/create/{categoryId}/{companyId}', [DemandController::class, 'createByAdmin'])->name('admin.demands.create');
                 Route::post('/', [DemandController::class, 'storeByAdmin'])->name('admin.demands.store');
             });
+
+            Route::get('/stats', [AdminController::class, 'displayStats'])->name('admin.stats.index');
         }
     );
 
