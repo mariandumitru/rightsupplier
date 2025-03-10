@@ -149,7 +149,7 @@ class LeadsService implements LeadsServiceInterface
     {
         foreach ($tempOfferings as $offering) {
             $demand = Demand::where('subcategory_id', $offering->subcategory->id)
-                  ->first();
+                            ->first();
 
             if ($demand instanceof Demand) {
                 return true;
