@@ -1,19 +1,20 @@
 <div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-12 lg:max-w-7xl lg:px-8">
     @if($lead->status === 'unlocked')
-        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('messages.name') }}: {{ $lead->buyer->name }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.locations') }}: {{ $lead->buyer->locations }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $lead->buyer->description }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: {{ $lead->buyer->email }}, Phone: {{ $lead->buyer->phone }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('lead.contact_person') }}: {{ $lead->buyer->user->getFullName() }}</h2>
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('lead.name') }}: {{ $lead->buyer->name }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.locations') }}: {{ $lead->buyer->locations }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.description') }}: {{ $lead->buyer->description }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.email') }}: {{ $lead->buyer->email }}, Phone: {{ $lead->buyer->phone }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
     @else
-
         <div class="flex">
             <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
                class="block mr-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                type="button">
                 {{ __('lead.purchase_lead_eur', ['amount' => $lead->price]) }}
             </a>
-            <button data-modal-target="purchaseWithCreditsModal-{{ $lead->id }}" data-modal-toggle="purchaseWithCreditsModal-{{ $lead->id }}"
+            <button data-modal-target="purchaseWithCreditsModal-{{ $lead->id }}"
+                    data-modal-toggle="purchaseWithCreditsModal-{{ $lead->id }}"
                     class="block ml-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                     type="button">
                 {{ __('lead.purchase_lead_credits', ['amount' => $lead->creditCost]) }}
