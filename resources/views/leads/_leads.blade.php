@@ -22,11 +22,12 @@
         </div>
 
         @include('leads._prices_help')
-        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('messages.name') }}: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.locations') }}: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.description') }}: {{ $lead->buyer->description }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.email') }}: *****, Phone: *****</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('messages.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, *****</h2>
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('lead.contact_person') }}: *****</h2>
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('lead.name') }}: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.locations') }}: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.description') }}: {{ $lead->buyer->description }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.email') }}: *****, Phone: *****</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, *****</h2>
     @endif
     <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
         @foreach($lead->demands as $demand)
