@@ -131,6 +131,8 @@ class LaravelCloudDbSeeder extends Seeder
             $usersData = json_decode(File::get($usersFile), true);
             User::insert($usersData);
         } catch (\Exception $e) {
+            $this->command->error($e->getMessage());
+
             Log::error($e->getMessage());
         }
     }
