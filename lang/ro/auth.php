@@ -1,21 +1,13 @@
 <?php
 
-return [
+$diacritics = ["ă", "â", "î", "ș", "ț",];
 
-    /*
-    |--------------------------------------------------------------------------
-    | Authentication Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines are used during authentication for various
-    | messages that we need to display to the user. You are free to modify
-    | these language lines according to your application's requirements.
-    |
-    */
+return [
 
     'failed' => 'These credentials do not match our records.',
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'valid_password' => "Parola trebuia sa aiba lungime între 8 și 30 de caractere, să cuprindă cifre, un caracter special, litere mici si mari.",
 
     'register' => 'Creează-ți cont',
     'login' => 'Loghează-te',
