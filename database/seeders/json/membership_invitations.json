@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "user_company_reminder",
+    "channel": "email",
+    "receiver_name": "Marian Dumitru",
+    "receiver_email": "mariandumitru.dev@outlook.com",
+    "country": "Romani",
+    "phone": "+40737014770",
+    "status": "pending",
+    "created_at": "2024-10-18 10:18:45",
+    "updated_at": "2024-10-18 10:18:45"
+  }
+]

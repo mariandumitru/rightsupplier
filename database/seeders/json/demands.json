@@ -1,0 +1,58 @@
+[
+  {
+    "id": 30,
+    "company_id": 38,
+    "subcategory_id": 399,
+    "description": "Albe,licra ( spandex)  elastice cu buzunar la piciore",
+    "quantity": 120,
+    "budget": 500,
+    "certifications": "Huse scaune albe",
+    "specifications": null,
+    "urgency_level": "urgent",
+    "order_frequency": "monthly",
+    "created_at": "2025-01-27 21:32:17",
+    "updated_at": "2025-01-27 21:32:17"
+  },
+  {
+    "id": 31,
+    "company_id": 38,
+    "subcategory_id": 403,
+    "description": "Mochetă sală eveniment",
+    "quantity": 600,
+    "budget": 6000,
+    "certifications": null,
+    "specifications": null,
+    "urgency_level": "urgent",
+    "order_frequency": "one_time_only",
+    "created_at": "2025-01-27 21:37:13",
+    "updated_at": "2025-01-27 21:37:13"
+  },
+  {
+    "id": 32,
+    "company_id": 46,
+    "subcategory_id": 525,
+    "description": "ulei spornic professional",
+    "quantity": 200,
+    "budget": 300,
+    "certifications": null,
+    "specifications": null,
+    "urgency_level": "low_priority",
+    "order_frequency": "monthly",
+    "created_at": "2025-02-04 12:41:48",
+    "updated_at": "2025-02-04 12:41:48"
+  },
+  {
+    "id": 33,
+    "company_id": 54,
+    "subcategory_id": 407,
+    "description": "Farfurii suport (30-31 cm) , albe sau alte culori",
+    "quantity": 100,
+    "budget": 0,
+    "certifications": null,
+    "specifications": null,
+    "urgency_level": "low_priority",
+    "order_frequency": "one_time_only",
+    "created_at": "2025-03-10 13:04:45",
+    "updated_at": "2025-03-10 13:04:45"
+  }
+]

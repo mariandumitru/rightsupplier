@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "company_id": 5,
+    "lead": "Test",
+    "categories": "",
+    "sum": 10,
+    "unit": "euro",
+    "purchased_at": "2024-09-21 13:38:17",
+    "created_at": "2024-09-21 13:38:17",
+    "updated_at": "2024-09-21 13:38:17"
+  },
+  {
+    "id": 2,
+    "company_id": 16,
+    "lead": "V.Gherasim",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2024-10-05 21:19:09",
+    "created_at": "2024-10-05 21:19:09",
+    "updated_at": "2024-10-05 21:19:09"
+  },
+  {
+    "id": 3,
+    "company_id": 16,
+    "lead": "V.Gherasim",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2024-10-05 21:27:52",
+    "created_at": "2024-10-05 21:27:52",
+    "updated_at": "2024-10-05 21:27:52"
+  },
+  {
+    "id": 4,
+    "company_id": 33,
+    "lead": "V.Gherasim",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2024-11-25 20:27:06",
+    "created_at": "2024-11-25 20:27:06",
+    "updated_at": "2024-11-25 20:27:06"
+  },
+  {
+    "id": 5,
+    "company_id": 40,
+    "lead": "Paula Margarit",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2025-01-29 15:28:24",
+    "created_at": "2025-01-29 15:28:24",
+    "updated_at": "2025-01-29 15:28:24"
+  },
+  {
+    "id": 6,
+    "company_id": 41,
+    "lead": "Paula Margarit",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2025-01-30 18:57:43",
+    "created_at": "2025-01-30 18:57:43",
+    "updated_at": "2025-01-30 18:57:43"
+  },
+  {
+    "id": 7,
+    "company_id": 42,
+    "lead": "Paula Margarit",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2025-01-31 06:36:41",
+    "created_at": "2025-01-31 06:36:41",
+    "updated_at": "2025-01-31 06:36:41"
+  },
+  {
+    "id": 8,
+    "company_id": 44,
+    "lead": "Paula Margarit",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2025-01-31 08:37:57",
+    "created_at": "2025-01-31 08:37:57",
+    "updated_at": "2025-01-31 08:37:57"
+  },
+  {
+    "id": 9,
+    "company_id": 8,
+    "lead": "Bestballroom",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2025-03-10 14:01:49",
+    "created_at": "2025-03-10 14:01:49",
+    "updated_at": "2025-03-10 14:01:49"
+  },
+  {
+    "id": 10,
+    "company_id": 31,
+    "lead": "Bestballroom",
+    "categories": "",
+    "sum": 10,
+    "unit": "credit",
+    "purchased_at": "2025-03-11 13:51:21",
+    "created_at": "2025-03-11 13:51:21",
+    "updated_at": "2025-03-11 13:51:21"
+  }
+]

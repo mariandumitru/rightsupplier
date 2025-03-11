@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "uuid": "caad7b55-a857-467a-89d0-8ab9f693c66f",
+    "category_id": 3,
+    "subcategory_id": 399,
+    "description": "Albe,licra ( spandex)  elastice cu buzunar la piciore",
+    "quantity": 120,
+    "budget": 500,
+    "certifications": "Huse scaune albe",
+    "specifications": null,
+    "urgency_level": "urgent",
+    "order_frequency": "monthly",
+    "created_at": "2025-01-27 21:24:37",
+    "updated_at": "2025-01-27 21:24:37"
+  },
+  {
+    "id": 2,
+    "uuid": "6c969b6e-2106-4306-ba81-b20502bbedb7",
+    "category_id": 5,
+    "subcategory_id": 406,
+    "description": "Pahare vin 250 ml",
+    "quantity": 250,
+    "budget": 2000,
+    "certifications": null,
+    "specifications": null,
+    "urgency_level": "low_priority",
+    "order_frequency": "monthly",
+    "created_at": "2025-02-06 16:41:12",
+    "updated_at": "2025-02-06 16:41:12"
+  }
+]

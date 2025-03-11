@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "uuid": "467cca0e-3e80-4a9b-bbdc-f31e6f57e22c",
+    "category_id": 1,
+    "subcategory_id": 375,
+    "created_at": "2024-10-31 22:49:37",
+    "updated_at": "2024-10-31 22:49:37"
+  },
+  {
+    "id": 2,
+    "uuid": "467cca0e-3e80-4a9b-bbdc-f31e6f57e22c",
+    "category_id": 1,
+    "subcategory_id": 376,
+    "created_at": "2024-10-31 22:49:37",
+    "updated_at": "2024-10-31 22:49:37"
+  },
+  {
+    "id": 3,
+    "uuid": "42dcd8f2-0418-4fee-b4cc-dcd8e8000ff0",
+    "category_id": 4,
+    "subcategory_id": 423,
+    "created_at": "2024-11-01 09:20:45",
+    "updated_at": "2024-11-01 09:20:45"
+  },
+  {
+    "id": 4,
+    "uuid": "42dcd8f2-0418-4fee-b4cc-dcd8e8000ff0",
+    "category_id": 4,
+    "subcategory_id": 427,
+    "created_at": "2024-11-01 09:20:45",
+    "updated_at": "2024-11-01 09:20:45"
+  },
+  {
+    "id": 5,
+    "uuid": "42dcd8f2-0418-4fee-b4cc-dcd8e8000ff0",
+    "category_id": 4,
+    "subcategory_id": 428,
+    "created_at": "2024-11-01 09:20:45",
+    "updated_at": "2024-11-01 09:20:45"
+  },
+  {
+    "id": 6,
+    "uuid": "42dcd8f2-0418-4fee-b4cc-dcd8e8000ff0",
+    "category_id": 4,
+    "subcategory_id": 496,
+    "created_at": "2024-11-01 09:20:45",
+    "updated_at": "2024-11-01 09:20:45"
+  },
+  {
+    "id": 7,
+    "uuid": "42dcd8f2-0418-4fee-b4cc-dcd8e8000ff0",
+    "category_id": 4,
+    "subcategory_id": 497,
+    "created_at": "2024-11-01 09:20:45",
+    "updated_at": "2024-11-01 09:20:45"
+  },
+  {
+    "id": 8,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 4,
+    "subcategory_id": 412,
+    "created_at": "2024-11-01 11:44:00",
+    "updated_at": "2024-11-01 11:44:00"
+  },
+  {
+    "id": 9,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 4,
+    "subcategory_id": 413,
+    "created_at": "2024-11-01 11:44:00",
+    "updated_at": "2024-11-01 11:44:00"
+  },
+  {
+    "id": 10,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 4,
+    "subcategory_id": 414,
+    "created_at": "2024-11-01 11:44:00",
+    "updated_at": "2024-11-01 11:44:00"
+  },
+  {
+    "id": 11,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 4,
+    "subcategory_id": 415,
+    "created_at": "2024-11-01 11:44:00",
+    "updated_at": "2024-11-01 11:44:00"
+  },
+  {
+    "id": 12,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 4,
+    "subcategory_id": 416,
+    "created_at": "2024-11-01 11:44:00",
+    "updated_at": "2024-11-01 11:44:00"
+  },
+  {
+    "id": 13,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 5,
+    "subcategory_id": 406,
+    "created_at": "2024-11-01 11:48:04",
+    "updated_at": "2024-11-01 11:48:04"
+  },
+  {
+    "id": 14,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 5,
+    "subcategory_id": 407,
+    "created_at": "2024-11-01 11:48:04",
+    "updated_at": "2024-11-01 11:48:04"
+  },
+  {
+    "id": 15,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 5,
+    "subcategory_id": 408,
+    "created_at": "2024-11-01 11:48:04",
+    "updated_at": "2024-11-01 11:48:04"
+  },
+  {
+    "id": 16,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 5,
+    "subcategory_id": 409,
+    "created_at": "2024-11-01 11:48:04",
+    "updated_at": "2024-11-01 11:48:04"
+  },
+  {
+    "id": 17,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 5,
+    "subcategory_id": 410,
+    "created_at": "2024-11-01 11:48:04",
+    "updated_at": "2024-11-01 11:48:04"
+  },
+  {
+    "id": 18,
+    "uuid": "5aa4c1d1-af25-44f0-aa2e-888e15e8ad2e",
+    "category_id": 5,
+    "subcategory_id": 411,
+    "created_at": "2024-11-01 11:48:04",
+    "updated_at": "2024-11-01 11:48:04"
+  },
+  {
+    "id": 19,
+    "uuid": "607341e2-da31-44dc-8b79-c9212cc192a2",
+    "category_id": 3,
+    "subcategory_id": 399,
+    "created_at": "2025-01-30 17:14:00",
+    "updated_at": "2025-01-30 17:14:00"
+  },
+  {
+    "id": 20,
+    "uuid": "607341e2-da31-44dc-8b79-c9212cc192a2",
+    "category_id": 4,
+    "subcategory_id": 496,
+    "created_at": "2025-01-30 17:14:31",
+    "updated_at": "2025-01-30 17:14:31"
+  },
+  {
+    "id": 21,
+    "uuid": "d489452e-71c5-4e71-a6d1-c0125eead275",
+    "category_id": 3,
+    "subcategory_id": 399,
+    "created_at": "2025-01-31 06:26:14",
+    "updated_at": "2025-01-31 06:26:14"
+  },
+  {
+    "id": 22,
+    "uuid": "d489452e-71c5-4e71-a6d1-c0125eead275",
+    "category_id": 3,
+    "subcategory_id": 402,
+    "created_at": "2025-01-31 06:26:14",
+    "updated_at": "2025-01-31 06:26:14"
+  },
+  {
+    "id": 23,
+    "uuid": "d489452e-71c5-4e71-a6d1-c0125eead275",
+    "category_id": 3,
+    "subcategory_id": 405,
+    "created_at": "2025-01-31 06:26:14",
+    "updated_at": "2025-01-31 06:26:14"
+  },
+  {
+    "id": 24,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 9,
+    "subcategory_id": 355,
+    "created_at": "2025-02-03 21:48:07",
+    "updated_at": "2025-02-03 21:48:07"
+  },
+  {
+    "id": 25,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 9,
+    "subcategory_id": 360,
+    "created_at": "2025-02-03 21:48:08",
+    "updated_at": "2025-02-03 21:48:08"
+  },
+  {
+    "id": 26,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 9,
+    "subcategory_id": 361,
+    "created_at": "2025-02-03 21:48:08",
+    "updated_at": "2025-02-03 21:48:08"
+  },
+  {
+    "id": 27,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 9,
+    "subcategory_id": 362,
+    "created_at": "2025-02-03 21:48:08",
+    "updated_at": "2025-02-03 21:48:08"
+  },
+  {
+    "id": 28,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 9,
+    "subcategory_id": 363,
+    "created_at": "2025-02-03 21:48:08",
+    "updated_at": "2025-02-03 21:48:08"
+  },
+  {
+    "id": 29,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 14,
+    "subcategory_id": 494,
+    "created_at": "2025-02-03 21:48:33",
+    "updated_at": "2025-02-03 21:48:33"
+  },
+  {
+    "id": 30,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 14,
+    "subcategory_id": 495,
+    "created_at": "2025-02-03 21:48:33",
+    "updated_at": "2025-02-03 21:48:33"
+  },
+  {
+    "id": 31,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 14,
+    "subcategory_id": 499,
+    "created_at": "2025-02-03 21:48:33",
+    "updated_at": "2025-02-03 21:48:33"
+  },
+  {
+    "id": 32,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 29,
+    "subcategory_id": 537,
+    "created_at": "2025-02-03 21:49:03",
+    "updated_at": "2025-02-03 21:49:03"
+  },
+  {
+    "id": 33,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 5,
+    "subcategory_id": 411,
+    "created_at": "2025-02-03 21:49:26",
+    "updated_at": "2025-02-03 21:49:26"
+  },
+  {
+    "id": 34,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 8,
+    "subcategory_id": 18,
+    "created_at": "2025-02-03 21:50:52",
+    "updated_at": "2025-02-03 21:50:52"
+  },
+  {
+    "id": 35,
+    "uuid": "4f5c8c9e-5e53-4ae7-86b2-0921ba831e58",
+    "category_id": 8,
+    "subcategory_id": 20,
+    "created_at": "2025-02-03 21:50:52",
+    "updated_at": "2025-02-03 21:50:52"
+  }
+]
