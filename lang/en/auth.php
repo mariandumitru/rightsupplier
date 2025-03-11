@@ -17,6 +17,8 @@ return [
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
+    'valid_password' => "Password must have length between 8 and 30 characters, to include a number, a special character, lower and uppercase letters.",
+
     'register' => 'Register',
     'login' => 'Login',
 

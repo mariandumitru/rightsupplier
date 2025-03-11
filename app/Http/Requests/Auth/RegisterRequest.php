@@ -32,4 +32,11 @@ class RegisterRequest extends FormRequest
             'password'   => ['required', 'confirmed', 'regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@()$%^&*=_{}[\]:;"\'|\\<>,.\/~`±§+-]).{8,30}$/'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'password.regex' => __('auth.valid_password'),
+        ];
+    }
 }
