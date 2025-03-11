@@ -26,7 +26,7 @@ class UserService implements UserServiceInterface
         return User::where($criteria, $value)->first();
     }
 
-    public function toggleActive(User $user, bool $activate, string $deletedAt = null): void
+    public function toggleActive(User $user, bool $activate, ?string $deletedAt = null): void
     {
         $user->deleted_at = $deletedAt;
         $user->is_active  = $activate;
