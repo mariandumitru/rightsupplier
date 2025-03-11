@@ -1,0 +1,590 @@
+[
+  {
+    "id": 19,
+    "company_id": 8,
+    "subcategory_id": 406,
+    "created_at": "2024-04-23 15:09:46",
+    "updated_at": "2024-04-23 15:09:46"
+  },
+  {
+    "id": 20,
+    "company_id": 8,
+    "subcategory_id": 407,
+    "created_at": "2024-04-23 15:09:46",
+    "updated_at": "2024-04-23 15:09:46"
+  },
+  {
+    "id": 21,
+    "company_id": 8,
+    "subcategory_id": 408,
+    "created_at": "2024-04-23 15:09:46",
+    "updated_at": "2024-04-23 15:09:46"
+  },
+  {
+    "id": 22,
+    "company_id": 8,
+    "subcategory_id": 409,
+    "created_at": "2024-04-23 15:09:47",
+    "updated_at": "2024-04-23 15:09:47"
+  },
+  {
+    "id": 23,
+    "company_id": 8,
+    "subcategory_id": 410,
+    "created_at": "2024-04-23 15:09:47",
+    "updated_at": "2024-04-23 15:09:47"
+  },
+  {
+    "id": 24,
+    "company_id": 8,
+    "subcategory_id": 411,
+    "created_at": "2024-04-23 15:09:47",
+    "updated_at": "2024-04-23 15:09:47"
+  },
+  {
+    "id": 46,
+    "company_id": 12,
+    "subcategory_id": 15,
+    "created_at": "2024-09-02 10:53:05",
+    "updated_at": "2024-09-02 10:53:05"
+  },
+  {
+    "id": 47,
+    "company_id": 13,
+    "subcategory_id": 4,
+    "created_at": "2024-09-16 14:00:05",
+    "updated_at": "2024-09-16 14:00:05"
+  },
+  {
+    "id": 48,
+    "company_id": 13,
+    "subcategory_id": 5,
+    "created_at": "2024-09-16 14:00:05",
+    "updated_at": "2024-09-16 14:00:05"
+  },
+  {
+    "id": 49,
+    "company_id": 13,
+    "subcategory_id": 6,
+    "created_at": "2024-09-16 14:00:05",
+    "updated_at": "2024-09-16 14:00:05"
+  },
+  {
+    "id": 50,
+    "company_id": 13,
+    "subcategory_id": 7,
+    "created_at": "2024-09-16 14:00:05",
+    "updated_at": "2024-09-16 14:00:05"
+  },
+  {
+    "id": 56,
+    "company_id": 15,
+    "subcategory_id": 6,
+    "created_at": "2024-10-02 13:11:20",
+    "updated_at": "2024-10-02 13:11:20"
+  },
+  {
+    "id": 57,
+    "company_id": 15,
+    "subcategory_id": 15,
+    "created_at": "2024-10-02 13:11:20",
+    "updated_at": "2024-10-02 13:11:20"
+  },
+  {
+    "id": 58,
+    "company_id": 15,
+    "subcategory_id": 16,
+    "created_at": "2024-10-02 13:11:20",
+    "updated_at": "2024-10-02 13:11:20"
+  },
+  {
+    "id": 62,
+    "company_id": 17,
+    "subcategory_id": 1,
+    "created_at": "2024-10-11 18:28:27",
+    "updated_at": "2024-10-11 18:28:27"
+  },
+  {
+    "id": 63,
+    "company_id": 17,
+    "subcategory_id": 2,
+    "created_at": "2024-10-11 18:29:18",
+    "updated_at": "2024-10-11 18:29:18"
+  },
+  {
+    "id": 64,
+    "company_id": 23,
+    "subcategory_id": 3,
+    "created_at": "2024-10-25 11:29:52",
+    "updated_at": "2024-10-25 11:29:52"
+  },
+  {
+    "id": 65,
+    "company_id": 23,
+    "subcategory_id": 4,
+    "created_at": "2024-10-25 11:30:51",
+    "updated_at": "2024-10-25 11:30:51"
+  },
+  {
+    "id": 66,
+    "company_id": 23,
+    "subcategory_id": 6,
+    "created_at": "2024-10-25 11:30:51",
+    "updated_at": "2024-10-25 11:30:51"
+  },
+  {
+    "id": 67,
+    "company_id": 23,
+    "subcategory_id": 7,
+    "created_at": "2024-10-25 11:30:51",
+    "updated_at": "2024-10-25 11:30:51"
+  },
+  {
+    "id": 68,
+    "company_id": 23,
+    "subcategory_id": 15,
+    "created_at": "2024-10-25 11:31:17",
+    "updated_at": "2024-10-25 11:31:17"
+  },
+  {
+    "id": 69,
+    "company_id": 23,
+    "subcategory_id": 16,
+    "created_at": "2024-10-25 11:31:17",
+    "updated_at": "2024-10-25 11:31:17"
+  },
+  {
+    "id": 70,
+    "company_id": 23,
+    "subcategory_id": 523,
+    "created_at": "2024-10-25 11:31:17",
+    "updated_at": "2024-10-25 11:31:17"
+  },
+  {
+    "id": 82,
+    "company_id": 5,
+    "subcategory_id": 473,
+    "created_at": "2024-11-04 15:25:17",
+    "updated_at": "2024-11-04 15:25:17"
+  },
+  {
+    "id": 83,
+    "company_id": 5,
+    "subcategory_id": 474,
+    "created_at": "2024-11-04 15:25:17",
+    "updated_at": "2024-11-04 15:25:17"
+  },
+  {
+    "id": 84,
+    "company_id": 5,
+    "subcategory_id": 475,
+    "created_at": "2024-11-04 15:25:17",
+    "updated_at": "2024-11-04 15:25:17"
+  },
+  {
+    "id": 85,
+    "company_id": 5,
+    "subcategory_id": 477,
+    "created_at": "2024-11-04 15:25:17",
+    "updated_at": "2024-11-04 15:25:17"
+  },
+  {
+    "id": 86,
+    "company_id": 5,
+    "subcategory_id": 530,
+    "created_at": "2024-11-11 15:46:20",
+    "updated_at": "2024-11-11 15:46:20"
+  },
+  {
+    "id": 87,
+    "company_id": 30,
+    "subcategory_id": 406,
+    "created_at": "2024-11-11 18:37:04",
+    "updated_at": "2024-11-11 18:37:04"
+  },
+  {
+    "id": 88,
+    "company_id": 30,
+    "subcategory_id": 407,
+    "created_at": "2024-11-11 18:37:04",
+    "updated_at": "2024-11-11 18:37:04"
+  },
+  {
+    "id": 89,
+    "company_id": 30,
+    "subcategory_id": 408,
+    "created_at": "2024-11-11 18:37:04",
+    "updated_at": "2024-11-11 18:37:04"
+  },
+  {
+    "id": 90,
+    "company_id": 30,
+    "subcategory_id": 409,
+    "created_at": "2024-11-11 18:37:04",
+    "updated_at": "2024-11-11 18:37:04"
+  },
+  {
+    "id": 91,
+    "company_id": 30,
+    "subcategory_id": 410,
+    "created_at": "2024-11-11 18:37:04",
+    "updated_at": "2024-11-11 18:37:04"
+  },
+  {
+    "id": 92,
+    "company_id": 30,
+    "subcategory_id": 411,
+    "created_at": "2024-11-11 18:37:04",
+    "updated_at": "2024-11-11 18:37:04"
+  },
+  {
+    "id": 93,
+    "company_id": 30,
+    "subcategory_id": 436,
+    "created_at": "2024-11-11 18:37:53",
+    "updated_at": "2024-11-11 18:37:53"
+  },
+  {
+    "id": 97,
+    "company_id": 31,
+    "subcategory_id": 406,
+    "created_at": "2024-11-12 10:52:00",
+    "updated_at": "2024-11-12 10:52:00"
+  },
+  {
+    "id": 98,
+    "company_id": 31,
+    "subcategory_id": 407,
+    "created_at": "2024-11-12 10:52:39",
+    "updated_at": "2024-11-12 10:52:39"
+  },
+  {
+    "id": 99,
+    "company_id": 31,
+    "subcategory_id": 408,
+    "created_at": "2024-11-12 10:52:39",
+    "updated_at": "2024-11-12 10:52:39"
+  },
+  {
+    "id": 100,
+    "company_id": 31,
+    "subcategory_id": 409,
+    "created_at": "2024-11-12 10:52:39",
+    "updated_at": "2024-11-12 10:52:39"
+  },
+  {
+    "id": 101,
+    "company_id": 32,
+    "subcategory_id": 531,
+    "created_at": "2024-11-25 11:44:45",
+    "updated_at": "2024-11-25 11:44:45"
+  },
+  {
+    "id": 102,
+    "company_id": 33,
+    "subcategory_id": 530,
+    "created_at": "2024-11-25 13:00:10",
+    "updated_at": "2024-11-25 13:00:10"
+  },
+  {
+    "id": 103,
+    "company_id": 33,
+    "subcategory_id": 411,
+    "created_at": "2024-11-25 20:02:13",
+    "updated_at": "2024-11-25 20:02:13"
+  },
+  {
+    "id": 104,
+    "company_id": 33,
+    "subcategory_id": 401,
+    "created_at": "2024-11-25 20:03:49",
+    "updated_at": "2024-11-25 20:03:49"
+  },
+  {
+    "id": 105,
+    "company_id": 33,
+    "subcategory_id": 467,
+    "created_at": "2024-11-25 20:04:44",
+    "updated_at": "2024-11-25 20:04:44"
+  },
+  {
+    "id": 106,
+    "company_id": 40,
+    "subcategory_id": 403,
+    "created_at": "2025-01-29 15:19:24",
+    "updated_at": "2025-01-29 15:19:24"
+  },
+  {
+    "id": 107,
+    "company_id": 41,
+    "subcategory_id": 399,
+    "created_at": "2025-01-30 18:43:31",
+    "updated_at": "2025-01-30 18:43:31"
+  },
+  {
+    "id": 108,
+    "company_id": 41,
+    "subcategory_id": 412,
+    "created_at": "2025-01-30 18:49:01",
+    "updated_at": "2025-01-30 18:49:01"
+  },
+  {
+    "id": 109,
+    "company_id": 41,
+    "subcategory_id": 415,
+    "created_at": "2025-01-30 18:49:01",
+    "updated_at": "2025-01-30 18:49:01"
+  },
+  {
+    "id": 110,
+    "company_id": 41,
+    "subcategory_id": 422,
+    "created_at": "2025-01-30 18:49:01",
+    "updated_at": "2025-01-30 18:49:01"
+  },
+  {
+    "id": 111,
+    "company_id": 41,
+    "subcategory_id": 428,
+    "created_at": "2025-01-30 18:49:01",
+    "updated_at": "2025-01-30 18:49:01"
+  },
+  {
+    "id": 112,
+    "company_id": 41,
+    "subcategory_id": 496,
+    "created_at": "2025-01-30 18:49:01",
+    "updated_at": "2025-01-30 18:49:01"
+  },
+  {
+    "id": 113,
+    "company_id": 41,
+    "subcategory_id": 484,
+    "created_at": "2025-01-30 19:26:11",
+    "updated_at": "2025-01-30 19:26:11"
+  },
+  {
+    "id": 114,
+    "company_id": 41,
+    "subcategory_id": 485,
+    "created_at": "2025-01-30 19:26:11",
+    "updated_at": "2025-01-30 19:26:11"
+  },
+  {
+    "id": 115,
+    "company_id": 41,
+    "subcategory_id": 486,
+    "created_at": "2025-01-30 19:26:11",
+    "updated_at": "2025-01-30 19:26:11"
+  },
+  {
+    "id": 116,
+    "company_id": 41,
+    "subcategory_id": 487,
+    "created_at": "2025-01-30 19:26:11",
+    "updated_at": "2025-01-30 19:26:11"
+  },
+  {
+    "id": 117,
+    "company_id": 41,
+    "subcategory_id": 488,
+    "created_at": "2025-01-30 19:26:11",
+    "updated_at": "2025-01-30 19:26:11"
+  },
+  {
+    "id": 118,
+    "company_id": 41,
+    "subcategory_id": 490,
+    "created_at": "2025-01-30 19:26:11",
+    "updated_at": "2025-01-30 19:26:11"
+  },
+  {
+    "id": 119,
+    "company_id": 41,
+    "subcategory_id": 386,
+    "created_at": "2025-01-30 19:27:34",
+    "updated_at": "2025-01-30 19:27:34"
+  },
+  {
+    "id": 120,
+    "company_id": 41,
+    "subcategory_id": 390,
+    "created_at": "2025-01-30 19:27:34",
+    "updated_at": "2025-01-30 19:27:34"
+  },
+  {
+    "id": 121,
+    "company_id": 41,
+    "subcategory_id": 397,
+    "created_at": "2025-01-30 19:28:57",
+    "updated_at": "2025-01-30 19:28:57"
+  },
+  {
+    "id": 122,
+    "company_id": 41,
+    "subcategory_id": 403,
+    "created_at": "2025-01-30 19:28:57",
+    "updated_at": "2025-01-30 19:28:57"
+  },
+  {
+    "id": 123,
+    "company_id": 41,
+    "subcategory_id": 406,
+    "created_at": "2025-01-30 19:35:33",
+    "updated_at": "2025-01-30 19:35:33"
+  },
+  {
+    "id": 124,
+    "company_id": 41,
+    "subcategory_id": 407,
+    "created_at": "2025-01-30 19:35:33",
+    "updated_at": "2025-01-30 19:35:33"
+  },
+  {
+    "id": 125,
+    "company_id": 41,
+    "subcategory_id": 408,
+    "created_at": "2025-01-30 19:35:34",
+    "updated_at": "2025-01-30 19:35:34"
+  },
+  {
+    "id": 126,
+    "company_id": 42,
+    "subcategory_id": 399,
+    "created_at": "2025-01-31 06:29:18",
+    "updated_at": "2025-01-31 06:29:18"
+  },
+  {
+    "id": 127,
+    "company_id": 42,
+    "subcategory_id": 402,
+    "created_at": "2025-01-31 06:29:18",
+    "updated_at": "2025-01-31 06:29:18"
+  },
+  {
+    "id": 128,
+    "company_id": 42,
+    "subcategory_id": 405,
+    "created_at": "2025-01-31 06:29:18",
+    "updated_at": "2025-01-31 06:29:18"
+  },
+  {
+    "id": 129,
+    "company_id": 44,
+    "subcategory_id": 403,
+    "created_at": "2025-01-31 08:36:59",
+    "updated_at": "2025-01-31 08:36:59"
+  },
+  {
+    "id": 130,
+    "company_id": 45,
+    "subcategory_id": 494,
+    "created_at": "2025-02-03 21:53:42",
+    "updated_at": "2025-02-03 21:53:42"
+  },
+  {
+    "id": 131,
+    "company_id": 45,
+    "subcategory_id": 495,
+    "created_at": "2025-02-03 21:53:42",
+    "updated_at": "2025-02-03 21:53:42"
+  },
+  {
+    "id": 132,
+    "company_id": 45,
+    "subcategory_id": 499,
+    "created_at": "2025-02-03 21:53:42",
+    "updated_at": "2025-02-03 21:53:42"
+  },
+  {
+    "id": 133,
+    "company_id": 45,
+    "subcategory_id": 355,
+    "created_at": "2025-02-03 21:54:08",
+    "updated_at": "2025-02-03 21:54:08"
+  },
+  {
+    "id": 134,
+    "company_id": 45,
+    "subcategory_id": 360,
+    "created_at": "2025-02-03 21:54:08",
+    "updated_at": "2025-02-03 21:54:08"
+  },
+  {
+    "id": 135,
+    "company_id": 45,
+    "subcategory_id": 361,
+    "created_at": "2025-02-03 21:54:08",
+    "updated_at": "2025-02-03 21:54:08"
+  },
+  {
+    "id": 136,
+    "company_id": 45,
+    "subcategory_id": 362,
+    "created_at": "2025-02-03 21:54:08",
+    "updated_at": "2025-02-03 21:54:08"
+  },
+  {
+    "id": 137,
+    "company_id": 45,
+    "subcategory_id": 363,
+    "created_at": "2025-02-03 21:54:08",
+    "updated_at": "2025-02-03 21:54:08"
+  },
+  {
+    "id": 138,
+    "company_id": 45,
+    "subcategory_id": 18,
+    "created_at": "2025-02-03 21:54:18",
+    "updated_at": "2025-02-03 21:54:18"
+  },
+  {
+    "id": 139,
+    "company_id": 45,
+    "subcategory_id": 20,
+    "created_at": "2025-02-03 21:54:18",
+    "updated_at": "2025-02-03 21:54:18"
+  },
+  {
+    "id": 140,
+    "company_id": 45,
+    "subcategory_id": 537,
+    "created_at": "2025-02-03 21:54:42",
+    "updated_at": "2025-02-03 21:54:42"
+  },
+  {
+    "id": 141,
+    "company_id": 43,
+    "subcategory_id": 549,
+    "created_at": "2025-02-20 19:15:27",
+    "updated_at": "2025-02-20 19:15:27"
+  },
+  {
+    "id": 142,
+    "company_id": 5,
+    "subcategory_id": 406,
+    "created_at": "2025-03-10 13:05:30",
+    "updated_at": "2025-03-10 13:05:30"
+  },
+  {
+    "id": 143,
+    "company_id": 5,
+    "subcategory_id": 407,
+    "created_at": "2025-03-10 13:05:31",
+    "updated_at": "2025-03-10 13:05:31"
+  },
+  {
+    "id": 144,
+    "company_id": 5,
+    "subcategory_id": 408,
+    "created_at": "2025-03-10 13:05:31",
+    "updated_at": "2025-03-10 13:05:31"
+  },
+  {
+    "id": 145,
+    "company_id": 5,
+    "subcategory_id": 410,
+    "created_at": "2025-03-10 13:05:31",
+    "updated_at": "2025-03-10 13:05:31"
+  }
+]

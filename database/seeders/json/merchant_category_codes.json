@@ -1,0 +1,2340 @@
+[
+  {
+    "id": 1,
+    "code": "0742",
+    "description": "Veterinary services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 2,
+    "code": "0743",
+    "description": "Wine producers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 3,
+    "code": "0744",
+    "description": "Champagne producers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 4,
+    "code": "0763",
+    "description": "Agricultural Cooperatives",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 5,
+    "code": "0780",
+    "description": "Landscaping and horticultural services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 6,
+    "code": "1353",
+    "description": "Dia (Spain)-Hypermarkets of Food",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 7,
+    "code": "1406",
+    "description": "H&M Moda (Spain)-Retail Merchants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 8,
+    "code": "1520",
+    "description": "General contractors — residential and commercial",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 9,
+    "code": "1711",
+    "description": "Heating, plumbing and air-conditioning contractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 10,
+    "code": "1731",
+    "description": "Electrical contractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 11,
+    "code": "1740",
+    "description": "Masonry, stonework, tile setting, plastering and insulation contractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 12,
+    "code": "1750",
+    "description": "Carpentry contractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 13,
+    "code": "1761",
+    "description": "Roofing, siding and sheet metal work contractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 14,
+    "code": "1771",
+    "description": "Concrete work contractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 15,
+    "code": "1799",
+    "description": "Special trade contractors — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 16,
+    "code": "2741",
+    "description": "Miscellaneous publishing and printing services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 17,
+    "code": "2791",
+    "description": "Typesetting, platemaking and related services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 18,
+    "code": "2842",
+    "description": "Speciality cleaning, polishing and sanitation preparations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 19,
+    "code": "G300",
+    "description": "Airlines (codes between 3000 and 3350)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 20,
+    "code": "G335",
+    "description": "Car rentals (codes between 3351 and 3500)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 21,
+    "code": "G350",
+    "description": "Hotels (codes between 3501 and 3999)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 22,
+    "code": "4011",
+    "description": "Railroads",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 23,
+    "code": "4111",
+    "description": "Local and suburban commuter passenger transportation, including ferries",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 24,
+    "code": "4112",
+    "description": "Passenger railways",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 25,
+    "code": "4119",
+    "description": "Ambulance Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 26,
+    "code": "4121",
+    "description": "Taxi-cabs and limousines",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 27,
+    "code": "4131",
+    "description": "Bus Lines",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 28,
+    "code": "4214",
+    "description": "Motor freight carriers and trucking — local and long distance, moving and storage companies and local delivery",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 29,
+    "code": "4215",
+    "description": "Courier services — air and ground and freight forwarders",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 30,
+    "code": "4225",
+    "description": "Public warehousing and storage — farm products, refrigerated goods and household goods",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 31,
+    "code": "4411",
+    "description": "Steamships and cruise lines",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 32,
+    "code": "4457",
+    "description": "Boat Rentals and Leasing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 33,
+    "code": "4468",
+    "description": "Marinas, marine service and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 34,
+    "code": "4511",
+    "description": "Airlines and Air Carriers (Not Elsewhere Classified)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 35,
+    "code": "4582",
+    "description": "Airports, Flying Fields, and Airport Terminals",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 36,
+    "code": "4722",
+    "description": "Travel agencies and tour operators",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 37,
+    "code": "4723",
+    "description": "Package Tour Operators – Germany Only",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 38,
+    "code": "4784",
+    "description": "Tolls and bridge fees",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 39,
+    "code": "4789",
+    "description": "Transportation services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 40,
+    "code": "4812",
+    "description": "Telecommunication equipment and telephone sales",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 41,
+    "code": "4813",
+    "description": "Key-entry Telecom Merchant providing single local and long-distance phone calls using a central access number in a non–face-to-face environment using key entry",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 42,
+    "code": "4814",
+    "description": "Telecommunication services, including local and long distance calls, credit card calls, calls through use of magnetic stripe reading telephones and faxes",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 43,
+    "code": "4815",
+    "description": "Monthly summary telephone charges",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 44,
+    "code": "4816",
+    "description": "Computer network/information services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 45,
+    "code": "4821",
+    "description": "Telegraph services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 46,
+    "code": "4829",
+    "description": "Wire transfers and money orders",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 47,
+    "code": "4899",
+    "description": "Cable and other pay television services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 48,
+    "code": "4900",
+    "description": "Utilities — electric, gas, water and sanitary",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 49,
+    "code": "5013",
+    "description": "Motor vehicle supplies and new parts",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 50,
+    "code": "5021",
+    "description": "Office and commercial furniture",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 51,
+    "code": "5039",
+    "description": "Construction materials — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 52,
+    "code": "5044",
+    "description": "Office, photographic, photocopy and microfilm equipment",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 53,
+    "code": "5045",
+    "description": "Computers, computer peripheral equipment — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 54,
+    "code": "5046",
+    "description": "Commercial equipment — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 55,
+    "code": "5047",
+    "description": "Dental/laboratory/medical/ophthalmic hospital equipment and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 56,
+    "code": "5051",
+    "description": "Metal service centres and offices",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 57,
+    "code": "5065",
+    "description": "Electrical parts and equipment",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 58,
+    "code": "5072",
+    "description": "Hardware equipment and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 59,
+    "code": "5074",
+    "description": "Plumbing and heating equipment and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 60,
+    "code": "5085",
+    "description": "Industrial supplies — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 61,
+    "code": "5094",
+    "description": "Precious stones and metals, watches and jewellery",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 62,
+    "code": "5099",
+    "description": "Durable goods — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 63,
+    "code": "5111",
+    "description": "Stationery, office supplies and printing and writing paper",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 64,
+    "code": "5122",
+    "description": "Drugs, drug proprietors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 65,
+    "code": "5131",
+    "description": "Piece goods, notions and other dry goods",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 66,
+    "code": "5137",
+    "description": "Men’s, women’s and children’s uniforms and commercial clothing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 67,
+    "code": "5139",
+    "description": "Commercial footwear",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 68,
+    "code": "5169",
+    "description": "Chemicals and allied products — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 69,
+    "code": "5172",
+    "description": "Petroleum and petroleum products",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 70,
+    "code": "5192",
+    "description": "Books, Periodicals and Newspapers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 71,
+    "code": "5193",
+    "description": "Florists’ supplies, nursery stock and flowers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 72,
+    "code": "5198",
+    "description": "Paints, varnishes and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 73,
+    "code": "5199",
+    "description": "Non-durable goods — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 74,
+    "code": "5200",
+    "description": "Home supply warehouse outlets",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 75,
+    "code": "5211",
+    "description": "Lumber and building materials outlets",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 76,
+    "code": "5231",
+    "description": "Glass, paint and wallpaper shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 77,
+    "code": "5251",
+    "description": "Hardware shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 78,
+    "code": "5261",
+    "description": "Lawn and garden supply outlets, including nurseries",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 79,
+    "code": "5262",
+    "description": "Marketplaces (online Marketplaces)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 80,
+    "code": "5271",
+    "description": "Mobile home dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 81,
+    "code": "5299",
+    "description": "Warehouse Club Gas",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 82,
+    "code": "5300",
+    "description": "Wholesale clubs",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 83,
+    "code": "5309",
+    "description": "Duty-free shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 84,
+    "code": "5310",
+    "description": "Discount shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 85,
+    "code": "5311",
+    "description": "Department stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 86,
+    "code": "5331",
+    "description": "Variety stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 87,
+    "code": "5333",
+    "description": "HYPERMARKETS OF FOOD",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 88,
+    "code": "5399",
+    "description": "Miscellaneous general merchandise",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 89,
+    "code": "5411",
+    "description": "Groceries and supermarkets",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 90,
+    "code": "5422",
+    "description": "Freezer and locker meat provisioners",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 91,
+    "code": "5441",
+    "description": "Candy, nut and confectionery shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 92,
+    "code": "5451",
+    "description": "Dairies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 93,
+    "code": "5462",
+    "description": "Bakeries",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 94,
+    "code": "5499",
+    "description": "Miscellaneous food shops — convenience and speciality retail outlets",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 95,
+    "code": "5511",
+    "description": "Car and truck dealers (new and used) sales, services, repairs, parts and leasing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 96,
+    "code": "5521",
+    "description": "Car and truck dealers (used only) sales, service, repairs, parts and leasing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 97,
+    "code": "5531",
+    "description": "Auto Store",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 98,
+    "code": "5532",
+    "description": "Automotive Tire Stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 99,
+    "code": "5533",
+    "description": "Automotive Parts and Accessories Stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 100,
+    "code": "5541",
+    "description": "Service stations (with or without ancillary services)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 101,
+    "code": "5542",
+    "description": "Automated Fuel Dispensers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 102,
+    "code": "5551",
+    "description": "Boat Dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 103,
+    "code": "5552",
+    "description": "Electric Vehicle Charging",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 104,
+    "code": "5561",
+    "description": "Camper, recreational and utility trailer dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 105,
+    "code": "5571",
+    "description": "Motorcycle shops and dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 106,
+    "code": "5592",
+    "description": "Motor home dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 107,
+    "code": "5598",
+    "description": "Snowmobile dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 108,
+    "code": "5599",
+    "description": "Miscellaneous automotive, aircraft and farm equipment dealers — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 109,
+    "code": "5611",
+    "description": "Men’s and boys’ clothing and accessory shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 110,
+    "code": "5621",
+    "description": "Women’s ready-to-wear shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 111,
+    "code": "5631",
+    "description": "Women’s accessory and speciality shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 112,
+    "code": "5641",
+    "description": "Children’s and infants’ wear shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 113,
+    "code": "5651",
+    "description": "Family clothing shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 114,
+    "code": "5655",
+    "description": "Sports and riding apparel shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 115,
+    "code": "5661",
+    "description": "Shoe shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 116,
+    "code": "5681",
+    "description": "Furriers and fur shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 117,
+    "code": "5691",
+    "description": "Men’s and women’s clothing shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 118,
+    "code": "5697",
+    "description": "Tailors, seamstresses, mending and alterations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 119,
+    "code": "5698",
+    "description": "Wig and toupee shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 120,
+    "code": "5699",
+    "description": "Miscellaneous apparel and accessory shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 121,
+    "code": "5712",
+    "description": "Furniture, home furnishings and equipment shops and manufacturers, except appliances",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 122,
+    "code": "5713",
+    "description": "Floor covering services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 123,
+    "code": "5714",
+    "description": "Drapery, window covering and upholstery shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 124,
+    "code": "5715",
+    "description": "Alcoholic beverage wholesalers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 125,
+    "code": "5718",
+    "description": "Fireplaces, fireplace screens and accessories shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 126,
+    "code": "5719",
+    "description": "Miscellaneous home furnishing speciality shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 127,
+    "code": "5722",
+    "description": "Household appliance shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 128,
+    "code": "5732",
+    "description": "Electronics shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 129,
+    "code": "5733",
+    "description": "Music shops — musical instruments, pianos and sheet music",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 130,
+    "code": "5734",
+    "description": "Computer software outlets",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 131,
+    "code": "5735",
+    "description": "Record shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 132,
+    "code": "5811",
+    "description": "Caterers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 133,
+    "code": "5812",
+    "description": "Eating places and restaurants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 134,
+    "code": "5813",
+    "description": "Drinking places (alcoholic beverages) — bars, taverns, night-clubs, cocktail lounges and discothèques",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 135,
+    "code": "5814",
+    "description": "Fast food restaurants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 136,
+    "code": "5815",
+    "description": "Digital Goods Media – Books, Movies, Music",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 137,
+    "code": "5816",
+    "description": "Digital Goods – Games",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 138,
+    "code": "5817",
+    "description": "Digital Goods – Applications (Excludes Games)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 139,
+    "code": "5818",
+    "description": "Digital Goods – Large Digital Goods Merchant",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 140,
+    "code": "5912",
+    "description": "Drug stores and pharmacies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 141,
+    "code": "5921",
+    "description": "Package shops — beer, wine and liquor",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 142,
+    "code": "5931",
+    "description": "Used merchandise and second-hand shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 143,
+    "code": "5932",
+    "description": "Antique Shops – Sales, Repairs, and Restoration Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 144,
+    "code": "5933",
+    "description": "Pawn shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 145,
+    "code": "5935",
+    "description": "Wrecking and salvage yards",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 146,
+    "code": "5937",
+    "description": "Antique Reproductions",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 147,
+    "code": "5940",
+    "description": "Bicycle Shops – Sales and Service",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 148,
+    "code": "5941",
+    "description": "Sporting goods shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 149,
+    "code": "5942",
+    "description": "Book Stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 150,
+    "code": "5943",
+    "description": "Stationery, office and school supply shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 151,
+    "code": "5944",
+    "description": "Jewellery, watch, clock and silverware shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 152,
+    "code": "5945",
+    "description": "Hobby, toy and game shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 153,
+    "code": "5946",
+    "description": "Camera and photographic supply shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 154,
+    "code": "5947",
+    "description": "Gift, card, novelty and souvenir shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 155,
+    "code": "5948",
+    "description": "Luggage and leather goods shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 156,
+    "code": "5949",
+    "description": "Sewing, needlework, fabric and piece goods shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 157,
+    "code": "5950",
+    "description": "Glassware and crystal shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 158,
+    "code": "5960",
+    "description": "Direct marketing — insurance services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 159,
+    "code": "5961",
+    "description": "Mail Order Houses Including Catalog Order Stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 160,
+    "code": "5962",
+    "description": "Telemarketing — travel-related arrangement services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 161,
+    "code": "5963",
+    "description": "Door-to-door sales",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 162,
+    "code": "5964",
+    "description": "Direct marketing — catalogue merchants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 163,
+    "code": "5965",
+    "description": "Direct marketing — combination catalogue and retail merchants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 164,
+    "code": "5966",
+    "description": "Direct marketing — outbound telemarketing merchants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 165,
+    "code": "5967",
+    "description": "Direct marketing — inbound telemarketing merchants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 166,
+    "code": "5968",
+    "description": "Direct marketing — continuity/subscription merchants",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 167,
+    "code": "5969",
+    "description": "Direct marketing/direct marketers — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 168,
+    "code": "5970",
+    "description": "Artist’s Supply and Craft Shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 169,
+    "code": "5971",
+    "description": "Art Dealers and Galleries",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 170,
+    "code": "5972",
+    "description": "Stamp and coin shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 171,
+    "code": "5973",
+    "description": "Religious goods and shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 172,
+    "code": "5974",
+    "description": "Rubber Stamp Store",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 173,
+    "code": "5975",
+    "description": "Hearing aids — sales, service and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 174,
+    "code": "5976",
+    "description": "Orthopaedic goods and prosthetic devices",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 175,
+    "code": "5977",
+    "description": "Cosmetic Stores",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 176,
+    "code": "5978",
+    "description": "Typewriter outlets — sales, service and rentals",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 177,
+    "code": "5983",
+    "description": "Fuel dealers — fuel oil, wood, coal and liquefied petroleum",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 178,
+    "code": "5992",
+    "description": "Florists",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 179,
+    "code": "5993",
+    "description": "Cigar shops and stands",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 180,
+    "code": "5994",
+    "description": "Newsagents and news-stands",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 181,
+    "code": "5995",
+    "description": "Pet shops, pet food and supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 182,
+    "code": "5996",
+    "description": "Swimming pools — sales, supplies and services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 183,
+    "code": "5997",
+    "description": "Electric razor outlets — sales and service",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 184,
+    "code": "5998",
+    "description": "Tent and awning shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 185,
+    "code": "5999",
+    "description": "Miscellaneous and speciality retail outlets",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 186,
+    "code": "6010",
+    "description": "Financial institutions — manual cash disbursements",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 187,
+    "code": "6011",
+    "description": "Financial institutions — automated cash disbursements",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 188,
+    "code": "6012",
+    "description": "Financial institutions — merchandise and services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 189,
+    "code": "6050",
+    "description": "Quasi Cash—Customer Financial Institution",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 190,
+    "code": "6051",
+    "description": "Non-financial institutions — foreign currency, money orders (not wire transfer), scrip and travellers’ checks",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 191,
+    "code": "6211",
+    "description": "Securities — brokers and dealers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 192,
+    "code": "6300",
+    "description": "Insurance sales, underwriting and premiums",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 193,
+    "code": "6381",
+    "description": "Insurance–Premiums",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 194,
+    "code": "6513",
+    "description": "Real Estate Agents and Managers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 195,
+    "code": "6529",
+    "description": "Remote Stored Value Load — Member Financial Institution",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 196,
+    "code": "6530",
+    "description": "Remove Stored Value Load — Merchant",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 197,
+    "code": "6532",
+    "description": "Payment Transaction—Customer Financial Institution",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 198,
+    "code": "6533",
+    "description": "Payment Transaction—Merchant",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 199,
+    "code": "6535",
+    "description": "Value Purchase–Member Financial Institution",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 200,
+    "code": "6536",
+    "description": "MoneySend Intracountry",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 201,
+    "code": "6537",
+    "description": "MoneySend Intercountry",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 202,
+    "code": "6538",
+    "description": "MoneySend Funding",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 203,
+    "code": "6539",
+    "description": "Funding Transaction (Excluding MoneySend)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 204,
+    "code": "6540",
+    "description": "Non-Financial Institutions – Stored Value Card Purchase/Load",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 205,
+    "code": "6611",
+    "description": "Overpayments",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 206,
+    "code": "6760",
+    "description": "Savings Bonds",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 207,
+    "code": "7011",
+    "description": "Lodging — hotels, motels and resorts",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 208,
+    "code": "7012",
+    "description": "Timeshares",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 209,
+    "code": "7032",
+    "description": "Sporting and recreational camps",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 210,
+    "code": "7033",
+    "description": "Trailer parks and camp-sites",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 211,
+    "code": "7210",
+    "description": "Laundry, cleaning and garment services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 212,
+    "code": "7211",
+    "description": "Laundry services — family and commercial",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 213,
+    "code": "7216",
+    "description": "Dry cleaners",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 214,
+    "code": "7217",
+    "description": "Carpet and upholstery cleaning",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 215,
+    "code": "7221",
+    "description": "Photographic studios",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 216,
+    "code": "7230",
+    "description": "Barber and Beauty Shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 217,
+    "code": "7251",
+    "description": "Shoe repair shops, shoe shine parlours and hat cleaning shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 218,
+    "code": "7261",
+    "description": "Funeral services and crematoriums",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 219,
+    "code": "7273",
+    "description": "Dating and escort services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 220,
+    "code": "7276",
+    "description": "Tax preparation services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 221,
+    "code": "7277",
+    "description": "Counselling services — debt, marriage and personal",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 222,
+    "code": "7278",
+    "description": "Buying and shopping services and clubs",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 223,
+    "code": "7280",
+    "description": "Hospital Patient-Personal Funds Withdrawal",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 224,
+    "code": "7295",
+    "description": "Babysitting Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 225,
+    "code": "7296",
+    "description": "Clothing rentals — costumes, uniforms and formal wear",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 226,
+    "code": "7297",
+    "description": "Massage parlours",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 227,
+    "code": "7298",
+    "description": "Health and beauty spas",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 228,
+    "code": "7299",
+    "description": "Miscellaneous personal services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 229,
+    "code": "7311",
+    "description": "Advertising Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 230,
+    "code": "7321",
+    "description": "Consumer credit reporting agencies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 231,
+    "code": "7322",
+    "description": "Debt collection agencies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 232,
+    "code": "7332",
+    "description": "Blueprinting and Photocopying Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 233,
+    "code": "7333",
+    "description": "Commercial photography, art and graphics",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 234,
+    "code": "7338",
+    "description": "Quick copy, reproduction and blueprinting services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 235,
+    "code": "7339",
+    "description": "Stenographic and secretarial support services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 236,
+    "code": "7342",
+    "description": "Exterminating and disinfecting services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 237,
+    "code": "7349",
+    "description": "Cleaning, maintenance and janitorial services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 238,
+    "code": "7361",
+    "description": "Employment agencies and temporary help services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 239,
+    "code": "7372",
+    "description": "Computer programming, data processing and integrated systems design services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 240,
+    "code": "7375",
+    "description": "Information retrieval services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 241,
+    "code": "7379",
+    "description": "Computer maintenance and repair services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 242,
+    "code": "7392",
+    "description": "Management, consulting and public relations services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 243,
+    "code": "7393",
+    "description": "Detective  agencies,  protective  agencies  and  security  services,  including  armoured  cars  and guard dogs",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 244,
+    "code": "7394",
+    "description": "Equipment, tool, furniture and appliance rentals and leasing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 245,
+    "code": "7395",
+    "description": "Photofinishing laboratories and photo developing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 246,
+    "code": "7399",
+    "description": "Business services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 247,
+    "code": "7511",
+    "description": "Truck Stop",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 248,
+    "code": "7512",
+    "description": "Automobile Rental Agency—not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 249,
+    "code": "7513",
+    "description": "Truck and utility trailer rentals",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 250,
+    "code": "7519",
+    "description": "Motor home and recreational vehicle rentals",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 251,
+    "code": "7523",
+    "description": "Parking lots and garages",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 252,
+    "code": "7524",
+    "description": "Express Payment Service Merchants–Parking Lots and Garages",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 253,
+    "code": "7531",
+    "description": "Automotive Body Repair Shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 254,
+    "code": "7534",
+    "description": "Tyre retreading and repair shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 255,
+    "code": "7535",
+    "description": "Automotive Paint Shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 256,
+    "code": "7538",
+    "description": "Automotive Service Shops (Non-Dealer)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 257,
+    "code": "7539",
+    "description": "Automotive Service Shops (Spain) - Other Merchant Categories",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 258,
+    "code": "7542",
+    "description": "Car washes",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 259,
+    "code": "7549",
+    "description": "Towing services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 260,
+    "code": "7622",
+    "description": "Electronics repair shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 261,
+    "code": "7623",
+    "description": "Air Conditioning and Refrigeration Repair Shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 262,
+    "code": "7629",
+    "description": "Electrical and small appliance repair shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 263,
+    "code": "7631",
+    "description": "Watch, clock and jewellery repair shops",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 264,
+    "code": "7641",
+    "description": "Furniture reupholstery, repair and refinishing",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 265,
+    "code": "7692",
+    "description": "Welding services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 266,
+    "code": "7699",
+    "description": "Miscellaneous repair shops and related services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 267,
+    "code": "7800",
+    "description": "Government-Owned Lotteries (US Region only)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 268,
+    "code": "7801",
+    "description": "Government Licensed On-Line Casinos (On-Line Gambling) (US Region only)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 269,
+    "code": "7802",
+    "description": "Government-Licensed Horse/Dog Racing (US Region only)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 270,
+    "code": "7829",
+    "description": "Motion picture and video tape production and distribution",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 271,
+    "code": "7832",
+    "description": "Motion picture theatres",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 272,
+    "code": "7833",
+    "description": "Express Payment Service — Motion Picture Theater",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 273,
+    "code": "7841",
+    "description": "Video tape rentals",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 274,
+    "code": "7911",
+    "description": "Dance halls, studios and schools",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 275,
+    "code": "7922",
+    "description": "Theatrical producers (except motion pictures) and ticket agencies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 276,
+    "code": "7929",
+    "description": "Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 277,
+    "code": "7932",
+    "description": "Billiard and Pool Establishments",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 278,
+    "code": "7933",
+    "description": "Bowling Alleys",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 279,
+    "code": "7941",
+    "description": "Commercial sports, professional sports clubs, athletic fields and sports promoters",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 280,
+    "code": "7991",
+    "description": "Tourist attractions and exhibits",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 281,
+    "code": "7992",
+    "description": "Public golf courses",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 282,
+    "code": "7993",
+    "description": "Video amusement game supplies",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 283,
+    "code": "7994",
+    "description": "Video game arcades and establishments",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 284,
+    "code": "7995",
+    "description": "Betting, including Lottery Tickets, Casino Gaming Chips, Off-Track Betting, and Wagers at Race Tracks",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 285,
+    "code": "7996",
+    "description": "Amusement Parks, Circuses, Carnivals, and Fortune Tellers",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 286,
+    "code": "7997",
+    "description": "Membership clubs (sports, recreation, athletic), country clubs and private golf courses",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 287,
+    "code": "7998",
+    "description": "Aquariums, Seaquariums, Dolphinariums, and Zoos",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 288,
+    "code": "7999",
+    "description": "Recreation services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 289,
+    "code": "8011",
+    "description": "Doctors and physicians — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 290,
+    "code": "8021",
+    "description": "Dentists and orthodontists",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 291,
+    "code": "8031",
+    "description": "Osteopaths",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 292,
+    "code": "8041",
+    "description": "Chiropractors",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 293,
+    "code": "8042",
+    "description": "Optometrists and ophthalmologists",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 294,
+    "code": "8043",
+    "description": "Opticians, optical goods and eyeglasses",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 295,
+    "code": "8044",
+    "description": "Optical Goods and Eyeglasses",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 296,
+    "code": "8049",
+    "description": "Podiatrists and chiropodists",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 297,
+    "code": "8050",
+    "description": "Nursing and personal care facilities",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 298,
+    "code": "8062",
+    "description": "Hospitals",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 299,
+    "code": "8071",
+    "description": "Medical and dental laboratories",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 300,
+    "code": "8099",
+    "description": "Medical services and health practitioners — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 301,
+    "code": "8111",
+    "description": "Legal services and attorneys",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 302,
+    "code": "8211",
+    "description": "Elementary and secondary schools",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 303,
+    "code": "8220",
+    "description": "Colleges, universities, professional schools and junior colleges",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 304,
+    "code": "8241",
+    "description": "Correspondence schools",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 305,
+    "code": "8244",
+    "description": "Business and secretarial schools",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 306,
+    "code": "8249",
+    "description": "Trade and vocational schools",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 307,
+    "code": "8299",
+    "description": "Schools and educational services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 308,
+    "code": "8351",
+    "description": "Child care services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 309,
+    "code": "8398",
+    "description": "Charitable and social service organizations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 310,
+    "code": "8641",
+    "description": "Civic, social and fraternal associations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 311,
+    "code": "8651",
+    "description": "Political organizations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 312,
+    "code": "8661",
+    "description": "Religious organizations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 313,
+    "code": "8675",
+    "description": "Automobile Associations",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 314,
+    "code": "8699",
+    "description": "Membership organization — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 315,
+    "code": "8734",
+    "description": "Testing laboratories (non-medical)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 316,
+    "code": "8911",
+    "description": "Architectural, Engineering, and Surveying Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 317,
+    "code": "8931",
+    "description": "Accounting, Auditing, and Bookkeeping Services",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 318,
+    "code": "8999",
+    "description": "Professional services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 319,
+    "code": "9034",
+    "description": "I-Purchasing Pilot",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 320,
+    "code": "9211",
+    "description": "Court costs, including alimony and child support",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 321,
+    "code": "9222",
+    "description": "Fines",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 322,
+    "code": "9223",
+    "description": "Bail and Bond Payments",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 323,
+    "code": "9311",
+    "description": "Tax payments",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 324,
+    "code": "9399",
+    "description": "Government services — not elsewhere classified",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 325,
+    "code": "9402",
+    "description": "Postal services — government only",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 326,
+    "code": "9405",
+    "description": "U.S. Federal Government Agencies or Departments",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 327,
+    "code": "9406",
+    "description": "Government-Owned Lotteries (Non-U.S. region)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 328,
+    "code": "9700",
+    "description": "Automated Referral Service",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 329,
+    "code": "9701",
+    "description": "Visa Credential Server",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 330,
+    "code": "9702",
+    "description": "Emergency Services (GCAS) (Visa use only)",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 331,
+    "code": "9751",
+    "description": "UK Supermarkets, Electronic Hot File",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 332,
+    "code": "9752",
+    "description": "UK Petrol Stations, Electronic Hot File",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 333,
+    "code": "9754",
+    "description": "Gambling-Horse, Dog Racing, State Lottery",
+    "created_at": null,
+    "updated_at": null
+  },
+  {
+    "id": 334,
+    "code": "9950",
+    "description": "Intra-Company Purchases",
+    "created_at": null,
+    "updated_at": null
+  }
+]

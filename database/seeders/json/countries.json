@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "iso2": "AD",
+    "name": "Andorra",
+    "status": 1,
+    "phone_code": "+376",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇦🇩"
+  },
+  {
+    "id": 2,
+    "iso2": "AU",
+    "name": "Australia",
+    "status": 1,
+    "phone_code": "+61",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "emoji": "🇦🇺"
+  },
+  {
+    "id": 3,
+    "iso2": "AT",
+    "name": "Austria",
+    "status": 1,
+    "phone_code": "+43",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇦🇹"
+  },
+  {
+    "id": 4,
+    "iso2": "BE",
+    "name": "Belgium",
+    "status": 1,
+    "phone_code": "+32",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇧🇪"
+  },
+  {
+    "id": 5,
+    "iso2": "BR",
+    "name": "Brazil",
+    "status": 1,
+    "phone_code": "+55",
+    "region": "Americas",
+    "subregion": "South America",
+    "emoji": "🇧🇷"
+  },
+  {
+    "id": 6,
+    "iso2": "BG",
+    "name": "Bulgaria",
+    "status": 1,
+    "phone_code": "+359",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "emoji": "🇧🇬"
+  },
+  {
+    "id": 7,
+    "iso2": "CA",
+    "name": "Canada",
+    "status": 1,
+    "phone_code": "+1",
+    "region": "Americas",
+    "subregion": "Northern America",
+    "emoji": "🇨🇦"
+  },
+  {
+    "id": 8,
+    "iso2": "HR",
+    "name": "Croatia",
+    "status": 1,
+    "phone_code": "+385",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇭🇷"
+  },
+  {
+    "id": 9,
+    "iso2": "CY",
+    "name": "Cyprus",
+    "status": 1,
+    "phone_code": "+357",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇨🇾"
+  },
+  {
+    "id": 10,
+    "iso2": "CZ",
+    "name": "Czech Republic",
+    "status": 1,
+    "phone_code": "+420",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "emoji": "🇨🇿"
+  },
+  {
+    "id": 11,
+    "iso2": "DK",
+    "name": "Denmark",
+    "status": 1,
+    "phone_code": "+45",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇩🇰"
+  },
+  {
+    "id": 12,
+    "iso2": "EE",
+    "name": "Estonia",
+    "status": 1,
+    "phone_code": "+372",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇪🇪"
+  },
+  {
+    "id": 13,
+    "iso2": "FI",
+    "name": "Finland",
+    "status": 1,
+    "phone_code": "+358",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇫🇮"
+  },
+  {
+    "id": 14,
+    "iso2": "FR",
+    "name": "France",
+    "status": 1,
+    "phone_code": "+33",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇫🇷"
+  },
+  {
+    "id": 15,
+    "iso2": "DE",
+    "name": "Germany",
+    "status": 1,
+    "phone_code": "+49",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇩🇪"
+  },
+  {
+    "id": 16,
+    "iso2": "GI",
+    "name": "Gibraltar",
+    "status": 1,
+    "phone_code": "+350",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇬🇮"
+  },
+  {
+    "id": 17,
+    "iso2": "GR",
+    "name": "Greece",
+    "status": 1,
+    "phone_code": "+30",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇬🇷"
+  },
+  {
+    "id": 18,
+    "iso2": "HK",
+    "name": "Hong Kong S.A.R.",
+    "status": 1,
+    "phone_code": "+852",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "emoji": "🇭🇰"
+  },
+  {
+    "id": 19,
+    "iso2": "HU",
+    "name": "Hungary",
+    "status": 1,
+    "phone_code": "+36",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "emoji": "🇭🇺"
+  },
+  {
+    "id": 20,
+    "iso2": "IS",
+    "name": "Iceland",
+    "status": 1,
+    "phone_code": "+354",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇮🇸"
+  },
+  {
+    "id": 21,
+    "iso2": "IN",
+    "name": "India",
+    "status": 1,
+    "phone_code": "+91",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "emoji": "🇮🇳"
+  },
+  {
+    "id": 22,
+    "iso2": "IE",
+    "name": "Ireland",
+    "status": 1,
+    "phone_code": "+353",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇮🇪"
+  },
+  {
+    "id": 23,
+    "iso2": "IT",
+    "name": "Italy",
+    "status": 1,
+    "phone_code": "+39",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇮🇹"
+  },
+  {
+    "id": 24,
+    "iso2": "JP",
+    "name": "Japan",
+    "status": 1,
+    "phone_code": "+81",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "emoji": "🇯🇵"
+  },
+  {
+    "id": 25,
+    "iso2": "LV",
+    "name": "Latvia",
+    "status": 1,
+    "phone_code": "+371",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇱🇻"
+  },
+  {
+    "id": 26,
+    "iso2": "LI",
+    "name": "Liechtenstein",
+    "status": 1,
+    "phone_code": "+423",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇱🇮"
+  },
+  {
+    "id": 27,
+    "iso2": "LT",
+    "name": "Lithuania",
+    "status": 1,
+    "phone_code": "+370",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇱🇹"
+  },
+  {
+    "id": 28,
+    "iso2": "LU",
+    "name": "Luxembourg",
+    "status": 1,
+    "phone_code": "+352",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇱🇺"
+  },
+  {
+    "id": 29,
+    "iso2": "MY",
+    "name": "Malaysia",
+    "status": 1,
+    "phone_code": "+60",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "emoji": "🇲🇾"
+  },
+  {
+    "id": 30,
+    "iso2": "MT",
+    "name": "Malta",
+    "status": 1,
+    "phone_code": "+356",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇲🇹"
+  },
+  {
+    "id": 31,
+    "iso2": "MX",
+    "name": "Mexico",
+    "status": 1,
+    "phone_code": "+52",
+    "region": "Americas",
+    "subregion": "Central America",
+    "emoji": "🇲🇽"
+  },
+  {
+    "id": 32,
+    "iso2": "MC",
+    "name": "Monaco",
+    "status": 1,
+    "phone_code": "+377",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇲🇨"
+  },
+  {
+    "id": 33,
+    "iso2": "NL",
+    "name": "Netherlands",
+    "status": 1,
+    "phone_code": "+31",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇳🇱"
+  },
+  {
+    "id": 34,
+    "iso2": "NZ",
+    "name": "New Zealand",
+    "status": 1,
+    "phone_code": "+64",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "emoji": "🇳🇿"
+  },
+  {
+    "id": 35,
+    "iso2": "NO",
+    "name": "Norway",
+    "status": 1,
+    "phone_code": "+47",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇳🇴"
+  },
+  {
+    "id": 36,
+    "iso2": "PL",
+    "name": "Poland",
+    "status": 1,
+    "phone_code": "+48",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "emoji": "🇵🇱"
+  },
+  {
+    "id": 37,
+    "iso2": "PT",
+    "name": "Portugal",
+    "status": 1,
+    "phone_code": "+351",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇵🇹"
+  },
+  {
+    "id": 38,
+    "iso2": "RO",
+    "name": "Romania",
+    "status": 1,
+    "phone_code": "+40",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "emoji": "🇷🇴"
+  },
+  {
+    "id": 39,
+    "iso2": "SM",
+    "name": "San Marino",
+    "status": 1,
+    "phone_code": "+378",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇸🇲"
+  },
+  {
+    "id": 40,
+    "iso2": "SG",
+    "name": "Singapore",
+    "status": 1,
+    "phone_code": "+65",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "emoji": "🇸🇬"
+  },
+  {
+    "id": 41,
+    "iso2": "SK",
+    "name": "Slovakia",
+    "status": 1,
+    "phone_code": "+421",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "emoji": "🇸🇰"
+  },
+  {
+    "id": 42,
+    "iso2": "SI",
+    "name": "Slovenia",
+    "status": 1,
+    "phone_code": "+386",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇸🇮"
+  },
+  {
+    "id": 43,
+    "iso2": "ES",
+    "name": "Spain",
+    "status": 1,
+    "phone_code": "+34",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇪🇸"
+  },
+  {
+    "id": 44,
+    "iso2": "SE",
+    "name": "Sweden",
+    "status": 1,
+    "phone_code": "+46",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇸🇪"
+  },
+  {
+    "id": 45,
+    "iso2": "CH",
+    "name": "Switzerland",
+    "status": 1,
+    "phone_code": "+41",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "emoji": "🇨🇭"
+  },
+  {
+    "id": 46,
+    "iso2": "TH",
+    "name": "Thailand",
+    "status": 1,
+    "phone_code": "+66",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "emoji": "🇹🇭"
+  },
+  {
+    "id": 47,
+    "iso2": "AE",
+    "name": "United Arab Emirates",
+    "status": 1,
+    "phone_code": "+971",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "emoji": "🇦🇪"
+  },
+  {
+    "id": 48,
+    "iso2": "GB",
+    "name": "United Kingdom",
+    "status": 1,
+    "phone_code": "+44",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "emoji": "🇬🇧"
+  },
+  {
+    "id": 49,
+    "iso2": "US",
+    "name": "United States",
+    "status": 1,
+    "phone_code": "+1",
+    "region": "Americas",
+    "subregion": "Northern America",
+    "emoji": "🇺🇸"
+  },
+  {
+    "id": 50,
+    "iso2": "VA",
+    "name": "Vatican City State (Holy See)",
+    "status": 1,
+    "phone_code": "+379",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "emoji": "🇻🇦"
+  }
+]
