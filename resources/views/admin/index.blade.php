@@ -8,7 +8,8 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">
                 @include('admin._stats')
-                @include('admin._buyers_and_sellers')
+                @include('admin._clients')
+                @include('admin._suppliers')
                 @include('admin._campaigns')
                 @include('admin._emails')
                 @include('admin._messages')

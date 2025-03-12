@@ -193,8 +193,9 @@ Route::middleware('auth')->group(function () {
     //ADMIN
     Route::group(['prefix' => '/users'],
         function () {
-            Route::get('/', [UserController::class, 'index'])->name('admin.users.index');
-            Route::delete('users/{id}', [UserController::class, 'delete'])->name('admin.users.delete');
+            Route::get('/suppliers', [UserController::class, 'listSuppliers'])->name('admin.users.suppliers');
+            Route::get('/clients', [UserController::class, 'listClients'])->name('admin.users.clients');
+            Route::delete('/{id}', [UserController::class, 'delete'])->name('admin.users.delete');
         }
     );
 

@@ -22,18 +22,44 @@ class UserController extends Controller
     public function index(): View
     {
         try {
-            $buyerRoleExists = Role::where('name', 'buyer')->exists();
+            $buyerRoleExists  = Role::where('name', 'buyer')->exists();
             $sellerRoleExists = Role::where('name', 'seller')->exists();
-            $buyers  = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
-            $sellers = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
+            $buyers           = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
+            $sellers          = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
 
             return view(
                 'admin.users.index',
                 [
-                    'buyers' => $buyers,
+                    'buyers'  => $buyers,
                     'sellers' => $sellers,
                 ]
             );
+        } catch (\Exception $e) {
+            return view('errors.detailed', ['exception' => $e]);
+        }
+
+    }
+
+    public function listSuppliers(): View
+    {
+        try {
+            $sellerRoleExists = Role::where('name', 'seller')->exists();
+            $sellers          = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
+
+            return view('admin.users.suppliers', ['sellers' => $sellers]);
+        } catch (\Exception $e) {
+            return view('errors.detailed', ['exception' => $e]);
+        }
+
+    }
+
+    public function listClients(): View
+    {
+        try {
+            $buyerRoleExists = Role::where('name', 'buyer')->exists();
+            $clients         = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
+
+            return view('admin.users.clients', ['clients' => $clients]);
         } catch (\Exception $e) {
             return view('errors.detailed', ['exception' => $e]);
         }
@@ -55,10 +81,10 @@ class UserController extends Controller
 
     public function toggleRole(ToggleRoleRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-        $user = $this->authUser();
+        $validated   = $request->validated();
+        $user        = $this->authUser();
         $currentRole = $user->getRoleNames()->first();
-        $newRole = $validated['role'];
+        $newRole     = $validated['role'];
 
         if ($newRole === $currentRole) {
             return redirect()->back();
@@ -78,7 +104,7 @@ class UserController extends Controller
     ): RedirectResponse
     {
         $validated = $request->validated();
-        $user = User::find($id);
+        $user      = User::find($id);
         $userService->toggleActive($user, $validated['activate'], $validated['deleted_at']);
         $companyService->toggleActive($user, $validated['activate']);
 
@@ -102,7 +128,7 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-        $user = $this->authUser();
+        $user      = $this->authUser();
         $user->update($validated);
 
         return redirect()->route('pages.dashboard');
