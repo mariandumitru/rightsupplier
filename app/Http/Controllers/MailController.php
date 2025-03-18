@@ -9,6 +9,7 @@ use App\Services\SendgridEmailClient;
 use App\Services\Settings\SettingsServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class MailController extends Controller
@@ -44,7 +45,14 @@ class MailController extends Controller
 
     public function sendSendgridEmail()
     {
-        $client = new SendgridEmailClient('dumitrumarian2503@gmail.com', 'test sendgrid api', 'test sendgrid api');
-        $client->send();
+        try {
+            $client = new SendgridEmailClient('dumitrumarian2503@gmail.com', 'test sendgrid api', 'test sendgrid api');
+            $client->send();
+
+            return view('pages.contact');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return view('errors.generic');
+        }
     }
 }
