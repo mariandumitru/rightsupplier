@@ -60,6 +60,8 @@ Route::get('/contact', [ContactMessageController::class, 'show'])->name('contact
 Route::get('/contact-message-sent', [ContactMessageController::class, 'showMessageSent'])->name('contact.message.sent');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact-message.store');
 
+Route::get('/send-sendgrid-email', [MailController::class, 'sendSendgridEmail']);
+
 Route::group(['prefix' => '/errors'], function () {
     Route::get('/register', [PagesController::class, 'showRegisterError'])->name('register.error');
     Route::get('/generic', [PagesController::class, 'showGenericError'])->name('error.generic');
