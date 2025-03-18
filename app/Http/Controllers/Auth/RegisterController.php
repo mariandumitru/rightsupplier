@@ -45,7 +45,7 @@ class RegisterController extends Controller
             if ($user instanceof User) {
                 $notifyAdminsDto = new NotifyAdminsDto(
                   subject: 'We have a new user',
-                  content: sprintf(sprintf('%s just registered', $this->user->getFullName()))
+                  content: sprintf(sprintf('%s just registered', $user->getFullName()))
                 );
                 Bus::chain(
                     [
