@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SendEmailsRequest;
 use App\Jobs\SendSignupInvitations;
 use App\Services\Mail\MailServiceInterface;
+use App\Services\SendgridEmailClient;
 use App\Services\Settings\SettingsServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Bus;
@@ -39,5 +40,11 @@ class MailController extends Controller
         $message = $mailService->getMessage($emailsData);
 
         return redirect()->back()->with('message', $message);
+    }
+
+    public function sendSendgridEmail()
+    {
+        $client = new SendgridEmailClient('dumitrumarian2503@gmail.com', 'test sendgrid api', 'test sendgrid api');
+        $client->send();
     }
 }
