@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Services;
+
+use Exception;
+use Illuminate\Support\Facades\Log;
+use SendGrid;
+use SendGrid\Mail\Mail;
+use SendGrid\Mail\TypeException;
+
+class SendgridEmailClient
+{
+    public function __construct(
+        private string $recipientEmail,
+        private string $subject,
+        private string $content
+    )
+    {
+    }
+
+    /**
+     * @throws TypeException
+     */
+    public function send(): void
+    {
+        $email = new Mail();
+        $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
+        $email->setSubject($this->subject);
+        $email->addTo($this->recipientEmail);
+        $email->addContent($this->content);
+        $sendgrid = new SendGrid(getenv('SENDGRID_API_KEY'));
+
+        try {
+            $sendgrid->send($email);
+        } catch (Exception $e) {
+            Log::error(sprintf('Could not send sendgrid email: %s', $e->getMessage()));
+        }
+    }
+}

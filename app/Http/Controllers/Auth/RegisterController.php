@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Dto\NotifyAdminsDto;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
 use App\Models\User;
-use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Mail\MailServiceInterface;
@@ -43,9 +43,13 @@ class RegisterController extends Controller
             $language  = App::getLocale();
 
             if ($user instanceof User) {
+                $notifyAdminsDto = new NotifyAdminsDto(
+                  subject: 'We have a new user',
+                  content: sprintf(sprintf('%s just registered', $this->user->getFullName()))
+                );
                 Bus::chain(
                     [
-                        new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                        new NotifyAdmins($notifyAdminsDto),
                         new SendEmail(
                             recipient: $user->email,
                             params:    ['user' => $user, 'language' => $language],

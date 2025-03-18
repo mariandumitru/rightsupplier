@@ -5,15 +5,16 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SendEmailsRequest;
 use App\Jobs\SendSignupInvitations;
 use App\Services\Mail\MailServiceInterface;
+use App\Services\Settings\SettingsServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\View\View;
 
 class MailController extends Controller
 {
-    public function showEmailForm(MailServiceInterface $mailService): View
+    public function showEmailForm(SettingsServiceInterface $settingsService): View
     {
-        $data = $mailService->getLanguageData();
+        $data = $settingsService->getLanguageData();
 
         return view(
             'admin.emails.send',
@@ -29,7 +30,7 @@ class MailController extends Controller
         SendEmailsRequest $request
     ): RedirectResponse {
         $validated = $request->validated();
-        $emailsData = $mailService->getEmails($validated);
+        $emailsData = $mailService->getValidatedEmails($validated);
 
         collect($emailsData['valid_emails'])->chunk(10)->each(function ($chunk) use ($validated) {
             Bus::dispatch(new SendSignupInvitations($chunk->all(), $validated['language']));

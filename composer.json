@@ -18,6 +18,7 @@
         "maatwebsite/excel": "^3.1",
         "nnjeim/world": "^1.1",
         "predis/predis": "^2.2",
+        "sendgrid/sendgrid": "^8.1",
         "sentry/sentry-laravel": "^4.9",
         "spatie/laravel-medialibrary": "^11.4",
         "spatie/laravel-pdf": "^1.5",
