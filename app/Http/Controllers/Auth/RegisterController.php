@@ -50,11 +50,11 @@ class RegisterController extends Controller
                 Bus::chain(
                     [
                         new NotifyAdmins($notifyAdminsDto),
-                        new SendEmail(
-                            recipient: $user->email,
-                            params:    ['user' => $user, 'language' => $language],
-                            template:  MailServiceInterface::WELCOME_TEMPLATE,
-                        ),
+//                        new SendEmail(
+//                            recipient: $user->email,
+//                            params:    ['user' => $user, 'language' => $language],
+//                            template:  MailServiceInterface::WELCOME_TEMPLATE,
+//                        ),
                         new CreateLanguageSetting($user, $language),
                     ]
                 )->dispatch();
