@@ -3,7 +3,6 @@
 namespace App\Services\Notification;
 
 use App\Dto\NotificationHistoryDto;
-use App\Models\User;
 use Illuminate\Support\Collection;
 
 interface NotificationServiceInterface
@@ -21,5 +20,4 @@ interface NotificationServiceInterface
     public function createBulkMembershipInvitation(Collection $emailsChunks): void;
     public function sendAutomatedMembershipInvitations(): void;
     public function createNotificationHistory(NotificationHistoryDto $dto): void;
-    public function sendManualEmail(): void;
 }

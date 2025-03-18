@@ -2,37 +2,11 @@
 
 namespace App\Services\Mail;
 
-use App\Models\Country;
 use Illuminate\Support\Facades\Validator;
 
 class MailService implements MailServiceInterface
 {
-
-    public function getLanguageData(): array
-    {
-        $codeToFlagMap = [
-            'ro' => Country::where('iso2', 'RO')->first()->emoji,
-            'en' => Country::where('iso2', 'GB')->first()->emoji,
-        ];
-
-        $codeToLanguageMap = [
-            'ro' => 'Română',
-            'en' => 'English',
-        ];
-
-        $flags = [];
-
-        foreach ($codeToFlagMap as $code => $flag) {
-            $flags[$code] = $flag;
-        }
-
-        return [
-            'flags'        => $flags,
-            'language_map' => $codeToLanguageMap,
-        ];
-    }
-
-    public function getEmails(array $validated): array
+    public function getValidatedEmails(array $validated): array
     {
         $emails        = array_map('trim', explode(',', $validated['emails']));
         $invalidEmails = [];

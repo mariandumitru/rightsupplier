@@ -2,26 +2,37 @@
 
 namespace App\Jobs;
 
+use App\Dto\NotifyAdminsDto;
 use App\Models\User;
+use App\Services\SendgridEmailClient;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Notifications\Notification;
+use SendGrid\Mail\TypeException;
 
 class NotifyAdmins implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(private Notification $notification)
+    public function __construct(private NotifyAdminsDto $dto)
     {
     }
 
+    /**
+     * @throws TypeException
+     */
     public function handle(): void
     {
         $admins = User::where('is_admin', true)->get();
 
         /** @var User $admin */
         foreach ($admins as $admin) {
-            $admin->notify($this->notification);
+            $mailClient = new SendgridEmailClient(
+                $admin->email,
+                $this->dto->getSubject(),
+                $this->dto->getContent()
+            );
+
+            $mailClient->send();
         }
     }
 }

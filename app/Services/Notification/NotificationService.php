@@ -104,11 +104,6 @@ class NotificationService implements NotificationServiceInterface
 
     }
 
-    public function sendManualEmail(): void
-    {
-
-    }
-
     private function createMembershipInvitation(MembershipInvitationDto $dto): void
     {
         MembershipInvitationHistory::create(

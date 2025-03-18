@@ -30,24 +30,19 @@ class FileService implements FileServiceInterface
      */
     public function uploadProfilePicture(Request $request): void
     {
-        try {
-            $user = $this->authUser();
+        $user = $this->authUser();
 
-            if ($request->hasFile('profile_picture') && $request->file('profile_picture')->isValid()) {
-                if (!is_null($user->getMedia('profile_pictures'))) {
-                    /** @var Media $media */
-                    foreach ($user->getMedia('profile_pictures') as $media) {
-                        $media->delete();
-                    }
+        if ($request->hasFile('profile_picture') && $request->file('profile_picture')->isValid()) {
+            if (!is_null($user->getMedia('profile_pictures'))) {
+                /** @var Media $media */
+                foreach ($user->getMedia('profile_pictures') as $media) {
+                    $media->delete();
                 }
-
-                $user->addMediaFromRequest('profile_picture')->toMediaCollection('profile_pictures');
-
-                $user->save();
-
             }
-        } catch (Exception $e) {
-            throw new $e;
+
+            $user->addMediaFromRequest('profile_picture')->toMediaCollection('profile_pictures');
+
+            $user->save();
         }
     }
 
@@ -102,7 +97,7 @@ class FileService implements FileServiceInterface
      */
     public function uploadCategoryImage(Category $category): void
     {
-        $image = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
+        $image               = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
         $category->image_url = $image->getUrl();
         $category->save();
     }
@@ -119,7 +114,7 @@ class FileService implements FileServiceInterface
             $firstMedia->delete();
         }
 
-        $image = $subcategory->addMediaFromRequest('subcategory_image')->toMediaCollection('subcategory_images');
+        $image                  = $subcategory->addMediaFromRequest('subcategory_image')->toMediaCollection('subcategory_images');
         $subcategory->image_url = $image->getUrl();
         $subcategory->save();
     }

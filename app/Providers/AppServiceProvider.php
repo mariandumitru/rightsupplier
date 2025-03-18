@@ -36,6 +36,8 @@ use App\Services\Search\SearchService;
 use App\Services\Search\SearchServiceInterface;
 use App\Services\SEO\SeoService;
 use App\Services\SEO\SeoServiceInterface;
+use App\Services\Settings\SettingsService;
+use App\Services\Settings\SettingsServiceInterface;
 use App\Services\Stats\StatsService;
 use App\Services\Stats\StatsServiceInterface;
 use App\Services\Subcategory\SubcategoryService;
@@ -72,6 +74,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(MailServiceInterface::class, MailService::class);
         $this->app->bind(PhoneServiceInterface::class, PhoneService::class);
         $this->app->bind(StatsServiceInterface::class, StatsService::class);
+        $this->app->bind(SettingsServiceInterface::class, SettingsService::class);
     }
 
     /**

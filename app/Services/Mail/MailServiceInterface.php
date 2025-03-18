@@ -9,7 +9,6 @@ interface MailServiceInterface
     public const string NEW_LEAD_TEMPLATE = 'new_lead';
     public const string PENDING_OFFER_CREATED = 'pending_offer_created';
 
-    public function getLanguageData(): array;
-    public function getEmails(array $validated): array;
+    public function getValidatedEmails(array $validated): array;
     public function getMessage(array $data): string;
 }
