@@ -46,8 +46,8 @@ class MailController extends Controller
     public function sendSendgridEmail()
     {
         try {
-            $client = new SendgridEmailClient('dumitrumarian2503@gmail.com', 'test sendgrid api', 'test sendgrid api');
-            $response = $client->send();
+            $client = new SendgridEmailClient();
+            $response = $client->send('test sendgrid api', 'dumitrumarian2503@gmail.com', 'test sendgrid api');
 
             return response()->json(['code' => $response->statusCode(), 'message' => $response->body()]);
         } catch (\Exception $e) {

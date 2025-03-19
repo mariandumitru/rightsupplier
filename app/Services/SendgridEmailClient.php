@@ -19,7 +19,7 @@ class SendgridEmailClient
     /**
      * @throws TypeException
      */
-    public function send(string $subject, string $recipientEmail, string $content): void
+    public function send(string $subject, string $recipientEmail, string $content)
     {
         $email = new Mail();
         $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
@@ -31,5 +31,7 @@ class SendgridEmailClient
         if ($response->statusCode() !== 202) {
             Log::error(sprintf('Could not send sendgrid email: %s', $response->body()));
         }
+
+        return $response;
     }
 }
