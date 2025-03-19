@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\SendgridEmailClient;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
 use SendGrid\Mail\TypeException;
 
 class NotifyAdmins implements ShouldQueue
@@ -32,7 +33,11 @@ class NotifyAdmins implements ShouldQueue
                 $this->dto->getContent()
             );
 
-            $mailClient->send();
+            try {
+                $mailClient->send();
+            } catch (\Exception $e) {
+                Log::error($e->getMessage());
+            }
         }
     }
 }
