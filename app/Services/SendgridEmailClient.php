@@ -32,7 +32,7 @@ class SendgridEmailClient
         $response = $sendgrid->send($email);
 
         if ($response->statusCode() !== 202) {
-            throw new Exception(sprintf('Could not send sendgrid email: %s', $response->body()));
+            Log::error(sprintf('Could not send sendgrid email: %s', $response->body()));
         }
     }
 }
