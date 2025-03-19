@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Log;
 use SendGrid;
 use SendGrid\Mail\Mail;
 use SendGrid\Mail\TypeException;
+use SendGrid\Response as SendGridResponse;
 
 class SendgridEmailClient
 {
@@ -19,7 +20,7 @@ class SendgridEmailClient
     /**
      * @throws TypeException
      */
-    public function send(string $subject, string $recipientEmail, string $content)
+    public function send(string $subject, string $recipientEmail, string $content): SendGridResponse
     {
         $email = new Mail();
         $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
@@ -35,3 +36,4 @@ class SendgridEmailClient
         return $response;
     }
 }
+

@@ -2,7 +2,6 @@
 
 namespace App\Jobs;
 
-use App\Dto\NotifyAdminsDto;
 use App\Models\User;
 use App\Services\SendgridEmailClient;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -14,7 +13,7 @@ class NotifyAdmins implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(private NotifyAdminsDto $dto)
+    public function __construct(private string $subject, private string $content)
     {
     }
 
@@ -29,7 +28,7 @@ class NotifyAdmins implements ShouldQueue
         /** @var User $admin */
         foreach ($admins as $admin) {
             try {
-                $mailClient->send($this->dto->getSubject(), $admin->email, $this->dto->getContent());
+                $mailClient->send($this->subject, $admin->email, $this->content);
             } catch (\Exception $e) {
                 Log::error($e->getMessage());
             }
