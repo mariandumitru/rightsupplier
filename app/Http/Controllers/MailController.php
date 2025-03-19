@@ -47,9 +47,9 @@ class MailController extends Controller
     {
         try {
             $client = new SendgridEmailClient('dumitrumarian2503@gmail.com', 'test sendgrid api', 'test sendgrid api');
-            $client->send();
+            $response = $client->send();
 
-            return view('pages.contact');
+            return response()->json(['code' => $response->statusCode(), 'message' => $response->body()]);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
             return view('errors.generic');
