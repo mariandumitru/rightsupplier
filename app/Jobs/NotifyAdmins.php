@@ -31,6 +31,7 @@ class NotifyAdmins implements ShouldQueue
                 $mailClient->send($this->subject, $admin->email, $this->content);
             } catch (\Exception $e) {
                 Log::error($e->getMessage());
+                continue;
             }
         }
     }

@@ -36,4 +36,3 @@ class SendgridEmailClient
         return $response;
     }
 }
-
