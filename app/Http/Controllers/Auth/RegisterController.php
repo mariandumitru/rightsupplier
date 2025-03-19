@@ -2,16 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Dto\NotifyAdminsDto;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
-use App\Jobs\SendEmail;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
-use App\Services\Mail\MailServiceInterface;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\App;
@@ -33,28 +30,28 @@ class RegisterController extends Controller
     }
 
     public function store(
-        RegisterRequest $request,
-        UserServiceInterface $userService,
+        RegisterRequest         $request,
+        UserServiceInterface    $userService,
         CompanyServiceInterface $companyService,
-    ): RedirectResponse {
+    ): RedirectResponse
+    {
         try {
             $validated = $request->validated();
             $user      = $userService->create($validated);
             $language  = App::getLocale();
 
             if ($user instanceof User) {
-                $notifyAdminsDto = new NotifyAdminsDto(
-                  subject: 'We have a new user',
-                  content: sprintf(sprintf('%s just registered', $user->getFullName()))
-                );
                 Bus::chain(
                     [
-                        new NotifyAdmins($notifyAdminsDto),
-//                        new SendEmail(
-//                            recipient: $user->email,
-//                            params:    ['user' => $user, 'language' => $language],
-//                            template:  MailServiceInterface::WELCOME_TEMPLATE,
-//                        ),
+                        new NotifyAdmins(
+                            subject: 'We have a new user',
+                            content: sprintf(sprintf('%s just registered', $user->getFullName()))
+                        ),
+                        //                        new SendEmail(
+                        //                            recipient: $user->email,
+                        //                            params:    ['user' => $user, 'language' => $language],
+                        //                            template:  MailServiceInterface::WELCOME_TEMPLATE,
+                        //                        ),
                         new CreateLanguageSetting($user, $language),
                     ]
                 )->dispatch();
