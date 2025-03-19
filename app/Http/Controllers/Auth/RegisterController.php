@@ -47,7 +47,7 @@ class RegisterController extends Controller
                 Bus::chain(
                     [
                         new NotifyAdmins(
-                                     $mailService,
+                            maiService: $mailService,
                             subject: 'We have a new user',
                             content: sprintf(sprintf('%s just registered', $user->getFullName()))
                         ),
