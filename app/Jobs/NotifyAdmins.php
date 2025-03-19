@@ -23,18 +23,13 @@ class NotifyAdmins implements ShouldQueue
      */
     public function handle(): void
     {
-        $admins = User::where('is_admin', true)->get();
+        $admins     = User::where('is_admin', true)->get();
+        $mailClient = new SendgridEmailClient();
 
         /** @var User $admin */
         foreach ($admins as $admin) {
-            $mailClient = new SendgridEmailClient(
-                $admin->email,
-                $this->dto->getSubject(),
-                $this->dto->getContent()
-            );
-
             try {
-                $mailClient->send();
+                $mailClient->send($this->dto->getSubject(), $admin->email, $this->dto->getContent());
             } catch (\Exception $e) {
                 Log::error($e->getMessage());
             }

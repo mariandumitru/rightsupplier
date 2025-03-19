@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Exception;
 use Illuminate\Support\Facades\Log;
 use SendGrid;
 use SendGrid\Mail\Mail;
@@ -10,26 +9,24 @@ use SendGrid\Mail\TypeException;
 
 class SendgridEmailClient
 {
-    public function __construct(
-        private string $recipientEmail,
-        private string $subject,
-        private string $content
-    )
+    private ?SendGrid $sendGrid;
+
+    public function __construct()
     {
+        $this->sendGrid = new SendGrid(env('MAIL_SENDGRID_API_KEY'));
     }
 
     /**
      * @throws TypeException
      */
-    public function send(): void
+    public function send(string $subject, string $recipientEmail, string $content): void
     {
         $email = new Mail();
         $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
-        $email->setSubject($this->subject);
-        $email->addTo($this->recipientEmail);
-        $email->addContent('text/html', sprintf('<h1>%s</h1>>', $this->content));
-        $sendgrid = new SendGrid(env('MAIL_SENDGRID_API_KEY'));
-        $response = $sendgrid->send($email);
+        $email->setSubject($subject);
+        $email->addTo($recipientEmail);
+        $email->addContent('text/html', sprintf('<h1>%s</h1>>', $content));
+        $response = $this->sendGrid->send($email);
 
         if ($response->statusCode() !== 202) {
             Log::error(sprintf('Could not send sendgrid email: %s', $response->body()));
