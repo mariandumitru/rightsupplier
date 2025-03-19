@@ -9,6 +9,8 @@ use App\Jobs\NotifyAdmins;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
+use App\Services\Mail\MailServiceInterface;
+use App\Services\Notification\MailNotificationServiceInterface;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\App;
@@ -30,9 +32,10 @@ class RegisterController extends Controller
     }
 
     public function store(
-        RegisterRequest         $request,
-        UserServiceInterface    $userService,
-        CompanyServiceInterface $companyService,
+        RegisterRequest                  $request,
+        UserServiceInterface             $userService,
+        CompanyServiceInterface          $companyService,
+        MailNotificationServiceInterface $mailService,
     ): RedirectResponse
     {
         try {
@@ -44,6 +47,7 @@ class RegisterController extends Controller
                 Bus::chain(
                     [
                         new NotifyAdmins(
+                                     $mailService,
                             subject: 'We have a new user',
                             content: sprintf(sprintf('%s just registered', $user->getFullName()))
                         ),
