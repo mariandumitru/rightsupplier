@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
+use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Support\Facades\Log;
 use SendGrid;
 use SendGrid\Mail\Mail;
 use SendGrid\Mail\TypeException;
 use SendGrid\Response as SendGridResponse;
 
-class SendgridEmailClient
+class SendgridEmailClient implements MailNotificationServiceInterface
 {
     private ?SendGrid $sendGrid;
 
