@@ -27,7 +27,7 @@ class SendgridEmailClient
         $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
         $email->setSubject($this->subject);
         $email->addTo($this->recipientEmail);
-        $email->addContent($this->content);
+        $email->addContent('text/html', sprintf('<h1>%s</h1>>', $this->content));
         $sendgrid = new SendGrid(env('MAIL_SENDGRID_API_KEY'));
 
         try {
