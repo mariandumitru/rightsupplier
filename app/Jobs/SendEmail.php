@@ -26,7 +26,6 @@ class SendEmail implements ShouldQueue
         private string                           $template
     )
     {
-        App::setLocale($this->params['language']);
     }
 
     /**
@@ -34,6 +33,8 @@ class SendEmail implements ShouldQueue
      */
     public function handle(): void
     {
+        App::setLocale($this->params['language']);
+
         $data    = $this->getMailData($this->user, $this->params, $this->template);
         $subject = $data['subject'];
         $content = View::make($data['template'], $data['with'])->render();
