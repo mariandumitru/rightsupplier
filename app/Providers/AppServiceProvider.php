@@ -20,6 +20,7 @@ use App\Services\Lead\LeadsService;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Mail\MailService;
 use App\Services\Mail\MailServiceInterface;
+use App\Services\Notification\MailNotificationServiceInterface;
 use App\Services\Notification\NotificationService;
 use App\Services\Notification\NotificationServiceInterface;
 use App\Services\Offerings\OfferingsService;
@@ -34,6 +35,7 @@ use App\Services\Purchase\PurchaseService;
 use App\Services\Purchase\PurchaseServiceInterface;
 use App\Services\Search\SearchService;
 use App\Services\Search\SearchServiceInterface;
+use App\Services\SendgridEmailClient;
 use App\Services\SEO\SeoService;
 use App\Services\SEO\SeoServiceInterface;
 use App\Services\Settings\SettingsService;
@@ -75,6 +77,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PhoneServiceInterface::class, PhoneService::class);
         $this->app->bind(StatsServiceInterface::class, StatsService::class);
         $this->app->bind(SettingsServiceInterface::class, SettingsService::class);
+        $this->app->bind(MailNotificationServiceInterface::class, SendgridEmailClient::class);
     }
 
     /**

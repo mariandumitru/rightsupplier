@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\User;
-use App\Services\SendgridEmailClient;
+use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -13,7 +13,11 @@ class NotifyAdmins implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(private string $subject, private string $content)
+    public function __construct(
+        private MailNotificationServiceInterface $maiService,
+        private string                           $subject,
+        private string                           $content
+    )
     {
     }
 
@@ -22,13 +26,11 @@ class NotifyAdmins implements ShouldQueue
      */
     public function handle(): void
     {
-        $admins     = User::where('is_admin', true)->get();
-        $mailClient = new SendgridEmailClient();
-
+        $admins = User::where('is_admin', true)->get();
         /** @var User $admin */
         foreach ($admins as $admin) {
             try {
-                $mailClient->send($this->subject, $admin->email, $this->content);
+                $this->maiService->send($this->subject, $admin->email, $this->content);
             } catch (\Exception $e) {
                 Log::error($e->getMessage());
                 continue;
