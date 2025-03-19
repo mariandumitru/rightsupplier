@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
+use App\Jobs\SendEmail;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
@@ -48,14 +49,15 @@ class RegisterController extends Controller
                     [
                         new NotifyAdmins(
                             maiService: $mailService,
-                            subject: 'We have a new user',
-                            content: sprintf(sprintf('%s just registered', $user->getFullName()))
+                            subject:    'We have a new user',
+                            content:    sprintf(sprintf('%s just registered', $user->getFullName()))
                         ),
-                        //                        new SendEmail(
-                        //                            recipient: $user->email,
-                        //                            params:    ['user' => $user, 'language' => $language],
-                        //                            template:  MailServiceInterface::WELCOME_TEMPLATE,
-                        //                        ),
+                        new SendEmail(
+                            maiService: $mailService,
+                            user: $user,
+                            params:    ['user' => $user, 'language' => $language],
+                            template:  MailServiceInterface::WELCOME_TEMPLATE,
+                        ),
                         new CreateLanguageSetting($user, $language),
                     ]
                 )->dispatch();
