@@ -32,15 +32,14 @@ class OfferingController extends Controller
         return view('offerings.index', ['offerings' => $groupedOfferings]);
     }
 
-    /**
-     * @throws Exception
-     */
-    public function show(int $id): View
+    public function show(int $id): View|RedirectResponse
     {
         $offering = Offering::find($id);
 
         if (is_null($offering)) {
-            throw new Exception('There is no category with this id');
+            Log::error(sprintf('There is no category with this id: #%d', $id));
+
+            return redirect()->route('error.generic');
         }
 
         return view('offerings.show', ['offering' => $offering]);
@@ -71,10 +70,7 @@ class OfferingController extends Controller
         );
     }
 
-    public function store(
-        StoreOfferingRequest      $request,
-        OfferingsServiceInterface $service,
-    ): RedirectResponse
+    public function store(StoreOfferingRequest $request, OfferingsServiceInterface $service): RedirectResponse
     {
         $validated = $request->validated();
         $company   = $this->authUserCompany();
@@ -121,10 +117,10 @@ class OfferingController extends Controller
      */
     public function tempIndex(
         OfferingsServiceInterface $service,
-        LeadsServiceInterface $leadsService,
+        LeadsServiceInterface     $leadsService,
     ): View
     {
-        $tempOfferings = $service->getTempOfferings();
+        $tempOfferings        = $service->getTempOfferings();
         $tempOfferingsGrouped = $tempOfferings->mapToGroups(function ($offering) {
             $categoryId = $offering->subcategory->category->id;
 
@@ -149,7 +145,7 @@ class OfferingController extends Controller
         $validated = $request->validated();
 
         try {
-            $user = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_SELLER);
+            $user    = $userService->createUserFromLandingPage($validated, UserServiceInterface::ROLE_SELLER);
             $company = $companyService->createLite($user, $validated['company_name']);
         } catch (\Exception $e) {
             Log::error('ERROR: Unable to create create supplier: ' . $e->getMessage());

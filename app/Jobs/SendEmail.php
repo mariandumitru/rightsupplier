@@ -16,20 +16,10 @@ class SendEmail implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct(
-        private User   $user,
-        private array  $params,
-        private string $template
-    )
+    public function __construct(private User $user, private array $params, private string $template)
     {
     }
 
-    /**
-     * Execute the job.
-     */
     public function handle(MailNotificationServiceInterface $maiService): void
     {
         App::setLocale($this->params['language']);
