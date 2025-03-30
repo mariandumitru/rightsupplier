@@ -3,12 +3,10 @@
 namespace App\Console\Commands;
 
 use App\Jobs\SendCompanyReminderNotifications;
-use App\Models\User;
 use App\Services\User\UserServiceInterface;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Bus;
-use Spatie\Permission\Models\Role;
 
 class UserCompanyReminderCommand extends Command
 {

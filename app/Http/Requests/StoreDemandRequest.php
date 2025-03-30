@@ -23,12 +23,12 @@ class StoreDemandRequest extends FormRequest
             'category_id'     => ['required', 'integer', Rule::exists(Category::class, 'id')],
             'subcategory_id'  => ['required', 'integer', Rule::exists(Subcategory::class, 'id')],
             'description'     => ['nullable', 'string'],
-            'quantity'        => ['required', 'integer'],
-            'budget'          => ['required', 'integer'],
+            'quantity'        => ['nullable', 'integer'],
+            'budget'          => ['nullable', 'integer'],
             'certifications'  => ['nullable', 'string'],
             'specifications'  => ['nullable', 'string'],
-            'urgency_level'   => ['required', 'string', Rule::in(DemandServiceInterface::URGENCIES)],
-            'order_frequency' => ['required', 'string', Rule::in(DemandServiceInterface::ORDER_FREQUENCIES)],
+            'urgency_level'   => ['nullable', 'string', Rule::in(DemandServiceInterface::URGENCIES)],
+            'order_frequency' => ['nullable', 'string', Rule::in(DemandServiceInterface::ORDER_FREQUENCIES)],
             'keyword'         => ['nullable', 'string'],
         ];
     }
