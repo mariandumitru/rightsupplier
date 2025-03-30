@@ -122,9 +122,9 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
 
             $language = App::getLocale();
             SendEmail::dispatch(
-                recipient: $user->email,
-                params:    ['user' => $user, 'offering' => $offering, 'language' => $language],
-                template:  MailServiceInterface::PENDING_OFFER_CREATED,
+                user:     $user,
+                params:   ['user' => $user, 'offering' => $offering, 'language' => $language],
+                template: MailServiceInterface::PENDING_OFFER_CREATED,
             );
         } catch (\Exception $e) {
             throw $e;
