@@ -150,7 +150,7 @@ class DemandController extends Controller
             $user->company_id = $company->id;
             $user->save();
 
-            $service->createDemandsFromTemp($leadsService, $validated, $company->id);
+            $service->createDemandsFromTemp($company->id);
 
             return redirect()->route('demands.index');
         } catch (\Exception $e) {
