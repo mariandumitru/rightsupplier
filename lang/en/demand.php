@@ -36,4 +36,6 @@ return [
     'complete_demand' => "Complete your demand",
     'signup' => 'Signup and let the right suppliers get in touch with you!',
     'delete_confirmation' => "Are you sure you want to delete this demand?",
+    'optional_fields' => 'Optional fields',
+    'required' => 'Required field',
 ];
