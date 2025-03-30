@@ -16,22 +16,11 @@ class SendEmail implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct(
-        private MailNotificationServiceInterface $maiService,
-        private User                             $user,
-        private array                            $params,
-        private string                           $template
-    )
+    public function __construct(private User $user, private array $params, private string $template)
     {
     }
 
-    /**
-     * Execute the job.
-     */
-    public function handle(): void
+    public function handle(MailNotificationServiceInterface $maiService): void
     {
         App::setLocale($this->params['language']);
 
@@ -40,7 +29,7 @@ class SendEmail implements ShouldQueue
         $content = View::make($data['template'], $data['with'])->render();
 
         try {
-            $this->maiService->send($subject, $this->user->email, $content);
+            $maiService->send($subject, $this->user->email, $content);
         } catch (\Exception $e) {
             Log::error(sprintf('Error sending email template %s, got: %s', $this->template, $e->getMessage()));
         }

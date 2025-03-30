@@ -27,6 +27,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property bool         $is_active
  * @property string       $stripe_id
  * @property Collection   $settings
+ * @property string|null  $deleted_at
  * @method static create(array $validated)
  */
 class User extends Authenticatable implements HasMedia

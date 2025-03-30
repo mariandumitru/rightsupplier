@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
 
 class NotificationService implements NotificationServiceInterface
 {
-    public function createBulkMembershipInvitation(Collection $emailsChunks): void
+    public function saveBulkMembershipInvitations(Collection $emailsChunks): void
     {
         try {
             foreach ($emailsChunks as $chunk) {

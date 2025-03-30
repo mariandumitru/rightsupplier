@@ -27,10 +27,10 @@ class SendgridEmailClient implements MailNotificationServiceInterface
         $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
         $email->setSubject($subject);
         $email->addTo($recipientEmail);
-        $email->addContent('text/html', sprintf('<h1>%s</h1>>', $content));
+        $email->addContent('text/html', sprintf('<h1>%s</h1>', $content));
         $response = $this->sendGrid->send($email);
 
-        if ($response->statusCode() !== 202) {
+        if (!in_array($response->statusCode(), [200, 202])) {
             Log::error(sprintf('Could not send sendgrid email: %s', $response->body()));
         }
 

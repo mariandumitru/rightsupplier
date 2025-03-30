@@ -113,7 +113,8 @@
             }
         </style>
     </head>
-    <body class="body" style="background-color:#fbf9f8;margin:0;padding:0;-webkit-text-size-adjust:none;text-size-adjust:none">
+    <body class="body"
+          style="background-color:#fbf9f8;margin:0;padding:0;-webkit-text-size-adjust:none;text-size-adjust:none">
         <header style="text-align: center; margin-bottom: 24px;">
             <nav style="margin-top: 24px;">
                 <a href="https://rightsupplier.eu" style="color: #2563eb; text-decoration: none; padding: 8px;"
@@ -243,7 +244,6 @@
                                                                                 <v:textbox inset="0px,0px,0px,0px">
                                                                                     <center dir="false"
                                                                                             style="color:#e4ffce;font-family:Arial, sans-serif;font-size:15px">
-                                                                            <![endif]-->
                                                                             <a href="{{ route('leads.index') }}"
                                                                                style="background-color:#0b353b;border-bottom:0px solid transparent;border-left:0px solid transparent;border-radius:28px;border-right:0px solid transparent;border-top:0px solid transparent;color:#e4ffce;display:inline-block;font-family:&#39;Helvetica Neue&#39;, Helvetica, Arial, sans-serif;font-size:15px;font-weight:700;mso-border-alt:none;padding-bottom:10px;padding-top:10px;text-align:center;text-decoration:none;width:auto;word-break:keep-all;"><span
                                                                                     style="padding-left:25px;padding-right:25px;font-size:15px;display:inline-block;letter-spacing:1px;"><span
@@ -311,7 +311,8 @@
                                                                         <div
                                                                             style="color:#0b353b;direction:ltr;font-family:&#39;Helvetica Neue&#39;,Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;letter-spacing:0;line-height:120%;text-align:left;mso-line-height-alt:14.399999999999999px">
                                                                             <p style="margin:0">
-                                                                                © {{\Carbon\Carbon::now()->year}} <a href="https://rightsupplier.eu">RightSupplier™</a>.{{ __('common.rights_reserved') }}.
+                                                                                © {{\Carbon\Carbon::now()->year}} <a
+                                                                                    href="https://rightsupplier.eu">RightSupplier™</a>.{{ __('common.rights_reserved') }}.
                                                                             </p>
                                                                         </div>
                                                                     </td>

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePendingSubcategoryRequest;
 use App\Jobs\NotifyAdmins;
 use App\Models\PendingSubcategory;
-use App\Notifications\PendingSubcategoryCreatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -25,7 +24,7 @@ class PendingSubcategoryController extends Controller
 
         try {
             PendingSubcategory::create($validated);
-            NotifyAdmins::dispatch(new PendingSubcategoryCreatedNotification());
+            NotifyAdmins::dispatch(subject: 'New pending subcategory created');
 
             return redirect()->back()->with('message', 'Form submitted successfully!');
         } catch (\Exception $e) {

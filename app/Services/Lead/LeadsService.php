@@ -8,17 +8,13 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
-use App\Services\Demand\DemandServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
 
 class LeadsService implements LeadsServiceInterface
 {
-    public function __construct(private readonly DemandServiceInterface $demandService)
-    {
-    }
-
     use AuthUser;
 
     public function create(Demand $demand, int $supplierId): Lead
@@ -60,10 +56,11 @@ class LeadsService implements LeadsServiceInterface
 
                            $this->create($demand, $supplier->id);
 
+                           $language = App::getLocale();
                            SendEmail::dispatch(
-                               recipient: $supplier->email,
-                               params:    ['user' => $supplier->user],
-                               template:  MailServiceInterface::NEW_LEAD_TEMPLATE,
+                               user:     $supplier->user,
+                               params:   ['user' => $supplier->user, 'language' => $language],
+                               template: MailServiceInterface::NEW_LEAD_TEMPLATE,
                            );
                        }
                    });
@@ -76,8 +73,7 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void
     {
         $company = $offering->company;
-        $demands = Demand::where('subcategory_id', $offering->subcategory->id)
-                         ->get();
+        $demands = Demand::where('subcategory_id', $offering->subcategory->id)->get();
 
         if ($demands->count() === 0) {
             return;
@@ -99,10 +95,16 @@ class LeadsService implements LeadsServiceInterface
             $this->create($demand, $company->id);
         }
 
+        // avoid exceeding sendgrid free limit by sending multiple emails to test users
+        if (env('APP_ENV') === 'local' && $company->user->email !== env('MAIL_FROM_ADDRESS')) {
+            return;
+        }
+
+        $language = App::getLocale();
         SendEmail::dispatch(
-            recipient: $company->email,
-            params:    ['user' => $company->user],
-            template:  MailServiceInterface::NEW_LEAD_TEMPLATE,
+            user:     $company->user,
+            params:   ['user' => $company->user, 'language' => $language],
+            template: MailServiceInterface::NEW_LEAD_TEMPLATE,
         );
     }
 
@@ -114,7 +116,7 @@ class LeadsService implements LeadsServiceInterface
                 $cost              = $this->getPricePerTier(count($item->demands_ids));
                 $item->price       = $cost;
                 $item->creditsCost = $cost;
-                $item->demands     = $this->demandService->getDemands($item->demands_ids);
+                $item->demands     = Demand::whereIn('id', $item->demands_ids)->get();
             });
         });
 

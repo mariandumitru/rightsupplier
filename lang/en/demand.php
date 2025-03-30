@@ -13,7 +13,7 @@ return [
         'line'     => 'Now wait for the right supplier to contact you.',
     ],
     "view_your_demands"       => "View all your requests",
-    "list_empty."             => "Your demands list is empty.",
+    "list_empty"             => "Your demands list is empty.",
     'quantity'                => "Quantity",
     'max_budget'              => "Maximum budget in EUR",
     'certifications'          => 'Certifications',

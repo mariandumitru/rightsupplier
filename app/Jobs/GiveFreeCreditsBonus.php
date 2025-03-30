@@ -28,7 +28,7 @@ class GiveFreeCreditsBonus implements ShouldQueue
         $user = $this->company->user;
 
         SendEmail::dispatch(
-            recipient: $user->email,
+            user: $user,
             params:    ['user' => $user, 'language' => $user->getLanguage()],
             template:  MailServiceInterface::COMPANY_DETAILS_BONUS_TEMPLATE,
         );

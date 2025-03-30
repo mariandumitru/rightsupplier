@@ -7,8 +7,6 @@ use App\Jobs\DeleteTempDemands;
 use App\Jobs\NotifyAdmins;
 use App\Models\Demand;
 use App\Models\TempDemand;
-use App\Notifications\Admins\DemandCreatedNotification;
-use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Support\Collection;
@@ -23,7 +21,7 @@ class DemandService implements DemandServiceInterface
     /**
      * @throws Exception
      */
-    public function createDemand(LeadsServiceInterface $leadsService, array $validated): Demand
+    public function createDemand(array $validated): Demand
     {
         try {
             $demand = Demand::where(
@@ -34,11 +32,17 @@ class DemandService implements DemandServiceInterface
             )->first();
 
             if (is_null($demand)) {
-                $demand = Demand::create($validated);
+                $demand      = Demand::create($validated);
+                $company     = $demand->buyer->name;
+                $subcategory = $demand->subcategory->name;
+                $description = $demand->description;
                 Bus::chain(
                     [
                         new CreateLeadFromDemand($demand),
-                        new NotifyAdmins(new DemandCreatedNotification($demand)),
+                        new NotifyAdmins(
+                            subject: 'New demand added',
+                            content: sprintf('%s company just added a demand for %s with this description: %s', $company, $subcategory, $description)
+                        ),
                     ]
                 )->dispatch();
             }
@@ -81,7 +85,7 @@ class DemandService implements DemandServiceInterface
 
     public function createTempDemand(array $validated): void
     {
-        $uuid                      = Session::get(self::TEMP_DEMAND_SESSION_KEY);
+        $uuid       = Session::get(self::TEMP_DEMAND_SESSION_KEY);
         $tempDemand = TempDemand::where(['uuid' => $uuid, 'subcategory_id' => $validated['subcategory_id']])->first();
 
         if (is_null($tempDemand)) {
@@ -98,15 +102,15 @@ class DemandService implements DemandServiceInterface
     /**
      * @throws Exception
      */
-    public function createDemandsFromTemp(LeadsServiceInterface $leadsService, array $validated, int $companyId): void
+    public function createDemandsFromTemp(int $companyId): void
     {
         $tempDemands = $this->getTempDemands();
 
         /** @var TempDemand $tempDemand */
         foreach ($tempDemands as $tempDemand) {
-            $temp = $tempDemand->toArray();
+            $temp               = $tempDemand->toArray();
             $temp['company_id'] = $companyId;
-            $this->createDemand($leadsService, $temp);
+            $this->createDemand($temp);
         }
 
         DeleteTempDemands::dispatch();

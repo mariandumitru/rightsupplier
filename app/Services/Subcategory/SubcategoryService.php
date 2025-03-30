@@ -10,15 +10,14 @@ use App\Models\Subcategory;
 use App\Models\User;
 use App\Notifications\PendingDemandApprovedNotification;
 use App\Services\Demand\DemandServiceInterface;
-use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 readonly class SubcategoryService implements SubcategoryServiceInterface
 {
     public function __construct(
-        private LeadsServiceInterface     $leadsService,
         private DemandServiceInterface    $demandService,
         private OfferingsServiceInterface $offeringsService
     )
@@ -92,7 +91,7 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
     {
         try {
             $companyId = $validated['company_id'];
-            $demand    = $this->demandService->createDemand($this->leadsService, $validated);
+            $demand    = $this->demandService->createDemand($validated);
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: could not create demand. Got: %s', $e->getMessage()));
 
@@ -121,9 +120,10 @@ readonly class SubcategoryService implements SubcategoryServiceInterface
             /** @var User $user */
             $user = $offering->company->user;
 
+            $language = App::getLocale();
             SendEmail::dispatch(
                 recipient: $user->email,
-                params:    ['user' => $user, 'offering' => $offering],
+                params:    ['user' => $user, 'offering' => $offering, 'language' => $language],
                 template:  MailServiceInterface::PENDING_OFFER_CREATED,
             );
         } catch (\Exception $e) {
