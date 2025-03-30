@@ -10,7 +10,6 @@ use App\Models\Company;
 use App\Models\Country;
 use App\Models\Demand;
 use App\Models\TempDemand;
-use App\Models\TempOffering;
 use App\Services\Address\AddressServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
@@ -63,11 +62,7 @@ class DemandController extends Controller
         );
     }
 
-    public function store(
-        StoreDemandRequest     $request,
-        DemandServiceInterface $service,
-        LeadsServiceInterface  $leadsService,
-    ): RedirectResponse|View
+    public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse|View
     {
         $validated = $request->validated();
 
@@ -77,7 +72,7 @@ class DemandController extends Controller
             return redirect()->route('demand_categories');
         }
 
-        $service->createDemand($leadsService, $validated);
+        $service->createDemand($validated);
 
         if (isset($validated['keyword'])) {
             return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);
@@ -122,15 +117,15 @@ class DemandController extends Controller
             return [$categoryId => $demand];
         });
 
-        $countries     = Country::all();
-        $firstCountry  = Country::where('iso2', 'RO')->first();
+        $countries    = Country::all();
+        $firstCountry = Country::where('iso2', 'RO')->first();
 
         return view(
             'demands.temp_index',
             [
-                'demands' => $tempDemandsGrouped,
-                'countries'     => $countries,
-                'firstCountry'  => $firstCountry,
+                'demands'      => $tempDemandsGrouped,
+                'countries'    => $countries,
+                'firstCountry' => $firstCountry,
             ]
         );
     }
@@ -150,7 +145,7 @@ class DemandController extends Controller
 
             Auth::login($user);
 
-            $company   = $companyService->create($validated);
+            $company = $companyService->create($validated);
             $addressService->create($validated, $company->id);
             $user->company_id = $company->id;
             $user->save();
@@ -207,12 +202,11 @@ class DemandController extends Controller
     public function storeByAdmin(
         StoreDemandRequest     $request,
         DemandServiceInterface $service,
-        LeadsServiceInterface  $leadsService,
     ): RedirectResponse|View
     {
         try {
             $validated = $request->validated();
-            $service->createDemand($leadsService, $validated);
+            $service->createDemand($validated);
 
             if (isset($validated['keyword'])) {
                 return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);

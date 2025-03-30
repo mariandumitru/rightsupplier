@@ -7,7 +7,6 @@ use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\User;
-use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Services\Mail\MailServiceInterface;
 use Carbon\Carbon;
 use Exception;
@@ -157,11 +156,14 @@ class UserService implements UserServiceInterface
         $language = App::getLocale();
         Bus::chain(
             [
-                new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                new NotifyAdmins(
+                    subject: 'we have a new user',
+                    content: sprintf('%s just registered', $user->getFullName())
+                ),
                 new SendEmail(
-                    recipient: $user->email,
-                    params:    ['user' => $user, 'language' => $language],
-                    template:  MailServiceInterface::WELCOME_TEMPLATE,
+                    user:     $user,
+                    params:   ['user' => $user, 'language' => $language],
+                    template: MailServiceInterface::WELCOME_TEMPLATE,
                 ),
                 new CreateLanguageSetting($user, $language),
             ]

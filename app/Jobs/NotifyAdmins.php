@@ -7,6 +7,7 @@ use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\View;
 use SendGrid\Mail\TypeException;
 
 class NotifyAdmins implements ShouldQueue
@@ -14,9 +15,10 @@ class NotifyAdmins implements ShouldQueue
     use Queueable;
 
     public function __construct(
-        private MailNotificationServiceInterface $maiService,
-        private string                           $subject,
-        private string                           $content
+        private string  $subject,
+        private string $content = '',
+        private ?array  $params = null,
+        private ?string $template = null
     )
     {
     }
@@ -24,13 +26,15 @@ class NotifyAdmins implements ShouldQueue
     /**
      * @throws TypeException
      */
-    public function handle(): void
+    public function handle(MailNotificationServiceInterface $maiService): void
     {
-        $admins = User::where('is_admin', true)->get();
+        $admins  = User::where('is_admin', true)->get();
+        $content = !is_null($this->template) ? View::make($this->template, $this->params)->render() : $this->content;
+
         /** @var User $admin */
         foreach ($admins as $admin) {
             try {
-                $this->maiService->send($this->subject, $admin->email, $this->content);
+                $maiService->send($this->subject, $admin->email, $content);
             } catch (\Exception $e) {
                 Log::error($e->getMessage());
                 continue;
