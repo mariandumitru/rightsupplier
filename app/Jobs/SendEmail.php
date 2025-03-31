@@ -22,6 +22,12 @@ class SendEmail implements ShouldQueue
 
     public function handle(MailNotificationServiceInterface $maiService): void
     {
+        if (env('APP_ENV') === 'local') {
+            Log::info(sprintf('Sending email for %s', $this->template));
+
+            return;
+        }
+
         App::setLocale($this->params['language']);
 
         $data    = $this->getMailData($this->user, $this->params, $this->template);
