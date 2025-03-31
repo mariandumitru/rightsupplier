@@ -36,11 +36,8 @@ class DemandController extends Controller
 
     public function create(DemandServiceInterface $service, string $categorySlug): View
     {
-        $category                            = Category::where('slug', $categorySlug)->firstOrFail();
-        $company                             = $this->authUserCompany();
-        $demandsSubcategoriesIds             = $company?->demands()->pluck('subcategory_id')->toArray();
-        $existingTempDemandsSubcategoriesIds = $service->getExistingTempSubcategoryIds($category->id);
-
+        $category       = Category::where('slug', $categorySlug)->firstOrFail();
+        $company        = $this->authUserCompany();
         $tempDemandUuid = Session::get(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY);
 
         if (is_null($tempDemandUuid)) {
@@ -51,10 +48,8 @@ class DemandController extends Controller
         return view(
             'demands.create',
             [
-                'demandsSubcategoriesIds'             => $demandsSubcategoriesIds ?? null,
-                'existingTempDemandsSubcategoriesIds' => $existingTempDemandsSubcategoriesIds ?? null,
-                'company'                             => $company ?? null,
-                'category'                            => $category,
+                'company'  => $company ?? null,
+                'category' => $category,
             ]
         );
     }
@@ -176,16 +171,14 @@ class DemandController extends Controller
     public function createByAdmin(int $categoryId, int $companyId): View
     {
         try {
-            $category                = Category::findOrFail($categoryId);
-            $company                 = Company::findOrFail($companyId);
-            $demandsSubcategoriesIds = $company->demands()->pluck('subcategory_id')->toArray();
+            $category = Category::findOrFail($categoryId);
+            $company  = Company::findOrFail($companyId);
 
             return view(
                 'admin.demands.create',
                 [
-                    'demandsSubcategoriesIds' => $demandsSubcategoriesIds,
-                    'company'                 => $company,
-                    'category'                => $category,
+                    'company'  => $company,
+                    'category' => $category,
                 ]
             );
         } catch (\Exception $e) {
