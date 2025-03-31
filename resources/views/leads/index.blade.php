@@ -21,7 +21,6 @@
     @endif
 
     <div id="3d-secure-modal" class="hidden">
-        <!-- Modal content -->
         <div class="p-4 w-full max-w-md">
             <div class="bg-white rounded-lg shadow">
                 <div class="p-4">
@@ -31,5 +30,4 @@
             </div>
         </div>
     </div>
-
 </x-app-layout>

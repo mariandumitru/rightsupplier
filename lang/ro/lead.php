@@ -13,5 +13,6 @@ return [
     'description'           => "Descriere",
     'email'                 => "Email",
     'address'               => "Adresă",
+    'added_at'              => "Data adăugării",
 ];
 
