@@ -27,7 +27,6 @@
                 <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('pending-subcategory.store') }}">
                     @csrf
                     <input type="hidden" name="company_id" value="{{ $companyId }}">
-                    <input type="hidden" name="category_id" value="{{ $categoryId }}">
                     <input type="hidden" name="type" value="{{ $type }}">
                     <div>
                         <x-input-label for="name" value="{{ __('messages.name') }}" />
