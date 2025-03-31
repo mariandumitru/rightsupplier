@@ -1,4 +1,7 @@
 <?php
+
+use App\Services\Company\CompanyServiceInterface;
+
 $diacritics = ["ă", "â", "î", "ș", "ț",];
 return [
     "headline" => "Conectăm antreprenorii din industria ospitalității cu furnizorii potriviți in timp real",
@@ -9,7 +12,7 @@ return [
     'add_demand' => 'Adaugă o cerere',
     'how_it_works' => 'Cum functionează?',
     'receive_bonus' => "Creează-ti oferta și intră in posesia bonusului de 20 de credite pentru a debloca lead-uri gratuit.",
-    'start_today' => "Incepe astăzi și primești bonusul de 20 credite",
+    'start_today' => sprintf("Incepe astăzi și primești bonusul de %d credite", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
     'video' => "Nu mai pierzi mult timp căutând clienți. Facem noi asta pentru tine în timp real.",
     'supplier_benefits' => [
         'title' => "Cum ajută RightSupplier furnizorii?",

@@ -1,5 +1,7 @@
 <?php
 
+use App\Services\Company\CompanyServiceInterface;
+
 return [
     "my_company" => "My company",
     'company_dashboard' => ":name's dashboard",
@@ -18,7 +20,7 @@ return [
     'no_company_details' => "You didn't add your company details.",
     'no_company_offerings' => "You will be able to manage your offerings once you add your company details",
     'no_company_leads' => "You will be able to manage your leads once you add your company details",
-    'no_company_credits_bonus' => "Add your company details and get your 20 credits signup bonus",
+    'no_company_credits_bonus' => sprintf("Add your company details and get your %d credits signup bonus", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
     'back_to_dashboard' => 'back to dashboard',
 ];
 
