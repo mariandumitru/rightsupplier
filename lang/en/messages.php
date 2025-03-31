@@ -1,5 +1,7 @@
 <?php
 
+use App\Services\Company\CompanyServiceInterface;
+
 return [
     "why_choose_platform"             => "Why choose RightSupplier",
     "diverse_network"                 => "Diverse Network",
@@ -87,19 +89,19 @@ return [
     'create'                              => 'Create',
     'description'                         => 'Description',
 
-    'delete'                 => 'Delete',
-    "edit"                   => "Edit",
-    'confirm_delete'         => 'Are you sure you want to delete this offering',
-    "confirm"                => "Yes, I'm sure",
-    "cancel"                 => "Cancel",
-    "click_here"             => "Click here",
-    "and_add_more"           => "and add more",
-    "demands_list_empty"     => "Your demands list is empty",
-    'short_description'      => 'Short description of your business',
-    'quantity'               => 'Quantity',
-    'add'                    => 'Add',
-    "add_company_details"    => "Add your company's details",
-    "perfect_match"          => "Find the perfect match for your business needs, effortlessly.",
+    'delete'              => 'Delete',
+    "edit"                => "Edit",
+    'confirm_delete'      => 'Are you sure you want to delete this offering',
+    "confirm"             => "Yes, I'm sure",
+    "cancel"              => "Cancel",
+    "click_here"          => "Click here",
+    "and_add_more"        => "and add more",
+    "demands_list_empty"  => "Your demands list is empty",
+    'short_description'   => 'Short description of your business',
+    'quantity'            => 'Quantity',
+    'add'                 => 'Add',
+    "add_company_details" => "Add your company's details",
+    "perfect_match"       => "Find the perfect match for your business needs, effortlessly.",
 
     "hospitality_owners" => "Hospitality business owners",
     "suppliers"          => "Suppliers",
@@ -121,7 +123,7 @@ return [
     "how_it_works" => "How it works",
     "buy_credits"  => "Buy credits",
 
-    "register_get_bonus" => "Register now and get 20 credits for free",
+    "register_get_bonus" => sprintf("Register now and get %d credits for free", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
 
     "explore_opportunities" => "Explore your opportunities",
     "available_credits"     => "Available credits",
