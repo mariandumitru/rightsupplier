@@ -16,7 +16,7 @@ class NotifyAdmins implements ShouldQueue
 
     public function __construct(
         private string  $subject,
-        private string $content = '',
+        private string  $content = '',
         private ?array  $params = null,
         private ?string $template = null
     )
@@ -28,17 +28,13 @@ class NotifyAdmins implements ShouldQueue
      */
     public function handle(MailNotificationServiceInterface $maiService): void
     {
-        $admins  = User::where('is_admin', true)->get();
+        $admin   = User::where('email', env('MAIL_FROM_ADDRESS'))->get();
         $content = !is_null($this->template) ? View::make($this->template, $this->params)->render() : $this->content;
 
-        /** @var User $admin */
-        foreach ($admins as $admin) {
-            try {
-                $maiService->send($this->subject, $admin->email, $content);
-            } catch (\Exception $e) {
-                Log::error($e->getMessage());
-                continue;
-            }
+        try {
+            $maiService->send($this->subject, $admin->email, $content);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
         }
     }
 }
