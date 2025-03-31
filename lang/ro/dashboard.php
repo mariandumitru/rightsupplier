@@ -20,6 +20,6 @@ return [
     'no_company_details'                      => "Nu ai adaugat datele companiei.",
     'no_company_offerings'                    => "Vei putea accesa pagina de oferte dupa ce iti vei adauga datele companiei.",
     'no_company_leads'                        => "Vei putea accesa pagina de lead-uri dupa ce iti vei adauga datele companiei.",
-    'no_company_credits_bonus'                => sprintf("Adauga datele companiei si obtine un bonsu de %d credite.", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+    'no_company_credits_bonus'                => sprintf("Adauga datele companiei si obtine un bonus de %d credite.", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
     'back_to_dashboard'                       => 'Inapoi la dashboard',
 ];
