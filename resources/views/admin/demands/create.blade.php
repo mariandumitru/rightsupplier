@@ -28,7 +28,9 @@
                                 {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}
                             </h2>
                             <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) }}">
-                            <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">{{ $subcategory->description ? __('categories.' . $subcategory->description) : ''}}</p>
+                            <p class="hidden md:block  text-lg font-normal text-gray-500 dark:text-gray-400">
+                                {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->description_ro : $subcategory->description }}
+                            </p>
                             <div class="m-0.5 md:m-6">
                                 @include('admin.demands._create_modal', ['subcategory' => $subcategory, 'company' => $company])
                             </div>
@@ -39,3 +41,4 @@
         </div>
     </section>
 </x-app-layout>
+
