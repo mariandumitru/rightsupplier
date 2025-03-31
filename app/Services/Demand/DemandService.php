@@ -24,28 +24,19 @@ class DemandService implements DemandServiceInterface
     public function createDemand(array $validated): Demand
     {
         try {
-            $demand = Demand::where(
+            $demand      = Demand::create($validated);
+            $company     = $demand->buyer->name;
+            $subcategory = $demand->subcategory->name;
+            $description = $demand->description;
+            Bus::chain(
                 [
-                    'company_id'     => $validated['company_id'],
-                    'subcategory_id' => $validated['subcategory_id'],
+                    new CreateLeadFromDemand($demand),
+                    new NotifyAdmins(
+                        subject: 'New demand added',
+                        content: sprintf('%s company just added a demand for %s with this description: %s', $company, $subcategory, $description)
+                    ),
                 ]
-            )->first();
-
-            if (is_null($demand)) {
-                $demand      = Demand::create($validated);
-                $company     = $demand->buyer->name;
-                $subcategory = $demand->subcategory->name;
-                $description = $demand->description;
-                Bus::chain(
-                    [
-                        new CreateLeadFromDemand($demand),
-                        new NotifyAdmins(
-                            subject: 'New demand added',
-                            content: sprintf('%s company just added a demand for %s with this description: %s', $company, $subcategory, $description)
-                        ),
-                    ]
-                )->dispatch();
-            }
+            )->dispatch();
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: could not create demand. Got: %s', $e->getMessage()));
 
@@ -85,13 +76,10 @@ class DemandService implements DemandServiceInterface
 
     public function createTempDemand(array $validated): void
     {
-        $uuid       = Session::get(self::TEMP_DEMAND_SESSION_KEY);
-        $tempDemand = TempDemand::where(['uuid' => $uuid, 'subcategory_id' => $validated['subcategory_id']])->first();
+        $uuid = Session::get(self::TEMP_DEMAND_SESSION_KEY);
 
-        if (is_null($tempDemand)) {
-            $data = array_merge($validated, ['uuid' => $uuid]);
-            TempDemand::create($data);
-        }
+        $data = array_merge($validated, ['uuid' => $uuid]);
+        TempDemand::create($data);
     }
 
     public function getTempDemands(): Collection
