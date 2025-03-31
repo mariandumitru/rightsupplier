@@ -6,6 +6,7 @@ use App\Models\Offering;
 use App\Services\Lead\LeadsServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
 
 class CreateLeadFromOffering implements ShouldQueue
 {
