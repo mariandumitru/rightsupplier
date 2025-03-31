@@ -13,27 +13,43 @@
             <div
                 class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
                 <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('demand.store') }}">
+                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('admin.demands.store') }}">
                         @csrf
                         <input type="hidden" name="company_id" value="{{ $company->id }}" />
                         <input type="hidden" name="category_id" value="{{ $subcategory->category->id }}" />
                         <input type="hidden" name="subcategory_id" value="{{ $subcategory->id }}" />
                         <input type="hidden" name="keyword" value="{{ $keyword ?? null}}" />
 
+                        <div class="mb-3">
+                            <div class="flex">
+                                <x-input-label for="description" value="{{ __('demand.short_description')}}" />
+                                <x-input-label for="description" value="* ({{ __('demand.required') }})"
+                                               class="text-red-500 ml-5 text-xs" />
+                            </div>
+                            <textarea id="description" name="description" rows="4"
+                                      class="text-gray-900 block p-2.5 w-full text-sm bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+                            ></textarea>
+                            <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                        </div>
+
+                        <p class="text-gray-500 text-xs italic mt-5">{{ __('demand.optional_fields') }}</p>
+                        <hr class="text-gray-300" />
                         <div class="flex">
                             <div class="mb-3 mr-1">
                                 <x-input-label for="quantity" :value="__('demand.quantity')" />
                                 <x-text-input type="number"
+                                              min="1"
                                               id="quantity"
                                               name="quantity"
-                                              placeholder="Minimum quantity needed"
                                               class="w-full"
                                 />
                                 <x-input-error :messages="$errors->get('quantity')" class="mt-2" />
                             </div>
+
                             <div class="mb-3 ml-1">
                                 <x-input-label for="budget" :value="__('demand.max_budget')" />
                                 <x-text-input type="number"
+                                              min="1"
                                               id="budget"
                                               name="budget"
                                               class="w-full"
@@ -41,6 +57,7 @@
                                 <x-input-error :messages="$errors->get('budget')" class="mt-2" />
                             </div>
                         </div>
+
                         <div class="flex">
                             <div class="mb-3 mr-1 w-1/2">
                                 <x-input-label for="urgency_level" :value="__('demand.urgency_level')" />
@@ -53,6 +70,7 @@
                                 </select>
                                 <x-input-error :messages=" $errors->get('urgency_level')" class="mt-2" />
                             </div>
+
                             <div class="mb-3 ml-1 w-1/2">
                                 <x-input-label for="order_frequency" :value="__('demand.order_frequency')" />
                                 <select id="order_frequency" name="order_frequency"
@@ -65,28 +83,21 @@
                                 <x-input-error :messages=" $errors->get('order_frequency')" class="mt-2" />
                             </div>
                         </div>
+
                         <div class="mb-3">
-                            <x-input-label for="certifications" value="{{__('demand.certifications') }} (optional)" />
+                            <x-input-label for="certifications" value="{{__('demand.certifications') }}" />
                             <textarea id="certifications" name="certifications" rows="4"
-                                      class="text-gray-900 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                            >HACCP, ISO 22000, EU Ecolabel etc</textarea>
+                                      class="text-gray-900 block p-2.5 w-full text-sm bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+                            ></textarea>
                             <x-input-error :messages="$errors->get('certifications')" class="mt-2" />
                         </div>
+
                         <div class="mb-3">
-                            <x-input-label for="specifications" value="{{__('demand.specifications') }} (optional)" />
+                            <x-input-label for="specifications" value="{{__('demand.specifications') }}" />
                             <textarea id="specifications" name="specifications" rows="4"
-                                      class="text-gray-900 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                            >{{ __('demand.specifications_placeholder') }}</textarea>
+                                      class="text-gray-900 block p-2.5 w-full text-sm bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+                            ></textarea>
                             <x-input-error :messages="$errors->get('specifications')" class="mt-2" />
-                        </div>
-                        <div class="mb-3">
-                            <x-input-label for="description" value="{{__('demand.short_description') }}" />
-                            <textarea id="description" name="description" rows="4"
-                                      class="text-gray-900 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
-                                      placeholder="{{ __('demand.description_placeholder') }}"
-                            >
-                            </textarea>
-                            <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
                         <button type="submit"
                                 data-modal-hide="create-demand-modal-{{ __('messages.' . $subcategory->name) }}-{{ $subcategory->id }}"

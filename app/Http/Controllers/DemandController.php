@@ -31,10 +31,7 @@ class DemandController extends Controller
     {
         $demands = $service->getDemandsGroupedByCategory();
 
-        return view(
-            'demands.index',
-            ['demandsGrouped' => $demands]
-        );
+        return view('demands.index', ['demandsGrouped' => $demands]);
     }
 
     public function create(DemandServiceInterface $service, string $categorySlug): View
@@ -136,7 +133,6 @@ class DemandController extends Controller
         UserServiceInterface              $userService,
         CompanyServiceInterface           $companyService,
         AddressServiceInterface           $addressService,
-        LeadsServiceInterface             $leadsService
     ): RedirectResponse
     {
         try {
@@ -172,9 +168,9 @@ class DemandController extends Controller
 
     public function indexForAdmin(): View
     {
-        $demands = Demand::with('buyer')->get()->groupBy('company_id');
+        $buyers = Company::with(['demands.buyer'])->paginate(20);
 
-        return view('admin.demands.index', ['demands' => $demands]);
+        return view('admin.demands.index', ['buyers' => $buyers]);
     }
 
     public function createByAdmin(int $categoryId, int $companyId): View
@@ -199,10 +195,7 @@ class DemandController extends Controller
         }
     }
 
-    public function storeByAdmin(
-        StoreDemandRequest     $request,
-        DemandServiceInterface $service,
-    ): RedirectResponse|View
+    public function storeByAdmin(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse|View
     {
         try {
             $validated = $request->validated();
