@@ -6,6 +6,7 @@
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.description') }}: {{ $lead->buyer->description }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.email') }}: {{ $lead->buyer->email }}, Phone: {{ $lead->buyer->phone }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
     @else
         <div class="flex">
             <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
@@ -32,6 +33,13 @@
     <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
         @foreach($lead->demands as $demand)
             <div class="group relative">
+                <div class="mt-4 flex justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-700">
+                            {{ __('lead.added_at') }}: {{ $demand->updated_at?->diffForHumans() ?? $demand->created_at?->diffForHumans() }}
+                        </h3>
+                    </div>
+                </div>
                 <div
                     class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
                     <img

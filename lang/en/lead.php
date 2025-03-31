@@ -11,5 +11,6 @@ return [
     'description' => "Description",
     'email' => "Email",
     'address' => "Address",
+    'added_at' => "Added at"
 ];
 
