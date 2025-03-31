@@ -195,10 +195,7 @@ class DemandController extends Controller
         }
     }
 
-    public function storeByAdmin(
-        StoreDemandRequest     $request,
-        DemandServiceInterface $service,
-    ): RedirectResponse|View
+    public function storeByAdmin(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse|View
     {
         try {
             $validated = $request->validated();
