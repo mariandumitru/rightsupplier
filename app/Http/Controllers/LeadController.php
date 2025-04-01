@@ -12,12 +12,6 @@ class LeadController extends Controller
 
     public function index(LeadsServiceInterface $service): View
     {
-        return view(
-            'leads.index',
-            [
-                'company' => $this->authUserCompany(),
-                'leads' => $service->getLeads(),
-            ]
-        );
+        return view('leads.index', ['company' => $this->authUserCompany(), 'leads' => $service->getLeads()]);
     }
 }

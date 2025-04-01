@@ -3,8 +3,7 @@
 namespace App\Services\Demand;
 
 use App\Models\Demand;
-use App\Services\Lead\LeadsServiceInterface;
-use App\Services\Notification\MailNotificationServiceInterface;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface DemandServiceInterface
@@ -35,7 +34,7 @@ interface DemandServiceInterface
 
     public function createDemandsFromTemp(int $companyId): void;
 
-    public function getDemandsGroupedByCategory(): Collection;
+    public function getDemandsGroupedByCategory(): LengthAwarePaginator;
 
     public function getDemands(array $demandsIds): Collection;
 

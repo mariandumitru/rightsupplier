@@ -85,10 +85,7 @@ class CompanyController extends Controller
         );
     }
 
-    public function update(
-        UpdateCompanyRequest    $request,
-        CompanyServiceInterface $companyService
-    ): RedirectResponse
+    public function update(UpdateCompanyRequest $request, CompanyServiceInterface $companyService): RedirectResponse
     {
         try {
             $validated = $request->validated();

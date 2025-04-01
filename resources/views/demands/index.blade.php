@@ -70,6 +70,9 @@
                     </div>
                     <hr />
                 @endforeach
+                <div class="py-8 px-5 mx-auto max-w-screen-xl lg:py-16">
+                    {{ $demandsGrouped->links() }}
+                </div>
             @endif
         </div>
     </section>

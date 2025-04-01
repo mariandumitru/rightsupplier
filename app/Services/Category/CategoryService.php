@@ -15,7 +15,7 @@ class CategoryService implements CategoryServiceInterface
     public function getIndexData(): array
     {
         $seoData    = $this->seoService->getIndexMetaTags('Categories');
-        $categories = Category::orderBy('position', 'asc')->get();
+        $categories = Category::orderBy('position', 'asc')->paginate(18);
 
         return array_merge($seoData, ['allCategories' => $categories]);
     }
