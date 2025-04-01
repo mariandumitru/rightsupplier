@@ -10,6 +10,7 @@ use App\Models\Lead;
 use App\Models\Offering;
 use App\Services\Mail\MailServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 
@@ -108,19 +109,19 @@ class LeadsService implements LeadsServiceInterface
         );
     }
 
-    public function getLeads(): Collection
+    public function getLeads(): LengthAwarePaginator
     {
-        $leads = $this->authUserCompany()->leads->chunk(1000);
-        $leads->each(function ($leadBatch) {
-            $leadBatch->map(function ($item) {
-                $cost              = $this->getPricePerTier(count($item->demands_ids));
-                $item->price       = $cost;
-                $item->creditsCost = $cost;
-                $item->demands     = Demand::whereIn('id', $item->demands_ids)->get();
-            });
+        $leads = $this->authUserCompany()->leads()->orderBy('created_at', 'desc')->paginate(5);
+        $leads->getCollection()->transform(function ($lead) {
+            $cost              = $this->getPricePerTier(count($lead->demands_ids));
+            $lead->price       = $cost;
+            $lead->creditsCost = $cost;
+            $lead->demands     = Demand::whereIn('id', $lead->demands_ids)->get();
+
+            return $lead;
         });
 
-        return $leads->flatten();
+        return $leads;
     }
 
     public function updateStatus(int $leadId): void

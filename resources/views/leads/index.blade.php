@@ -17,6 +17,9 @@
                 @include('leads._leads', ['lead' => $lead])
                 @include('leads._purchase_with_credits_modal', ['lead' => $lead])
             @endforeach
+                <div class="py-8 px-5 mx-auto max-w-screen-xl lg:py-16">
+                    {{ $leads->links() }}
+                </div>
         </div>
     @endif
 
