@@ -24,6 +24,9 @@
                         <p class="m-1 md:block text-sm font-normal text-gray-500 dark:text-gray-400">{{ App::isLocale('ro') ? $category->description_ro : $category->description }}</p>
                     </div>
                 @endforeach
+                <div class="py-8 px-5 mx-auto max-w-screen-xl lg:py-16">
+                    {{ $allCategories->links() }}
+                </div>
             </div>
         </div>
     </section>
