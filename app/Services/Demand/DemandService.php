@@ -9,6 +9,7 @@ use App\Models\Demand;
 use App\Models\TempDemand;
 use App\Traits\AuthUser;
 use Exception;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
@@ -46,16 +47,27 @@ class DemandService implements DemandServiceInterface
         return $demand;
     }
 
-    public function getDemandsGroupedByCategory(): Collection
+    public function getDemandsGroupedByCategory(): LengthAwarePaginator
     {
-        $company = $this->authUserCompany();
-
-        return $company->demands
+        $grouped = $this->authUserCompany()->demands
             ->mapToGroups(function ($demand) {
                 $categoryId = $demand->subcategory->category->id;
 
                 return [$categoryId => $demand];
             });
+
+        $page    = request()->get('page', 1);
+        $perPage = 5;
+
+        $sliced = $grouped->slice(($page - 1) * $perPage, $perPage);
+
+        return new LengthAwarePaginator(
+            $sliced,
+            $grouped->count(),
+            $perPage,
+            $page,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
     }
 
     public function getDemands(array $demandsIds): Collection
