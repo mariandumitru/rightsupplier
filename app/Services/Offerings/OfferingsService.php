@@ -14,6 +14,7 @@ use App\Models\Offering;
 use App\Models\TempOffering;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Session;
 
@@ -112,15 +113,26 @@ class OfferingsService implements OfferingsServiceInterface
         $offering->delete();
     }
 
-    public function getOfferingsGroupedByCategory(): Collection
+    public function getOfferingsGroupedByCategory(): LengthAwarePaginator
     {
-        $company = $this->authUserCompany();
-
-        return $company->offerings->mapToGroups(function ($offering) {
+        $grouped = $this->authUserCompany()->offerings->mapToGroups(function ($offering) {
             $categoryId = $offering->subcategory->category->id;
 
             return [$categoryId => $offering];
         });
+
+        $page    = request()->get('page', 1);
+        $perPage = 5;
+
+        $sliced = $grouped->slice(($page - 1) * $perPage, $perPage);
+
+        return new LengthAwarePaginator(
+            $sliced,
+            $grouped->count(),
+            $perPage,
+            $page,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
     }
 
     public function getExistingTempOfferingSubcategoryIds(int $categoryId): array
