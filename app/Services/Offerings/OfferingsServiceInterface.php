@@ -3,6 +3,7 @@
 namespace App\Services\Offerings;
 
 use App\Models\Offering;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface OfferingsServiceInterface
@@ -13,7 +14,7 @@ interface OfferingsServiceInterface
     public function createTempOffering(array $validated): void;
     public function createOfferingsFromTemp(int $companyId): void;
     public function delete(Offering $offering): void;
-    public function getOfferingsGroupedByCategory(): Collection;
+    public function getOfferingsGroupedByCategory(): LengthAwarePaginator;
     public function getExistingTempOfferingSubcategoryIds(int $categoryId): array;
     public function getTempOfferingSubcategoryIds(): array;
     public function getTempOfferings(): Collection;
