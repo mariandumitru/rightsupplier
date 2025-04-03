@@ -61,6 +61,11 @@ class SendEmail implements ShouldQueue
                 'template' => 'mail.new_lead',
                 'with'     => ['user' => $user],
             ],
+            MailServiceInterface::ADD_DEMAND_REMINDER => $mailData = [
+                'subject'  => __('add_demand_reminder.subject'),
+                'template' => MailServiceInterface::ADD_DEMAND_REMINDER,
+                'with'     => ['user' => $user],
+            ],
             MailServiceInterface::PENDING_OFFER_CREATED => function () use ($user, $mailData, $params) {
                 /** @var Offering $offering */
                 $offering = $params['offering'];

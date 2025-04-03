@@ -156,7 +156,7 @@
                                                                         <div class="alignment" align="center"
                                                                              style="line-height:10px">
                                                                             <div style="max-width:598px"><a
-                                                                                    href="https://links.customer.io/e/c/eyJlbWFpbF9pZCI6IlJQcTNDQVVBQVpJeWN1Z1BhVGNSTF9veF9Fb0d2Zz09IiwiaHJlZiI6Imh0dHBzOi8vZmx5LmN1c3RvbWVyLmlvL2xvZ2luP2VtYWlsPW1pa2UubmVsc29uJTQwYmVlZnJlZS5pbyIsImludGVybmFsIjoiZmFiNzA4MGVlZTI5OGZmYjE5IiwibGlua19pZCI6Mjk0fQ/4ed5cf5b57de41810d2243a91cc22e056310f65d0dfd5f2006d79403321bdd76"
+                                                                                    href="https://rightsupplier.eu"
                                                                                     target="_blank" style="outline:none"
                                                                                     tabindex="-1"><img
                                                                                         src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/email/lead.webp"
