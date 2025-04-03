@@ -22,6 +22,13 @@ class Kernel extends ConsoleKernel
                  ->timezone('Europe/Bucharest')
                  ->sentryMonitor();
 
+        $schedule->command('add-demand:remind')
+                 ->weekly()
+                 ->fridays()
+                 ->at('07:00')
+                 ->timezone('Europe/Bucharest')
+                 ->sentryMonitor();
+
         $schedule->command('send:membership-invitations')->cron('0,30 2-5 * * *');
     }
 
@@ -30,7 +37,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands(): void
     {
-        $this->load(__DIR__.'/Commands');
+        $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
     }

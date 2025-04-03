@@ -218,8 +218,8 @@ Route::middleware('auth')->group(function () {
             );
 
             //email previews
-            Route::get('preview/{emailName}', [AdminController::class, 'previewEmail'])->name('preview.email');
-            Route::get('send/invitation', [AdminController::class, 'testEmail'])->name('invitation.email');
+            Route::get('preview/{emailName}', [MailController::class, 'previewEmail'])->name('preview.email');
+            Route::get('send/invitation', [MailController::class, 'testEmail'])->name('invitation.email');
 
             Route::group(['prefix' => '/send-emails'],
                 function () {
@@ -230,7 +230,7 @@ Route::middleware('auth')->group(function () {
 
             Route::group(['prefix' => '/emails'],
                 function () {
-                    Route::get('/', [AdminController::class, 'adminEmailsIndex'])->name('admin.emails.index');
+                    Route::get('/', [MailController::class, 'adminEmailsIndex'])->name('admin.emails.index');
                     Route::group(['prefix' => '/invitations'],
                         function () {
                             Route::get('/create', [NotificationController::class, 'createMembershipInvitation'])->name('membership_invitation.create');
