@@ -103,5 +103,4 @@ class Company extends Model
     {
         return $this->hasMany(PendingSubcategory::class);
     }
-
 }

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Jobs\SendAddDemandNotification;
 use App\Models\Company;
+use App\Services\User\UserServiceInterface;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Bus;
 
@@ -25,7 +26,12 @@ class AddDemandReminderCommand extends Command
 
     public function handle(): void
     {
-        $companiesWithoutDemands = Company::doesntHave('demands')->get();
+
+        $companiesWithoutDemands = Company::doesntHave('demands')
+                                          ->whereHas('user', function ($query) {
+                                              $query->role(UserServiceInterface::ROLE_BUYER);
+                                          })
+                                          ->get();
 
         $companiesWithoutDemands->chunk(10)->each(function ($chunk) {
             Bus::dispatch(new SendAddDemandNotification($chunk));
