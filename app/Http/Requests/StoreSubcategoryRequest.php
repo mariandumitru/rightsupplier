@@ -17,12 +17,12 @@ class StoreSubcategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id'       => ['required', 'integer', Rule::exists(Category::class, 'id')],
-            'name'              => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name')],
-            'name_ro'           => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name_ro')],
-            'description'       => ['nullable', 'string'],
-            'description_ro'    => ['nullable', 'string'],
-            'subcategory_image' => ['required', 'image'],
+            'category_id'    => ['required', 'integer', Rule::exists(Category::class, 'id')],
+            'name'           => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name')],
+            'name_ro'        => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name_ro')],
+            'description'    => ['nullable', 'string'],
+            'description_ro' => ['nullable', 'string'],
+            'image_url'      => ['required', 'image'],
         ];
     }
 

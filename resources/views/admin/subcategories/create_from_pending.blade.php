@@ -7,7 +7,8 @@
                     <div
                         class="flex items-center p-4 mb-4 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800"
                         role="alert">
-                        <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                        <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true"
+                             xmlns="http://www.w3.org/2000/svg"
                              fill="currentColor" viewBox="0 0 20 20">
                             <path
                                 d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
@@ -30,10 +31,13 @@
                         <input type="hidden" name="pending_subcategory_id" value="{{ $pendingSubcategory->id }}" />
                         <input type="hidden" name="quantity" value="{{ $pendingSubcategory->quantity }}" />
                         <input type="hidden" name="budget" value="{{ $pendingSubcategory->budget }}" />
-                        <input type="hidden" name="certifications" value="{{ $pendingSubcategory->certifications ?? null}}" />
-                        <input type="hidden" name="specifications" value="{{ $pendingSubcategory->specifications ?? null}}" />
+                        <input type="hidden" name="certifications"
+                               value="{{ $pendingSubcategory->certifications ?? null}}" />
+                        <input type="hidden" name="specifications"
+                               value="{{ $pendingSubcategory->specifications ?? null}}" />
                         <input type="hidden" name="urgency_level" value="{{ $pendingSubcategory->urgency_level }}" />
-                        <input type="hidden" name="order_frequency" value="{{ $pendingSubcategory->order_frequency }}" />
+                        <input type="hidden" name="order_frequency"
+                               value="{{ $pendingSubcategory->order_frequency }}" />
 
                         <div class="mb-6">
                             <x-input-label for="role" value="Category" />
@@ -79,17 +83,17 @@
                         <div class="mb-6">
                             <label
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                for="subcategory_image"
+                                for="image_url"
                             >
                                 Upload file
                             </label>
                             <input
                                 class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
-                                id="subcategory_image"
-                                name="subcategory_image"
+                                id="image_url"
+                                name="image_url"
                                 type="file"
                             >
-                            <x-input-error :messages="$errors->get('subcategory_image')" class="mt-2" />
+                            <x-input-error :messages="$errors->get('image_url')" class="mt-2" />
                         </div>
                         <button type="submit"
                                 class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">

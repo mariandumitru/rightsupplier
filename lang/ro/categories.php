@@ -145,6 +145,6 @@ return [
     'pending_subcategory_success' => 'Succes! Cererea ta a fost trimisa si este procesata pentru aprobare.',
     'browse_more_categories' => 'Vizitează mai multe categorii',
 
-    'position' => 'Pozitie',
+    'position' => 'Pozitie (Alege pozitia categoriei in lista. Defaultul este ultima pozitie)',
 ];
 

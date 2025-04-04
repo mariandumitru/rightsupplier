@@ -18,13 +18,13 @@ class UpdateSubcategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id'                => ['required', 'integer', 'exists:subcategories,id'],
-            'category_id'       => ['required', 'integer', 'exists:categories,id'],
-            'name'              => ['nullable', 'string'],
-            'name_ro'           => ['nullable', 'string'],
-            'description'       => ['nullable', 'string'],
-            'description_ro'    => ['nullable', 'string'],
-            'subcategory_image' => ['nullable', 'image'],
+            'id'             => ['required', 'integer', 'exists:subcategories,id'],
+            'category_id'    => ['required', 'integer', 'exists:categories,id'],
+            'name'           => ['nullable', 'string'],
+            'name_ro'        => ['nullable', 'string'],
+            'description'    => ['nullable', 'string'],
+            'description_ro' => ['nullable', 'string'],
+            'image_url'      => ['nullable', 'image'],
         ];
     }
 }

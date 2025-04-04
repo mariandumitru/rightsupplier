@@ -79,15 +79,16 @@ class CategoryController extends Controller
 
     public function create(): View
     {
-        return view('admin.categories.create');
+        $maxExistingPosition = Category::orderBy('position', 'desc')->first()->position;
+
+        return view('admin.categories.create', ['maxPosition' => $maxExistingPosition + 1]);
     }
 
     public function store(StoreCategoryRequest $request, CategoryServiceInterface $service, FileServiceInterface $fileService): RedirectResponse
     {
-
         try {
             $validated = $request->validated();
-            $category  = $service->create($validated);
+            $category = $service->create($validated);
 
             if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
                 $fileService->uploadCategoryImage($category);

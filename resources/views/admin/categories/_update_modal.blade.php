@@ -54,16 +54,16 @@
                         </div>
                         <div class="mb-6">
                             <label
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    for="subcategory_image"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                for="image_url"
                             >
                                 Upload image
                             </label>
                             <input
-                                    class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
-                                    id="category_image"
-                                    name="category_image"
-                                    type="file"
+                                class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                                id="category_image"
+                                name="category_image"
+                                type="file"
                             >
                             <x-input-error :messages="$errors->get('category_image')" class="mt-2" />
                         </div>

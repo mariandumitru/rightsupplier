@@ -185,6 +185,6 @@ return [
     'create_new_subcategory'              => "Didn't find what you were looking for? Add a new subcategory and it will become available as soon as it is approved.",
     'pending_subcategory_success' => 'Success! Your request was submitted and is now processed for approval.',
     'browse_more_categories' => 'Browse more categories',
-    'position' => 'Position',
+    'position' => 'Position (Choose the position of the category in the list. The default is the last position)',
 ];
 

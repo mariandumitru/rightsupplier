@@ -26,7 +26,8 @@
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
                                 <option value="">Select Category</option>
                                 @foreach($categories as $category)
-                                    <option value="{{ $category->id }}" {{ $subcategory->category->id === $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                                    <option
+                                        value="{{ $category->id }}" {{ $subcategory->category->id === $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
                                 @endforeach
                             </select>
                             @error('categoryId') <span>{{ $message }}</span> @enderror
@@ -68,26 +69,27 @@
                         <div class="mb-6">
                             <label
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                for="subcategory_image"
+                                for=image_url"
                             >
                                 Upload image
                             </label>
                             <input
                                 class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
-                                id="subcategory_image"
-                                name="subcategory_image"
+                                id=image_url"
+                                name=image_url"
                                 type="file"
                             >
-                            <x-input-error :messages="$errors->get('subcategory_image')" class="mt-2" />
+                            <x-input-error :messages="$errors->get('image_url')" class="mt-2" />
                         </div>
                         <button type="submit"
                                 data-modal-hide="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
                                 class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
                             Save
                         </button>
-                        <button data-modal-hide="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
-                                type="button"
-                                class="text-red-500 bg-white hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">Cancel
+                        <button
+                            data-modal-hide="update-subcategory-modal-{{ $subcategory->name }}-{{ $subcategory->id }}"
+                            type="button"
+                            class="text-red-500 bg-white hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">Cancel
                         </button>
                     </form>
                 </div>

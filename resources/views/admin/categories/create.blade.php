@@ -42,13 +42,13 @@
                         <div class="mb-3 mr-1">
                             <x-input-label for="position" :value="__('categories.position')" />
                             <x-text-input type="number"
-                                          min="0"
+                                          min="1"
                                           id="position"
                                           name="position"
-                                          value="0"
+                                          value="{{ $maxPosition }}"
                                           class="w-full"
                             />
-                            <x-input-error :messages="$errors->get('quantity')" class="mt-2" />
+                            <x-input-error :messages="$errors->get('position')" class="mt-2" />
                         </div>
                         <div class="mb-6">
                             <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"

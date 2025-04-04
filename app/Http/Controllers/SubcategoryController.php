@@ -17,51 +17,56 @@ use Illuminate\View\View;
 
 class SubcategoryController extends Controller
 {
-    public function create(int $categoryId):View
+    public function create(int $categoryId): View
     {
         $category = Category::find($categoryId);
 
         return view('admin.subcategories.create', ['category' => $category]);
     }
 
-    public function store(
-        StoreSubcategoryRequest $request,
-        FileServiceInterface $fileService
-        ): RedirectResponse {
-        $validated = $request->validated();
-        $subcategory = Subcategory::create($validated);
+    public function store(StoreSubcategoryRequest $request, FileServiceInterface $fileService): RedirectResponse
+    {
+        try {
+            $validated   = $request->validated();
+            $subcategory = Subcategory::create($validated);
 
-        if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
-            $fileService->uploadSubcategoryImage($subcategory);
+            if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
+                $fileService->uploadSubcategoryImage($subcategory);
+            }
+
+            return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
+        } catch (\Exception $e) {
+            Log::error(sprintf('ERROR: Could not store subcategory. Got: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
         }
-
-        return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
     }
 
-    public function createFromPendingSubcategory(int $pendingSubcategoryId):View
+    public function createFromPendingSubcategory(int $pendingSubcategoryId): View
     {
         $pendingSubcategory = PendingSubcategory::find($pendingSubcategoryId);
-        $categories = Category::all();
+        $categories         = Category::all();
 
         return view(
             'admin.subcategories.create_from_pending',
             [
                 'pendingSubcategory' => $pendingSubcategory,
-                'categories' => $categories,
+                'categories'         => $categories,
             ]
         );
     }
 
     public function storeFromPendingSubcategory(
         StoreSubcategoryFromPendingRequest $request,
-        SubcategoryServiceInterface $service,
-        FileServiceInterface $fileService
-    ): RedirectResponse {
+        SubcategoryServiceInterface        $service,
+        FileServiceInterface               $fileService
+    ): RedirectResponse
+    {
         try {
-            $validated = $request->validated();
+            $validated   = $request->validated();
             $subcategory = $service->createSubcategory($validated);
 
-            if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
+            if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
                 $fileService->uploadSubcategoryImage($subcategory);
             }
 
@@ -75,15 +80,12 @@ class SubcategoryController extends Controller
         }
     }
 
-    public function update(
-        UpdateSubcategoryRequest $request,
-        FileServiceInterface $fileService,
-    ): RedirectResponse {
-        $validated = $request->validated();
-
+    public function update(UpdateSubcategoryRequest $request, FileServiceInterface $fileService): RedirectResponse
+    {
+        $validated   = $request->validated();
         $subcategory = Subcategory::findOrFail($validated['id']);
 
-        if ($request->hasFile('subcategory_image') && $request->file('subcategory_image')->isValid()) {
+        if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
             $fileService->uploadSubcategoryImage($subcategory);
         }
 
