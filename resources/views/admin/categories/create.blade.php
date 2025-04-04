@@ -4,7 +4,8 @@
             <div
                 class="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
                 <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('category.store') }}" enctype="multipart/form-data">
+                    <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('category.store') }}"
+                          enctype="multipart/form-data">
                         @csrf
                         <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                             Add a new category
@@ -37,6 +38,17 @@
                                       class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500"
                             ></textarea>
                             <x-input-error :messages="$errors->get('description_ro')" class="mt-2" />
+                        </div>
+                        <div class="mb-3 mr-1">
+                            <x-input-label for="position" :value="__('categories.position')" />
+                            <x-text-input type="number"
+                                          min="1"
+                                          id="position"
+                                          name="position"
+                                          value="{{ $maxPosition }}"
+                                          class="w-full"
+                            />
+                            <x-input-error :messages="$errors->get('position')" class="mt-2" />
                         </div>
                         <div class="mb-6">
                             <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"

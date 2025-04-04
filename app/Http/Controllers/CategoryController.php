@@ -44,7 +44,7 @@ class CategoryController extends Controller
             'categories.demand_categories',
             [
                 'allCategories' => Category::orderBy('position', 'asc')->get(),
-                'company' => $company,
+                'company'       => $company,
             ]
         );
     }
@@ -71,7 +71,7 @@ class CategoryController extends Controller
 
     public function showForAdmin(string $slug): View
     {
-        $category   = Category::where('slug', $slug)->firstOrFail();
+        $category = Category::where('slug', $slug)->firstOrFail();
         $categories = Category::all();
 
         return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
@@ -79,19 +79,16 @@ class CategoryController extends Controller
 
     public function create(): View
     {
-        return view('admin.categories.create');
+        $maxExistingPosition = Category::orderBy('position', 'desc')->first()->position;
+
+        return view('admin.categories.create', ['maxPosition' => $maxExistingPosition + 1]);
     }
 
-    public function store(
-        StoreCategoryRequest     $request,
-        FileServiceInterface     $fileService,
-        CategoryServiceInterface $service
-    ): RedirectResponse
+    public function store(StoreCategoryRequest $request, CategoryServiceInterface $service, FileServiceInterface $fileService): RedirectResponse
     {
-
         try {
             $validated = $request->validated();
-            $category  = $service->create($validated);
+            $category = $service->create($validated);
 
             if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
                 $fileService->uploadCategoryImage($category);

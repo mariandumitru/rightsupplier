@@ -34,14 +34,26 @@ class CategoryService implements CategoryServiceInterface
 
     public function create(array $validated): Category
     {
-        $slug              = Str::slug(strtolower($validated['name']));
-        $validated['slug'] = $slug;
+        $slug                = Str::slug(strtolower($validated['name']));
+        $validated['slug']   = $slug;
+        $maxExistingPosition = Category::orderBy('position', 'desc')->first()->position;
 
         if (empty($validated['position'])) {
-            $maxExistingPosition = Category::orderBy('position', 'desc')->first()->position;
-
             $validated['position'] = $maxExistingPosition + 1;
+
+            return Category::create($validated);
+
         }
+
+        if ($validated['position'] > $maxExistingPosition) {
+            $validated['position'] = $maxExistingPosition + 1;
+
+            return Category::create($validated);
+        }
+
+        $validated['position'] = max(1, min((int) $validated['position'], $maxExistingPosition + 1));
+        Category::where('position', '>=', $validated['position'])->increment('position');
+
 
         return Category::create($validated);
     }

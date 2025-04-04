@@ -114,7 +114,7 @@ class FileService implements FileServiceInterface
             $firstMedia->delete();
         }
 
-        $image                  = $subcategory->addMediaFromRequest('subcategory_image')->toMediaCollection('subcategory_images');
+        $image                  = $subcategory->addMediaFromRequest('image_url')->toMediaCollection('subcategory_images');
         $subcategory->image_url = $image->getUrl();
         $subcategory->save();
     }

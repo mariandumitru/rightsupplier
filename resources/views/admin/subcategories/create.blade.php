@@ -46,17 +46,17 @@
                         <div class="mb-6">
                             <label
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                for="subcategory_image"
+                                for="image_url"
                             >
                                 Upload file
                             </label>
                             <input
                                 class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
-                                id="subcategory_image"
-                                name="subcategory_image"
+                                id="image_url"
+                                name="image_url"
                                 type="file"
                             >
-                            <x-input-error :messages="$errors->get('subcategory_image')" class="mt-2" />
+                            <x-input-error :messages="$errors->get('image_url')" class="mt-2" />
                         </div>
                         <button
                             type="submit"
