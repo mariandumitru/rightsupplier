@@ -44,7 +44,7 @@ class CategoryController extends Controller
             'categories.demand_categories',
             [
                 'allCategories' => Category::orderBy('position', 'asc')->get(),
-                'company' => $company,
+                'company'       => $company,
             ]
         );
     }
@@ -71,7 +71,7 @@ class CategoryController extends Controller
 
     public function showForAdmin(string $slug): View
     {
-        $category   = Category::where('slug', $slug)->firstOrFail();
+        $category = Category::where('slug', $slug)->firstOrFail();
         $categories = Category::all();
 
         return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
@@ -82,11 +82,7 @@ class CategoryController extends Controller
         return view('admin.categories.create');
     }
 
-    public function store(
-        StoreCategoryRequest     $request,
-        FileServiceInterface     $fileService,
-        CategoryServiceInterface $service
-    ): RedirectResponse
+    public function store(StoreCategoryRequest $request, CategoryServiceInterface $service, FileServiceInterface $fileService): RedirectResponse
     {
 
         try {

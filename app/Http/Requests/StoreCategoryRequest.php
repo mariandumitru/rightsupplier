@@ -18,9 +18,10 @@ class StoreCategoryRequest extends FormRequest
         return [
             'name'           => ['required', 'string', Rule::unique('categories', 'name')],
             'name_ro'        => ['required', 'string', Rule::unique('categories', 'name_ro')],
+            'category_image' => ['required', 'image'],
             'description'    => ['nullable', 'string'],
             'description_ro' => ['nullable', 'string'],
-            'category_image' => ['required', 'image']
+            'position'       => ['nullable', 'integer', 'min:1'],
         ];
     }
 }
