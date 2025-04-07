@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Subcategory;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
@@ -24,7 +25,7 @@ class CustomPathGenerator implements PathGenerator
         }
 
         if ($media->model instanceof Subcategory) {
-            return sprintf('categories/%s/', strtolower($media->model->name));
+            return sprintf('categories/%s/', strtolower(Str::slug($media->model->name)));
         }
 
         return '';
