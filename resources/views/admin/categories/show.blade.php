@@ -39,7 +39,7 @@
                     <div
                         class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                         <h2 class="text-gray-900 dark:text-white font-bold mb-2 ml-2">{{ App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}</h2>
-                        <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) ?? ''}}">
+                        <img class="w-full h-auto object-cover" src="{{ url($subcategory->image_url) ?? ''}}"
                              alt="{{ $subcategory->name }}" />
                         <div class="flex">
                             <div class="m-1 md:m-3">
