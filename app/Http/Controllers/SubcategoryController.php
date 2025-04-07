@@ -31,7 +31,7 @@ class SubcategoryController extends Controller
             $subcategory = Subcategory::create($validated);
 
             if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
-                $fileService->uploadSubcategoryImage($subcategory);
+                $fileService->getSubcategoryImageUrl($subcategory);
             }
 
             return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
@@ -67,7 +67,7 @@ class SubcategoryController extends Controller
             $subcategory = $service->createSubcategory($validated);
 
             if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
-                $fileService->uploadSubcategoryImage($subcategory);
+                $fileService->getSubcategoryImageUrl($subcategory);
             }
 
             $service->createOfferOrDemand($validated, $subcategory->id);
@@ -86,7 +86,7 @@ class SubcategoryController extends Controller
         $subcategory = Subcategory::findOrFail($validated['id']);
 
         if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
-            $fileService->uploadSubcategoryImage($subcategory);
+            $validated['image_url'] = $fileService->getSubcategoryImageUrl($subcategory);
         }
 
         $subcategory->update($validated);

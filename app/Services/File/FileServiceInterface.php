@@ -18,5 +18,5 @@ interface FileServiceInterface
 
     public function uploadCategoryImage(Category $category): void;
 
-    public function uploadSubcategoryImage(Subcategory $subcategory): void;
+    public function getSubcategoryImageUrl(Subcategory $subcategory): string;
 }

@@ -106,17 +106,11 @@ class FileService implements FileServiceInterface
      * @throws FileIsTooBig
      * @throws FileDoesNotExist
      */
-    public function uploadSubcategoryImage(Subcategory $subcategory): void
+    public function getSubcategoryImageUrl(Subcategory $subcategory): string
     {
-        $firstMedia = $subcategory->getFirstMedia('subcategory_images');
-
-        if (!is_null($firstMedia)) {
-            $firstMedia->delete();
-        }
-
         $image                  = $subcategory->addMediaFromRequest('image_url')->toMediaCollection('subcategory_images');
-        $subcategory->image_url = $image->getUrl();
-        $subcategory->save();
+
+        return $image->getUrl();
     }
 
     private function buildInvoiceData(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): array
