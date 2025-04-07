@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Category;
+use App\Models\Subcategory;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -20,6 +21,16 @@ class CustomPathGenerator implements PathGenerator
             $companyName = !is_null($media->model->company) ? strtolower($media->model->company->name) : strtolower($media->model->getFullName());
 
             return sprintf('customers/%s/%s/', $companyName, $media->collection_name);
+        }
+
+        if ($media->model instanceof Subcategory) {
+            $category = $media->model->category;
+
+            if ($category) {
+                return sprintf('categories/%s/%s/', strtolower($category->name), strtolower($media->model->name));
+            }
+
+            return sprintf('categories/%s/', strtolower($media->model->name));
         }
 
         return '';
