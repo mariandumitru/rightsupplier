@@ -22,7 +22,7 @@ class StoreSubcategoryRequest extends FormRequest
             'name_ro'        => ['required', 'string', 'min:2', Rule::unique('subcategories', 'name_ro')],
             'description'    => ['nullable', 'string'],
             'description_ro' => ['nullable', 'string'],
-            'image_url'      => ['required', 'image'],
+            'image_url'      => ['nullable', 'image'],
         ];
     }
 
