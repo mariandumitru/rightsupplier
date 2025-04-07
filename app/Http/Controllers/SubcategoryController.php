@@ -31,7 +31,8 @@ class SubcategoryController extends Controller
             $subcategory = Subcategory::create($validated);
 
             if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
-                $fileService->getSubcategoryImageUrl($subcategory);
+                $subcategory->image_url = $fileService->getSubcategoryImageUrl($subcategory);
+                $subcategory->save();
             }
 
             return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
