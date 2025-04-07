@@ -25,7 +25,7 @@ class CustomPathGenerator implements PathGenerator
         }
 
         if ($media->model instanceof Subcategory) {
-            return sprintf('categories/%s/', strtolower(Str::slug($media->model->name)));
+            return sprintf('categories/%s/', strtolower(Str::slug($media->model->category->name)));
         }
 
         return '';
