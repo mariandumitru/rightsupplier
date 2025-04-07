@@ -93,10 +93,9 @@ class CompanyController extends Controller
 
             return redirect()->route('pages.dashboard');
         } catch (\Exception $e) {
-            [$field, $message] = explode('|', $e->getMessage());
             Log::error('Error: Unable to edit company ' . $e->getMessage());
 
-            return redirect()->back()->withErrors([$field => $message])->withInput();
+            return redirect()->route('error.generic');
         }
     }
 
