@@ -6,34 +6,23 @@ use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Offering;
 use App\Models\User;
+use Illuminate\Support\Collection;
 
 class StatsService implements StatsServiceInterface
 {
     public function getStatsForAdmin(): array
     {
-        $suppliersWithoutOffers = Company::whereHas('user', function ($query) {
-            $query->role('seller');
-        })->doesntHave('offerings')->count();
+        $suppliersWithoutOffers = $this->getSuppliersWithoutOffers()->count();
 
-        $clientsWithoutDemands = Company::whereHas('user', function ($query) {
-            $query->role('buyer');
-        })->doesntHave('demands')->count();
+        $clientsWithoutDemands = $this->getBuyersWithoutDemands()->count();
 
-        $suppliersWithoutLeads = Company::whereHas('user', function ($query) {
-            $query->role('seller');
-        })->doesntHave('leads')->count();
+        $suppliersWithoutLeads = $this->getSuppliersWithoutLeads()->count();
 
-        $suppliersWithOffers = Company::whereHas('user', function ($query) {
-            $query->role('seller');
-        })->whereHas('offerings')->count();
+        $suppliersWithOffers = $this->getSuppliersWithOffers()->count();
 
-        $clientsWithDemands = Company::whereHas('user', function ($query) {
-            $query->role('buyer');
-        })->whereHas('demands')->count();
+        $suppliersWithLeads = $this->getSuppliersWithLeads()->count();
 
-        $suppliersWithLeads = Company::whereHas('user', function ($query) {
-            $query->role('seller');
-        })->whereHas('leads')->count();
+        $clientsWithDemands = $this->getBuyersWithDemands()->count();
 
         return [
             'with'    => [
@@ -53,5 +42,47 @@ class StatsService implements StatsServiceInterface
                 'suppliersWithoutLeads'        => ['suppliers without leads', $suppliersWithoutLeads],
             ],
         ];
+    }
+
+    public function getSuppliersWithoutOffers(): Collection
+    {
+        return Company::whereHas('user', function ($query) {
+            $query->role('seller');
+        })->doesntHave('offerings')->get();
+    }
+
+    public function getSuppliersWithoutLeads(): Collection
+    {
+        return Company::whereHas('user', function ($query) {
+            $query->role('seller');
+        })->doesntHave('leads')->get();
+    }
+
+    public function getBuyersWithoutDemands(): Collection
+    {
+        return Company::whereHas('user', function ($query) {
+            $query->role('buyer');
+        })->doesntHave('demands')->get();
+    }
+
+    public function getSuppliersWithOffers(): Collection
+    {
+        return Company::whereHas('user', function ($query) {
+            $query->role('seller');
+        })->whereHas('offerings')->get();
+    }
+
+    public function getSuppliersWithLeads(): Collection
+    {
+        return Company::whereHas('user', function ($query) {
+            $query->role('seller');
+        })->whereHas('leads')->get();
+    }
+
+    public function getBuyersWithDemands(): Collection
+    {
+        return Company::whereHas('user', function ($query) {
+            $query->role('buyer');
+        })->whereHas('demands')->get();
     }
 }
