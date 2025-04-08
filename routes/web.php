@@ -25,6 +25,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\StatsController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
@@ -207,7 +208,7 @@ Route::middleware('auth')->group(function () {
             'middleware' => RedirectIfUserNotAdmin::class,
         ],
         function () {
-            Route::get('/', [AdminController::class, 'showAdminPage'])->name('admin.index');
+            Route::get('/', [AdminController::class, 'index'])->name('admin.index');
 
             Route::group(['prefix' => '/campaigns'],
                 function () {
@@ -267,12 +268,20 @@ Route::middleware('auth')->group(function () {
             Route::group(
                 ['prefix' => '/demands', 'middleware' => RedirectIfUserNotClient::class],
                 function () {
-                Route::get('/', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
-                Route::get('/create/{categoryId}/{companyId}', [DemandController::class, 'createByAdmin'])->name('admin.demands.create');
-                Route::post('/', [DemandController::class, 'storeByAdmin'])->name('admin.demands.store');
-            });
+                    Route::get('/', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
+                    Route::get('/create/{categoryId}/{companyId}', [DemandController::class, 'createByAdmin'])->name('admin.demands.create');
+                    Route::post('/', [DemandController::class, 'storeByAdmin'])->name('admin.demands.store');
+                }
+            );
 
-            Route::get('/stats', [AdminController::class, 'displayStats'])->name('admin.stats.index');
+            Route::group(
+                ['prefix' => '/stats', 'middleware' => RedirectIfUserNotClient::class],
+                function () {
+                    Route::get('/', [StatsController::class, 'index'])->name('admin.stats.index');
+                    Route::get('/suppliers-without-offers', [StatsController::class, 'showSuppliersWithoutOffers'])->name('admin.stats.showSuppliersWithoutOffers');
+                    Route::get('/buyers-without-demands', [StatsController::class, 'showBuyersWithoutDemands'])->name('admin.stats.showBuyersWithoutDemands');
+                }
+            );
         }
     );
 
