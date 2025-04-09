@@ -60,16 +60,16 @@
             </iframe>
         </noscript>
         @include('layouts.navigation.index')
-        @if(session()->has('impersonator_id'))
-            <div class="bg-yellow-100 text-yellow-800 px-4 py-2 text-center">
-                <strong>Impersonating:</strong> {{ $user->getFullName() }} |
-                <form action="{{ route('impersonate.stop') }}" method="POST" class="inline">
-                    @csrf
-                    <button type="submit" class="underline">Return to Admin</button>
-                </form>
-            </div>
-        @endif
         <main>
+            @if(session()->has('impersonator_id'))
+                <div class="bg-red-300 text-yellow-800 px-4 py-2 text-center">
+                    <strong class="text-white">Impersonating: {{ $user->getFullName() }}</strong> |
+                    <form action="{{ route('impersonate.stop') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="underline">Return to Admin</button>
+                    </form>
+                </div>
+            @endif
             {{ $slot }}
         </main>
         @include('layouts.footer')

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
@@ -51,6 +52,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/generate-image/{text}/{width}/{height}', [ImageController::class, 'generateImage'])->name('generate-image');
 
     Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
+
+    Route::post('stop-impersonation', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
 
     require __DIR__ . '/profile.php';
 

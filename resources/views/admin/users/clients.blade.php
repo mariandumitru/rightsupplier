@@ -33,8 +33,11 @@
                                 <th scope="col" class="px-5 py-3">
                                     Address
                                 </th>
-                                <th>
-                                    Actions
+                                <th scope="col" class="px-5 py-3">
+                                    Login as
+                                </th>
+                                <th scope="col" class="px-5 py-3">
+                                    Delete
                                 </th>
                             </tr>
                         </thead>
@@ -64,17 +67,17 @@
                                             -
                                         @endif
                                     </td>
-                                    <td class="flex">
-                                        @if($client->company)
-                                            <a href="{{ route('admin.categories.index', ['is_demand' => true, 'company_id' => $client->company->id]) }}"
-                                               class="text-indigo-500 font-bold mr-2"
-                                            >
-                                                Add demands
-                                            </a>
-                                        @else
-                                            <span class="text-red-500 font-bold">Company missing</span>
-                                        @endif
-
+                                    <td class="px-5 py-4">
+                                        <form action="{{ route('impersonate.start', ['user' => $client]) }}"
+                                              method="POST">
+                                            @csrf
+                                            <button type="submit"
+                                                    class="text-white bg-blue-400 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-600 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
+                                                Login as {{ $client->first_name }}
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td class="px-5 py-4">
                                         @include('admin.users._delete_modal', ['user' => $client])
                                     </td>
                                 </tr>

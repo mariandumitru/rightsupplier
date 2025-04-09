@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DemandController;
+use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\StatsController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
@@ -18,6 +19,7 @@ Route::group(
         Route::get('/', [AdminController::class, 'index'])->name('admin.index');
         Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
         Route::get('messages', [ContactMessageController::class, 'index'])->name('contact.messages.admin.index');
+        Route::post('impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
 
         require __DIR__ . '/admin_campaigns.php';
 
