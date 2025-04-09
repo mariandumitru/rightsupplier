@@ -17,7 +17,7 @@ class ContactMessageController extends Controller
         return view('pages.contact');
     }
 
-    public function adminIndex(): View
+    public function index(): View
     {
         $messages = ContactMessage::orderBy('created_at', 'desc')->paginate(10);
 

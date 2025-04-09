@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PayPerLeadRequest;
+use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PurchaseCreditsRequest;
+use App\Services\Credit\CreditServiceInterface;
 use App\Services\Payment\PaymentServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
@@ -82,5 +84,20 @@ class PaymentController extends Controller
         $session = $paymentService->createPortalSession($this->authUser());
 
         return redirect($session->url);
+    }
+
+    public function payWithCredit(PayWithCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        try {
+            $service->pay($validated);
+
+            return redirect()->route('leads.index');
+        } catch (Exception $e) {
+            Log::error('Payment with credit failed: ' . $e->getMessage());
+
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
+        }
     }
 }
