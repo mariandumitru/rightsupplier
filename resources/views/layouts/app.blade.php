@@ -1,4 +1,9 @@
-<!DOCTYPE html>
+@php
+    use Illuminate\Support\Facades\Auth;
+
+    $user = Auth::user();
+@endphp
+    <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <!-- Google tag (gtag.js) -->
@@ -14,7 +19,7 @@
 
             gtag('config', 'G-SQKQGJ0PV7', { 'page_path' : window.location.pathname });
 
-            @if(\Illuminate\Support\Facades\Auth::check())
+            @if(Auth::check())
             gtag('set', { 'user_status' : 'authenticated' });
             @else
             gtag('set', { 'user_status' : 'unauthenticated' });
@@ -30,8 +35,8 @@
                             });
                 var f                          = d.getElementsByTagName(s)[ 0 ],
                     j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-                j.async = true;
-                j.src =
+                j.async                        = true;
+                j.src                          =
                     'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
                 f.parentNode.insertBefore(j, f);
             })(window, document, 'script', 'dataLayer', 'GTM-PNPFLHJZ');</script>
@@ -56,6 +61,15 @@
         </noscript>
         @include('layouts.navigation.index')
         <main>
+            @if(session()->has('impersonator_id'))
+                <div class="bg-red-300 text-yellow-800 px-4 py-2 text-center">
+                    <strong class="text-white">Impersonating: {{ $user->getFullName() }}</strong> |
+                    <form action="{{ route('impersonate.stop') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="underline">Return to Admin</button>
+                    </form>
+                </div>
+            @endif
             {{ $slot }}
         </main>
         @include('layouts.footer')
