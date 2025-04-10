@@ -49,11 +49,9 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
-
         $request->session()->forget('language');
-
+        $request->session()->forget('impersonator_id');
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
         return redirect('/');
