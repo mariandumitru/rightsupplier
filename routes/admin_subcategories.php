@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\SubcategoryController;
 use Illuminate\Support\Facades\Route;
 
