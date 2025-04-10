@@ -34,7 +34,7 @@
                     @foreach($subcategories as $subcategory)
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <td class="px-6 py-4">
-                                {{ $subcategory->company->name }}
+                                {{ $subcategory?->company->name }}
                             </td>
                             <td class="px-6 py-4">
                                 {{ $subcategory->name }}
