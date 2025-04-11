@@ -14,11 +14,15 @@
                             {{ __('offer.go_to_your_offer') }}
                         </a>
                     @else
-                        <a href="{{ route('demand.temp.index') }}"
-                           class="m-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 py-1 md:py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                        >
-                            {{ __('demand.complete_demand') }}
-                        </a>
+                        @if($has_temp_demands)
+                            <a href="{{ route('demand.temp.index') }}"
+                               class="m-4 text-white bg-blue-500 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-2 md:px-5 py-1 md:py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                            >
+
+                                {{ __('demand.tmp_demands_count', ['count' => $temp_demands_count]) }}
+
+                            </a>
+                        @endif
                     @endif
                 </div>
             </section>

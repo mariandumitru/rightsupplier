@@ -42,5 +42,9 @@ interface DemandServiceInterface
 
     public function createTempDemand(array $validated): void;
 
+    public function hasTempDemands(): bool;
+
     public function getTempDemands(): Collection;
+
+    public function getTempDemandsCount(): int;
 }

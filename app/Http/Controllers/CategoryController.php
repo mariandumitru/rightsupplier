@@ -6,6 +6,7 @@ use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
 use App\Services\Category\CategoryServiceInterface;
+use App\Services\Demand\DemandServiceInterface;
 use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
@@ -36,17 +37,23 @@ class CategoryController extends Controller
         return view('categories.show', $service->getShowData($category, $slug));
     }
 
-    public function demandIndex(): View
+    public function demandIndex(DemandServiceInterface $demandService): View
     {
-        $company = $this->authUserCompany();
+        try {
+            $company = $this->authUserCompany();
+            $data    = [
+                'has_temp_demands'   => $demandService->hasTempDemands(),
+                'temp_demands_count' => $demandService->getTempDemandsCount(),
+                'allCategories'      => Category::orderBy('position', 'asc')->get(),
+                'company'            => $company,
+            ];
 
-        return view(
-            'categories.demand_categories',
-            [
-                'allCategories' => Category::orderBy('position', 'asc')->get(),
-                'company'       => $company,
-            ]
-        );
+            return view('categories.demand_categories', $data);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not render categories: %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
     }
 
     public function offeringIndex(): View
@@ -71,7 +78,7 @@ class CategoryController extends Controller
 
     public function showForAdmin(string $slug): View
     {
-        $category = Category::where('slug', $slug)->firstOrFail();
+        $category   = Category::where('slug', $slug)->firstOrFail();
         $categories = Category::all();
 
         return view('admin.categories.show', ['category' => $category, 'categories' => $categories]);
@@ -88,7 +95,7 @@ class CategoryController extends Controller
     {
         try {
             $validated = $request->validated();
-            $category = $service->create($validated);
+            $category  = $service->create($validated);
 
             if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
                 $fileService->uploadCategoryImage($category);
