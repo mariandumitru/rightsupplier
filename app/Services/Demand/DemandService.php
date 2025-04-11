@@ -106,10 +106,6 @@ class DemandService implements DemandServiceInterface
 
     public function getTempDemandsCount(): int
     {
-        if (!$this->hasTempDemands()) {
-            return 0;
-        }
-
         return $this->getTempDemands()->count();
     }
 

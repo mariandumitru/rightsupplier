@@ -39,17 +39,21 @@ class CategoryController extends Controller
 
     public function demandIndex(DemandServiceInterface $demandService): View
     {
-        $company = $this->authUserCompany();
-
-        return view(
-            'categories.demand_categories',
-            [
+        try {
+            $company = $this->authUserCompany();
+            $data    = [
                 'has_temp_demands'   => $demandService->hasTempDemands(),
                 'temp_demands_count' => $demandService->getTempDemandsCount(),
                 'allCategories'      => Category::orderBy('position', 'asc')->get(),
                 'company'            => $company,
-            ]
-        );
+            ];
+
+            return view('categories.demand_categories', $data);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not render categories: %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
     }
 
     public function offeringIndex(): View
