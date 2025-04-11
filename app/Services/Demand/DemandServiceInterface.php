@@ -45,4 +45,6 @@ interface DemandServiceInterface
     public function hasTempDemands(): bool;
 
     public function getTempDemands(): Collection;
+
+    public function getTempDemandsCount(): int;
 }

@@ -104,6 +104,15 @@ class DemandService implements DemandServiceInterface
         return TempDemand::where('uuid', Session::get(self::TEMP_DEMAND_SESSION_KEY))->count() > 0;
     }
 
+    public function getTempDemandsCount(): int
+    {
+        if (!$this->hasTempDemands()) {
+            return 0;
+        }
+
+        return $this->getTempDemands()->count();
+    }
+
     /**
      * @throws Exception
      */
