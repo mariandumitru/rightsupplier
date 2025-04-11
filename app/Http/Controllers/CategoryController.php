@@ -6,6 +6,7 @@ use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
 use App\Services\Category\CategoryServiceInterface;
+use App\Services\Demand\DemandServiceInterface;
 use App\Services\File\FileServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
@@ -36,13 +37,14 @@ class CategoryController extends Controller
         return view('categories.show', $service->getShowData($category, $slug));
     }
 
-    public function demandIndex(): View
+    public function demandIndex(DemandServiceInterface $demandService): View
     {
         $company = $this->authUserCompany();
 
         return view(
             'categories.demand_categories',
             [
+                'has_temp_demands' => $demandService->hasTempDemands(),
                 'allCategories' => Category::orderBy('position', 'asc')->get(),
                 'company'       => $company,
             ]
