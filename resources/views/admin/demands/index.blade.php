@@ -8,7 +8,7 @@
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M13 5H1m0 0 4 4M1 5l4-4" />
                 </svg>
-                <span class="ml-3">{{ __('dashboard.back_to_dashboard') }}</span>
+                <span class="ml-3">Back to clients list</span>
             </a>
         </div>
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
