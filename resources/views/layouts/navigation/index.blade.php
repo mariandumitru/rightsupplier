@@ -8,6 +8,8 @@
             </div>
         @endif
         @include('components.user-menu')
+{{--        @include('notifications.bell-icon')--}}
+        <livewire:notification-icon />
         @include('components.navigation-list')
         @include('users.forms.upload_profile_image_modal')
         @include('companies.forms.upload_logo_modal')

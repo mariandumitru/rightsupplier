@@ -2,7 +2,6 @@
 
 namespace App\Jobs;
 
-use App\Dto\NotificationHistoryDto;
 use App\Notifications\UserCompanyReminderNotification;
 use App\Services\Notification\NotificationServiceInterface;
 use Exception;
@@ -30,14 +29,9 @@ class SendCompanyReminderNotifications implements ShouldQueue
     {
         foreach ($this->users as $user) {
             try {
-                $notificationDto = new NotificationHistoryDto(
-                    user: $user,
-                    notificationName: NotificationServiceInterface::USER_COMPANY_REMINDER
-                );
                 Bus::chain(
                     [
                         new NotifyUser($user, new UserCompanyReminderNotification()),
-                        new CreateNotificationHistory($notificationDto),
                     ]
                 )->dispatch();
             } catch (Exception $e) {

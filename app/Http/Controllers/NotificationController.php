@@ -4,13 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Imports\InvitationImport;
 use App\Models\MembershipInvitation;
+use App\Models\Notification;
 use App\Services\Notification\NotificationServiceInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 
 class NotificationController extends Controller
 {
+    public function index()
+    {
+        $unreadNotifications = Notification::where('user_id', Auth::id())
+                                           ->whereNull('read_at')
+                                           ->orderBy('created_at', 'desc')
+                                           ->paginate(15); // or whatever
+
+        return view('notifications.index', compact('unreadNotifications'));
+    }
+
     public function createMembershipInvitation(): View
     {
         $invitations = MembershipInvitation::orderBy('status', 'asc')->paginate(50);

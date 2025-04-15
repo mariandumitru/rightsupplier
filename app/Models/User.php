@@ -119,6 +119,6 @@ class User extends Authenticatable implements HasMedia
 
     public function notifications(): HasMany
     {
-        return $this->hasMany(NotificationHistory::class);
+        return $this->hasMany(Notification::class);
     }
 }
