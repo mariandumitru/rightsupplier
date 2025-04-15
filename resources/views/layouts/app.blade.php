@@ -59,7 +59,8 @@
                     style="display:none;visibility:hidden">
             </iframe>
         </noscript>
-        @include('layouts.navigation.index')
+{{--        @include('layouts.navigation.index')--}}
+        @include('layouts.navigation.index_top')
         <main>
             @if(session()->has('impersonator_id'))
                 <div class="bg-red-300 text-yellow-800 px-4 py-2 text-center">
