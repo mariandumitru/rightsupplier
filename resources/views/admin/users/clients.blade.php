@@ -19,13 +19,13 @@
                                     Name
                                 </th>
                                 <th scope="col" class="px-5 py-3">
+                                    Contact
+                                </th>
+                                <th scope="col" class="px-5 py-3">
+                                    Demands count
+                                </th>
+                                <th scope="col" class="px-5 py-3">
                                     Email
-                                </th>
-                                <th scope="col" class="px-5 py-3">
-                                    Company email
-                                </th>
-                                <th scope="col" class="px-5 py-3">
-                                    Company name
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Company phone
@@ -45,31 +45,32 @@
                             @foreach($clients as $client)
                                 <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                                     <td class="px-5 py-4">
-                                        @if(!is_null($client->company))
+                                        @if($client->company)
                                             <a href="{{ route('admin.demands.index', ['companyId' => $client->company->id]) }}"
                                                class="text-indigo-500">
-                                                {{ $client->getFullName() }}
+                                                {{ $client->company->name }}
                                             </a>
                                         @else
-                                            {{ $client->getFullName() }}
+                                            <span class="text-red-500">company details missing</span>
                                         @endif
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $client->email }}
+                                        {{ $client->getFullName() }}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $client->company ? $client->company->email : ''}}
+                                        {{ $client->company ? $client->company->demands->count() : 0}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $client->company ? $client->company->name : ''}}
+                                        {{ $client->email }}, <br /> {{ $client->company ? $client->company->email : ''}}
                                     </td>
                                     <td class="px-5 py-4">
                                         {{ $client->company ? $client->company->phone : ''}}
                                     </td>
                                     <td class="px-5 py-4">
                                         @if($client->company instanceof \App\Models\Company && $client->company->address instanceof \App\Models\Address)
-                                            {{ $client->company ? $client->company->address->city : ''}},
-                                            {{ $client->company ? $client->company->address->country : ''}}
+                                            {{ $client->company ? $client->company->address?->city : ''}}, <br />
+                                            {{ $client->company ? $client->company->address?->state : ''}}
+                                            {{ $client->company ? $client->company->address?->address : ''}}
                                         @else
                                             -
                                         @endif
@@ -80,7 +81,7 @@
                                             @csrf
                                             <button type="submit"
                                                     class="text-white bg-blue-400 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-600 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
-                                                Login as {{ $client->first_name }}
+                                                {{ $client->first_name }}
                                             </button>
                                         </form>
                                     </td>
