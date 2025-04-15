@@ -3,7 +3,7 @@
         <div class="flex justify-between items-center h-16">
             <!-- Left: Logo -->
             <div class="flex items-center">
-                <a href="/" class="flex-shrink-0 text-xl font-bold text-gray-800 dark:text-white">YourLogo</a>
+                <a href="/" class="flex-shrink-0 text-xl font-bold text-gray-800 dark:text-white">@include('layouts.logo')</a>
             </div>
 
             <!-- Center: Nav Links (hidden on mobile) -->
