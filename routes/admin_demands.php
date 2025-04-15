@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(
     ['prefix' => '/demands', 'middleware' => RedirectIfUserNotClient::class],
     function () {
-        Route::get('/', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
+        Route::get('/{companyId}', [DemandController::class, 'indexForAdmin'])->name('admin.demands.index');
         Route::get('/create/{categoryId}/{companyId}', [DemandController::class, 'createByAdmin'])->name('admin.demands.create');
         Route::post('/', [DemandController::class, 'storeByAdmin'])->name('admin.demands.store');
     }

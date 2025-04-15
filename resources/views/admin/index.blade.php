@@ -14,7 +14,7 @@
                 @include('admin._emails')
                 @include('admin._messages')
                 @include('admin._search_results')
-                @include('admin._demands')
+{{--                @include('admin._demands')--}}
                 @include('admin._pending_subcategories')
                 @include('admin._categories')
             </div>
