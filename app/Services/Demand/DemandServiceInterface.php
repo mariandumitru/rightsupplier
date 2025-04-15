@@ -2,6 +2,7 @@
 
 namespace App\Services\Demand;
 
+use App\Models\Company;
 use App\Models\Demand;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -34,7 +35,7 @@ interface DemandServiceInterface
 
     public function createDemandsFromTemp(int $companyId): void;
 
-    public function getDemandsGroupedByCategory(): LengthAwarePaginator;
+    public function getDemandsGroupedByCategory(Company $company): LengthAwarePaginator;
 
     public function getDemands(array $demandsIds): Collection;
 

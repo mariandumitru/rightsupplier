@@ -5,6 +5,7 @@ namespace App\Services\Demand;
 use App\Jobs\CreateLeadFromDemand;
 use App\Jobs\DeleteTempDemands;
 use App\Jobs\NotifyAdmins;
+use App\Models\Company;
 use App\Models\Demand;
 use App\Models\TempDemand;
 use App\Traits\AuthUser;
@@ -47,9 +48,9 @@ class DemandService implements DemandServiceInterface
         return $demand;
     }
 
-    public function getDemandsGroupedByCategory(): LengthAwarePaginator
+    public function getDemandsGroupedByCategory(Company $company): LengthAwarePaginator
     {
-        $grouped = $this->authUserCompany()->demands
+        $grouped = $company->demands
             ->mapToGroups(function ($demand) {
                 $categoryId = $demand->subcategory->category->id;
 

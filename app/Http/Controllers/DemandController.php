@@ -29,7 +29,8 @@ class DemandController extends Controller
 
     public function index(DemandServiceInterface $service): View
     {
-        $demands = $service->getDemandsGroupedByCategory();
+        $company = $this->authUserCompany();
+        $demands = $service->getDemandsGroupedByCategory($company);
 
         return view('demands.index', ['demandsGrouped' => $demands]);
     }
@@ -161,11 +162,18 @@ class DemandController extends Controller
 
 //    --------------------------------- ADMIN ------------------------------------------------------------------
 
-    public function indexForAdmin(): View
+    public function indexForAdmin(DemandServiceInterface $service, int $companyId): View
     {
-        $buyers = Company::with(['demands.buyer'])->paginate(20);
+        try {
+            $company = Company::findOrFail($companyId);
+            $demands = $service->getDemandsGroupedByCategory($company);
 
-        return view('admin.demands.index', ['buyers' => $buyers]);
+            return view('admin.demands.index', ['demandsGrouped' => $demands, 'company' => $company]);
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to get demands for ' . $company->name . ': ' . $e->getMessage());
+
+            return view('errors.generic');
+        }
     }
 
     public function createByAdmin(int $categoryId, int $companyId): View

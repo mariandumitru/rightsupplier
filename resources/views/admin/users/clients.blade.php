@@ -45,7 +45,14 @@
                             @foreach($clients as $client)
                                 <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                                     <td class="px-5 py-4">
-                                        {{ $client->getFullName() }}
+                                        @if(!is_null($client->company))
+                                            <a href="{{ route('admin.demands.index', ['companyId' => $client->company->id]) }}"
+                                               class="text-indigo-500">
+                                                {{ $client->getFullName() }}
+                                            </a>
+                                        @else
+                                            {{ $client->getFullName() }}
+                                        @endif
                                     </td>
                                     <td class="px-5 py-4">
                                         {{ $client->email }}
