@@ -84,8 +84,7 @@
                     style="display:none;visibility:hidden">
             </iframe>
         </noscript>
-        @include('layouts.navigation.index_top')
-{{--        @include('layouts.navigation.index')--}}
+        @include('layouts.navigation.index')
         <main>
             {{ $slot }}
         </main>
