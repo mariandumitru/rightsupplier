@@ -56,7 +56,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('stop-impersonation', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
 
-    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+
+    require __DIR__ . '/notifications.php';
 
     require __DIR__ . '/profile.php';
 

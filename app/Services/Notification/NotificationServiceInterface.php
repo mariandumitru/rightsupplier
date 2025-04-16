@@ -2,6 +2,7 @@
 
 namespace App\Services\Notification;
 
+use App\Dto\CreateNotificationDto;
 use Illuminate\Support\Collection;
 
 interface NotificationServiceInterface
@@ -17,4 +18,6 @@ interface NotificationServiceInterface
 
     public function saveBulkMembershipInvitations(Collection $emailsChunks): void;
     public function sendAutomatedMembershipInvitations(): void;
+
+    public function createNotification(CreateNotificationDto $dto): void;
 }

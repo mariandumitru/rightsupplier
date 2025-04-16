@@ -26,11 +26,9 @@
         </div>
         <div class="divide-y divide-gray-100 dark:divide-gray-700">
             @foreach ($unreadNotifications as $notification)
-                <a href="#" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700"
-                   wire:click.prevent="markAsRead({{ $notification->id }})">
+                <a href="{{ route('notifications.read', $notification) }}"
+                   class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
                     <div class="shrink-0">
-                        <img class="rounded-full w-11 h-11" src="/docs/images/people/profile-picture-1.jpg"
-                             alt="Jese image">
                         <div
                             class="absolute flex items-center justify-center w-5 h-5 ms-6 -mt-5 bg-blue-600 border border-white rounded-full dark:border-gray-800">
                             <svg class="w-2 h-2 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -43,10 +41,10 @@
                         </div>
                     </div>
                     <div class="w-full ps-3">
-                        <div class="text-gray-500 text-sm mb-1.5 dark:text-gray-400">New message from <span
-                                class="font-semibold text-gray-900 dark:text-white">Jese Leos</span>: "Hey, what's up? All set for the presentation?"
-                        </div>
-                        <div class="text-xs text-blue-600 dark:text-blue-500">a few moments ago</div>
+                        <p class="text-gray-500 text-sm mb-1.5 dark:text-gray-400">{{ $notification->title }}</p>
+                        <p class="text-gray-500 text-sm mb-1.5 dark:text-gray-400">{{ $notification->description }}</p>
+                        <div
+                            class="text-xs text-blue-600 dark:text-blue-500">{{ $notification->created_at?->diffForHumans() }}</div>
                     </div>
                 </a>
             @endforeach

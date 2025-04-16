@@ -13,7 +13,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class NotificationController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $unreadNotifications = Notification::where('user_id', Auth::id())
                                            ->whereNull('read_at')
@@ -21,6 +21,15 @@ class NotificationController extends Controller
                                            ->paginate(15); // or whatever
 
         return view('notifications.index', compact('unreadNotifications'));
+    }
+
+    public function markAsRead(Notification $notification): RedirectResponse
+    {
+        abort_unless($notification->user_id === auth()->id(), 403);
+
+        $notification->markAsRead();          // sets read_at = now()
+
+        return redirect()->route($notification->url);
     }
 
     public function createMembershipInvitation(): View
