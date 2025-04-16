@@ -23,8 +23,8 @@
     @endif
 
     @if(Auth::check())
-        @include('components.authenticated-dropdown-list')
+        @include('layouts.navigation._auth-menu')
     @else
-        @include('components.guest-dropdown-list')
+        @include('layouts.navigation._guest-menu')
     @endif
 </div>

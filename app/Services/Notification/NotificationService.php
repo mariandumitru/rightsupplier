@@ -2,13 +2,12 @@
 
 namespace App\Services\Notification;
 
+use App\Dto\CreateNotificationDto;
 use App\Dto\MembershipInvitationDto;
-use App\Dto\NotificationHistoryDto;
 use App\Jobs\SendSignupInvitations;
 use App\Models\MembershipInvitation;
 use App\Models\MembershipInvitation as MembershipInvitationHistory;
-use App\Models\NotificationHistory;
-use Carbon\Carbon;
+use App\Models\Notification;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
@@ -70,38 +69,9 @@ class NotificationService implements NotificationServiceInterface
         }
     }
 
-    public function createNotificationHistory(NotificationHistoryDto $dto): void
+    public function createNotification(CreateNotificationDto $dto): void
     {
-        try {
-            $existingNotification = NotificationHistory::where(
-                [
-                    'user_id' => $dto->getUser()->id,
-                    'name'    => $dto->getNotificationName(),
-                ]
-            )->first();
-
-            if ($existingNotification instanceof NotificationHistory) {
-                $existingNotification->updated_at = Carbon::now();
-                $existingNotification->save();
-            } else {
-                NotificationHistory::create(
-                    [
-                        'user_id'    => $dto->getUser()->id,
-                        'name'       => $dto->getNotificationName(),
-                        'country'    => $dto->getCountry(),
-                        'channel'    => $dto->getChannel(),
-                        'status'     => $dto->getStatus(),
-                        'start_at'   => $dto->getStartAt(),
-                        'end_at'     => $dto->getEndAt(),
-                        'created_at' => Carbon::now(),
-                        'updated_at' => Carbon::now(),
-                    ]
-                );
-            }
-        } catch (\Exception $e) {
-            Log::error(sprintf('Notification history create error: %s', $e->getMessage()));
-        }
-
+        Notification::create($dto->toArray());
     }
 
     private function createMembershipInvitation(MembershipInvitationDto $dto): void

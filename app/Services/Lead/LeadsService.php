@@ -2,7 +2,10 @@
 
 namespace App\Services\Lead;
 
+use App\Dto\CreateNotificationDto;
+use App\Jobs\CreateNotification;
 use App\Jobs\DeleteDemandFromLeads;
+use App\Jobs\SendAddDemandNotification;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Demand;
@@ -13,6 +16,8 @@ use App\Traits\AuthUser;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Log;
 
 class LeadsService implements LeadsServiceInterface
 {
@@ -56,13 +61,27 @@ class LeadsService implements LeadsServiceInterface
                            }
 
                            $this->create($demand, $supplier->id);
+                           $notificationDto = new CreateNotificationDto(
+                               userId:      $supplier->user->id,
+                               title:       __('lead_notification.subject', ['company' => $supplier->name]),
+                               description: __('lead_notification.buyer_identified'),
+                               url:         'leads.index',
+                               type:        'New lead',
+                           );
 
                            $language = App::getLocale();
-                           SendEmail::dispatch(
-                               user:     $supplier->user,
-                               params:   ['user' => $supplier->user, 'language' => $language],
-                               template: MailServiceInterface::NEW_LEAD_TEMPLATE,
-                           );
+
+                           Bus::chain(
+                               [
+                                   new SendEmail(
+                                       user:     $supplier->user,
+                                       params:   ['user' => $supplier->user, 'language' => $language],
+                                       template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+
+                                   ),
+                                   new CreateNotification($notificationDto),
+                               ]
+                           )->dispatch();
                        }
                    });
         } catch (\Exception $e) {
@@ -102,11 +121,25 @@ class LeadsService implements LeadsServiceInterface
         }
 
         $language = App::getLocale();
-        SendEmail::dispatch(
-            user:     $company->user,
-            params:   ['user' => $company->user, 'language' => $language],
-            template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+
+        $notificationDto = new CreateNotificationDto(
+            userId:      $company->user->id,
+            title:       __('lead_notification.subject', ['company' => $company->name]),
+            description: __('lead_notification.buyer_identified'),
+            url:         'leads.index',
+            type:        'New lead',
         );
+
+        Bus::chain(
+            [
+                SendEmail::dispatch(
+                    user:     $company->user,
+                    params:   ['user' => $company->user, 'language' => $language],
+                    template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+                ),
+                new CreateNotification($notificationDto),
+            ]
+        )->dispatch();
     }
 
     public function getLeads(): LengthAwarePaginator
@@ -132,9 +165,17 @@ class LeadsService implements LeadsServiceInterface
 
     public function deleteDemandFromLeads(int $demandId): void
     {
-        $leads = $this->getLeadsByDemandId($demandId);
+        try {
+            $leads = $this->getLeadsByDemandId($demandId);
 
-        DeleteDemandFromLeads::dispatch($leads, $demandId);
+            $leads->chunk(10)->each(function ($chunk) use ($demandId) {
+                Bus::dispatch(new DeleteDemandFromLeads($chunk, $demandId));
+            });
+
+        } catch (\Exception $e) {
+            Log::error('Unable to delete demands from leads: ' . $e->getMessage());
+        }
+
     }
 
     public function getPricePerTier(int $categoriesCount): int
@@ -162,10 +203,15 @@ class LeadsService implements LeadsServiceInterface
         return false;
     }
 
-    private function getLeadsByDemandId(int $demandId): Collection
+    private function getLeadsByDemandId(int $demandId): ?Collection
     {
-        return Lead::all()->filter(function ($lead) use ($demandId) {
-            return in_array($demandId, $lead->demands_ids);
-        });
+        try {
+            return Lead::whereJsonContains('demands_ids', $demandId)->get();
+
+        } catch (\Exception $e) {
+            Log::error('Unable to get leads by demand id: ' . $e->getMessage());
+
+            return null;
+        }
     }
 }

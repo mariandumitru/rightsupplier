@@ -15,12 +15,8 @@
                 <div class="text-center">
                     <img
                         src="{{ $user->getFirstMediaUrl('profile_pictures') }}"
-                        class="mx-auto mb-4 w-12 h-12 md:w-16 md:h-16 rounded-full"
+                        class="mx-auto mb-4 w-8 h-8 md:w-16 md:h-16 rounded-full"
                         alt="Avatar" />
-                    <h5 class="mb-2 text-sm font-medium leading-tight">{{ $user->getFullName() }}</h5>
-                    @if(!is_null($user->company))
-                        <p class="text-neutral-500 dark:text-neutral-400">{{ '@' . $user->company->name }}</p>
-                    @endif
                 </div>
             @else
                 <div
@@ -39,6 +35,6 @@
         @endif
     </button>
     <!-- Dropdown menu -->
-    @include('components.dropdown-menu')
-    @include('components.mobile-dropdown-menu')
+    @include('layouts.navigation._menu-button-dropdown')
+    @include('layouts.navigation._mobile-menu-dropdown')
 </div>

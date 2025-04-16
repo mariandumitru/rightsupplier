@@ -99,10 +99,16 @@ class OfferingController extends Controller
 
     public function delete(OfferingsServiceInterface $service, int $id): RedirectResponse
     {
-        $offering = Offering::find($id);
-        $service->delete($offering);
+        try {
+            $offering = Offering::find($id);
+            $service->delete($offering);
 
-        return redirect()->route('offerings.index');
+            return redirect()->route('offerings.index');
+        } catch (\Exception $e) {
+            Log::error('ERROR: Unable to delete offering: ' . $e->getMessage());
+
+            return redirect()->route('error.generic');
+        }
     }
 
 

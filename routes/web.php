@@ -7,6 +7,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\PurchaseController;
@@ -54,6 +55,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
 
     Route::post('stop-impersonation', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
+
+
+    require __DIR__ . '/notifications.php';
 
     require __DIR__ . '/profile.php';
 
