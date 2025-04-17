@@ -16,10 +16,16 @@ class SearchController extends Controller
 
     public function index(SearchServiceInterface $searchService): View
     {
-        $searches    = $searchService->getSearchedKeywords();
-        $topKeywords = $searchService->getTopSearchedKeywords();
+        try {
+            $searches    = $searchService->getSearchedKeywords();
+            $topKeywords = $searchService->getTopSearchedKeywords();
 
-        return view('admin.search.index', ['searches' => $searches, 'topKeywords' => $topKeywords]);
+            return view('admin.search.index', ['searches' => $searches, 'topKeywords' => $topKeywords]);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Error getting search data. %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
     }
 
     public function globalSearch(SearchRequest $request): RedirectResponse
@@ -40,7 +46,7 @@ class SearchController extends Controller
     {
         try {
             $keyword = $request->query('keyword');
-            $data = $service->getSearchResults($this->authUser(), $keyword);
+            $data    = $service->getSearchResults($this->authUser(), $keyword);
 
             if ($data['categories']->count() === 0) {
                 $service->create($keyword, $this->authUser()?->company->id);
