@@ -35,6 +35,7 @@
                     {{--                    </a>--}}
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('register') }}">
                         @csrf
+                        <input type="text" name="favourite_restaurant" class="hidden">
                         <div class="mb-6">
                             <x-input-label for="role" :value="__('messages.role')" />
                             <select id="role" name="role"
