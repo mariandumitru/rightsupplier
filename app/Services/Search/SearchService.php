@@ -10,27 +10,24 @@ use App\Services\User\UserServiceInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class SearchService implements SearchServiceInterface
 {
-    public function globalSearch(string $keyword): Collection
-    {
-        $subcategories = Subcategory::search($keyword)->get();
-
-        return $subcategories->groupBy(function ($item) {
-            return $item->category->id;
-        });
-    }
-
     public function create(string $keyword, ?int $companyId = null): void
     {
-        $existingSearch = Search::where(['keyword' => $keyword, 'company_id' => $companyId])->first();
+        try {
+            $existingSearch = Search::where(['keyword' => $keyword, 'company_id' => $companyId])->first();
 
-        if (is_null($existingSearch)) {
-            Search::create(['keyword' => $keyword, 'company_id' => $companyId]);
-        } else {
-            $existingSearch->update(['count' => $existingSearch->count + 1]);
+            if (is_null($existingSearch)) {
+                Search::create(['keyword' => $keyword, 'company_id' => $companyId]);
+            } else {
+                $existingSearch->update(['count' => $existingSearch->count + 1]);
+            }
+        } catch (\Exception $e) {
+            Log::error('Error creating search record: ' . $e->getMessage());
         }
+
     }
 
     public function getSearchedKeywords(): LengthAwarePaginator
