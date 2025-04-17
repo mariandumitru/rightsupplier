@@ -23,16 +23,16 @@
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                     <tr>
                         <th scope="col" class="px-6 py-3">
-                            Company
+                            Company | User
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Company Email
+                            Email
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Company Phone
+                            Phone
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Company Country
+                            Country
                         </th>
                         <th scope="col" class="px-6 py-3">
                             Keyword
@@ -55,10 +55,10 @@
                                 {{ $search->company->email }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $search->company->phone }}
+                                {{ $search->company->phone ?? ' - '}}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $search->company->address->country }}
+                                {{ $search->company->address?->country ?? ' - '}}
                             </td>
                             <td class="px-6 py-4">
                                 {{ $search->keyword }}
