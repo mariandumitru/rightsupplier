@@ -121,4 +121,9 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->hasMany(Notification::class);
     }
+
+    public function campaigns(): BelongsToMany
+    {
+        return $this->belongsToMany(Campaign::class)->withTimestamps()->withPivot('awarded_at');
+    }
 }

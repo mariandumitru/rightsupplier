@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
 
 return [
@@ -20,7 +21,7 @@ return [
     'no_company_details' => "You didn't add your company details.",
     'no_company_offerings' => "You will be able to manage your offerings once you add your company details",
     'no_company_leads' => "You will be able to manage your leads once you add your company details",
-    'no_company_credits_bonus' => sprintf("Add your company details and get your %d credits signup bonus", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+    'no_company_credits_bonus' => sprintf("Add your company details and get your %d credits signup bonus", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'back_to_dashboard' => 'back to dashboard',
 ];
 

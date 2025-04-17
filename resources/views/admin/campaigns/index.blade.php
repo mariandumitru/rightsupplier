@@ -4,6 +4,14 @@
             <div class="mx-auto max-w-screen-sm text-center mb-8 lg:mb-16">
                 <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">Campaigns and promotions</h2>
             </div>
+            <section class="bg-white dark:bg-gray-900">
+                <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md text-center">
+                    <a href="{{ route('campaign.create') }}"
+                       class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
+                        <h2 class="mb-4 tracking-tight font-bold text-gray-900 dark:text-white">Add new campaign</h2>
+                    </a>
+                </div>
+            </section>
             <div class="grid gap-8 mb-6 lg:mb-16 md:grid-cols-2">
                 @foreach($campaigns as $campaign)
                     <div

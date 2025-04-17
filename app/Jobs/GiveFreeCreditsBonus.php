@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\Company;
-use App\Services\Company\CompanyServiceInterface;
+use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -22,15 +22,17 @@ class GiveFreeCreditsBonus implements ShouldQueue
     /**
      * Execute the job.
      */
-    public function handle(): void
+    public function handle(CampaignServiceInterface $campaignService): void
     {
-        $this->company->update(['credits' => CompanyServiceInterface::SIGNUP_BONUS_CREDITS]);
-        $user = $this->company->user;
+        $this->company->update(['credits' => CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT]);
+        $user     = $this->company->user;
+        $campaign = $campaignService->getFirstOfferFreeCreditCampaign();
 
+        $user->campaigns()->attach($campaign->id, ['awarded_at' => now()]);
         SendEmail::dispatch(
-            user: $user,
-            params:    ['user' => $user, 'language' => $user->getLanguage()],
-            template:  MailServiceInterface::COMPANY_DETAILS_BONUS_TEMPLATE,
+            user:     $user,
+            params:   ['user' => $user, 'language' => $user->getLanguage()],
+            template: MailServiceInterface::COMPANY_DETAILS_BONUS_TEMPLATE,
         );
     }
 }

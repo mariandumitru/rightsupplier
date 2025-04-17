@@ -1,6 +1,6 @@
 <?php
 
-use App\Services\Company\CompanyServiceInterface;
+use App\Services\Campaign\CampaignServiceInterface;
 
 $diacritics = ["ă", "â", "î", "ș", "ț",];
 return [
@@ -12,7 +12,7 @@ return [
     'add_demand' => 'Adaugă o cerere',
     'how_it_works' => 'Cum functionează?',
     'receive_bonus' => "Creează-ti oferta și intră in posesia bonusului de 20 de credite pentru a debloca lead-uri gratuit.",
-    'start_today' => sprintf("Incepe astăzi și primești bonusul de %d credite", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+    'start_today' => sprintf("Incepe astăzi și primești bonusul de %d credite", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'video' => "Nu mai pierzi mult timp căutând clienți. Facem noi asta pentru tine în timp real.",
     'supplier_benefits' => [
         'title' => "Cum ajută RightSupplier furnizorii?",

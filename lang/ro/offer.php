@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
 
 $diacritics = ["ă", "â", "î", "ș", "ț",];
@@ -20,6 +21,6 @@ return [
     'go_to_your_offer'     => "Mergi la ofertele tale",
     'signup'               => "Înregistrează-te cu emailul și parola pentru a te conecta cu clienți și a crea lead-uri!",
     'company_name'         => "Nume companie",
-    'has_leads'            => sprintf('Vești bune! Deja avem lead-uri pregătite pentru tine, așa că finalizează-ți contul și folosește cele de %d credite gratuite pentru a le debloca!', CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+    'has_leads'            => sprintf('Vești bune! Deja avem lead-uri pregătite pentru tine, așa că finalizează-ți contul și folosește cele de %d credite gratuite pentru a le debloca!', CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'save_to_offer'        => 'Adaugă subcategoriile selectate la ofertele tale',
 ];
