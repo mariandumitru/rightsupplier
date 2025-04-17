@@ -127,7 +127,6 @@ return [
     "register_get_bonus" => sprintf("Register now and get %d credits for free", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
 
     "explore_opportunities" => "Explore your opportunities",
-    "available_credits"     => "Available credits",
     "no_opportunities"      => "No opportunities for the moment.",
 
     "lead_cost" => "How much does a lead cost",

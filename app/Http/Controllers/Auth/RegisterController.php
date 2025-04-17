@@ -11,7 +11,6 @@ use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Mail\MailServiceInterface;
-use App\Services\Notification\MailNotificationServiceInterface;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\App;
@@ -33,28 +32,32 @@ class RegisterController extends Controller
     }
 
     public function store(
-        RegisterRequest                  $request,
-        UserServiceInterface             $userService,
-        CompanyServiceInterface          $companyService,
-        MailNotificationServiceInterface $mailService,
+        RegisterRequest         $request,
+        UserServiceInterface    $userService,
+        CompanyServiceInterface $companyService,
     ): RedirectResponse
     {
         try {
             $validated = $request->validated();
-            $user      = $userService->create($validated);
-            $language  = App::getLocale();
+            // honeypot input. if this is filled, the message is sent by bots, do not save the message nor sent email
+            if (!is_null($validated['favourite_restaurant'])) {
+                return redirect()->route('pages.home');
+            }
+
+            $user     = $userService->create($validated);
+            $language = App::getLocale();
 
             if ($user instanceof User) {
                 Bus::chain(
                     [
                         new NotifyAdmins(
-                            subject:    'We have a new user',
-                            content:    sprintf(sprintf('%s just registered', $user->getFullName()))
+                            subject: 'We have a new user',
+                            content: sprintf(sprintf('%s just registered', $user->getFullName()))
                         ),
                         new SendEmail(
-                            user: $user,
-                            params:    ['user' => $user, 'language' => $language],
-                            template:  MailServiceInterface::WELCOME_TEMPLATE,
+                            user:     $user,
+                            params:   ['user' => $user, 'language' => $language],
+                            template: MailServiceInterface::WELCOME_TEMPLATE,
                         ),
                         new CreateLanguageSetting($user, $language),
                     ]

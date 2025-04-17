@@ -172,7 +172,6 @@ return [
     "register_get_bonus" => "Inregistreaza-te acum si obtine 20 de credite in mod gratuit",
 
     "explore_opportunities" => "Exploreaza-ti oportunitatile",
-    "available_credits"     => "Credite disponibile",
     "no_opportunities"      => "Momentan nu exista oportunitati.",
     "lead_cost"             => "Cat costa un lead",
 

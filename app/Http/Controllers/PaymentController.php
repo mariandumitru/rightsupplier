@@ -34,7 +34,7 @@ class PaymentController extends Controller
         }
     }
 
-    public function payForCredits(PurchaseCreditsRequest  $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function payForCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
         $validated                  = $request->validated();
         $validated['purchase_type'] = 'credits';
@@ -47,6 +47,21 @@ class PaymentController extends Controller
         }
     }
 
+    public function payWithCredit(PayWithCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        try {
+            $service->pay($validated);
+
+            return redirect()->route('leads.index');
+        } catch (Exception $e) {
+            Log::error('Payment with credit failed: ' . $e->getMessage());
+
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
+        }
+    }
+    
     public function finishLeadPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
         try {
@@ -84,20 +99,5 @@ class PaymentController extends Controller
         $session = $paymentService->createPortalSession($this->authUser());
 
         return redirect($session->url);
-    }
-
-    public function payWithCredit(PayWithCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
-    {
-        $validated = $request->validated();
-
-        try {
-            $service->pay($validated);
-
-            return redirect()->route('leads.index');
-        } catch (Exception $e) {
-            Log::error('Payment with credit failed: ' . $e->getMessage());
-
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
-        }
     }
 }

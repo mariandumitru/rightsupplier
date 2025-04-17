@@ -30,6 +30,7 @@ class RegisterRequest extends FormRequest
             'email'      => ['required', 'email', 'unique:users'],
             'is_admin'   => ['nullable', 'boolean'],
             'password'   => ['required', 'confirmed', 'regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@()$%^&*=_{}[\]:;"\'|\\<>,.\/~`±§+-]).{8,30}$/'],
+            'favourite_restaurant' => ['nullable', 'string'], //keep it for bots as honeypot, do not store user with this input filled
         ];
     }
 

@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Services\Address\AddressService;
 use App\Services\Address\AddressServiceInterface;
+use App\Services\Bonus\BonusService;
+use App\Services\Bonus\BonusServiceInterface;
 use App\Services\Campaign\CampaignService;
 use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Category\CategoryService;
@@ -78,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(StatsServiceInterface::class, StatsService::class);
         $this->app->bind(SettingsServiceInterface::class, SettingsService::class);
         $this->app->bind(MailNotificationServiceInterface::class, SendgridEmailClient::class);
+        $this->app->bind(BonusServiceInterface::class, BonusService::class);
     }
 
     /**
