@@ -12,6 +12,7 @@ class Campaign extends Model
 
     protected $fillable = [
         'name', //useful for knowing which promotion is applied (transaction without fees,; 20% discount for the fee, signup bonus etc)
+        'slug',
         'start_at',
         'end_at',
         'limit', //how many times a company has the right to benefit from the promotion

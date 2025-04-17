@@ -17,7 +17,7 @@
             </span>
             @if($availableCredit > 0)
                 <span
-                    class="block text-sm text-gray-500 truncate dark:text-white">{{ __('messages.available_credits') }}: {{ $availableCredit }}</span>
+                    class="block text-sm text-gray-500 truncate dark:text-white">{{ __('credit.available_credits') }}: {{ $availableCredit }}</span>
             @endif
         </div>
     @endif

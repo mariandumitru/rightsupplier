@@ -10,9 +10,14 @@ interface CreditServiceInterface
     public const CREDITS_PRICE_80  = 80;
     public const CREDITS_PRICE_350 = 350;
 
+    public const int PRICE_10 = 10;
+    public const int PRICE_18 = 18;
+    public const int PRICE_25 = 25;
+    public const int PRICE_30 = 30;
+
     public const STARTER_PACK = 'Starter Pack';
-    public const GROWTH_PACK = 'Growth Pack';
-    public const PRO_PACK = 'Pro Pack';
+    public const GROWTH_PACK  = 'Growth Pack';
+    public const PRO_PACK     = 'Pro Pack';
 
     public const PRICE_CREDITS_MAP = [
         self::CREDITS_PRICE_45  => 50,

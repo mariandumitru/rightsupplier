@@ -3,6 +3,7 @@
 namespace App\Services\Credit;
 
 use App\Models\Company;
+use App\Services\Bonus\BonusServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
@@ -11,9 +12,12 @@ use Exception;
 class CreditService implements CreditServiceInterface
 {
     public function __construct(
-        private readonly LeadsServiceInterface $leadsService,
-        private readonly PurchaseServiceInterface $purchaseService
-    ){}
+        private readonly LeadsServiceInterface    $leadsService,
+        private readonly PurchaseServiceInterface $purchaseService,
+        private readonly BonusServiceInterface    $bonusService,
+    )
+    {
+    }
 
     use AuthUser;
 
@@ -33,6 +37,8 @@ class CreditService implements CreditServiceInterface
         $this->leadsService->updateStatus($validated['lead_id']);
 
         $this->purchaseService->create($validated);
+
+        $this->bonusService->create($this->authUser()->id, $validated['lead_id'], $validated['sum']);
     }
 
     public function getCreditsAmount(int $price): int
