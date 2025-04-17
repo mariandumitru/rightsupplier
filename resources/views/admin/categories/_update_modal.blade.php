@@ -52,6 +52,17 @@
                             >{{ $category->description_ro }}</textarea>
                             <x-input-error :messages="$errors->get('description_ro')" class="mt-2" />
                         </div>
+                        <div class="mb-3 mr-1">
+                            <x-input-label for="position" :value="__('categories.position')" />
+                            <x-text-input type="number"
+                                          min="1"
+                                          id="position"
+                                          name="position"
+                                          value="{{ $category->position }}"
+                                          class="w-full"
+                            />
+                            <x-input-error :messages="$errors->get('position')" class="mt-2" />
+                        </div>
                         <div class="mb-6">
                             <label
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"

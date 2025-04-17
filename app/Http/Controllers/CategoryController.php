@@ -109,25 +109,44 @@ class CategoryController extends Controller
         }
     }
 
-    public function update(
-        UpdateCategoryRequest $request,
-        FileServiceInterface  $fileService,
-        int                   $id
-    ): RedirectResponse
+    public function update(UpdateCategoryRequest $request, FileServiceInterface $fileService, int $id): RedirectResponse
     {
-        $validated = $request->validated();
-        $category  = Category::findOrFail($id);
+        try {
+            $validated = $request->validated();
+            $category  = Category::findOrFail($id);
 
-        if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
-            $fileService->uploadCategoryImage($category);
+            if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
+                $fileService->uploadCategoryImage($category);
+            }
+
+            if (!empty($validated['name'])) {
+                $validated['slug'] = Str::slug($validated['name']);
+            }
+
+            $currentPosition = $category->position;
+            $newPosition     = isset($validated['position'])
+                ? max(1, min((int) $validated['position'], Category::count()))
+                : $currentPosition;
+
+            if ($newPosition !== $currentPosition) {
+                if ($newPosition < $currentPosition) {
+                    Category::whereBetween('position', [$newPosition, $currentPosition - 1])
+                            ->increment('position');
+                } else {
+                    Category::whereBetween('position', [$currentPosition + 1, $newPosition])
+                            ->decrement('position');
+                }
+            }
+
+            $validated['position'] = $newPosition;
+
+            $category->update($validated);
+
+            return redirect()->route('admin.categories.index');
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not update category: %s', $e->getMessage()));
+
+            return redirect()->route('error.generic');
         }
-
-        if (!empty($validated['name'])) {
-            $validated['slug'] = Str::slug($validated['name']);
-        }
-
-        $category->update($validated);
-
-        return redirect()->route('admin.categories.index');
     }
 }
