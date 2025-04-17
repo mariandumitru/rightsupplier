@@ -7,6 +7,7 @@ use App\Models\Search;
 use App\Models\Subcategory;
 use App\Models\User;
 use App\Services\User\UserServiceInterface;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -32,7 +33,7 @@ class SearchService implements SearchServiceInterface
         }
     }
 
-    public function getSearchedKeywords(): Collection
+    public function getSearchedKeywords(): LengthAwarePaginator
     {
         return Search::orderBy('count', 'desc')->paginate(50);
     }
