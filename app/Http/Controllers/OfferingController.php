@@ -8,6 +8,7 @@ use App\Jobs\GiveFreeCreditsBonus;
 use App\Models\Category;
 use App\Models\Offering;
 use App\Models\TempOffering;
+use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Offerings\OfferingsServiceInterface;
@@ -69,7 +70,11 @@ class OfferingController extends Controller
         );
     }
 
-    public function store(StoreOfferingRequest $request, OfferingsServiceInterface $service): RedirectResponse
+    public function store(
+        StoreOfferingRequest      $request,
+        OfferingsServiceInterface $service,
+        CampaignServiceInterface  $campaignService,
+    ): RedirectResponse
     {
         $validated = $request->validated();
         $company   = $this->authUserCompany();
@@ -87,7 +92,10 @@ class OfferingController extends Controller
                 return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $company]);
             }
 
-            GiveFreeCreditsBonus::dispatch($company);
+            if (!$campaignService->wasCampaignBonusAwarded($this->authUser(), CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_SLUG)) {
+                GiveFreeCreditsBonus::dispatch($company);
+            }
+
 
             return redirect()->route('offering_categories');
         } catch (\Exception $e) {
@@ -145,6 +153,7 @@ class OfferingController extends Controller
         OfferingsServiceInterface           $service,
         UserServiceInterface                $userService,
         CompanyServiceInterface             $companyService,
+        CampaignServiceInterface            $campaignService,
     ): RedirectResponse
     {
         $validated = $request->validated();
@@ -161,7 +170,11 @@ class OfferingController extends Controller
         try {
             $service->createOfferingsFromTemp($company->id);
             Auth::login($user);
-            GiveFreeCreditsBonus::dispatch($company);
+
+
+            if (!$campaignService->wasCampaignBonusAwarded($this->authUser(), CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_SLUG)) {
+                GiveFreeCreditsBonus::dispatch($company);
+            }
 
             if ($company->hasLeads()) {
                 return redirect()->route('leads.index');

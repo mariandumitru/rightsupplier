@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Company\CompanyServiceInterface;
 
 return [
@@ -9,8 +10,8 @@ return [
     'clients_head_description'   => 'RightSupplier instantly connects you with suppliers offering exactly what you need. No exhausting searches, no wasted time – just relevant offers and fast solutions for your business.',
     'add_offer'                  => 'Add products to your offer',
     'add_demand'                 => 'Create demand for products',
-    'receive_bonus'              => sprintf("Add your offer and receive our %d credits bonus to unlock leads.", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
-    'start_today'                => sprintf("Start today and get you %d credits bonus", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+    'receive_bonus'              => sprintf("Add your offer and receive our %d credits bonus to unlock leads.", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
+    'start_today'                => sprintf("Start today and get you %d credits bonus", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'how_it_works'               => 'How it works?',
     'video'                      => "We’re not just another client database that requires endless searching.",
     'supplier_benefits'          => [
@@ -18,7 +19,7 @@ return [
         'benefit_1' => "At RightSupplier, we automatically match you with hospitality businesses actively searching for products like yours, ensuring every lead is relevant.",
         'benefit_2' => "Simply add your offerings to our platform with minimal setup, and let us handle the rest. You’ll receive a notification whenever you have a new lead, so you can focus on your core business while we work to bring clients directly to you.",
         'benefit_3' => "Pay only for the leads that match your offerings.",
-        'benefit_4' => sprintf("To demonstrate our commitment to saving you time and maximizing your results, we’re offering %d free credits to unlock your first leads—no risk, just real opportunities.", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+        'benefit_4' => sprintf("To demonstrate our commitment to saving you time and maximizing your results, we’re offering %d free credits to unlock your first leads—no risk, just real opportunities.", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     ],
     'client_benefits'            => [
         'title'     => "Find the Right Suppliers—Faster and Smarter",

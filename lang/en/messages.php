@@ -123,7 +123,7 @@ return [
     "how_it_works" => "How it works",
     "buy_credits"  => "Buy credits",
 
-    "register_get_bonus" => sprintf("Register now and get %d credits for free", CompanyServiceInterface::SIGNUP_BONUS_CREDITS),
+    "register_get_bonus" => sprintf("Register now and get %d credits for free", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
 
     "explore_opportunities" => "Explore your opportunities",
     "available_credits"     => "Available credits",
