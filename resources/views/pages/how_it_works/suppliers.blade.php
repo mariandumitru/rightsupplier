@@ -1,4 +1,5 @@
 <x-guest-layout>
+    @include('pages.how_it_works._header')
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
         <section class="py-16 bg-white">
             <ol class="relative border-s border-gray-200 dark:border-gray-700">
