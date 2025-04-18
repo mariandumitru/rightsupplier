@@ -22,5 +22,6 @@ return [
     'price'                    => 'Price',
     'credits'                  => 'Credits',
     'or'                       => 'or',
+    'no_unlocked_leads'        => 'No unlocked leads',
 ];
 
