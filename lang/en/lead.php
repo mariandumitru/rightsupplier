@@ -15,7 +15,12 @@ return [
     'address'                  => "Address",
     'added_at'                 => "Added at",
     "complete_additional_auth" => "Please complete the additional authentication required to finalize your payment.",
-    'subcategory'                 => 'Subcategory',
+    'subcategory'              => 'Subcategory',
     'view_demands'             => 'View demands',
+    'subcategories'            => 'Subcategories',
+    'subcategories_count'      => 'Subcategories count',
+    'price'                    => 'Price',
+    'credits'                  => 'Credits',
+    'or'                       => 'or',
 ];
 

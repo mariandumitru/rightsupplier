@@ -1,8 +1,6 @@
 <x-app-layout>
     @include('leads._header')
     <div class="overflow-x-auto px-4 lg:px-8 py-8">
-        <h2 class="text-2xl font-bold text-gray-900 mb-6">{{ __('messages.explore_opportunities') }}</h2>
-
         <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead class="text-xs uppercase bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                 <tr>

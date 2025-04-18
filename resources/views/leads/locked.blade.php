@@ -25,6 +25,8 @@
                 <thead class="text-xs uppercase bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                     <tr>
                         <th class="px-4 py-3">{{ __('lead.subcategories') }}</th>
+                        <th class="px-4 py-3">{{ __('lead.subcategories_count') }}</th>
+                        <th class="px-4 py-3">{{ __('lead.price') }}</th>
                         <th class="px-4 py-3">{{ __('lead.address') }}</th>
                         <th class="px-4 py-3">{{ __('lead.actions') }}</th>
                         <th class="px-4 py-3"></th>
@@ -36,14 +38,21 @@
                             $subcategories = $lead->demands->pluck('subcategory')->unique();
                             $names = $subcategories->map(function ($subcategory) {
                                 return Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name;
-                            })->implode(' | ');
+                            })->implode(' - ');
                         @endphp
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <td class="px-4 py-3">{{ $names }}</td>
-                            <td class="px-4 py-3">{{ $lead->buyer?->address?->country }},
-                                {{ $lead->buyer?->address?->state }},
-                                {{ $lead->buyer?->address?->city }},
-                                {{ $lead->buyer?->address?->address }}</td>
+                            <td class="px-4 py-3">{{ $lead->demands->count() }}</td>
+                            <td class="px-4 py-3">€{{ $lead->price }} {{ __('lead.or') }} {{ $lead->price }} {{ strtolower( __('lead.credits')) }}</td>
+                            <td class="px-4 py-3">
+                                @if($lead->buyer?->address)
+                                    {{ $lead->buyer?->address?->country }},
+                                    {{ $lead->buyer?->address?->state }},
+                                    {{ $lead->buyer?->address?->city }},
+                                @else
+                                    -
+                                @endif
+                            </td>
                             <td class="px-4 py-3">
                                 <div class="flex space-x-2">
                                     <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
@@ -70,7 +79,7 @@
                                 <table class="w-full text-sm text-gray-700 dark:text-gray-300">
                                     <thead>
                                         <tr class="text-xs uppercase bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200">
-                                            <th class="px-4 py-2">{{ __('lead.category') }}</th>
+                                            <th class="px-4 py-2">{{ __('lead.subcategory') }}</th>
                                             <th class="px-4 py-2">{{ __('lead.comment') }}</th>
                                             <th class="px-4 py-2">{{ __('lead.min_quantity') }}</th>
                                             <th class="px-4 py-2">{{ __('lead.added_at') }}</th>

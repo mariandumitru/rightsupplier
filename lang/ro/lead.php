@@ -18,6 +18,11 @@ return [
     'added_at'                 => "Data adăugării",
     "complete_additional_auth" => "Completează autentificarea obligatorie pentru a finaliza plata.",
     'subcategory'              => 'Subcategorie',
-    'view_demands'             => 'Vizualizea-ză cererile',
+    'view_demands'             => 'Vezi detalii',
+    'subcategories'            => 'Subcategorii',
+    'subcategories_count'      => 'Total subcategorii',
+    'price'                    => 'Preț',
+    'credits'                  => 'Credite',
+    'or'                       => 'sau',
 ];
 

@@ -10,11 +10,6 @@ class LeadController extends Controller
 {
     use AuthUser;
 
-    public function index(): View
-    {
-        return view('leads.index');
-    }
-
     public function lockedIndex(LeadsServiceInterface $service): View
     {
         return view('leads.locked', ['company' => $this->authUserCompany(), 'leads' => $service->getLockedLeads()]);
