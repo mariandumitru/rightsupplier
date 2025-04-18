@@ -24,4 +24,9 @@ class LeadController extends Controller
     {
         return view('leads.unlocked', ['company' => $this->authUserCompany(), 'leads' => $service->getUnlockedLeads()]);
     }
+
+    public function indexOld(LeadsServiceInterface $service): View
+    {
+        return view('leads.old_index', ['company' => $this->authUserCompany(), 'leads' => $service->getLockedLeads()]);
+    }
 }

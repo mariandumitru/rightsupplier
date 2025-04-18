@@ -23,74 +23,77 @@
             <table class="w-full text-sm text-left text-gray-700 dark:text-gray-300">
                 <thead class="text-xs uppercase bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                     <tr>
-                        <th class="px-4 py-3">{{ __('lead.contact_person') }}</th>
-                        <th class="px-4 py-3">{{ __('lead.name') }}</th>
-                        <th class="px-4 py-3">{{ __('lead.locations') }}</th>
-                        <th class="px-4 py-3">{{ __('lead.description') }}</th>
+                        <th class="px-4 py-3">{{ __('lead.subcategories') }}</th>
+                        <th class="px-4 py-3">{{ __('lead.address') }}</th>
                         <th class="px-4 py-3">{{ __('lead.actions') }}</th>
                         <th class="px-4 py-3"></th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($leads as $lead)
-                        @if($lead->status !== 'unlocked')
-                            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                                <td class="px-4 py-3">*****</td>
-                                <td class="px-4 py-3">*****</td>
-                                <td class="px-4 py-3">*****</td>
-                                <td class="px-4 py-3">{{ $lead->buyer->description }}</td>
-                                <td class="px-4 py-3">
-                                    <div class="flex space-x-2">
-                                        <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
-                                           class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded text-xs px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                                            {{ __('lead.purchase_lead_eur', ['amount' => $lead->price]) }}
-                                        </a>
-                                        <button data-modal-target="purchaseWithCreditsModal-{{ $lead->id }}"
-                                                data-modal-toggle="purchaseWithCreditsModal-{{ $lead->id }}"
-                                                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded text-xs px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                                            {{ __('lead.purchase_lead_credits', ['amount' => $lead->creditCost]) }}
-                                        </button>
-                                    </div>
-                                </td>
-                                <td class="px-4 py-3 text-right">
-                                    <button data-collapse-toggle="demands-{{ $lead->id }}" type="button"
-                                            class="text-blue-600 hover:underline font-medium text-sm">
-                                        {{ __('lead.view_demands') }}
+                        @php
+                            $subcategories = $lead->demands->pluck('subcategory')->unique();
+                            $names = $subcategories->map(function ($subcategory) {
+                                return Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name;
+                            })->implode(' | ');
+                        @endphp
+                        <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                            <td class="px-4 py-3">{{ $names }}</td>
+                            <td class="px-4 py-3">{{ $lead->buyer?->address?->country }},
+                                {{ $lead->buyer?->address?->state }},
+                                {{ $lead->buyer?->address?->city }},
+                                {{ $lead->buyer?->address?->address }}</td>
+                            <td class="px-4 py-3">
+                                <div class="flex space-x-2">
+                                    <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
+                                       class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded text-xs px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                        {{ __('lead.purchase_lead_eur', ['amount' => $lead->price]) }}
+                                    </a>
+                                    <button data-modal-target="purchaseWithCreditsModal-{{ $lead->id }}"
+                                            data-modal-toggle="purchaseWithCreditsModal-{{ $lead->id }}"
+                                            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded text-xs px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                        {{ __('lead.purchase_lead_credits', ['amount' => $lead->creditCost]) }}
                                     </button>
-                                </td>
-                            </tr>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <button data-collapse-toggle="demands-{{ $lead->id }}" type="button"
+                                        class="text-blue-600 hover:underline font-medium text-sm">
+                                    {{ __('lead.view_demands') }}
+                                </button>
+                            </td>
+                        </tr>
 
-                            <tr id="demands-{{ $lead->id }}" class="hidden bg-gray-50 dark:bg-gray-900">
-                                <td colspan="6" class="px-4 py-4">
-                                    <table class="w-full text-sm text-gray-700 dark:text-gray-300">
-                                        <thead>
-                                            <tr class="text-xs uppercase bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200">
-                                                <th class="px-4 py-2">{{ __('lead.category') }}</th>
-                                                <th class="px-4 py-2">{{ __('lead.comment') }}</th>
-                                                <th class="px-4 py-2">{{ __('lead.min_quantity') }}</th>
-                                                <th class="px-4 py-2">{{ __('lead.added_at') }}</th>
+                        <tr id="demands-{{ $lead->id }}" class="hidden bg-gray-50 dark:bg-gray-900">
+                            <td colspan="6" class="px-4 py-4">
+                                <table class="w-full text-sm text-gray-700 dark:text-gray-300">
+                                    <thead>
+                                        <tr class="text-xs uppercase bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200">
+                                            <th class="px-4 py-2">{{ __('lead.category') }}</th>
+                                            <th class="px-4 py-2">{{ __('lead.comment') }}</th>
+                                            <th class="px-4 py-2">{{ __('lead.min_quantity') }}</th>
+                                            <th class="px-4 py-2">{{ __('lead.added_at') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($lead->demands as $demand)
+                                            <tr class="border-b border-gray-200 dark:border-gray-600">
+                                                <td class="px-4 py-2">
+                                                    {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }}
+                                                </td>
+                                                <td class="px-4 py-2 italic">{{ $demand->description }}</td>
+                                                <td class="px-4 py-2">{{ $demand->quantity ?? '-' }}</td>
+                                                <td class="px-4 py-2">
+                                                    {{ $demand->updated_at?->diffForHumans() ?? $demand->created_at?->diffForHumans() }}
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($lead->demands as $demand)
-                                                <tr class="border-b border-gray-200 dark:border-gray-600">
-                                                    <td class="px-4 py-2">
-                                                        {{ App::isLocale('ro') ? $demand->subcategory->name_ro : $demand->subcategory->name }}
-                                                    </td>
-                                                    <td class="px-4 py-2 italic">{{ $demand->description }}</td>
-                                                    <td class="px-4 py-2">{{ $demand->quantity ?? '-' }}</td>
-                                                    <td class="px-4 py-2">
-                                                        {{ $demand->updated_at?->diffForHumans() ?? $demand->created_at?->diffForHumans() }}
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </td>
-                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
 
-                            @include('leads._purchase_with_credits_modal', ['lead' => $lead])
-                        @endif
+                        @include('leads._purchase_with_credits_modal', ['lead' => $lead])
                     @endforeach
                 </tbody>
             </table>
@@ -101,7 +104,6 @@
         </div>
     @endif
 
-    {{-- 3D Secure Modal --}}
     <div id="3d-secure-modal" class="hidden">
         <div class="p-4 w-full max-w-md">
             <div class="bg-white rounded-lg shadow">

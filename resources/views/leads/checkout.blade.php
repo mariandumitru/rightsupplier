@@ -89,7 +89,7 @@
                         document.getElementById('card-errors').textContent = result.error.message;
                     } else {
                         if ( result.paymentIntent.status === 'succeeded' ) {
-                            window.location.href = '/purchases/payment/complete?payment_intent=' + result.paymentIntent.id + '&lead_id=' + {{ $lead->id }};
+                            window.location.href = '/payment/complete?payment_intent=' + result.paymentIntent.id + '&lead_id=' + {{ $lead->id }};
                         }
                     }
                 });
