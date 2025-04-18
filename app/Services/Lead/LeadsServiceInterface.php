@@ -22,7 +22,9 @@ interface LeadsServiceInterface
 
     public function bulkCreateFromOffering(Offering $offering): void;
 
-    public function getLeads(): LengthAwarePaginator;
+    public function getLockedLeads(): LengthAwarePaginator;
+
+    public function getUnlockedLeads(): LengthAwarePaginator;
 
     public function updateStatus(int $leadId): void;
 

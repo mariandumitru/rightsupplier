@@ -45,8 +45,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('pending-subcategories', [PendingSubcategoryController::class, 'store'])->name('pending-subcategory.store');
 
-    Route::get('leads', [LeadController::class, 'index'])->name('leads.index');
-
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
 
     Route::get('/purchases', [PurchaseController::class, 'index'])->name('purchases.index');
@@ -59,6 +57,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('bonuses', [BonusController::class, 'index'])->name('bonuses.index');
 
+    require __DIR__ . '/leads.php';
 
     require __DIR__ . '/notifications.php';
 

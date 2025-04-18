@@ -5,7 +5,6 @@ namespace App\Services\Lead;
 use App\Dto\CreateNotificationDto;
 use App\Jobs\CreateNotification;
 use App\Jobs\DeleteDemandFromLeads;
-use App\Jobs\SendAddDemandNotification;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Demand;
@@ -142,9 +141,24 @@ class LeadsService implements LeadsServiceInterface
         )->dispatch();
     }
 
-    public function getLeads(): LengthAwarePaginator
+    public function getLockedLeads(): LengthAwarePaginator
     {
-        $leads = $this->authUserCompany()->leads()->orderBy('created_at', 'desc')->paginate(5);
+        $leads = $this->authUserCompany()->leads()->where('status', 'locked')->orderBy('created_at', 'desc')->paginate(10);
+        $leads->getCollection()->transform(function ($lead) {
+            $cost              = $this->getPricePerTier(count($lead->demands_ids));
+            $lead->price       = $cost;
+            $lead->creditsCost = $cost;
+            $lead->demands     = Demand::whereIn('id', $lead->demands_ids)->get();
+
+            return $lead;
+        });
+
+        return $leads;
+    }
+
+    public function getUnlockedLeads(): LengthAwarePaginator
+    {
+        $leads = $this->authUserCompany()->leads()->where('status', 'unlocked')->orderBy('created_at', 'desc')->paginate(5);
         $leads->getCollection()->transform(function ($lead) {
             $cost              = $this->getPricePerTier(count($lead->demands_ids));
             $lead->price       = $cost;
