@@ -1,4 +1,5 @@
 <x-app-layout>
+    @include('leads._header')
     <div class="overflow-x-auto px-4 lg:px-8 py-8">
         <h2 class="text-2xl font-bold text-gray-900 mb-6">{{ __('messages.explore_opportunities') }}</h2>
 
@@ -20,14 +21,18 @@
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <td class="px-4 py-3">{{ $lead->buyer->user->getFullName() }}</td>
                             <td class="px-4 py-3">{{ $lead->buyer->name }}</td>
-                            <td class="px-4 py-3">{{ $lead->buyer->locations }}</td>
+                            <td class="px-4 py-3">{{ $lead->buyer->locations ?? '-'}}</td>
                             <td class="px-4 py-3">{{ $lead->buyer->email }}</td>
                             <td class="px-4 py-3">{{ $lead->buyer->phone }}</td>
                             <td class="px-4 py-3">
-                                {{ $lead->buyer?->address?->country }},
-                                {{ $lead->buyer?->address?->state }},
-                                {{ $lead->buyer?->address?->city }},
-                                {{ $lead->buyer?->address?->address }}
+                                @if($lead->buyer?->address)
+                                    {{ $lead->buyer?->address?->country }},
+                                    {{ $lead->buyer?->address?->state }},
+                                    {{ $lead->buyer?->address?->city }},
+                                    {{ $lead->buyer?->address?->address }}
+                                @else
+                                    -
+                                @endif
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <button data-collapse-toggle="demands-{{ $lead->id }}" type="button"
