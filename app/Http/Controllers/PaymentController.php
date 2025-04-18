@@ -54,14 +54,14 @@ class PaymentController extends Controller
         try {
             $service->pay($validated);
 
-            return redirect()->route('leads.index');
+            return redirect()->route('leads.unlocked.index');
         } catch (Exception $e) {
             Log::error('Payment with credit failed: ' . $e->getMessage());
 
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
         }
     }
-    
+
     public function finishLeadPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
         try {

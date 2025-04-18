@@ -64,7 +64,7 @@ class LeadsService implements LeadsServiceInterface
                                userId:      $supplier->user->id,
                                title:       __('lead_notification.subject', ['company' => $supplier->name]),
                                description: __('lead_notification.buyer_identified'),
-                               url:         'leads.index',
+                               url:         'leads.locked.index',
                                type:        'New lead',
                            );
 
@@ -125,7 +125,7 @@ class LeadsService implements LeadsServiceInterface
             userId:      $company->user->id,
             title:       __('lead_notification.subject', ['company' => $company->name]),
             description: __('lead_notification.buyer_identified'),
-            url:         'leads.index',
+            url:         'leads.locked.index',
             type:        'New lead',
         );
 

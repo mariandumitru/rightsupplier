@@ -142,7 +142,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 if ($validated['purchase_type'] === 'leads') {
                     return [
                         'route'   => 'lead.checkout',
-                        'params' => ['leadId' => $validated['lead_id']],
+                        'params'  => ['leadId' => $validated['lead_id']],
                         'with'    => 'price',
                         'message' => 'Payment intent needs additional action to be finished.',
                     ];
@@ -163,8 +163,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     $this->purchaseService->create($validated);
 
                     return [
-                        'route'   => 'leads.index',
-                        'params' => [],
+                        'route'   => 'leads.unlocked.index',
+                        'params'  => [],
                         'with'    => 'success',
                         'message' => 'Credits purchased successfully.',
                     ];
@@ -176,14 +176,14 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     $this->creditService->addCredits($this->authUserCompany(), $amount);
 
                     return [
-                        'route'   => 'leads.index',
+                        'route'   => 'leads.unlocked.index',
                         'with'    => 'success',
                         'message' => 'Credits purchased successfully.',
                     ];
                 }
 
                 return [
-                    'route'   => 'leads.index',
+                    'route'   => 'leads.unlocked.index',
                     'with'    => 'success',
                     'message' => 'Payment made successfully.',
                 ];
@@ -211,7 +211,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
-                'route'   => 'leads.index',
+                'route'   => 'leads.unlocked.index',
                 'with'    => 'success',
                 'message' => 'Payment successful and leads updated.',
             ];
@@ -240,7 +240,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
-                'route'   => 'leads.index',
+                'route'   => 'leads.unlocked.index',
                 'with'    => 'success',
                 'message' => 'Credits purchased successfully.',
             ];

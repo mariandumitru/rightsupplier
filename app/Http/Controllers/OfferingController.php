@@ -177,7 +177,7 @@ class OfferingController extends Controller
             }
 
             if ($company->hasLeads()) {
-                return redirect()->route('leads.index');
+                return redirect()->route('leads.locked.index');
             }
 
             return redirect()->route('offerings.index');
