@@ -3,7 +3,6 @@
 namespace App\Jobs;
 
 use App\Models\User;
-use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Notifications\Notification;
@@ -20,7 +19,7 @@ class NotifyAdmins implements ShouldQueue
     /**
      * @throws TypeException
      */
-    public function handle(MailNotificationServiceInterface $maiService): void
+    public function handle(): void
     {
         /** @var User $admin */
         $admin = User::where('email', env('MAIL_FROM_ADDRESS'))->first();
