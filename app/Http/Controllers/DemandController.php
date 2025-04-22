@@ -55,7 +55,7 @@ class DemandController extends Controller
         );
     }
 
-    public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse|View
+    public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse
     {
         $validated = $request->validated();
 
