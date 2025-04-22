@@ -28,6 +28,7 @@ class NotifyAdmins implements ShouldQueue
      */
     public function handle(MailNotificationServiceInterface $maiService): void
     {
+        /** @var User $admin */
         $admin   = User::where('email', env('MAIL_FROM_ADDRESS'))->first();
         $content = !is_null($this->template) ? View::make($this->template, $this->params)->render() : $this->content;
 

@@ -34,7 +34,7 @@ class ContactMessageController extends Controller
         try {
             $validated = $request->validated();
 
-            // honeypot input. if this is filled, the message is sent by bots, do not save the message nor sent email
+            // honeypot input. if this is filled, the message is sent by bots
             if (!is_null($validated['favourite_restaurant'])) {
                 return redirect()->route('contact.message.sent');
             }

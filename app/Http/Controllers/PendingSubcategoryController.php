@@ -34,3 +34,4 @@ class PendingSubcategoryController extends Controller
         }
     }
 }
+
