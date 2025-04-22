@@ -8,6 +8,7 @@ use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
 use App\Models\User;
+use App\Notifications\Admins\NewUserRegisteredNotification;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Mail\MailServiceInterface;
@@ -50,10 +51,7 @@ class RegisterController extends Controller
             if ($user instanceof User) {
                 Bus::chain(
                     [
-                        new NotifyAdmins(
-                            subject: 'We have a new user',
-                            content: sprintf(sprintf('%s just registered', $user->getFullName()))
-                        ),
+                        new NotifyAdmins(new NewUserRegisteredNotification($user)),
                         new SendEmail(
                             user:     $user,
                             params:   ['user' => $user, 'language' => $language],
