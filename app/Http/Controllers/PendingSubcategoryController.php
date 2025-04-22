@@ -25,7 +25,7 @@ class PendingSubcategoryController extends Controller
 
         try {
             PendingSubcategory::create($validated);
-            NotifyAdmins::dispatch(new PendingSubcategoryCreatedNotification());
+            NotifyAdmins::dispatch(subject: 'New pending subcategory created');
 
             return redirect()->back()->with('message', 'Form submitted successfully!');
         } catch (\Exception $e) {
