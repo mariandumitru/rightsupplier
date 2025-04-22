@@ -37,6 +37,6 @@ return [
         'redirect'      => env('GOOGLE_REDIRECT_URL'),
     ],
     'sendgrid' => [
-        'transport' => 'sendgrid',
+        'api_key' => env('MAIL_SENDGRID_API_KEY'),
     ],
 ];
