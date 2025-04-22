@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('APP_ENV') === 'local' ? env('MAIL_MAILER', 'smtp') : 'sendgrid',
+    'default' => env('MAIL_MAILER', 'smtp'),
 
     /*
     |--------------------------------------------------------------------------
