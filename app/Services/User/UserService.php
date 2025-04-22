@@ -157,7 +157,10 @@ class UserService implements UserServiceInterface
         $language = App::getLocale();
         Bus::chain(
             [
-                new NotifyAdmins(new NewUserRegisteredNotification($user)),
+                new NotifyAdmins(
+                    subject: 'we have a new user',
+                    content: sprintf('%s just registered', $user->getFullName())
+                ),
                 new SendEmail(
                     user:     $user,
                     params:   ['user' => $user, 'language' => $language],
@@ -168,3 +171,4 @@ class UserService implements UserServiceInterface
         )->dispatch();
     }
 }
+

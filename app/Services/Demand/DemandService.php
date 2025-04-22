@@ -27,11 +27,17 @@ class DemandService implements DemandServiceInterface
     public function createDemand(array $validated): Demand
     {
         try {
-            $demand = Demand::create($validated);
+            $demand      = Demand::create($validated);
+            $company     = $demand->buyer->name;
+            $subcategory = $demand->subcategory->name;
+            $description = $demand->description;
             Bus::chain(
                 [
                     new CreateLeadFromDemand($demand),
-                    new NotifyAdmins(new DemandCreatedNotification($demand)),
+                    new NotifyAdmins(
+                        subject: 'New demand added',
+                        content: sprintf('%s company just added a demand for %s with this description: %s', $company, $subcategory, $description)
+                    ),
                 ]
             )->dispatch();
         } catch (\Exception $e) {
@@ -124,3 +130,4 @@ class DemandService implements DemandServiceInterface
         Session::remove(self::TEMP_DEMAND_SESSION_KEY);
     }
 }
+
