@@ -8,6 +8,7 @@ use App\Jobs\NotifyAdmins;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\TempDemand;
+use App\Notifications\Admins\DemandCreatedNotification;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -26,17 +27,11 @@ class DemandService implements DemandServiceInterface
     public function createDemand(array $validated): Demand
     {
         try {
-            $demand      = Demand::create($validated);
-            $company     = $demand->buyer->name;
-            $subcategory = $demand->subcategory->name;
-            $description = $demand->description;
+            $demand = Demand::create($validated);
             Bus::chain(
                 [
                     new CreateLeadFromDemand($demand),
-                    new NotifyAdmins(
-                        subject: 'New demand added',
-                        content: sprintf('%s company just added a demand for %s with this description: %s', $company, $subcategory, $description)
-                    ),
+                    new NotifyAdmins(new DemandCreatedNotification($demand)),
                 ]
             )->dispatch();
         } catch (\Exception $e) {

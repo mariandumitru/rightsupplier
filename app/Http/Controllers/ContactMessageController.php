@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Jobs\NotifyAdmins;
 use App\Models\ContactMessage;
-use App\Services\Mail\MailServiceInterface;
+use App\Notifications\SendContactMessageCreatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -40,11 +40,7 @@ class ContactMessageController extends Controller
             }
 
             $message = ContactMessage::create($validated);
-            NotifyAdmins::dispatch(
-                subject:    'New contact message',
-                template:   MailServiceInterface::CONTACT_MESSAGE_RECEIVED,
-                params:     ['message' => $message]
-            );
+            NotifyAdmins::dispatch(new SendContactMessageCreatedNotification($message));
 
             return redirect()->route('contact.message.sent');
         } catch (\Exception $e) {
