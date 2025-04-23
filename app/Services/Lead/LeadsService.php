@@ -92,50 +92,53 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void
     {
         $company = $offering->company;
+        $demands = Demand::where('subcategory_id', $offering->subcategory->id)->get();
 
-        $demands = Demand::where('subcategory_id', $offering->subcategory_id)
-                         ->whereHas('buyer', fn($q) => $q->where('id', '!=', $company->id))
-                         ->with('buyer')
-                         ->get();
-
-        if ($demands->isEmpty()) {
+        if ($demands->count() === 0) {
             return;
         }
 
-        $existingLeads = Lead::where('supplier_id', $company->id)
-                             ->whereIn('buyer_id', $demands->pluck('buyer_id')->unique())
-                             ->get(['buyer_id', 'demands_ids']);
-
-        $existingMap = $existingLeads->flatMap(function ($lead) {
-            return collect($lead->demands_ids)->mapWithKeys(fn($id) => [$lead->buyer_id . ':' . $id => true]);
-        });
-
         foreach ($demands as $demand) {
-            $key = $demand->buyer_id . ':' . $demand->id;
-
-            if (!isset($existingMap[$key])) {
-                $this->create($demand, $company->id);
+            if ($demand->buyer->id === $company->id) {
+                continue;
             }
+
+            if (!is_null(
+                Lead::where(['supplier_id' => $company->id, 'buyer_id' => $demand->buyer->id])
+                    ->whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demand->id . '"'])
+                    ->first()
+            )) {
+                continue;
+            }
+
+            $this->create($demand, $company->id);
         }
 
-        if (env('APP_ENV') !== 'local' || $company->user->email === env('MAIL_FROM_ADDRESS')) {
-            $notificationDto = new CreateNotificationDto(
-                userId:      $company->user->id,
-                title:       __('lead_notification.subject', ['company' => $company->name]),
-                description: __('lead_notification.buyer_identified'),
-                url:         'leads.locked.index',
-                type:        'New lead',
-            );
-
-            Bus::chain([
-                           SendEmail::dispatch(
-                               user:     $company->user,
-                               params:   ['user' => $company->user, 'language' => App::getLocale()],
-                               template: MailServiceInterface::NEW_LEAD_TEMPLATE,
-                           ),
-                           new CreateNotification($notificationDto),
-                       ])->dispatch();
+        // avoid exceeding sendgrid free limit by sending multiple emails to test users
+        if (env('APP_ENV') === 'local' && $company->user->email !== env('MAIL_FROM_ADDRESS')) {
+            return;
         }
+
+        $language = App::getLocale();
+
+        $notificationDto = new CreateNotificationDto(
+            userId:      $company->user->id,
+            title:       __('lead_notification.subject', ['company' => $company->name]),
+            description: __('lead_notification.buyer_identified'),
+            url:         'leads.locked.index',
+            type:        'New lead',
+        );
+
+        Bus::chain(
+            [
+                SendEmail::dispatch(
+                    user:     $company->user,
+                    params:   ['user' => $company->user, 'language' => $language],
+                    template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+                ),
+                new CreateNotification($notificationDto),
+            ]
+        )->dispatch();
     }
 
     public function getLockedLeads(): LengthAwarePaginator
