@@ -92,53 +92,50 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void
     {
         $company = $offering->company;
-        $demands = Demand::where('subcategory_id', $offering->subcategory->id)->get();
 
-        if ($demands->count() === 0) {
+        $demands = Demand::where('subcategory_id', $offering->subcategory_id)
+                         ->whereHas('buyer', fn($q) => $q->where('id', '!=', $company->id))
+                         ->with('buyer')
+                         ->get();
+
+        if ($demands->isEmpty()) {
             return;
         }
+
+        $existingLeads = Lead::where('supplier_id', $company->id)
+                             ->whereIn('buyer_id', $demands->pluck('buyer_id')->unique())
+                             ->get(['buyer_id', 'demands_ids']);
+
+        $existingMap = $existingLeads->flatMap(function ($lead) {
+            return collect($lead->demands_ids)->mapWithKeys(fn($id) => [$lead->buyer_id . ':' . $id => true]);
+        });
 
         foreach ($demands as $demand) {
-            if ($demand->buyer->id === $company->id) {
-                continue;
-            }
+            $key = $demand->buyer_id . ':' . $demand->id;
 
-            if (!is_null(
-                Lead::where(['supplier_id' => $company->id, 'buyer_id' => $demand->buyer->id])
-                    ->whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demand->id . '"'])
-                    ->first()
-            )) {
-                continue;
+            if (!isset($existingMap[$key])) {
+                $this->create($demand, $company->id);
             }
-
-            $this->create($demand, $company->id);
         }
 
-        // avoid exceeding sendgrid free limit by sending multiple emails to test users
-        if (env('APP_ENV') === 'local' && $company->user->email !== env('MAIL_FROM_ADDRESS')) {
-            return;
+        if (env('APP_ENV') !== 'local' || $company->user->email === env('MAIL_FROM_ADDRESS')) {
+            $notificationDto = new CreateNotificationDto(
+                userId:      $company->user->id,
+                title:       __('lead_notification.subject', ['company' => $company->name]),
+                description: __('lead_notification.buyer_identified'),
+                url:         'leads.locked.index',
+                type:        'New lead',
+            );
+
+            Bus::chain([
+                           SendEmail::dispatch(
+                               user:     $company->user,
+                               params:   ['user' => $company->user, 'language' => App::getLocale()],
+                               template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+                           ),
+                           new CreateNotification($notificationDto),
+                       ])->dispatch();
         }
-
-        $language = App::getLocale();
-
-        $notificationDto = new CreateNotificationDto(
-            userId:      $company->user->id,
-            title:       __('lead_notification.subject', ['company' => $company->name]),
-            description: __('lead_notification.buyer_identified'),
-            url:         'leads.locked.index',
-            type:        'New lead',
-        );
-
-        Bus::chain(
-            [
-                SendEmail::dispatch(
-                    user:     $company->user,
-                    params:   ['user' => $company->user, 'language' => $language],
-                    template: MailServiceInterface::NEW_LEAD_TEMPLATE,
-                ),
-                new CreateNotification($notificationDto),
-            ]
-        )->dispatch();
     }
 
     public function getLockedLeads(): LengthAwarePaginator
@@ -164,6 +161,38 @@ class LeadsService implements LeadsServiceInterface
             $lead->price       = $cost;
             $lead->creditsCost = $cost;
             $lead->demands     = Demand::whereIn('id', $lead->demands_ids)->get();
+
+            return $lead;
+        });
+
+        return $leads;
+    }
+
+    public function getLeadsByStatus(string $status): LengthAwarePaginator
+    {
+        $leads = $this->authUserCompany()
+                      ->leads()
+                      ->where('status', $status)
+                      ->orderBy('created_at', 'desc')
+                      ->paginate(20);
+
+        $allDemandIds = $leads->getCollection()
+                              ->pluck('demands_ids')
+                              ->flatten()
+                              ->unique()
+                              ->values();
+
+        $demands = Demand::with('subcategory')
+                         ->whereIn('id', $allDemandIds)
+                         ->get()
+                         ->keyBy('id');
+
+        $leads->getCollection()->transform(function ($lead) use ($demands) {
+            $cost              = $this->getPricePerTier(count($lead->demands_ids));
+            $lead->price       = $cost;
+            $lead->creditsCost = $cost;
+
+            $lead->demands = collect($lead->demands_ids)->map(fn($id) => $demands->get($id))->filter();
 
             return $lead;
         });

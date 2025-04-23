@@ -6,9 +6,7 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
-use App\Http\Controllers\LeadController;
 use App\Http\Controllers\MailController;
-use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\PurchaseController;
@@ -56,6 +54,8 @@ Route::middleware('auth')->group(function () {
     Route::post('stop-impersonation', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
 
     Route::get('bonuses', [BonusController::class, 'index'])->name('bonuses.index');
+
+    require __DIR__ . '/opportunities.php';
 
     require __DIR__ . '/leads.php';
 

@@ -34,18 +34,8 @@ class Demand extends Model
 
     ];
 
-    public function buyer(): BelongsTo
-    {
-        return $this->belongsTo(Company::class, 'company_id');
-    }
-
     public function subcategory(): BelongsTo
     {
         return $this->belongsTo(Subcategory::class);
-    }
-
-    public function leads(): HasMany
-    {
-        return $this->hasMany(Lead::class);
     }
 }

@@ -103,4 +103,11 @@ class Company extends Model
     {
         return $this->hasMany(PendingSubcategory::class);
     }
+
+    public function opportunities(): HasMany
+    {
+        return $this->hasMany(Opportunity::class, 'supplier_id');
+    }
+
+
 }

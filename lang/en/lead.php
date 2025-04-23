@@ -23,5 +23,6 @@ return [
     'credits'                  => 'Credits',
     'or'                       => 'or',
     'no_unlocked_leads'        => 'No unlocked leads',
+    'phone'                    => 'Phone',
 ];
 
