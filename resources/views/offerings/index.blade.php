@@ -24,7 +24,7 @@
                 </div>
 
                 @foreach($offerings as $categoryId => $categoryOfferings)
-                    @php $category = \App\Models\Category::find($categoryId); @endphp
+                    @php $category = $categoryOfferings->first()->subcategory->category; @endphp
                     <div class="mx-auto max-w-2xl lg:max-w-7xl mb-6">
                         <h1 class="text-md md:text-xl font-bold tracking-tight text-indigo-500">{{ App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">

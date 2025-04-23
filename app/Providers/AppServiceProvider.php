@@ -27,6 +27,8 @@ use App\Services\Notification\NotificationService;
 use App\Services\Notification\NotificationServiceInterface;
 use App\Services\Offerings\OfferingsService;
 use App\Services\Offerings\OfferingsServiceInterface;
+use App\Services\Opportunity\OpportunityService;
+use App\Services\Opportunity\OpportunityServiceInterface;
 use App\Services\Pages\PagesService;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\Payment\PaymentService;
@@ -81,6 +83,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(SettingsServiceInterface::class, SettingsService::class);
         $this->app->bind(MailNotificationServiceInterface::class, SendgridEmailClient::class);
         $this->app->bind(BonusServiceInterface::class, BonusService::class);
+        $this->app->bind(OpportunityServiceInterface::class, OpportunityService::class);
     }
 
     /**

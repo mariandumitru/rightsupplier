@@ -26,6 +26,8 @@ interface LeadsServiceInterface
 
     public function getUnlockedLeads(): LengthAwarePaginator;
 
+    public function getLeadsByStatus(string $status): LengthAwarePaginator;
+
     public function updateStatus(int $leadId): void;
 
     public function deleteDemandFromLeads(int $demandId): void;

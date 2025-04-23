@@ -25,5 +25,6 @@ return [
     'credits'                  => 'Credite',
     'or'                       => 'sau',
     'no_unlocked_leads'        => 'Nu există lead-uri deblocate',
+    'phone'                    => 'Telefon',
 ];
 

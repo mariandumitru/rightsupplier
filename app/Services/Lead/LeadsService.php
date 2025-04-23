@@ -171,6 +171,38 @@ class LeadsService implements LeadsServiceInterface
         return $leads;
     }
 
+    public function getLeadsByStatus(string $status): LengthAwarePaginator
+    {
+        $leads = $this->authUserCompany()
+                      ->leads()
+                      ->where('status', $status)
+                      ->orderBy('created_at', 'desc')
+                      ->paginate(20);
+
+        $allDemandIds = $leads->getCollection()
+                              ->pluck('demands_ids')
+                              ->flatten()
+                              ->unique()
+                              ->values();
+
+        $demands = Demand::with('subcategory')
+                         ->whereIn('id', $allDemandIds)
+                         ->get()
+                         ->keyBy('id');
+
+        $leads->getCollection()->transform(function ($lead) use ($demands) {
+            $cost              = $this->getPricePerTier(count($lead->demands_ids));
+            $lead->price       = $cost;
+            $lead->creditsCost = $cost;
+
+            $lead->demands = collect($lead->demands_ids)->map(fn($id) => $demands->get($id))->filter();
+
+            return $lead;
+        });
+
+        return $leads;
+    }
+
     public function updateStatus(int $leadId): void
     {
         $lead = Lead::find($leadId);
