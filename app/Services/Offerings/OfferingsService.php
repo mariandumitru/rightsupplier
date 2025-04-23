@@ -119,7 +119,12 @@ class OfferingsService implements OfferingsServiceInterface
 
     public function getOfferingsGroupedByCategory(): LengthAwarePaginator
     {
-        $grouped = $this->authUserCompany()->offerings->mapToGroups(function ($offering) {
+        $offerings = $this->authUserCompany()
+                          ->offerings()
+                          ->with('subcategory.category')
+                          ->get();
+
+        $grouped = $offerings->mapToGroups(function ($offering) {
             $categoryId = $offering->subcategory->category->id;
 
             return [$categoryId => $offering];
