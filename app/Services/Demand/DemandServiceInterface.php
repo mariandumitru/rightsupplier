@@ -37,6 +37,8 @@ interface DemandServiceInterface
 
     public function getDemandsGroupedByCategory(Company $company): LengthAwarePaginator;
 
+    public function getTmpDemandsGroupedByCategory(): LengthAwarePaginator;
+
     public function getDemands(array $demandsIds): Collection;
 
     public function getExistingTempSubcategoryIds(int $categoryId): array;
