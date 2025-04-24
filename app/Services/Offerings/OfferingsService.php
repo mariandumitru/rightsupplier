@@ -144,6 +144,31 @@ class OfferingsService implements OfferingsServiceInterface
         );
     }
 
+    public function getTmpOfferingsGroupedByCategory(): LengthAwarePaginator
+    {
+        $offerings = $this->getTempOfferings();
+        $grouped   = $offerings->mapToGroups(function ($offering) {
+            $categoryId = $offering->subcategory->category->id;
+
+            return [$categoryId => $offering];
+        });
+
+        $page    = request()->get('page', 1);
+        $perPage = 5;
+
+        $sliced = $grouped->slice(($page - 1) * $perPage, $perPage);
+
+        return new LengthAwarePaginator(
+            $sliced,
+            $grouped->count(),
+            $perPage,
+            $page,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
+
+    }
+
+
     public function getExistingTempOfferingSubcategoryIds(int $categoryId): array
     {
         return TempOffering::where(
@@ -162,7 +187,9 @@ class OfferingsService implements OfferingsServiceInterface
 
     public function getTempOfferings(): Collection
     {
-        return TempOffering::where('uuid', Session::get(self::TEMP_OFFERING_SESSION_KEY))->get();
+        return TempOffering::where('uuid', Session::get(self::TEMP_OFFERING_SESSION_KEY))
+                           ->with('subcategory.category')
+                           ->get();
     }
 
     private function getOfferingBySubcategory(int $subcategoryId, int $companyId): ?Offering
