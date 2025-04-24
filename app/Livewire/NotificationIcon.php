@@ -4,12 +4,17 @@ namespace App\Livewire;
 
 use App\Models\Notification;
 use App\Models\User;
+use App\Traits\AuthUser;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 use Livewire\Component;
 
 class NotificationIcon extends Component
 {
+    use AuthUser;
+
     public int         $unreadCount         = 0;
     public ?Collection $unreadNotifications = null;
 
@@ -47,8 +52,11 @@ class NotificationIcon extends Component
                                          ->count();
     }
 
-    public function render()
+    public function render(): View
     {
-        return view('livewire.notification-icon');
+        $user = $this->authUser();
+        App::setLocale($user->getLanguage());
+
+        return view('livewire.notification-icon', ['user' => $user]);
     }
 }
