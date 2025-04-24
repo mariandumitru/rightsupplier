@@ -18,4 +18,5 @@ return [
     'name'             => 'Nume',
     'last_update'      => 'Ultima  actualizare',
     'added_at'         => 'Data adăugării',
+    'date'             => 'Data',
 ];

@@ -18,5 +18,6 @@ return [
     'name'             => 'Name',
     'last_update'      => 'Last update',
     'added_at'         => 'Added at',
+    'date'             => 'Date',
 ];
 
