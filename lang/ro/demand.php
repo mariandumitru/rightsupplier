@@ -6,6 +6,7 @@ $diacritics = ["ă", "â", "î", "ș", "ț",];
 
 return [
     'short_description'                                   => 'Scurtă descriere a cererii',
+    'description'                                         => 'Descriere',
     'description_placeholder'                             => 'Ex: 40 sticle de vin: 10 Château Lafite Rothschild, 10 Domaine Etienne Guigal, 20 Giuseppe Quintarelli. 30kg de carne de vita: 10 kg Wagyu, 20kg Angus.',
     'already_in_list'                                     => "Deja in lista de cereri",
     'add'                                                 => 'Adauga cerere',

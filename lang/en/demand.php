@@ -4,6 +4,7 @@ use App\Services\Demand\DemandServiceInterface;
 
 return [
     'short_description'                                   => 'Short description',
+    'description'                                         => 'Description',
     'description_placeholder'                             => 'Eg: 40 bottles of wine: 10 Château Lafite Rothschild, 10 Domaine Etienne Guigal, 20 Giuseppe Quintarelli. 10kg of Wagyu, 20kg 0f Angus.',
     'already_in_list'                                     => "Already in demands list",
     'add'                                                 => 'Add demand',
