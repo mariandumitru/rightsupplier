@@ -17,21 +17,15 @@
                 </div>
 
             @else
-                @if($couldHaveLeads)
-                <section class="bg-white dark:bg-gray-900">
-                    <div class="py-4 px-4 mx-auto max-w-screen-md text-center">
-                            <div class="bg-green-50">
-                                <h3 class="mb-4 text-xs md:text-2xl tracking-tight font-bold text-red-500 dark:text-white">{{ __('offer.has_leads') }}</h3>
-                            </div>
-                    </div>
-                </section>
-                @endif
                 <div class="py-4 px-4 mx-auto max-w-screen-md">
                     <p class="text-center text-gray-500 dark:text-gray-400 mr-5">
-                        <a href="{{ route('offering_categories') }}" class="inline-flex items-center font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                        <a href="{{ route('offering_categories') }}"
+                           class="inline-flex items-center font-medium text-blue-600 dark:text-blue-500 hover:underline">
                             {{ __('categories.browse_more_categories') }}
-                            <svg class="w-4 h-4 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                            <svg class="w-4 h-4 ms-2 rtl:rotate-180" aria-hidden="true"
+                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                      stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
                             </svg>
                         </a>
                     </p>
@@ -39,37 +33,7 @@
                         @include('offerings._create_account')
                     </p>
                 </div>
-
-                @foreach($offerings as $categoryId => $categoryOfferings)
-                    @php $category = \App\Models\Category::find($categoryId); @endphp
-                    <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
-                        <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">{{ App::isLocale('ro') ? $category->name_ro : $category->name}}</h1>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">
-                            @foreach($categoryOfferings as $temp)
-                                <div
-                                    class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden p-2"
-                                >
-                                    <div class="md:mt-4 flex justify-between">
-                                        <div>
-                                            <h3 class="text-xs md:text-md md:font-bold text-gray-700 dark:text-white m-2">
-                                                {{ App::isLocale('ro') ? $temp->subcategory->name_ro : $temp->subcategory->name }}
-                                            </h3>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
-                                        <img src="{{ url($temp->subcategory->image_url) }}"
-                                             alt="{{ $temp->subcategory->name }} image"
-                                             class="h-full w-full object-cover object-center lg:h-full lg:w-full">
-                                    </div>
-                                    <div class="m-2">
-                                        @include('offerings._delete_temp_modal')
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endforeach
+                @include('offerings._table')
             @endif
         </div>
     </section>

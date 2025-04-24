@@ -29,7 +29,7 @@ class OfferingController extends Controller
     {
         $groupedOfferings = $service->getOfferingsGroupedByCategory();
 
-        return view('offerings.table', ['offerings' => $groupedOfferings]);
+        return view('offerings.index', ['offerings' => $groupedOfferings]);
     }
 
     public function show(int $id): View|RedirectResponse
@@ -128,21 +128,11 @@ class OfferingController extends Controller
      * useful when allowing unauthenticated users to add offers in teh first place,
      * and just after that redirect to create account
      */
-    public function tempIndex(
-        OfferingsServiceInterface $service,
-        LeadsServiceInterface     $leadsService,
-    ): View
+    public function tempIndex(OfferingsServiceInterface $service, LeadsServiceInterface $leadsService): View
     {
-        $tempOfferings        = $service->getTempOfferings();
-        $tempOfferingsGrouped = $tempOfferings->mapToGroups(function ($offering) {
-            $categoryId = $offering->subcategory->category->id;
+        $offerings = $service->getTmpOfferingsGroupedByCategory();
 
-            return [$categoryId => $offering];
-        });
-
-        $couldHaveLeads = $leadsService->checkIfTempOfferingCouldHaveLeads($tempOfferings);
-
-        return view('offerings.temp_index', ['offerings' => $tempOfferingsGrouped, 'couldHaveLeads' => $couldHaveLeads]);
+        return view('offerings.temp_index', ['offerings' => $offerings]);
     }
 
     /**

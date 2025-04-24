@@ -72,6 +72,29 @@ class DemandService implements DemandServiceInterface
         );
     }
 
+    public function getTmpDemandsGroupedByCategory(): LengthAwarePaginator
+    {
+        $demands = $this->getTempDemands();
+        $grouped = $demands->mapToGroups(function ($demand) {
+            $categoryId = $demand->subcategory->category->id;
+
+            return [$categoryId => $demand];
+        });
+
+        $page    = request()->get('page', 1);
+        $perPage = 5;
+
+        $sliced = $grouped->slice(($page - 1) * $perPage, $perPage);
+
+        return new LengthAwarePaginator(
+            $sliced,
+            $grouped->count(),
+            $perPage,
+            $page,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
+    }
+
     public function getDemands(array $demandsIds): Collection
     {
         return Demand::whereIn('id', $demandsIds)->get();
@@ -98,7 +121,9 @@ class DemandService implements DemandServiceInterface
 
     public function getTempDemands(): Collection
     {
-        return TempDemand::where('uuid', Session::get(self::TEMP_DEMAND_SESSION_KEY))->get();
+        return TempDemand::where('uuid', Session::get(self::TEMP_DEMAND_SESSION_KEY))
+                         ->with(['subcategory.category'])
+                         ->get();
     }
 
     public function hasTempDemands(): bool

@@ -32,10 +32,10 @@ class DemandController extends Controller
         $company = $this->authUserCompany();
         $demands = $service->getDemandsGroupedByCategory($company);
 
-        return view('demands.index', ['demandsGrouped' => $demands]);
+        return view('demands.index', ['demands' => $demands]);
     }
 
-    public function create(DemandServiceInterface $service, string $categorySlug): View
+    public function create(string $categorySlug): View
     {
         $category       = Category::where('slug', $categorySlug)->firstOrFail();
         $company        = $this->authUserCompany();
@@ -46,13 +46,7 @@ class DemandController extends Controller
             Session::put(DemandServiceInterface::TEMP_DEMAND_SESSION_KEY, $tempDemandUuid);
         }
 
-        return view(
-            'demands.create',
-            [
-                'company'  => $company ?? null,
-                'category' => $category,
-            ]
-        );
+        return view('demands.create', ['company' => $company ?? null, 'category' => $category]);
     }
 
     public function store(StoreDemandRequest $request, DemandServiceInterface $service): RedirectResponse
@@ -103,20 +97,14 @@ class DemandController extends Controller
      */
     public function tempIndex(DemandServiceInterface $service): View
     {
-        $tempDemands        = $service->getTempDemands();
-        $tempDemandsGrouped = $tempDemands->mapToGroups(function ($demand) {
-            $categoryId = $demand->category_id;
-
-            return [$categoryId => $demand];
-        });
-
+        $demands      = $service->getTmpDemandsGroupedByCategory();
         $countries    = Country::all();
         $firstCountry = Country::where('iso2', 'RO')->first();
 
         return view(
             'demands.temp_index',
             [
-                'demands'      => $tempDemandsGrouped,
+                'demands'      => $demands,
                 'countries'    => $countries,
                 'firstCountry' => $firstCountry,
             ]
