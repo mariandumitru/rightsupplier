@@ -1,5 +1,4 @@
 <x-app-layout>
-    @include('leads._header')
     @if($offerings->count() === 0)
         <div class="py-4 px-4 mx-auto max-w-screen-md">
             <p class="mb-4 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">{{ __('offer.offerings_list_empty') }}.</p>
@@ -22,8 +21,12 @@
             <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
                 <thead class="text-xs uppercase bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                     <tr>
-                        <th scope="col" class="px-4 py-3">{{ __('offering.category') }}</th>
-                        <th scope="col" class="px-4 py-3">{{ __('offering.last_update') }}</th>
+                        <th scope="col" class="px-16 py-3">
+                            <span class="sr-only">Image</span>
+                        </th>
+                        <th scope="col" class="px-4 py-3">{{ __('categories.category') }}</th>
+                        <th scope="col" class="px-4 py-3">{{ __('categories.subcategories_count') }}</th>
+                        <th scope="col" class="px-4 py-3">{{ __('offer.last_update') }}</th>
                         <th scope="col" class="px-4 py-3"></th>
                     </tr>
                 </thead>
@@ -31,17 +34,22 @@
                     @foreach($offerings as $categoryId => $categoryOfferings)
                         @php $category = $categoryOfferings->first()->subcategory->category; @endphp
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                            <td class="p-4">
+                                <img src="{{ $category->image_url }}" class="w-16 md:w-32 max-w-full max-h-full"
+                                     alt="{{ $category->name }}">
+                            </td>
                             <td class="px-4 py-3">{{ App::isLocale('ro') ? $category->name_ro : $category->name }}</td>
-                            <td class="px-4 py-3">{{ $categoryOfferings->last()->updated_at?->diffForHumans() ?? $demand->created_at?->diffForHumans() }}</td>
+                            <td class="px-4 py-3">{{ $categoryOfferings->count() }}</td>
+                            <td class="px-4 py-3">{{ $categoryOfferings->last()->updated_at?->diffForHumans() ?? $categoryOfferings->created_at?->diffForHumans() }}</td>
                             <td class="px-4 py-3 text-right">
-                                <button data-collapse-toggle="demands-{{ $categoryId }}" type="button"
+                                <button data-collapse-toggle="offerings-{{ $categoryId }}" type="button"
                                         class="text-blue-600 hover:underline font-medium text-sm">
                                     {{ __('lead.view_demands') }}
                                 </button>
                             </td>
                         </tr>
 
-                        <tr id="demands-{{ $categoryId }}" class="hidden bg-gray-50 dark:bg-gray-900">
+                        <tr id="offerings-{{ $categoryId }}" class="hidden bg-gray-50 dark:bg-gray-900">
                             <td colspan="7" class="px-4 py-4">
                                 <div class="overflow-x-auto">
                                     <table class="w-full text-sm text-gray-700 dark:text-gray-300">
