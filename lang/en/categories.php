@@ -180,7 +180,9 @@ return [
     "add_from_more_categories" => "Add from more categories",
     "add_to_demands"           => "Add to demands",
     'is_already_added'         => 'is already added',
-    'category'                 => 'Category',
+
+    'category'    => 'Category',
+    'subcategory' => 'Subcategory',
 
     'create_new_subcategory'      => "Didn't find what you were looking for? Add a new subcategory and it will become available as soon as it is approved.",
     'pending_subcategory_success' => 'Success! Your request was submitted and is now processed for approval.',
@@ -188,5 +190,6 @@ return [
     'position'                    => 'Position (Choose the position of the category in the list. The default is the last position)',
 
     'subcategories_count' => 'Subcategories count',
+    'view_subcategories'  => 'View subcategories',
 ];
 

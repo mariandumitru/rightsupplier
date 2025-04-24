@@ -16,5 +16,7 @@ return [
     'for_clients'      => 'For clients',
     'for_suppliers'    => 'For suppliers',
     'name'             => 'Name',
+    'last_update'      => 'Last update',
+    'added_at'         => 'Added at',
 ];
 

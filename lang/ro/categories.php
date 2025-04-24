@@ -139,7 +139,8 @@ return [
     "electronic_systems"       => "Sisteme electronice",
     'heating_systems'          => 'Sisteme de incalzire',
 
-    'category' => 'Categorie',
+    'category'    => 'Categorie',
+    'subcategory' => 'Subcategorie',
 
     'create_new_subcategory'      => 'Nu ai gasit ce cautai? Adauga o subcategorie noua si va deveni disponibila de indata ce va fi aprobata.',
     'pending_subcategory_success' => 'Succes! Cererea ta a fost trimisa si este procesata pentru aprobare.',
@@ -148,5 +149,6 @@ return [
     'position' => 'Pozitie (Alege pozitia categoriei in lista. Defaultul este ultima pozitie)',
 
     'subcategories_count' => 'Numar de subcategorii',
+    'view_subcategories'  => 'Vizualizeaza subcategoriile',
 ];
 

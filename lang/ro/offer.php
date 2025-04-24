@@ -22,5 +22,4 @@ return [
     'company_name'         => "Nume companie",
     'has_leads'            => sprintf('Vești bune! Deja avem lead-uri pregătite pentru tine, așa că finalizează-ți contul și folosește cele de %d credite gratuite pentru a le debloca!', CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'save_to_offer'        => 'Adaugă subcategoriile selectate la ofertele tale',
-    'last_update'          => 'Ultima actualizare',
 ];

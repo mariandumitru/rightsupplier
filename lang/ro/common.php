@@ -16,4 +16,6 @@ return [
     'for_clients'      => 'Pentru clienți',
     'for_suppliers'    => 'Pentru furnizori',
     'name'             => 'Nume',
+    'last_update'      => 'Ultima  actualizare',
+    'added_at'         => 'Data adăugării',
 ];

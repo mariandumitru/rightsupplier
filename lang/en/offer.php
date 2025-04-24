@@ -18,5 +18,4 @@ return [
     'company_name'         => "Company Name",
     'has_leads'            => 'Greate news! We already have leads ready for you, so complete your account and use your 20 free credits to unlock them!',
     'save_to_offer'        => 'Save your selections to the offer',
-    'last_update'          => 'Last update',
 ];
