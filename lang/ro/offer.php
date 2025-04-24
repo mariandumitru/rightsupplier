@@ -1,7 +1,6 @@
 <?php
 
 use App\Services\Campaign\CampaignServiceInterface;
-use App\Services\Company\CompanyServiceInterface;
 
 $diacritics = ["ă", "â", "î", "ș", "ț",];
 

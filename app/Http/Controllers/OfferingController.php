@@ -29,7 +29,7 @@ class OfferingController extends Controller
     {
         $groupedOfferings = $service->getOfferingsGroupedByCategory();
 
-        return view('offerings.index', ['offerings' => $groupedOfferings]);
+        return view('offerings.table', ['offerings' => $groupedOfferings]);
     }
 
     public function show(int $id): View|RedirectResponse

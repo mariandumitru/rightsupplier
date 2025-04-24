@@ -15,4 +15,7 @@ return [
     'data_security'    => "Confidențialitatea și securitatea datelor tale sunt prioritare pentru noi. Toate informațiile de pe platforma noastră sunt tratate cu cel mai înalt standard de confidențialitate și respectă pe deplin reglementările privind protecția datelor.",
     'for_clients'      => 'Pentru clienți',
     'for_suppliers'    => 'Pentru furnizori',
+    'name'             => 'Nume',
+    'last_update'      => 'Ultima  actualizare',
+    'added_at'         => 'Data adăugării',
 ];
