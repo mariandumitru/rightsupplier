@@ -29,8 +29,15 @@ class PagesController extends Controller
 
     public function showDashboard(PagesServiceInterface $service): View
     {
-        //return view('dashboard.new_index');
-        return view('dashboard', $service->getDashboardData());
+        $view    = $service->getDashboardViewNameByUserRole($this->authUser()->getRoleNames()->first());
+        $user    = $this->authUser();
+        $company = $this->authUserCompany();
+
+
+        return view($view, [
+            'user'    => $user,
+            'company' => $company ?? null,
+        ]);
     }
 
     public function showCredits(): View

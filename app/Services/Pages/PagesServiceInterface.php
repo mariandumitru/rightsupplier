@@ -4,5 +4,5 @@ namespace App\Services\Pages;
 
 interface PagesServiceInterface
 {
-    public function getDashboardData(): array;
+    public function getDashboardViewNameByUserRole(string $role): string;
 }
