@@ -4,7 +4,7 @@ use App\Services\Campaign\CampaignServiceInterface;
 
 return [
     "my_company"                              => "Compania mea",
-    'company_dashboard'                       => "Panoul de control al lui :name",
+    'account'                                 => "Contul lui :name",
     "update_company"                          => "Editeaza",
     "add_company"                             => "Adauga datele companiei",
     "upload_company_logo"                     => "Incarca logo-ul companiei",
@@ -23,4 +23,5 @@ return [
     'no_company_credits_bonus'                => sprintf("Adauga datele companiei si obtine un bonus de %d credite.", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'back_to_dashboard'                       => 'Inapoi la dashboard',
     'bonus_credits'                           => 'Credite bonus',
+    'my_account'                              => 'Contul meu',
 ];
