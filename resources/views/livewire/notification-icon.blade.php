@@ -41,7 +41,7 @@
                         </div>
                     </div>
                     <div class="w-full ps-3">
-                        <p class="text-gray-500 text-sm mb-1.5 dark:text-gray-400">{{ __('notifications.opportunity_for', ['name' => $user->first_name]) }}</p>
+                        <p class="text-blue-500 hover:text-blue-700 text-sm mb-1.5">{{ __('notifications.opportunity_for', ['name' => $user->first_name]) }}</p>
                         <p class="text-gray-500 text-sm mb-1.5 dark:text-gray-400">{{ __('notifications.' . strtolower(\Illuminate\Support\Str::slug($notification->description, '_'))) }}</p>
                         <div
                             class="text-xs text-blue-600 dark:text-blue-500">{{ $notification->created_at?->diffForHumans() }}</div>

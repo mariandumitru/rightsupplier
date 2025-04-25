@@ -33,13 +33,16 @@
                             @foreach($notifications as $notification)
                                 <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                                     <td class="px-5 py-4">
-                                        {{ __(sprintf('notifications.%s', $notification->title), ['name' => $user->first_name]) }}
+                                        <a href="{{ route('notifications.read', $notification) }}"
+                                           class="{{ is_null($notification->read_at) ? 'text-blue-500 hover:text-blue-700 font-extrabold' : 'text-purple-700 text-sm'}}">
+                                            {{ __('notifications.opportunity_for', ['name' => $user->first_name]) }}
+                                        </a>
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ __(sprintf('notifications.%s', strtolower(\Illuminate\Support\Str::slug($notification->description)))) }}
+                                        {{ __(sprintf('notifications.%s', strtolower(\Illuminate\Support\Str::slug($notification->description, '_')))) }}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ __(sprintf('notifications.%s', strtolower(\Illuminate\Support\Str::slug($notification->type)))) }}
+                                        {{ __(sprintf('notifications.%s', strtolower(\Illuminate\Support\Str::slug($notification->type, '_')))) }}
                                     </td>
                                     <td class="px-5 py-4">
                                     {{ $notification->created_at?->diffForHumans() }}
