@@ -12,13 +12,6 @@
     @if(Auth::check())
         <div class="px-4 py-3">
             <span class="block text-sm font-bold text-gray-900 dark:text-white">{{ $user->getFullName() }}</span>
-            <span class="block text-sm  text-gray-500 truncate dark:text-white">
-                {{ __('company.name') }}: {{ $companyName }}
-            </span>
-            @if($availableCredit > 0)
-                <span
-                    class="block text-sm text-gray-500 truncate dark:text-white">{{ __('credit.available_credits') }}: {{ $availableCredit }}</span>
-            @endif
         </div>
     @endif
 

@@ -4,7 +4,7 @@ use App\Services\Campaign\CampaignServiceInterface;
 
 return [
     "my_company"                              => "My company",
-    'company_dashboard'                       => ":name's dashboard",
+    'account'                                 => ":name's account",
     "update_company"                          => "Update your company's details",
     "add_company"                             => "Add company details",
     "upload_company_logo"                     => "Upload company logo",
@@ -23,5 +23,6 @@ return [
     'no_company_credits_bonus'                => sprintf("Add your company details and get your %d credits signup bonus", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'back_to_dashboard'                       => 'back to dashboard',
     'bonus_credits'                           => 'Bonus Credits',
+    'my_account'                              => 'My account',
 ];
 

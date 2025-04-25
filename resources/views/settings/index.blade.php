@@ -10,6 +10,8 @@
                 @include('settings.deactivate_account')
                 @include('settings.language')
                 @include('settings.notifications')
+                @include('users.forms.upload_profile_picture_button')
+                @include('settings.edit_user')
             </div>
         </div>
     </section>
