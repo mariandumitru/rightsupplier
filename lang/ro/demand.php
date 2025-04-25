@@ -42,4 +42,5 @@ return [
     'optional_fields'                                     => 'Câmpuri opționale',
     'required'                                            => 'Câmp obligatoriu',
     'tmp_demands_count'                                   => 'Ai :count cereri in asteptare. Click aici pentru a le finaliza.',
+    'view_all_demands'                                    => 'Vezi toate cererile',
 ];

@@ -40,4 +40,5 @@ return [
     'optional_fields'                                     => 'Optional fields',
     'required'                                            => 'Required field',
     'tmp_demands_count'                                   => 'You have :count pending demands. Complete them to get in touch with suppliers.',
+    'view_all_demands'                                    => 'View all demands',
 ];
