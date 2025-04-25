@@ -41,11 +41,11 @@ class NotificationIcon extends Component
             return;
         }
 
-        $this->unreadNotifications = Notification::where('user_id', $user->id)
-                                                 ->whereNull('read_at')
-                                                 ->orderBy('created_at', 'desc')
-                                                 ->take(5)
-                                                 ->get();
+        $this->unreadNotifications = $user->notifications()
+                                          ->whereNull('read_at')
+                                          ->orderBy('created_at', 'desc')
+                                          ->take(5)
+                                          ->get();
 
         $this->unreadCount = Notification::where('user_id', $user->id)
                                          ->whereNull('read_at')

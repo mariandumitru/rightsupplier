@@ -9,7 +9,6 @@ use App\Services\Notification\NotificationServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 
 class NotificationController extends Controller
@@ -18,10 +17,8 @@ class NotificationController extends Controller
 
     public function index(): View
     {
-        $unreadNotifications = Notification::where('user_id', Auth::id())
-                                           ->whereNull('read_at')
-                                           ->orderBy('created_at', 'desc')
-                                           ->paginate(15);
+        $user                = $this->authUser();
+        $unreadNotifications = $user->notifications()->orderBy('created_at', 'desc')->paginate(10);
 
         return view('notifications.index', [
             'notifications' => $unreadNotifications,

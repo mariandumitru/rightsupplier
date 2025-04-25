@@ -16,15 +16,20 @@
                     <h3 class="mb-4 text-lg md:text-xl tracking-tight font-bold text-gray-600 dark:text-white">{{ __('credit.available_credits')  }}: {{ $company->credits }}</h3>
                 </div>
             </section>
-            <div class="flex justify-center">
-                <div class="grid grid-cols-3 md:grid-cols-4 gap-4 md:gap-8 justify-items-center">
-                    @include('dashboard.company',['company' => $company])
-                    @if($hasBuyerRole)
-
+            @if($hasBuyerRole)
+                <div class="flex justify-center w">
+                    <div class="grid grid-cols-2 gap-4 justify-items-center">
+                        @include('dashboard.company',['company' => $company])
                         @include('dashboard.demands',['company' => $company])
-                    @endif
+                    </div>
+                </div>
+            @endif
 
-                    @if($hasSellerRole)
+            @if($hasSellerRole)
+                <div class="flex justify-center">
+                    <div class="grid grid-cols-3 md:grid-cols-4 gap-4 md:gap-8 justify-items-center">
+                        @include('dashboard.company',['company' => $company])
+
                         @include('dashboard.offerings',['company' => $company])
 
                         @include('dashboard.leads',['company' => $company])
@@ -36,9 +41,9 @@
                         @include('dashboard.transactions',['company' => $company])
 
                         @include('stripe.billing_portal', ['imagePath' => 'https://t4.ftcdn.net/jpg/05/97/91/83/240_F_597918379_Qz6aOWjXmiyduFxbwKcjYBLHPlY8FMKO.jpg',])
-                    @endif
+                    </div>
                 </div>
-            </div>
+            @endif
         </div>
     </section>
 </x-app-layout>
