@@ -24,5 +24,6 @@ return [
     'back_to_dashboard'                       => 'back to dashboard',
     'bonus_credits'                           => 'Bonus Credits',
     'my_account'                              => 'My account',
+    'welcome_back'                            => "Welcome back, :name",
 ];
 

@@ -12,7 +12,7 @@
             @endif
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-2 lg:py-4 px-4 mx-auto max-w-screen-md text-center">
-                    <h2 class="text-xl md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('dashboard.account', ['name' => $company ? $company->name : $user->first_name])  }}</h2>
+                    <h2 class="text-xl md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('dashboard.welcome_back', ['name' => $company ? $company->name : $user->first_name])  }}</h2>
                 </div>
             </section>
             <div class="flex justify-center">

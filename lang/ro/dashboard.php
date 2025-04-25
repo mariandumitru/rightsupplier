@@ -24,4 +24,5 @@ return [
     'back_to_dashboard'                       => 'Inapoi la dashboard',
     'bonus_credits'                           => 'Credite bonus',
     'my_account'                              => 'Contul meu',
+    'welcome_back'                            => "Bine ai revenit, :name",
 ];
