@@ -29,6 +29,7 @@ class PagesController extends Controller
 
     public function showDashboard(PagesServiceInterface $service): View
     {
+        //return view('dashboard.new_index');
         return view('dashboard', $service->getDashboardData());
     }
 
