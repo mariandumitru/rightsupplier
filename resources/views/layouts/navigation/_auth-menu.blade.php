@@ -11,16 +11,16 @@
             {{ __('menu.settings') }}
         </a>
     </li>
-    <li><hr class="font-semibold" /></li>
+    <li>
+        <hr class="font-semibold py-2" />
+    </li>
     <li>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">
+            <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();"
+                             class="text-gray-700 hover:bg-red-400  hover:text-white">
                 {{ __('Log Out') }}
             </x-dropdown-link>
         </form>
-    </li>
-    <li>
-        @include('users.forms.toggle_role')
     </li>
 </ul>

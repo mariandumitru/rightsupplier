@@ -12,6 +12,7 @@
                 @include('settings.notifications')
                 @include('users.forms.upload_profile_picture_button')
                 @include('settings.edit_user')
+                @include('users.forms.toggle_role')
             </div>
         </div>
     </section>
