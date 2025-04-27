@@ -36,7 +36,7 @@
                     <td class="px-4 py-3 text-right">
                         <button data-collapse-toggle="demands-{{ $categoryId }}" type="button"
                                 class="text-blue-600 hover:underline font-medium text-sm">
-                            {{ __('categories.view_subcategories') }}
+                            {{ __('demans.view_all_demands') }}
                         </button>
                     </td>
                 </tr>
