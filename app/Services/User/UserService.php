@@ -7,8 +7,9 @@ use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\User;
-use App\Notifications\Admins\NewUserRegisteredNotification;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Mail\MailServiceInterface;
+use App\Services\Offerings\OfferingsServiceInterface;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Contracts\Database\Eloquent\Builder;
@@ -21,6 +22,10 @@ use Spatie\Permission\Models\Role;
 
 class UserService implements UserServiceInterface
 {
+    public function __construct(private OfferingsServiceInterface $offeringsService, private LeadsServiceInterface $leadsService)
+    {
+    }
+
     public function getBy(string $criteria, mixed $value): ?User
     {
         return User::where($criteria, $value)->first();
@@ -129,11 +134,16 @@ class UserService implements UserServiceInterface
     {
         if ($user->company instanceof Company) {
             if (!empty($user->company->demands)) {
-                $user->company->demands()->delete();
+                foreach ($user->company->demands as $demand) {
+                    $this->leadsService->deleteDemandFromLeads($demand->id);
+                    $demand->delete();
+                }
             }
 
             if (!empty($user->company->offerings)) {
-                $user->company->offerings()->delete();
+                foreach ($user->company->offerings as $offering) {
+                    $this->offeringsService->delete($offering);
+                }
             }
 
             if (!empty($user->company->leads)) {
