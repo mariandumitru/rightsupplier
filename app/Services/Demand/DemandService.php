@@ -8,7 +8,6 @@ use App\Jobs\NotifyAdmins;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\TempDemand;
-use App\Notifications\Admins\DemandCreatedNotification;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Pagination\LengthAwarePaginator;
