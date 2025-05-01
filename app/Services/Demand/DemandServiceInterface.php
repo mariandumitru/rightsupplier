@@ -50,6 +50,4 @@ interface DemandServiceInterface
     public function getTempDemands(): Collection;
 
     public function getTempDemandsCount(): int;
-
-    public function delete(): void;
 }
