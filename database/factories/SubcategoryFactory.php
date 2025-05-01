@@ -10,13 +10,15 @@ class SubcategoryFactory extends Factory
 {
     protected $model = Subcategory::class;
 
-    public function definition()
+    public function definition(): array
     {
         return [
-            'name' => $this->faker->unique()->word,
-            'description' => $this->faker->sentence,
-            'category_id' => Category::factory(),
-            'price' => $this->faker->randomFloat(2, 5, 1500),  // Random price between 5 and 1500.
+            'name'           => $this->faker->unique()->word,
+            'name_ro'        => $this->faker->unique()->word,
+            'description_ro' => $this->faker->sentence,
+            'description'    => $this->faker->sentence,
+            'category_id'    => Category::factory(),
+            'image_url'      => $this->faker->imageUrl(640, 480, 'cats', true, 'Faker'),
         ];
     }
 }
