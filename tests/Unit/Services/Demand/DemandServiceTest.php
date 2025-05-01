@@ -172,5 +172,4 @@ class DemandServiceTest extends TestCase
         $this->assertNull(Session::get(DemandService::TEMP_DEMAND_SESSION_KEY));
         Bus::assertDispatched(DeleteTempDemands::class);
     }
-
 }
