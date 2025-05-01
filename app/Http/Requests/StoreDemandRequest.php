@@ -29,7 +29,6 @@ class StoreDemandRequest extends FormRequest
             'specifications'  => ['nullable', 'string'],
             'urgency_level'   => ['nullable', 'string', Rule::in(DemandServiceInterface::URGENCIES)],
             'order_frequency' => ['nullable', 'string', Rule::in(DemandServiceInterface::ORDER_FREQUENCIES)],
-            'keyword'         => ['nullable', 'string'],
         ];
     }
 }

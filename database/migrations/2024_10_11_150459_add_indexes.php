@@ -54,10 +54,10 @@ return new class extends Migration
             $table->index('keyword');
         });
 
-        Schema::table('notifications_history', function (Blueprint $table) {
-            $table->index('name');
-            $table->index('created_at');
-        });
+//        Schema::table('notifications_history', function (Blueprint $table) {
+//            $table->index('name');
+//            $table->index('created_at');
+//        });
     }
 
     /**

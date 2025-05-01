@@ -60,11 +60,6 @@ class DemandController extends Controller
         }
 
         $service->createDemand($validated);
-
-        if (isset($validated['keyword'])) {
-            return redirect()->route('search.results', ['keyword' => $validated['keyword'], 'company' => $this->authUserCompany()]);
-        }
-
         $category = Category::findOrFail($validated['category_id']);
 
         return redirect()->route('demands.create', ['categorySlug' => $category->slug]);
