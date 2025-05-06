@@ -19,7 +19,7 @@
                                     Company
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Contact person
+                                    Contact
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Email
@@ -31,10 +31,13 @@
                                     Address
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Offerings count
+                                    Offerings
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Unlocked leads
+                                </th>
+                                <th scope="col" class="px-5 py-3">
+                                    Credits
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Login as
@@ -57,7 +60,12 @@
                                         {{ $seller->company ? $seller->company->email : ''}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $seller->company ? $seller->company->phone : ''}}
+                                        @if($seller->company)
+                                            <a href="tel:{{ $seller->company->phone ?? ''}}"
+                                               class="text-blue-500 font-bold">{{ $seller->company->phone ?? ''}}</a>
+                                        @else
+                                            ' - '
+                                        @endif
                                     </td>
                                     <td class="px-5 py-4">
                                         @if($seller->company instanceof \App\Models\Company && $seller->company->address instanceof \App\Models\Address)
@@ -93,6 +101,9 @@
                                         @else
                                             0
                                         @endif
+                                    </td>
+                                    <td class="px-5 py-4">
+                                        {{ $seller->company ? $seller->company->credits : 0 }}
                                     </td>
                                     <td class="px-5 py-4">
                                         <form action="{{ route('impersonate.start', ['user' => $seller]) }}"
