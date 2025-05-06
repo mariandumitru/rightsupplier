@@ -57,7 +57,12 @@
                                         {{ $seller->company ? $seller->company->email : ''}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $seller->company ? $seller->company->phone : ''}}
+                                        @if($seller->company)
+                                            <a href="tel:{{ $seller->company->phone ?? ''}}"
+                                               class="text-blue-500 font-bold">{{ $seller->company->phone ?? ''}}</a>
+                                        @else
+                                            ' - '
+                                        @endif
                                     </td>
                                     <td class="px-5 py-4">
                                         @if($seller->company instanceof \App\Models\Company && $seller->company->address instanceof \App\Models\Address)

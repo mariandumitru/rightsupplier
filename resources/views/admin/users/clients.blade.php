@@ -61,10 +61,16 @@
                                         {{ $client->company ? $client->company->demands->count() : 0}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $client->email }}, <br /> {{ $client->company ? $client->company->email : ''}}
+                                        {{ $client->email }},
+                                        <br /> {{ $client->company ? $client->company->email : ''}}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $client->company ? $client->company->phone : ''}}
+                                        @if($client->company)
+                                            <a href="tel:{{ $client->company->phone ?? ''}}"
+                                               class="text-blue-500 font-bold">{{ $client->company->phone ?? ''}}</a>
+                                        @else
+                                            -
+                                        @endif
                                     </td>
                                     <td class="px-5 py-4">
                                         @if($client->company instanceof \App\Models\Company && $client->company->address instanceof \App\Models\Address)
