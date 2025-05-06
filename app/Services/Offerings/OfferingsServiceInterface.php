@@ -2,6 +2,7 @@
 
 namespace App\Services\Offerings;
 
+use App\Models\Company;
 use App\Models\Offering;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -18,7 +19,7 @@ interface OfferingsServiceInterface
 
     public function delete(Offering $offering): void;
 
-    public function getOfferingsGroupedByCategory(): LengthAwarePaginator;
+    public function getOfferingsGroupedByCategory(Company $company): LengthAwarePaginator;
 
     public function getTmpOfferingsGroupedByCategory(): LengthAwarePaginator;
 

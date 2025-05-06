@@ -6,6 +6,7 @@ use App\Http\Requests\StoreSupplierFromTmpOfferingRequest;
 use App\Http\Requests\StoreOfferingRequest;
 use App\Jobs\GiveFreeCreditsBonus;
 use App\Models\Category;
+use App\Models\Company;
 use App\Models\Offering;
 use App\Models\TempOffering;
 use App\Services\Campaign\CampaignServiceInterface;
@@ -27,7 +28,9 @@ class OfferingController extends Controller
 
     public function index(OfferingsServiceInterface $service): View
     {
-        $groupedOfferings = $service->getOfferingsGroupedByCategory();
+        $company = $this->authUserCompany();
+
+        $groupedOfferings = $service->getOfferingsGroupedByCategory($company);
 
         return view('offerings.index', ['offerings' => $groupedOfferings]);
     }
@@ -184,5 +187,15 @@ class OfferingController extends Controller
         $temp->delete();
 
         return redirect()->back();
+    }
+
+
+    /* ADMIN **/
+
+    public function indexPerSeller(OfferingsServiceInterface $service, Company $company): View
+    {
+        $groupedOfferings = $service->getOfferingsGroupedByCategory($company);
+
+        return view('admin.offerings.index', ['company' => $company, 'offerings' => $groupedOfferings]);
     }
 }

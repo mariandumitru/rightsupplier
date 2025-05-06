@@ -67,7 +67,14 @@
                                         @endif
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $seller->company ? $seller->company->offerings->count() : 0 }}
+                                        @if($seller->company && $seller->company->offerings->count() > 0)
+                                            <a href="{{ route('offerings-per-seller.index', ['company' => $seller->company]) }}"
+                                               class="text-blue-500 font-bold">
+                                                {{ $seller->company->offerings->count() }}
+                                            </a>
+                                        @else
+                                            0
+                                        @endif
                                     </td>
                                     @php
                                         $bgColour = 'bg-red-200';
