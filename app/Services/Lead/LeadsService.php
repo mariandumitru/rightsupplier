@@ -141,43 +141,12 @@ class LeadsService implements LeadsServiceInterface
         )->dispatch();
     }
 
-    public function getLockedLeads(): LengthAwarePaginator
+    public function getLeadsByStatus(Company $company, string $status): LengthAwarePaginator
     {
-        $leads = $this->authUserCompany()->leads()->where('status', 'locked')->orderBy('created_at', 'desc')->paginate(10);
-        $leads->getCollection()->transform(function ($lead) {
-            $cost              = $this->getPricePerTier(count($lead->demands_ids));
-            $lead->price       = $cost;
-            $lead->creditsCost = $cost;
-            $lead->demands     = Demand::whereIn('id', $lead->demands_ids)->get();
-
-            return $lead;
-        });
-
-        return $leads;
-    }
-
-    public function getUnlockedLeads(): LengthAwarePaginator
-    {
-        $leads = $this->authUserCompany()->leads()->where('status', 'unlocked')->orderBy('created_at', 'desc')->paginate(5);
-        $leads->getCollection()->transform(function ($lead) {
-            $cost              = $this->getPricePerTier(count($lead->demands_ids));
-            $lead->price       = $cost;
-            $lead->creditsCost = $cost;
-            $lead->demands     = Demand::whereIn('id', $lead->demands_ids)->get();
-
-            return $lead;
-        });
-
-        return $leads;
-    }
-
-    public function getLeadsByStatus(string $status): LengthAwarePaginator
-    {
-        $leads = $this->authUserCompany()
-                      ->leads()
-                      ->where('status', $status)
-                      ->orderBy('created_at', 'desc')
-                      ->paginate(20);
+        $leads = $company->leads()
+                         ->where('status', $status)
+                         ->orderBy('created_at', 'desc')
+                         ->paginate(20);
 
         $allDemandIds = $leads->getCollection()
                               ->pluck('demands_ids')
