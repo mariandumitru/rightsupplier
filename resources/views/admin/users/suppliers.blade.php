@@ -19,7 +19,7 @@
                                     Company
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Contact person
+                                    Contact
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Email
@@ -31,10 +31,13 @@
                                     Address
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Offerings count
+                                    Offerings
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Unlocked leads
+                                </th>
+                                <th scope="col" class="px-5 py-3">
+                                    Credits
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Login as
@@ -98,6 +101,9 @@
                                         @else
                                             0
                                         @endif
+                                    </td>
+                                    <td class="px-5 py-4">
+                                        {{ $seller->company ? $seller->company->credits : 0 }}
                                     </td>
                                     <td class="px-5 py-4">
                                         <form action="{{ route('impersonate.start', ['user' => $seller]) }}"
