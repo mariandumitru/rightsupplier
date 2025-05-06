@@ -109,5 +109,13 @@ class Company extends Model
         return $this->hasMany(Opportunity::class, 'supplier_id');
     }
 
+    public function lockedLeads(): Collection
+    {
+        return $this->leads()->where('status', 'locked')->get();
+    }
 
+    public function unlockedLeads(): Collection
+    {
+        return $this->leads()->where('status', 'unlocked')->get();
+    }
 }

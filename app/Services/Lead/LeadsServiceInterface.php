@@ -2,6 +2,7 @@
 
 namespace App\Services\Lead;
 
+use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
@@ -22,11 +23,7 @@ interface LeadsServiceInterface
 
     public function bulkCreateFromOffering(Offering $offering): void;
 
-    public function getLockedLeads(): LengthAwarePaginator;
-
-    public function getUnlockedLeads(): LengthAwarePaginator;
-
-    public function getLeadsByStatus(string $status): LengthAwarePaginator;
+    public function getLeadsByStatus(Company $company, string $status): LengthAwarePaginator;
 
     public function updateStatus(int $leadId): void;
 

@@ -12,26 +12,29 @@
                         <p class="mb-6 lg:mb-6 font-extrabold text-center text-red-500 dark:text-gray-400 sm:text-xl">No sellers for the moment</p>
                     </div>
                 @else
-                    <table class="w-3/4 mx-auto text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                    <table class="w-full mx-auto text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
                         <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                             <tr>
                                 <th scope="col" class="px-5 py-3">
-                                    Name
+                                    Company
+                                </th>
+                                <th scope="col" class="px-5 py-3">
+                                    Contact person
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Email
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Company email
+                                    Phone
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Company name
+                                    Address
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Company phone
+                                    Offerings count
                                 </th>
                                 <th scope="col" class="px-5 py-3">
-                                    Adress
+                                    Unlocked leads
                                 </th>
                                 <th scope="col" class="px-5 py-3">
                                     Login as
@@ -45,16 +48,13 @@
                             @foreach($sellers as $seller)
                                 <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                                     <td class="px-5 py-4">
+                                        {{ $seller->company ? $seller->company->name : ' - '}}
+                                    </td>
+                                    <td class="px-5 py-4">
                                         {{ $seller->getFullName() }}
                                     </td>
                                     <td class="px-5 py-4">
-                                        {{ $seller->email }}
-                                    </td>
-                                    <td class="px-5 py-4">
                                         {{ $seller->company ? $seller->company->email : ''}}
-                                    </td>
-                                    <td class="px-5 py-4">
-                                        {{ $seller->company ? $seller->company->name : ''}}
                                     </td>
                                     <td class="px-5 py-4">
                                         {{ $seller->company ? $seller->company->phone : ''}}
@@ -65,6 +65,27 @@
                                         @else
                                             -
                                         @endif
+                                    </td>
+                                    <td class="px-5 py-4">
+                                        @if($seller->company && $seller->company->offerings->count() > 0)
+                                            <a href="{{ route('offerings-per-seller.index', ['company' => $seller->company]) }}"
+                                               class="text-blue-500 font-bold">
+                                                {{ $seller->company->offerings->count() }}
+                                            </a>
+                                        @else
+                                            0
+                                        @endif
+                                    </td>
+                                    @php
+                                        $bgColour = 'bg-red-200';
+
+                                        if ($seller->company && $seller->company->leads->count() > 0 && $seller->company->unlockedLeads()->count() > 0) {
+
+                                            $bgColour = $seller->company->leads->count() / ($seller->company->unlockedLeads()->count()) == 1 ? 'bg-green-200' : 'bg-orange-200';
+                                        }
+                                    @endphp
+                                    <td class="px-5 py-4 font-bold {{ $bgColour }}">
+                                        {{ $seller->company && $seller->company->leads->count() ? sprintf('%d / %d', $seller->company->unlockedLeads()->count(), $seller->company->leads->count()) : 0 }}
                                     </td>
                                     <td class="px-5 py-4">
                                         <form action="{{ route('impersonate.start', ['user' => $seller]) }}"

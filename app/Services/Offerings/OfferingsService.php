@@ -117,12 +117,11 @@ class OfferingsService implements OfferingsServiceInterface
         $offering->delete();
     }
 
-    public function getOfferingsGroupedByCategory(): LengthAwarePaginator
+    public function getOfferingsGroupedByCategory(Company $company): LengthAwarePaginator
     {
-        $offerings = $this->authUserCompany()
-                          ->offerings()
-                          ->with('subcategory.category')
-                          ->get();
+        $offerings = $company->offerings()
+                             ->with('subcategory.category')
+                             ->get();
 
         $grouped = $offerings->mapToGroups(function ($offering) {
             $categoryId = $offering->subcategory->category->id;
