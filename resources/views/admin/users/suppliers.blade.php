@@ -85,7 +85,14 @@
                                         }
                                     @endphp
                                     <td class="px-5 py-4 font-bold {{ $bgColour }}">
-                                        {{ $seller->company && $seller->company->leads->count() ? sprintf('%d / %d', $seller->company->unlockedLeads()->count(), $seller->company->leads->count()) : 0 }}
+                                        @if($seller->company && $seller->company->leads->count())
+                                            <a href="{{ route('leads-per-seller.locked.index', ['company' => $seller->company]) }}"
+                                               class="text-blue-500 font-bold">
+                                                {{ sprintf('%d / %d', $seller->company->unlockedLeads()->count(), $seller->company->leads->count()) }}
+                                            </a>
+                                        @else
+                                            0
+                                        @endif
                                     </td>
                                     <td class="px-5 py-4">
                                         <form action="{{ route('impersonate.start', ['user' => $seller]) }}"

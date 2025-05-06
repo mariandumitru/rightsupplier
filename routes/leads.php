@@ -8,3 +8,7 @@ Route::group(['prefix' => '/leads'], function () {
     Route::get('unlocked', [LeadController::class, 'unlockedIndex'])->name('leads.unlocked.index');
 });
 
+Route::group(['prefix' => '/admin-leads'], function () {
+    Route::get('locked/{company}', [LeadController::class, 'lockedIndexPerSeller'])->name('leads-per-seller.locked.index');
+    Route::get('unlocked/{company}', [LeadController::class, 'unlockedIndexPerSeller'])->name('leads-per-seller.unlocked.index');
+});
