@@ -13,7 +13,7 @@
             <section class="bg-white dark:bg-gray-900">
                 <div class="py-2 lg:py-4 px-4 mx-auto max-w-screen-md text-center">
                     <h2 class="text-xl md:text-3xl tracking-tight font-bold text-gray-900 dark:text-white">{{ __('dashboard.welcome_back', ['name' => $user->first_name])  }}</h2>
-                    <h3 class="mb-4 text-lg md:text-xl tracking-tight font-bold text-gray-600 dark:text-white">{{ __('credit.available_credits')  }}: {{ $company->credits }}</h3>
+                    <h3 class="mb-4 text-lg md:text-xl tracking-tight font-bold text-gray-600 dark:text-white">{{ __('credit.available_credits')  }}: {{ $company?->credits ?? 0 }}</h3>
                 </div>
             </section>
             <div class="flex justify-center">
