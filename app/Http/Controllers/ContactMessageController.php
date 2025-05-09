@@ -6,6 +6,7 @@ use App\Http\Requests\StoreContactMessageRequest;
 use App\Jobs\NotifyAdmins;
 use App\Models\ContactMessage;
 use App\Notifications\SendContactMessageCreatedNotification;
+use App\Services\Contact\ContactServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
@@ -30,13 +31,17 @@ class ContactMessageController extends Controller
         return view('pages.contact-message-sent');
     }
 
-    public function store(StoreContactMessageRequest $request): RedirectResponse
+    public function store(StoreContactMessageRequest $request, ContactServiceInterface $service): RedirectResponse
     {
         try {
             $validated = $request->validated();
 
             // honeypot input. if this is filled, the message is sent by bots
             if (!is_null($validated['favourite_restaurant'])) {
+                return redirect()->route('contact.message.sent');
+            }
+
+            if (!$service->shouldStoreMessage($validated)) {
                 return redirect()->route('contact.message.sent');
             }
 

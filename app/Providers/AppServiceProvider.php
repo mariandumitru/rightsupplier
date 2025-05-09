@@ -12,6 +12,8 @@ use App\Services\Category\CategoryService;
 use App\Services\Category\CategoryServiceInterface;
 use App\Services\Company\CompanyService;
 use App\Services\Company\CompanyServiceInterface;
+use App\Services\Contact\ContactService;
+use App\Services\Contact\ContactServiceInterface;
 use App\Services\Credit\CreditService;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\Demand\DemandService;
@@ -84,6 +86,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(MailNotificationServiceInterface::class, SendgridEmailClient::class);
         $this->app->bind(BonusServiceInterface::class, BonusService::class);
         $this->app->bind(OpportunityServiceInterface::class, OpportunityService::class);
+        $this->app->bind(ContactServiceInterface::class, ContactService::class);
     }
 
     /**
