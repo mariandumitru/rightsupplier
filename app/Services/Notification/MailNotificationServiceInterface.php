@@ -6,5 +6,10 @@ use SendGrid\Response as SendGridResponse;
 
 interface MailNotificationServiceInterface
 {
-    public function send(string $subject, string $recipientEmail, string $content): SendGridResponse;
+    public function send(
+        string  $subject,
+        string  $recipientEmail,
+        string  $content,
+        ?string $filePath = null,
+    ): SendGridResponse;
 }
