@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Jobs\NotifyAdmins;
 use App\Models\ContactMessage;
-use App\Notifications\SendContactMessageCreatedNotification;
 use App\Services\Contact\ContactServiceInterface;
 use App\Services\Mail\MailServiceInterface;
 use Illuminate\Http\RedirectResponse;

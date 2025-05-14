@@ -13,7 +13,7 @@
                     <form method="POST" action="{{ route('company.update') }}" class="space-y-4 md:space-y-6">
                         @method('PATCH')
                         @csrf
-                        <input type="hidden" name="company_id" value="{{ Auth::user()->company->id }}" />
+                        <input type="hidden" name="company_id" value="{{ $company->id }}" />
 
                         <div class="flex">
                             <div class="mb-6 mr-2">
