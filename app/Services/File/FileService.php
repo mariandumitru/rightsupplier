@@ -6,11 +6,15 @@ use App\Models\Category;
 use App\Models\Subcategory;
 use App\Models\User;
 use App\Notifications\PaymentSucceededNotification;
+use App\Services\Mail\MailServiceInterface;
+use App\Services\Notification\MailNotificationServiceInterface;
 use App\Traits\AuthUser;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\View;
 use Spatie\MediaLibrary\MediaCollections\Exceptions\FileDoesNotExist;
 use Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -21,6 +25,10 @@ use function Spatie\LaravelPdf\Support\pdf;
 class FileService implements FileServiceInterface
 {
     use AuthUser;
+
+    public function __construct(private readonly MailNotificationServiceInterface $mailService)
+    {
+    }
 
 
     /**
@@ -82,12 +90,18 @@ class FileService implements FileServiceInterface
 
         /** @var User $user */
         $user    = $data['user'];
-        $pdfName = sprintf('rs-%s-%s.pdf', $data['description'], Carbon::now()->format('Y-m-d'));
+        $pdfName = sprintf('rs-%s-%s.pdf', $data['description'], Carbon::now()->format('Y-m-d_H-i-s'));
         $pdfPath = storage_path('app/public/' . $pdfName);
-        pdf()->view('invoices.en', ['data' => $data])->name($pdfName)->save($pdfPath);
-        $this->storePdf($user, $pdfPath, $pdfName);
+        pdf()->view('invoices.en.individual', ['data' => $data])->name($pdfName)->save($pdfPath);
+        $pdfUrl = $this->storePdf($user, $pdfPath, $pdfName);
 
         $this->authUser()->notify(new PaymentSucceededNotification($this->authUser(), $pdfName));
+        $this->mailService->send(
+            subject:        'Payment Succeeded',
+            recipientEmail: $user->email,
+            content:        View::make(MailServiceInterface::PAYMENT_SUCCESS_TEMPLATE, ['user' => $user])->render(),
+            filePath:       $pdfUrl,
+        );
 
     }
 
@@ -108,59 +122,68 @@ class FileService implements FileServiceInterface
      */
     public function getSubcategoryImageUrl(Subcategory $subcategory): string
     {
-        $image                  = $subcategory->addMediaFromRequest('image_url')->toMediaCollection('subcategory_images');
+        $image = $subcategory->addMediaFromRequest('image_url')->toMediaCollection('subcategory_images');
 
         return $image->getUrl();
     }
 
     private function buildInvoiceData(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): array
     {
-        $user           = User::where('email', $paymentIntent->receipt_email)->first();
-        $company        = $user->company;
-        $amount         = $paymentIntent->amount / 100;
-        $description    = $paymentIntent->description;
-        $card           = $paymentMethod->card;
-        $cardBrand      = $card->brand;
-        $cardCountry    = $card->country;
-        $cardExpMonth   = $card->exp_month;
-        $cardExpYear    = $card->exp_year;
-        $cardFunding    = $card->funding;
-        $cardLastDigits = $card->last4;
-        $invoiceNumber  = Carbon::now()->getTimestamp();
-        $date           = Carbon::createFromTimestamp($paymentIntent->created)->toDateTimeString();
+        try {
+            $user    = User::where('email', $paymentIntent->receipt_email)->first();
+            $company = $user->company;
 
-        return [
-            'user'             => $user,
-            'company_name'     => $company->name,
-            'company_email'    => $company->email,
-            'company_phone'    => $company->phone,
-            'address'          => sprintf('%s, %s, %s', $company->address->country, $company->address->city, $company->address->address),
-            'amount'           => $amount,
-            'description'      => $description,
-            'payment_method'   => $paymentMethod,
-            'card'             => $card,
-            'card_brand'       => $cardBrand,
-            'card_country'     => $cardCountry,
-            'card_exp_month'   => $cardExpMonth,
-            'card_exp_year'    => $cardExpYear,
-            'card_funding'     => $cardFunding,
-            'date'             => $date,
-            'card_last_digits' => $cardLastDigits,
-            'invoice_number'   => $invoiceNumber,
-        ];
+            $amount      = $paymentIntent->amount / 100;
+            $description = $paymentIntent->description;
+            $card        = $paymentMethod->card;
+
+            $cardBrand      = $card->brand;
+            $cardCountry    = $card->country;
+            $cardExpMonth   = $card->exp_month;
+            $cardExpYear    = $card->exp_year;
+            $cardFunding    = $card->funding;
+            $cardLastDigits = $card->last4;
+            $invoiceNumber  = Carbon::now()->getTimestamp();
+            $date           = Carbon::createFromTimestamp($paymentIntent->created)->toDateTimeString();
+
+            return [
+                'user'             => $user,
+                'company_name'     => $company->name,
+                'company_email'    => $company->email,
+                'company_phone'    => $company->phone,
+                'address'          => !is_null($company->address) ? sprintf('%s, %s, %s', $company->address->country, $company->address->city, $company->address->address) : '-',
+                'amount'           => $amount,
+                'description'      => $description,
+                'payment_method'   => $paymentMethod,
+                'card'             => $card,
+                'card_brand'       => $cardBrand,
+                'card_country'     => $cardCountry,
+                'card_exp_month'   => $cardExpMonth,
+                'card_exp_year'    => $cardExpYear,
+                'card_funding'     => $cardFunding,
+                'date'             => $date,
+                'card_last_digits' => $cardLastDigits,
+                'invoice_number'   => $invoiceNumber,
+            ];
+        } catch (\Exception $e) {
+            throw new Exception('Error generating invoice data: ' . $e->getMessage());
+        }
+
     }
 
     /**
      * @throws FileDoesNotExist
      * @throws FileIsTooBig
      */
-    private function storePdf(User $user, string $pdfPath, string $pdfName): void
+    private function storePdf(User $user, string $pdfPath, string $pdfName): string
     {
-        $user->addMedia($pdfPath)
-             ->usingFileName($pdfName)
-             ->usingName($pdfName)
-             ->toMediaCollection('invoices');
+        $mediaInvoice = $user->addMedia($pdfPath)
+                             ->usingFileName($pdfName)
+                             ->usingName($pdfName)
+                             ->toMediaCollection('invoices');
 
         File::delete($pdfPath);
+
+        return $mediaInvoice->getUrl();
     }
 }

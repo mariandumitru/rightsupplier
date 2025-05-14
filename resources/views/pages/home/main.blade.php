@@ -4,7 +4,6 @@
     :metaKeywords="$metaKeywords"
 >
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
-
         <!-- Hero Carousel Section -->
         <section class="relative md:h-96">
             <div x-data="{ slide: 0, slides: 3, interval: 5000 }"

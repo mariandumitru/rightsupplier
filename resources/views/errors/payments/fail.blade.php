@@ -1,9 +1,4 @@
 <x-app-layout>
-    @if ($errors->any())
-        <h1>something went wrong: {{ $errors->first('error') }}</h1>
-    @endif
-</x-app-layout>
-<x-app-layout>
     <section class="bg-white dark:bg-gray-900">
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
             @if ($errors->any())
