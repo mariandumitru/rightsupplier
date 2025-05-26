@@ -162,7 +162,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 if ($validated['purchase_type'] === 'leads') {
                     $this->leadsService->updateStatus($validated['lead_id']);
                     $this->purchaseService->create($validated);
-                    $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
+                    //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     return [
                         'route'   => 'leads.unlocked.index',
@@ -176,7 +176,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     $price  = $validated['price'];
                     $amount = $this->creditService->getCreditsAmount($price);
                     $this->creditService->addCredits($this->authUserCompany(), $amount);
-                    $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
+                    //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     return [
                         'route'   => 'leads.unlocked.index',
