@@ -20,11 +20,17 @@ class PaymentController extends Controller
 
     public function payForLead(PayPerLeadRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
+        $user                       = $this->authUser();
         $validated                  = $request->validated();
         $validated['purchase_type'] = 'leads';
 
         try {
             $result = $paymentService->executePayment($validated);
+
+
+            if (!$user->billingProfile()->exists()) {
+                return redirect()->route('billing-profile.create');
+            }
 
             return redirect()->route($result['route'], $result['params'])->with([$result['with'] => $result['message']]);
         } catch (Exception $e) {
@@ -36,10 +42,15 @@ class PaymentController extends Controller
 
     public function payForCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
+        $user                       = $this->authUser();
         $validated                  = $request->validated();
         $validated['purchase_type'] = 'credits';
         try {
             $result = $paymentService->executePayment($validated);
+
+            if (!$user->billingProfile()->exists()) {
+                return redirect()->route('billing-profile.create');
+            }
 
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
         } catch (Exception $e) {

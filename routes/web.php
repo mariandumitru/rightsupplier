@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\BillingProfileController;
 use App\Http\Controllers\BonusController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ImpersonationController;
@@ -54,6 +55,9 @@ Route::middleware('auth')->group(function () {
     Route::post('stop-impersonation', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
 
     Route::get('bonuses', [BonusController::class, 'index'])->name('bonuses.index');
+
+    Route::get('billing-profile', [BillingProfileController::class, 'create'])->name('billing-profile.create');
+    Route::post('billing-profile', [BillingProfileController::class, 'store'])->name('billing-profile.store');
 
     require __DIR__ . '/opportunities.php';
 
