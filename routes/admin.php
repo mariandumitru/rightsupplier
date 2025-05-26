@@ -2,12 +2,10 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactMessageController;
-use App\Http\Controllers\DemandController;
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\SearchController;
-use App\Http\Controllers\StatsController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
-use App\Http\Middleware\RedirectIfUserNotClient;
 use Illuminate\Support\Facades\Route;
 
 Route::group(
@@ -16,6 +14,8 @@ Route::group(
         'middleware' => RedirectIfUserNotAdmin::class,
     ],
     function () {
+        Route::get('/invoice-test', [FileController::class, 'generatePdf']);
+
         Route::get('/', [AdminController::class, 'index'])->name('admin.index');
         Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
         Route::get('messages', [ContactMessageController::class, 'index'])->name('contact.messages.admin.index');
