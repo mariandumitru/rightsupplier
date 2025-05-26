@@ -1,13 +1,15 @@
 <?php
 
+$diacritics = ["ă", "â", "î", "î", "ș", "ț",];
+
 return [
-    'select_state'   => 'Selecteaza judet',
-    'select_country' => 'Selecteaza tara',
-    'select_city'    => 'Selecteaza localitate',
-    'add full address' => 'Adauga adresa',
+    'select_state'     => 'Selectează județ',
+    'select_country'   => 'Selectează tara',
+    'select_city'      => 'Selectează localitatea',
+    'add full address' => 'Adaugă adresa',
 
     'continent' => 'Continent',
-    'country' => 'Tara',
-    'city' => 'Localitate',
-    'address' => 'Adresa',
+    'country'   => 'Tara',
+    'city'      => 'Localitate',
+    'address'   => 'Adresă',
 ];
