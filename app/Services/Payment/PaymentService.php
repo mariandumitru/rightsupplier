@@ -211,7 +211,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $this->leadsService->updateStatus($leadId);
             $paymentMethod = $this->retrievePaymentMethod($paymentIntent->payment_method);
 
-            $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
+            //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
                 'route'   => 'leads.unlocked.index',
@@ -240,7 +240,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $this->creditService->addCredits($company, $amount);
             $paymentMethod = $this->retrievePaymentMethod($paymentIntent->payment_method);
 
-            $this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
+            //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
                 'route'   => 'leads.unlocked.index',

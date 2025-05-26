@@ -43,6 +43,8 @@ class PaymentController extends Controller
 
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
         } catch (Exception $e) {
+            Log::error('Payment failed : ' . $e->getMessage());
+
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
     }
