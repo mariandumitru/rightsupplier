@@ -63,6 +63,50 @@
                         <p class="mt-2 text-sm text-blue-500 dark:text-blue-400 break-all">{{ $company->locations }}</p>
                     </div>
                 @endif
+                @if(!is_null($company->user->billingProfile))
+                    <div class="bg-blue-50 border border-gray-200 rounded-lg shadow p-6 space-y-4 ">
+                        <h2 class="text-xl font-semibold text-gray-800">
+                            {{ __('billing_profile.billing_information') }}
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.entity_type') }}:</span>
+                                {{ __('billing_profile.' . $company->user->billingProfile?->entity_type) }}
+                            </div>
+
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.registration_number') }}:</span>
+                                {{ $company->user->billingProfile?->registration_number }}
+                            </div>
+
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.vat_number') }}:</span>
+                                {{ $company->user->billingProfile?->vat_number }}
+                            </div>
+
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.company_name') }}:</span>
+                                {{ $company->user->billingProfile?->company_name }}
+                            </div>
+
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.legal_representative') }}:</span>
+                                {{ $company->user->billingProfile?->legal_representative }}
+                            </div>
+
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.iban') }}:</span>
+                                {{ $company->user->billingProfile?->iban }}
+                            </div>
+
+                            <div>
+                                <span class="font-medium">{{ __('billing_profile.bank_name') }}:</span>
+                                {{ $company->user->billingProfile?->bank_name }}
+                            </div>
+                        </div>
+                    </div>
+                @endif
 
                 <div class="p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
                     <span class="inline-block p-3 text-blue-500 rounded-lg bg-blue-100/80 dark:bg-gray-700">
