@@ -10,8 +10,15 @@ class ContactService implements ContactServiceInterface
             return false;
         }
 
+        $messageContent = strtolower($validated['message'] . ' ' . $validated['subject']);
         foreach (self::SPAM_WORDS as $keyword) {
-            if (stripos(strtolower($validated['message']), $keyword) !== false) {
+            if (stripos($messageContent, $keyword) !== false) {
+                return false;
+            }
+        }
+
+        foreach (self::SPAM_REGEX_PATTERNS as $pattern) {
+            if (preg_match($pattern, $messageContent)) {
                 return false;
             }
         }
