@@ -39,7 +39,7 @@ class RegisterController extends Controller
     {
         try {
             $validated = $request->validated();
-            // honeypot input. if this is filled, the message is sent by bots, do not save the message nor sent email
+            // honeypot input. if this is filled, the message is sent by bots, does not save the message nor sent email
             if (!is_null($validated['favourite_restaurant'])) {
                 return redirect()->route('pages.home');
             }
