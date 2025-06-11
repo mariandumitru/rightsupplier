@@ -14,11 +14,6 @@
                            style="max-width:420px; background:#fff; border-radius:14px; margin:32px 0; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
                         <tr>
                             <td style="padding: 32px 32px 16px 32px; text-align: center;">
-                                {{-- Optional: Logo --}}
-                                <a href="https://rightsupplier.eu" style="display:inline-block;margin-bottom:20px;">
-                                    <img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/email/rs.png"
-                                         alt="RightSupplier" height="40" style="border-radius:8px;border:none;" />
-                                </a>
                                 <h1 style="margin:0 0 16px 0; font-size:1.4rem; color:#222;">
                                     {{ __('lead_notification.subject', ['company' => $user->company?->name ?? '']) }}
                                 </h1>
