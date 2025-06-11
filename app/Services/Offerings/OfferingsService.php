@@ -8,7 +8,6 @@ use App\Jobs\DeleteDetachedTempOffering;
 use App\Jobs\DeleteRemovedOfferings;
 use App\Jobs\DeleteRemovedTempOfferings;
 use App\Jobs\DeleteTempOfferings;
-use App\Jobs\SendAddDemandNotification;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Offering;
@@ -17,7 +16,6 @@ use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Session;
 
 class OfferingsService implements OfferingsServiceInterface
