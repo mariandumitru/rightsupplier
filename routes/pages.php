@@ -6,8 +6,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/landing', [PagesController::class, 'showLandingPage']);
 
-Route::get('/robots.txt', [RobotsController::class, 'index']);
-
 Route::get('/test_page', [PagesController::class, 'testPage']);
 
 Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
