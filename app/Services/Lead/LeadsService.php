@@ -115,9 +115,9 @@ class LeadsService implements LeadsServiceInterface
         }
 
         // avoid exceeding sendgrid free limit by sending multiple emails to test users
-//        if (env('APP_ENV') === 'local' && $company->user->email !== env('MAIL_FROM_ADDRESS')) {
-//            return;
-//        }
+        if (env('APP_ENV') === 'local' && $company->user->email !== env('MAIL_FROM_ADDRESS')) {
+            return;
+        }
 
         $language = App::getLocale();
 

@@ -158,10 +158,11 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     ];
                 }
             case PaymentIntent::STATUS_SUCCEEDED:
-                $paymentMethod = $this->retrievePaymentMethod($paymentIntent->payment_method);
+                $this->retrievePaymentMethod($paymentIntent->payment_method);
                 if ($validated['purchase_type'] === 'leads') {
                     $this->leadsService->updateStatus($validated['lead_id']);
                     $this->purchaseService->create($validated);
+
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     return [
@@ -176,6 +177,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     $price  = $validated['price'];
                     $amount = $this->creditService->getCreditsAmount($price);
                     $this->creditService->addCredits($this->authUserCompany(), $amount);
+
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     return [
@@ -238,12 +240,12 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $company = $this->authUserCompany();
             $amount  = $this->getCreditsAmount($price);
             $this->creditService->addCredits($company, $amount);
-            $paymentMethod = $this->retrievePaymentMethod($paymentIntent->payment_method);
+            $this->retrievePaymentMethod($paymentIntent->payment_method);
 
             //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
-                'route'   => 'leads.unlocked.index',
+                'route'   => 'leads.locked.index',
                 'with'    => 'success',
                 'message' => 'Credits purchased successfully.',
             ];

@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Facades\Auth; @endphp
 <x-app-layout>
     <section class="bg-white dark:bg-gray-900">
         <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16">
@@ -12,7 +13,7 @@
             </section>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-8">
                 @foreach($category->subcategories as $subcategory)
-                    @if(\Illuminate\Support\Facades\Auth::check())
+                    @if(Auth::check())
                         @include('demands._auth_subcategories', ['subcategory' => $subcategory])
                     @else
                         @include('demands._guest_subcategories', ['subcategory' => $subcategory])

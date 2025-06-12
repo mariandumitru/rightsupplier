@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use function Laravel\Prompts\alert;
 
 class OfferingController extends Controller
 {
@@ -192,8 +193,14 @@ class OfferingController extends Controller
 
     /* ADMIN **/
 
-    public function indexPerSeller(OfferingsServiceInterface $service, Company $company): View
+    public function indexPerSeller(OfferingsServiceInterface $service, ?Company $company = null): View
     {
+        if (is_null($company)) {
+            Log::error(sprintf('There is no company with this id: #%d', $company->id));
+
+            alert('Company not found.')->error();
+        }
+
         $groupedOfferings = $service->getOfferingsGroupedByCategory($company);
 
         return view('admin.offerings.index', ['company' => $company, 'offerings' => $groupedOfferings]);

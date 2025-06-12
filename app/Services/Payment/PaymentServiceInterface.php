@@ -4,10 +4,6 @@ namespace App\Services\Payment;
 
 use App\Models\Company;
 use App\Models\User;
-use App\Services\File\FileServiceInterface;
-use App\Services\Lead\LeadsServiceInterface;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Stripe\BillingPortal\Session;
 use Stripe\PaymentIntent;
 use Stripe\PaymentMethod;
@@ -24,12 +20,12 @@ interface PaymentServiceInterface
     ];
 
     public const PAYMENT_INTENT_STATUS_REQUIRES_PAYMENT_METHOD = 'requires_payment_method';
-    public const PAYMENT_INTENT_STATUS_REQUIRES_CONFIRMATION = 'requires_confirmation';
-    public const PAYMENT_INTENT_STATUS_REQUIRES_ACTION = 'requires_action';
-    public const PAYMENT_INTENT_STATUS_PROCESSING       = 'processing';
-    public const PAYMENT_INTENT_STATUS_REQUIRES_CAPTURE = 'requires_capture';
-    public const PAYMENT_INTENT_STATUS_CANCELED  = 'canceled';
-    public const PAYMENT_INTENT_STATUS_SUCCEEDED = 'succeeded';
+    public const PAYMENT_INTENT_STATUS_REQUIRES_CONFIRMATION   = 'requires_confirmation';
+    public const PAYMENT_INTENT_STATUS_REQUIRES_ACTION         = 'requires_action';
+    public const PAYMENT_INTENT_STATUS_PROCESSING              = 'processing';
+    public const PAYMENT_INTENT_STATUS_REQUIRES_CAPTURE        = 'requires_capture';
+    public const PAYMENT_INTENT_STATUS_CANCELED                = 'canceled';
+    public const PAYMENT_INTENT_STATUS_SUCCEEDED               = 'succeeded';
 
     public const PAYMENT_INTENT_STATUSES = [
         self::PAYMENT_INTENT_STATUS_REQUIRES_PAYMENT_METHOD,
