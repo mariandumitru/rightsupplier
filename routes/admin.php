@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\CreditController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\SearchController;
@@ -20,6 +21,8 @@ Route::group(
         Route::get('searches', [SearchController::class, 'index'])->name('searches.index');
         Route::get('messages', [ContactMessageController::class, 'index'])->name('contact.messages.admin.index');
         Route::post('impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
+
+        Route::patch('add-credit', [CreditController::class, 'allocateCredit'])->name('admin.users.add-credits');
 
         require __DIR__ . '/admin_campaigns.php';
 
