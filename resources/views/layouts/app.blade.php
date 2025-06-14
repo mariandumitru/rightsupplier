@@ -73,6 +73,6 @@
             {{ $slot }}
         </main>
         @include('layouts.footer')
-        @livewireScripts
+        @livewireScriptConfig
     </body>
 </html>

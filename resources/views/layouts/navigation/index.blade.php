@@ -17,9 +17,9 @@
 
         @include('layouts.navigation._menu_links')
 
-        @include('users.forms.upload_profile_image_modal')
+{{--        @include('users.forms.upload_profile_image_modal')--}}
 
-        @include('companies.forms.upload_logo_modal')
+{{--        @include('companies.forms.upload_logo_modal')--}}
     </div>
     <div class="w-4/5 md:w-1/4 items-center mx-auto">
         @if(Auth::check())

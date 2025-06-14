@@ -1,3 +1,10 @@
+<button type="button"
+        data-modal-target="profile-picture-modal"
+        data-modal-toggle="profile-picture-modal"
+        class="mb-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none">
+    {{ __('menu.upload_profile_picture') }}
+</button>
+
 <div id="profile-picture-modal" tabindex="-1" aria-hidden="true"
      class="hidden fixed top-0 left-0 right-0 z-50 w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
     <div class="relative w-full max-w-md max-h-full">
@@ -20,7 +27,6 @@
             </div>
 
             <div class="relative overflow-x-auto shadow-md sm:rounded-lg flex justify-center items-center">
-
                 <form action="{{ route('profile-image.store') }}" method="POST" enctype="multipart/form-data"
                       class="w-4/5 ">
                     @csrf
