@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Admin;
 
-// ✅ Add this import
 use Livewire\Attributes\Url;
 use App\Models\User;
 use App\Services\User\UserServiceInterface;
@@ -15,8 +14,6 @@ class UserList extends Component
 {
     use WithPagination;
 
-    // ✅ Add the #[Url] attribute here.
-    // This will make the URL look like ".../users?view=seller"
     #[Url(as: 'view', keep: true)]
     public string $role = UserServiceInterface::ROLE_SELLER;
 
