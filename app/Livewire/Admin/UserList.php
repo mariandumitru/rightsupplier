@@ -28,7 +28,14 @@ class UserList extends Component
     public ?User $managingCreditsFor    = null;
     public ?User $confirmingDeletionFor = null;
 
-    // ... The rest of your component methods remain unchanged ...
+    public function updatedRole(string $value): void
+    {
+        $this->sortBy  = 'first_name';
+        $this->sortDir = 'asc';
+
+        $this->resetPage();
+    }
+
     public function setSortBy(string $field): void
     {
         if ($this->sortBy === $field) {
