@@ -12,11 +12,11 @@
                 <div class="flex space-x-2">
                     <button wire:click="$set('role', 'seller')"
                             class="{{ $role === 'seller' ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200' }} w-full font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out hover:bg-blue-500 hover:text-white">
-                        Sellers
+                        Suppliers
                     </button>
                     <button wire:click="$set('role', 'buyer')"
                             class="{{ $role === 'buyer' ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200' }} w-full font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out hover:bg-blue-500 hover:text-white">
-                        Buyers
+                        Clients
                     </button>
                 </div>
             </div>
@@ -127,7 +127,7 @@
                         @empty
                             <tr>
                                 <td colspan="7" class="text-center py-12 px-6"><p
-                                        class="text-lg font-semibold text-gray-400 dark:text-gray-500">No sellers found.</p>
+                                        class="text-lg font-semibold text-gray-400 dark:text-gray-500">No suppliers found.</p>
                                 </td>
                             </tr>
                         @endforelse
@@ -210,7 +210,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" class="text-center py-12 px-6"><p
-                                        class="text-lg font-semibold text-gray-400 dark:text-gray-500">No buyers found.</p>
+                                        class="text-lg font-semibold text-gray-400 dark:text-gray-500">No clients found.</p>
                                 </td>
                             </tr>
                         @endforelse
@@ -224,7 +224,6 @@
         @endif
     </div>
 
-    <!-- Add Credits Modal (Only used for sellers) -->
     @if($managingCreditsFor)
         <div class="fixed inset-0 bg-gray-900 bg-opacity-50 z-40" aria-hidden="true" wire:click="closeModal"></div>
         <div class="fixed top-0 right-0 left-0 z-50 flex justify-center items-center w-full h-full">
@@ -274,21 +273,28 @@
             <div class="relative p-4 w-full max-w-md">
                 <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
                     <div class="p-4 md:p-5 text-center">
-                        <svg class="mx-auto mb-4 text-gray-400 w-12 h-12 dark:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                        <svg class="mx-auto mb-4 text-gray-400 w-12 h-12 dark:text-gray-200" aria-hidden="true"
+                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
                         <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
                             Are you sure you want to delete {{ $confirmingDeletionFor->getFullName() }}?
                         </h3>
-                        <form action="{{ route('admin.users.delete', ['id' => $confirmingDeletionFor->id]) }}" method="POST" class="inline">
+                        <form action="{{ route('admin.users.delete', ['id' => $confirmingDeletionFor->id]) }}"
+                              method="POST" class="inline">
                             @csrf
                             @method('DELETE')
 
                             <!-- ✅ Add this hidden input to remember the tab -->
                             <input type="hidden" name="active_role" value="{{ $role }}">
 
-                            <button type="submit" class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
+                            <button type="submit"
+                                    class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
                                 {{ __('messages.confirm') }}
                             </button>
-                            <button wire:click="closeModal" type="button" class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                            <button wire:click="closeModal" type="button"
+                                    class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
                                 {{ __('messages.cancel') }}
                             </button>
                         </form>
