@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin;
 
+// ✅ Add this import
+use Livewire\Attributes\Url;
 use App\Models\User;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,22 +15,20 @@ class UserList extends Component
 {
     use WithPagination;
 
+    // ✅ Add the #[Url] attribute here.
+    // This will make the URL look like ".../users?view=seller"
+    #[Url(as: 'view', keep: true)]
+    public string $role = UserServiceInterface::ROLE_SELLER;
+
     public string $search  = '';
     public string $sortBy  = 'first_name';
     public string $sortDir = 'asc';
-    public string $role    = UserServiceInterface::ROLE_SELLER;
     public int    $perPage = 10;
 
     public ?User $managingCreditsFor    = null;
     public ?User $confirmingDeletionFor = null;
 
-    /**
-     * Set the sorting field and direction.
-     *
-     * @param string $field
-     *
-     * @return void
-     */
+    // ... The rest of your component methods remain unchanged ...
     public function setSortBy(string $field): void
     {
         if ($this->sortBy === $field) {
@@ -36,65 +36,34 @@ class UserList extends Component
 
             return;
         }
-
         $this->sortBy  = $field;
         $this->sortDir = 'asc';
     }
 
-    /**
-     * Reset pagination when the search query is updated.
-     *
-     * @return void
-     */
     public function updatingSearch(): void
     {
         $this->resetPage();
     }
 
-    /**
-     * Sets the user for the "Add Credits" modal.
-     *
-     * @param User $user
-     *
-     * @return void
-     */
     public function openAddCreditsModal(User $user): void
     {
         $this->managingCreditsFor = $user;
     }
 
-    /**
-     * Sets the user for the "Delete" confirmation modal.
-     *
-     * @param User $user
-     *
-     * @return void
-     */
     public function openDeleteModal(User $user): void
     {
         $this->confirmingDeletionFor = $user;
     }
 
-    /**
-     * Clears modal state, effectively closing any open modal.
-     *
-     * @return void
-     */
     public function closeModal(): void
     {
         $this->managingCreditsFor    = null;
         $this->confirmingDeletionFor = null;
     }
 
-    /**
-     * Render the component.
-     *
-     * @return View
-     */
     public function render(): View
     {
-        $users = User::query()
-                     ->with(['company.leads'])
+        $query = User::query()
                      ->leftJoin('companies', 'users.company_id', '=', 'companies.id')
                      ->whereHas('roles', fn(Builder $query) => $query->where('name', $this->role))
                      ->when($this->search, function (Builder $query) {
@@ -105,14 +74,17 @@ class UserList extends Component
                                ->orWhere('companies.name', 'like', "%{$this->search}%")
                                ->orWhere('companies.email', 'like', "%{$this->search}%");
                          });
-                     })
-                     ->selectRaw(
-                         'users.*,
-                          companies.name as company_name,
-                          (select count(*) from offerings where offerings.company_id = users.company_id) as offerings_count'
-                     )
-                     ->orderBy($this->sortBy, $this->sortDir)
-                     ->paginate($this->perPage);
+                     });
+
+        if ($this->role === UserServiceInterface::ROLE_SELLER) {
+            $query->with(['company.leads'])
+                  ->selectRaw('users.*, companies.name as company_name, (select count(*) from offerings where offerings.company_id = users.company_id) as offerings_count');
+        } else {
+            $query->with(['company.address', 'company.demands'])
+                  ->selectRaw('users.*, companies.name as company_name, (select count(*) from demands where demands.company_id = users.company_id) as demands_count');
+        }
+
+        $users = $query->orderBy($this->sortBy, $this->sortDir)->paginate($this->perPage);
 
         return view('livewire.admin.user-list', [
             'users' => $users,
