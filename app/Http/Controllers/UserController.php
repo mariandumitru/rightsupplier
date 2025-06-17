@@ -141,7 +141,9 @@ class UserController extends Controller
             $user = User::findOrFail($id);
             $service->delete($user);
 
-            return redirect()->route('admin.users.index');
+            return redirect()->route('admin.users.index', [
+                'view' => request()->input('active_role', 'seller'),
+            ])->with('success', 'User deleted successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
