@@ -1,25 +1,3 @@
-@php
-    use App\Models\Country;
-
-    $codeToFlagMap = [
-        'en' => Country::where('iso2', 'GB')->first()->emoji,
-        'ro' => Country::where('iso2', 'RO')->first()->emoji,
-    ];
-
-    $codeToLanguageMap = [
-        'en' => 'English',
-        'ro' => 'Română',
-    ];
-
-    $flags = [];
-
-    foreach ($codeToFlagMap as $code => $flag) {
-        $flags[$code] = $flag;
-    }
-
-    $sessionLanguage = session('language');
-@endphp
-
 <div id="filter-section-2">
     <div class="flex items-center">
         <form action="{{ route('language.switch') }}" method="POST">

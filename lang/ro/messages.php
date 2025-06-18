@@ -169,7 +169,7 @@ return [
     "how_it_works" => "Cum functioneaza",
     "buy_credits"  => "Cumpara credite",
 
-    "register_get_bonus" => "Inregistreaza-te acum si obtine 20 de credite in mod gratuit",
+    "register_get_bonus" => "Inregistreaza-te acum si obtine 10 de credite in mod gratuit",
 
     "explore_opportunities" => "Exploreaza-ti oportunitatile",
     "no_opportunities"      => "Momentan nu exista oportunitati.",
@@ -210,13 +210,13 @@ Plata unui lead  se poate efectua in doua moduri: prin plata directa cu cardul b
     "phone"      => "Telefon",
     "rs_user"    => "Utilizatorul RightSupplier",
 
-    "search" => "Cauta",
+    "search"          => "Cauta",
     "choose_password" => "Alege o parola cu lungime cuprinsa intre 8 si 30 de caractere, sa cuprinda cifre, un simbol,litere mici si mari.",
 
-    "role" => "Rol",
+    "role"        => "Rol",
     "choose_role" => "Furnizor sau Client?",
-    "seller" => "Furnizor",
-    "buyer" => "Client",
+    "seller"      => "Furnizor",
+    "buyer"       => "Client",
 
     "address" => "Adresa",
 
