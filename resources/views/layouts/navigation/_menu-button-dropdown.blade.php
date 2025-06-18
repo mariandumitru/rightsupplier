@@ -1,5 +1,6 @@
 @php
-    use Illuminate\Support\Facades\Auth;if(Auth::check()) {
+    use Illuminate\Support\Facades\Auth;
+    if(Auth::check()) {
         $user     = Auth::user();
         $companyName = $user->company ? $user->company->name : '';
         $availableCredit = $user->company ? $user->company->credits : 0;

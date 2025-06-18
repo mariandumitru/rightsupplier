@@ -16,7 +16,7 @@ class PagesController extends Controller
     public function showHomepage(SeoServiceInterface $seoService): View
     {
         try {
-            $categories = Category::orderBy('position', 'asc')->limit(6)->get();
+            $categories = Category::orderBy('position', 'asc')->limit(8)->get();
             $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
 
             return view('pages.landing.index', $data);
