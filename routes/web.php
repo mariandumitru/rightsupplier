@@ -8,6 +8,7 @@ use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\NewsLetterSubscriberController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\PurchaseController;
@@ -38,6 +39,9 @@ require __DIR__ . '/categories.php';
 require __DIR__ . '/guest_offer.php';
 
 require __DIR__ . '/guest_demands.php';
+
+Route::post('/newsletter/subscribe', [NewsLetterSubscriberController::class, 'storeSubscriber'])->name('store.newsletter.subscriber');
+Route::get('/newsletter/subscribe-success', [NewsLetterSubscriberController::class, 'showSubscribedSuccess'])->name('newsletter.subscribe.success');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');
