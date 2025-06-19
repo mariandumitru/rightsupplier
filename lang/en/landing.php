@@ -29,7 +29,8 @@ return [
         'benefit_4' => "Creating an account is quick and free. Use an intuitive platform that makes managing your demands easy and stress-free.",
     ],
     'categories'                 => [
-        'title'   => "We Support a Range of Hospitality Categories:",
-        'explore' => "Explore all categories and add products to your offer",
+        'title'                       => "We Support a Range of Hospitality Categories:",
+        'explore_supplier_categories' => "Explore more categories",
+        'explore_client_categories'   => "Explore more categories",
     ],
 ];
