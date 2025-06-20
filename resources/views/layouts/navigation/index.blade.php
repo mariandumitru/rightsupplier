@@ -25,10 +25,10 @@
 
 <nav
     class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800 shadow-md backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2 md:py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px- py-2 md:py-4">
         <!-- Logo -->
         <a href="{{ $isAdmin ? route('admin.index') : ($authenticated ? route('pages.dashboard') : route('pages.home')) }}"
-           class="flex items-center space-x-3 rtl:space-x-reverse">
+           class="flex items-center space-x-5 rtl:space-x-reverse">
             <img src="{{ url('images/logo.png') }}"
                  class="h-10 md:h-12 w-auto max-w-[170px] min-w-[56px] object-contain transition-all duration-200"
                  style="aspect-ratio: 5/2; /* keeps logo balanced on all screens */"
@@ -40,31 +40,31 @@
             <ul class="flex items-center gap-2 lg:gap-4 font-medium">
                 <li>
                     <a href="{{ route('categories.index') }}"
-                       class="px-4 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
+                       class="px-2 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
                         {{ __('nav.categories') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('pages.credits') }}"
-                       class="px-4 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
+                       class="px-2 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
                         {{ __('nav.buy_credits') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('pricing') }}"
-                       class="px-4 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
+                       class="px-2 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
                         {{ __('nav.lead_cost') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('how_it_works.buyers') }}"
-                       class="px-4 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
+                       class="px-2 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
                         {{ __('nav.how_it_works') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('contact') }}"
-                       class="px-4 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
+                       class="px-2 py-2 rounded-full text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-700 dark:hover:text-blue-400 transition-all duration-150 font-semibold tracking-wide">
                         {{ __('nav.contact') }}
                     </a>
                 </li>
