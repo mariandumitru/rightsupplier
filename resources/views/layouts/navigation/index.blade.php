@@ -25,13 +25,13 @@
 
 <nav
     class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800 shadow-md backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto flex items-center justify-between px- py-2 md:py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2 md:py-4">
         <!-- Logo -->
         <a href="{{ $isAdmin ? route('admin.index') : ($authenticated ? route('pages.dashboard') : route('pages.home')) }}"
            class="flex items-center space-x-5 rtl:space-x-reverse">
             <img src="{{ url('images/logo.png') }}"
                  class="h-10 md:h-12 w-auto max-w-[170px] min-w-[56px] object-contain transition-all duration-200"
-                 style="aspect-ratio: 5/2; /* keeps logo balanced on all screens */"
+                 style="aspect-ratio: 5/2;"
                  alt="RightSupplier Logo" />
         </a>
 
@@ -71,7 +71,7 @@
             </ul>
         </div>
 
-        <!-- Action/User Menu -->
+        <!-- Actions/User (desktop & mobile) -->
         <div class="flex items-center gap-2 md:gap-4">
             @if($authenticated)
                 @if($showSearchBar)
@@ -110,7 +110,7 @@
                     @endif
                 </button>
             @else
-                <!-- Language Switcher -->
+                <!-- Desktop Language Switcher -->
                 <form action="{{ route('language.switch') }}" method="POST" class="hidden sm:block">
                     @csrf
                     <select name="language" onchange="this.form.submit()"
@@ -122,13 +122,13 @@
                         @endforeach
                     </select>
                 </form>
-                <!-- Login/Register buttons -->
+                <!-- Desktop Auth -->
                 <a href="{{ route('login') }}"
                    class="hidden sm:block text-gray-800 dark:text-white font-semibold px-5 py-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-all duration-150">
                     {{ __('auth.login') }}
                 </a>
                 <a href="{{ route('register') }}"
-                   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-full shadow-xl transition-all duration-200 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800">
+                   class="hidden sm:block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-full shadow-xl transition-all duration-200 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800">
                     {{ __('auth.register') }}
                 </a>
             @endif
@@ -143,6 +143,21 @@
                           d="M4 8h16M4 16h16" />
                 </svg>
             </button>
+
+                <!-- MOBILE: Auth Buttons, always visible on mobile, clean, modern -->
+                @if(!$authenticated)
+                    <div class="flex items-center gap-1 sm:hidden ml-2">
+                        <a href="{{ route('login') }}"
+                           class="text-gray-800 dark:text-white font-semibold text-sm px-4 py-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-all duration-150 whitespace-nowrap">
+                            {{ __('auth.login') }}
+                        </a>
+                        <a href="{{ route('register') }}"
+                           class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-full shadow transition-all duration-200 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 whitespace-nowrap">
+                            {{ __('auth.register') }}
+                        </a>
+                    </div>
+                @endif
+
         </div>
 
         <!-- Dropdown menu -->
