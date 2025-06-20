@@ -7,4 +7,5 @@ return [
     'stay_up_to_date'    => 'Stay up to date with our news',
     'get_latest_news'    => 'Get the latest news and offers directly to your inbox',
     'enter_your_email'   => 'Enter your email address',
+    'subscribe'          => 'Subscribe',
 ];
