@@ -3,7 +3,6 @@
     use App\Models\Country;
     use Illuminate\Support\Facades\Auth;
 
-    // Consolidate user-related checks
     $user = Auth::user();
     $authenticated = Auth::check();
     $isAdmin = $authenticated && $user->isAdmin();
@@ -15,7 +14,6 @@
         $profilePictureUrl = $user->getMedia('profile_pictures')->isNotEmpty() ? $user->getFirstMediaUrl('profile_pictures') : null;
     }
 
-    // Language switcher logic
     $codeToFlagMap = [
         'en' => Country::where('iso2', 'GB')->first()->emoji ?? '🇬🇧',
         'ro' => Country::where('iso2', 'RO')->first()->emoji ?? '🇷🇴',
@@ -23,10 +21,8 @@
     $sessionLanguage = session('language', request()->getPreferredLanguage(['en', 'ro']));
 @endphp
 
-<nav
-    class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800 shadow-md backdrop-blur-xl">
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800 shadow-md backdrop-blur-xl">
     <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2 md:py-4">
-        <!-- Logo -->
         <a href="{{ $isAdmin ? route('admin.index') : ($authenticated ? route('pages.dashboard') : route('pages.home')) }}"
            class="flex items-center space-x-5 rtl:space-x-reverse">
             <img src="{{ url('images/logo.png') }}"
@@ -35,7 +31,6 @@
                  alt="RightSupplier Logo" />
         </a>
 
-        <!-- Main Menu (Desktop) -->
         <div class="hidden md:flex items-center space-x-2 lg:space-x-6">
             <ul class="flex items-center gap-2 lg:gap-4 font-medium">
                 <li>
@@ -71,8 +66,30 @@
             </ul>
         </div>
 
-        <!-- Actions/User (desktop & mobile) -->
         <div class="flex items-center gap-2 md:gap-4">
+            <button data-collapse-toggle="navbar-menu" type="button"
+                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-full md:hidden hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-600 transition-all duration-150"
+                    aria-controls="navbar-menu" aria-expanded="false">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-6 h-6" aria-hidden="true" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 8h16M4 16h16" />
+                </svg>
+            </button>
+
+            @if(!$authenticated)
+                <div class="flex items-center gap-1 sm:hidden ml-2">
+                    <a href="{{ route('login') }}"
+                       class="text-gray-800 dark:text-white font-semibold text-sm px-4 py-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-all duration-150 whitespace-nowrap">
+                        {{ __('auth.login') }}
+                    </a>
+                    <a href="{{ route('register') }}"
+                       class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-full shadow transition-all duration-200 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 whitespace-nowrap">
+                        {{ __('auth.register') }}
+                    </a>
+                </div>
+            @endif
+
             @if($authenticated)
                 @if($showSearchBar)
                     <form action="{{ route('search.global') }}" method="POST" class="relative hidden lg:block">
@@ -109,8 +126,9 @@
                         </div>
                     @endif
                 </button>
-            @else
-                <!-- Desktop Language Switcher -->
+            @endif
+
+            @if(!$authenticated)
                 <form action="{{ route('language.switch') }}" method="POST" class="hidden sm:block">
                     @csrf
                     <select name="language" onchange="this.form.submit()"
@@ -122,102 +140,41 @@
                         @endforeach
                     </select>
                 </form>
-                <!-- Desktop Auth -->
-                <a href="{{ route('login') }}"
-                   class="hidden sm:block text-gray-800 dark:text-white font-semibold px-5 py-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-all duration-150">
-                    {{ __('auth.login') }}
-                </a>
-                <a href="{{ route('register') }}"
-                   class="hidden sm:block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-full shadow-xl transition-all duration-200 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800">
-                    {{ __('auth.register') }}
-                </a>
-            @endif
-
-            <!-- Hamburger (Mobile) -->
-            <button data-collapse-toggle="navbar-menu" type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-full md:hidden hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-600 transition-all duration-150"
-                    aria-controls="navbar-menu" aria-expanded="false">
-                <span class="sr-only">Open main menu</span>
-                <svg class="w-6 h-6" aria-hidden="true" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M4 8h16M4 16h16" />
-                </svg>
-            </button>
-
-                <!-- MOBILE: Auth Buttons, always visible on mobile, clean, modern -->
-                @if(!$authenticated)
-                    <div class="flex items-center gap-1 sm:hidden ml-2">
-                        <a href="{{ route('login') }}"
-                           class="text-gray-800 dark:text-white font-semibold text-sm px-4 py-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-all duration-150 whitespace-nowrap">
-                            {{ __('auth.login') }}
-                        </a>
-                        <a href="{{ route('register') }}"
-                           class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-full shadow transition-all duration-200 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 whitespace-nowrap">
-                            {{ __('auth.register') }}
-                        </a>
-                    </div>
-                @endif
-
-        </div>
-
-        <!-- Dropdown menu -->
-        <div
-            class="z-50 hidden my-4 text-base list-none bg-white/95 dark:bg-gray-800/95 divide-y divide-gray-100 rounded-2xl shadow-lg dark:divide-gray-700"
-            id="user-dropdown">
-            @if($authenticated)
-                <div class="px-4 py-3">
-                    <span
-                        class="block text-sm text-gray-900 dark:text-white font-bold">{{ $user->getFullName() }}</span>
-                    <span class="block text-sm text-gray-500 truncate dark:text-gray-400">{{ $user->email }}</span>
-                </div>
-                <ul class="py-2" aria-labelledby="user-menu-button">
-                    <li>
-                        <a href="{{ $isAdmin ? route('admin.index') : route('pages.dashboard') }}"
-                           class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/40 dark:text-gray-200 dark:hover:text-white rounded-xl transition-all duration-150">
-                            {{ __('dashboard.my_account') }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('settings.index') }}"
-                           class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/40 dark:text-gray-200 dark:hover:text-white rounded-xl transition-all duration-150">
-                            {{ __('menu.settings') }}
-                        </a>
-                    </li>
-                </ul>
-                <div class="py-1">
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.closest('form').submit();"
-                           class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/40 dark:text-gray-200 dark:hover:text-white rounded-xl transition-all duration-150">
-                            {{ __('Log Out') }}
-                        </a>
-                    </form>
-                </div>
             @endif
         </div>
     </div>
-    <!-- Mobile Menu -->
-    <div class="md:hidden" id="navbar-menu">
-        <ul class="flex flex-col gap-1 font-medium p-4 mt-2 border border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/90 rounded-2xl shadow-xl">
+
+    <div class="md:hidden hidden" id="navbar-menu">
+        <ul class="flex flex-col font-medium p-2 mt-2 border border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/90 rounded-2xl shadow-xl text-base">
             <li>
                 <a href="{{ route('categories.index') }}"
-                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">{{ __('nav.categories') }}</a>
+                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">
+                    {{ __('nav.categories') }}
+                </a>
             </li>
             <li>
                 <a href="{{ route('pages.credits') }}"
-                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">{{ __('nav.buy_credits') }}</a>
+                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">
+                    {{ __('nav.buy_credits') }}
+                </a>
             </li>
             <li>
                 <a href="{{ route('pricing') }}"
-                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">{{ __('nav.lead_cost') }}</a>
+                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">
+                    {{ __('nav.lead_cost') }}
+                </a>
             </li>
             <li>
                 <a href="{{ route('how_it_works.buyers') }}"
-                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">{{ __('nav.how_it_works') }}</a>
+                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">
+                    {{ __('nav.how_it_works') }}
+                </a>
             </li>
             <li>
                 <a href="{{ route('contact') }}"
-                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">{{ __('nav.contact') }}</a>
+                   class="block px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-150">
+                    {{ __('nav.contact') }}
+                </a>
             </li>
         </ul>
     </div>
