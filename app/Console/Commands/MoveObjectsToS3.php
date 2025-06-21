@@ -13,10 +13,10 @@ class MoveObjectsToS3 extends Command
 
     public function handle()
     {
-        $this->info('S3 config in Spatie job', json_encode([
-                                                               'config_disk_region'     => config('filesystems.disks.s3.region'),
-                                                               'env_AWS_DEFAULT_REGION' => env('AWS_DEFAULT_REGION'),
-                                                           ]));
+        dd('S3 config in Spatie job', [
+            'config_disk_region'     => config('filesystems.disks.s3.region'),
+            'env_AWS_DEFAULT_REGION' => env('AWS_DEFAULT_REGION'),
+        ]);
 
         Media::chunk(100, function ($media) {
             foreach ($media as $mediaItem) {
