@@ -15,17 +15,24 @@ class MoveObjectsToS3 extends Command
     {
         Media::chunk(100, function ($media) {
             foreach ($media as $mediaItem) {
-                $model = $mediaItem->model;
-                if (is_null($model)) {
-                    continue;
-                }
-                $pathToAFile    = $mediaItem->getPath();
+                try {
+                    $model = $mediaItem->model;
+                    if (is_null($model)) {
+                        continue;
+                    }
+                    $pathToAFile = $mediaItem->getPath();
 
-                if (is_null($pathToAFile)) {
+                    if (is_null($pathToAFile)) {
+                        continue;
+                    }
+                    $collectionName = $mediaItem->collection_name;
+                    $model->addMedia($pathToAFile)->toMediaCollection($collectionName, 's3');
+                } catch (\Exception $e) {
+                    Log::error($e->getMessage());
+                    $this->error("Error moving media ID {$mediaItem->id}: " . $e->getMessage());
                     continue;
                 }
-                $collectionName = $mediaItem->collection_name;
-                $model->addMedia($pathToAFile)->toMediaCollection($collectionName, 's3');
+
             }
         });
     }
