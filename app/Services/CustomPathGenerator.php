@@ -6,7 +6,6 @@ use App\Models\Category;
 use App\Models\MembershipInvitation;
 use App\Models\Subcategory;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
@@ -15,7 +14,7 @@ class CustomPathGenerator implements PathGenerator
 {
     public function getPath(Media $media): string
     {
-        if ($media->model instanceof Category && Auth::user()->isAdmin()) {
+        if ($media->model instanceof Category) {
             return 'categories/';
         }
 
