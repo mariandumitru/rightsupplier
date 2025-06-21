@@ -26,11 +26,10 @@ class MoveObjectsToS3 extends Command
      */
     public function handle()
     {
-        $objects = Media::all();
-
-        /** @var Media $object */
-        foreach ($objects as $object) {
-            $object->move($object->model, $object->collection_name, 's3', $object->file_name);
-        }
+        Media::chunk(100, function ($objects) {
+            foreach ($objects as $object) {
+                $object->move($object->model, $object->collection_name, 's3', $object->file_name);
+            }
+        });
     }
 }
