@@ -19,7 +19,7 @@ class CustomPathGenerator implements PathGenerator
         }
 
         if ($media->model instanceof User) {
-            $companyName = !is_null($media->model->company) ? strtolower($media->model->company->name) : strtolower($media->model->getFullName());
+            $companyName = !is_null($media->model->company) ? strtolower($media->model->company->name) : strtolower(Str::slug($media->model->getFullName()));
 
             return sprintf('customers/%s/%s/', $companyName, $media->collection_name);
         }
