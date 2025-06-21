@@ -33,7 +33,7 @@ class CustomPathGenerator implements PathGenerator
             return sprintf('membership_invitations/%s/', strtolower(Str::slug($media->receiver_name)));
         }
 
-        return '';
+        return 'default';
     }
 
     public function getPathForConversions(Media $media): string
