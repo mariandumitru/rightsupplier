@@ -20,9 +20,7 @@ class MoveObjectsToS3 extends Command
                 }
                 $pathToAFile    = $mediaItem->getPath();
                 $collectionName = $mediaItem->collection_name;
-                $model->addMediaFromDisk($pathToAFile, 's3')
-                      ->toMediaCollection($collectionName);
-
+                $model->addMedia($pathToAFile)->toMediaCollection($collectionName, 's3');
             }
         });
     }
