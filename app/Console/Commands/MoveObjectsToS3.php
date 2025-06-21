@@ -14,13 +14,15 @@ class MoveObjectsToS3 extends Command
     public function handle()
     {
         Media::chunk(100, function ($media) {
+
+            /** @var Media $mediaItem */
             foreach ($media as $mediaItem) {
                 try {
                     $model = $mediaItem->model;
                     if (is_null($model)) {
                         continue;
                     }
-                    $pathToAFile = $mediaItem->getPath();
+                    $pathToAFile = $mediaItem->getUrl();
 
                     if (is_null($pathToAFile)) {
                         continue;
