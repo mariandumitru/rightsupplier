@@ -15,6 +15,9 @@ class MoveObjectsToS3 extends Command
         Media::chunk(100, function ($media) {
             foreach ($media as $mediaItem) {
                 $model          = $mediaItem->model;
+                if (is_null($model)) {
+                    continue;
+                }
                 $pathToAFile    = $mediaItem->getPath();
                 $collectionName = $mediaItem->collection_name;
                 $model->addMedia($pathToAFile)->toMediaCollection($collectionName, 's3');
