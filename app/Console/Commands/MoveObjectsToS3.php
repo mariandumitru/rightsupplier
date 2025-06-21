@@ -14,14 +14,13 @@ class MoveObjectsToS3 extends Command
      *
      * @var string
      */
-    protected $signature = 'app:move-objects-to-s3';
-
+    protected $signature = 'app:move-objects-to-s3 {--dry-run : Show what would be moved without actually moving}';
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Move objeects from DO Spaces to S3 storage';
+    protected $description = 'Move objects from DO Spaces to S3 storage';
 
     /**
      * Execute the console command.
