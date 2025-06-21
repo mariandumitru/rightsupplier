@@ -30,7 +30,6 @@ class MoveObjectsToS3 extends Command
                     $collectionName = $mediaItem->collection_name;
                     $model->addMedia($pathToAFile)->toMediaCollection($collectionName, 's3');
                 } catch (\Exception $e) {
-                    Log::error($e->getMessage());
                     $this->error("Error moving media ID {$mediaItem->id}: " . $e->getMessage());
                     continue;
                 }
