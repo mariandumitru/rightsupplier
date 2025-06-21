@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Category;
+use App\Models\MembershipInvitation;
 use App\Models\Subcategory;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -26,6 +27,10 @@ class CustomPathGenerator implements PathGenerator
 
         if ($media->model instanceof Subcategory) {
             return sprintf('categories/%s/', strtolower(Str::slug($media->model->category->name)));
+        }
+
+        if ($media->model instanceof MembershipInvitation) {
+            return sprintf('membership_invitations/%s/', strtolower(Str::slug($media->receiver_name)));
         }
 
         return '';
