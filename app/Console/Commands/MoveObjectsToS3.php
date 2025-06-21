@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+
+class MoveObjectsToS3 extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'app:move-objects-to-s3';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Move objeects from DO Spaces to S3 storage';
+
+    /**
+     * Execute the console command.
+     */
+    public function handle()
+    {
+        $objects = Media::all();
+
+        /** @var Media $object */
+        foreach ($objects as $object) {
+            $object->move($object->model, $object->collection_name, 's3', $object->file_name);
+        }
+    }
+}
