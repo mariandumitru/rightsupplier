@@ -111,9 +111,11 @@ class FileService implements FileServiceInterface
      */
     public function uploadCategoryImage(Category $category): void
     {
+        $oldMedia            = $category->getMedia('category_images')->first();
         $image               = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
         $category->image_url = $image->getUrl();
         $category->save();
+        $oldMedia->delete();
     }
 
     /**
