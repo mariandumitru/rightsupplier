@@ -98,7 +98,7 @@ class CategoryController extends Controller
             $category  = $service->create($validated);
 
             if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
-                $fileService->uploadCategoryImage($category);
+                $fileService->uploadCategoryImageFromRequest($category);
             }
 
             return redirect()->route('subcategory.create', ['categoryId' => $category->id]);
@@ -116,7 +116,7 @@ class CategoryController extends Controller
             $category  = Category::findOrFail($id);
 
             if ($request->hasFile('category_image') && $request->file('category_image')->isValid()) {
-                $fileService->uploadCategoryImage($category);
+                $fileService->uploadCategoryImageFromRequest($category);
             }
 
             if (!empty($validated['name'])) {
