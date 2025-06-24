@@ -115,7 +115,10 @@ class FileService implements FileServiceInterface
         $image               = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
         $category->image_url = $image->getUrl();
         $category->save();
-        $oldMedia->delete();
+
+        if (!is_null($oldMedia)) {
+            $oldMedia->delete();
+        }
     }
 
     /**
