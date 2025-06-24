@@ -102,7 +102,7 @@
                 </div>
                 <div class="flex justify-center">
                     <img class="w-full max-w-md rounded-3xl shadow-2xl ring-4 ring-blue-100 dark:ring-blue-900"
-                         src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/landing/client.webp"
+                         src="https://rightsupplier-prod.s3.eu-central-1.amazonaws.com/home/supplies.png"
                          alt="restaurant image">
                 </div>
             </div>
