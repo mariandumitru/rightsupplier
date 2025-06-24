@@ -109,7 +109,7 @@ class FileService implements FileServiceInterface
      * @throws FileIsTooBig
      * @throws FileDoesNotExist
      */
-    public function uploadCategoryImage(Category $category): void
+    public function uploadCategoryImageFromRequest(Category $category): void
     {
         $oldMedia            = $category->getMedia('category_images')->first();
         $image               = $category->addMediaFromRequest('category_image')->toMediaCollection('category_images');
