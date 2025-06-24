@@ -95,6 +95,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         URL::forceRootUrl(config('app.url'));
-        //URL::forceScheme('https');
+        URL::forceScheme('https');
     }
 }

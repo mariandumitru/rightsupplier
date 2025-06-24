@@ -37,8 +37,7 @@ class NotifyAdmins implements ShouldQueue
         $content = !is_null($this->template) ? View::make($this->template, $this->params)->render() : $this->content;
 
         try {
-            //$maiService->send($this->subject, $admin->email, $content);
-            $maiService->send($this->subject, 'dumitrumarian2503@gmail.com', $content);
+            $maiService->send($this->subject, $admin->email, $content);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
         }
