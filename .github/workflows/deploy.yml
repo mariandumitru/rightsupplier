@@ -1,10 +1,9 @@
-name: Deploy to Droplet
+name: Deploy to EC2
 
 on:
   push:
     branches:
       - main
-      - staging
 
 jobs:
   deploy:
@@ -14,34 +13,24 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Setup SSH
+      - name: Set up SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
           ssh-private-key: ${{ secrets.ID_RSA }}
 
-      - name: Deploy to Droplet
+      - name: Deploy to EC2
         run: |
-          if [ "${{ github.ref_name }}" == "main" ]; then
-            ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
-              cd /var/www/rightsupplier &&
-              git stash &&
-              git pull origin main &&
-              composer update --no-dev --optimize-autoloader &&
-              php artisan migrate --force &&
-              npm install &&
-              npm run build &&
-              php artisan optimize:clear
-          "
-          elif [ "${{ github.ref_name }}" == "staging" ]; then
-            ssh -o StrictHostKeyChecking=no root@209.38.195.196 "
-              cd /var/www/staging_rightsupplier &&
-              git stash &&
-              git pull origin staging &&
-              composer install --no-dev --optimize-autoloader &&
-              php artisan migrate --force &&
-              npm install &&
-              npm run build &&
-              php artisan optimize:clear
-            "
-          fi
-
+          ssh -o StrictHostKeyChecking=no ubuntu@3.65.217.62 << 'EOF'
+            set -e
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            cd /var/www/rightsupplier &&
+            git stash &&
+            git pull origin main &&
+            composer update --no-dev --optimize-autoloader &&
+            php artisan migrate --force &&
+            npm install &&
+            npm run build &&
+            php artisan cache:clear
+            php artisan config:clear
+          EOF
