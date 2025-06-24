@@ -25,15 +25,6 @@
             </header>
 
             <main>
-                @if(\Illuminate\Support\Facades\App::isLocale('ro'))
-                    <img style="width: 100%; height: 50%; object-fit: cover; border-radius: 8px;"
-                         src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/email/demand_ro.png"
-                         alt="">
-                @else
-                    <img style="width: 100%; height: 50%; object-fit: cover; border-radius: 8px;"
-                         src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/email/demand_en.png"
-                         alt="">
-                @endif
                 <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">{{ __('add_demand_reminder.greeting', ['name' => $user->first_name]) }},</h2>
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">{{ __('add_demand_reminder.body.p1') }}</p>

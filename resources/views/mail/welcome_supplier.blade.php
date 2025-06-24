@@ -25,11 +25,7 @@
             </header>
 
             <main>
-                <img style="width: 100%; height: auto; object-fit: cover; border-radius: 8px;"
-                     src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/campaigns/welcome.webp"
-                     alt="">
-
-                                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">{{ __('welcome_email_supplier.greeting') }}, {{ $user->first_name}},</h2>
+                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">{{ __('welcome_email_supplier.greeting') }}, {{ $user->first_name}},</h2>
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">{{ __('welcome_email_supplier.header') }}</p>
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">{{ __('welcome_email_supplier.steps.title') }}</p>
@@ -49,7 +45,8 @@
                     <p style="color: #4b5563; line-height: 16px;">{{ __('common.signature.phone') }}</p>
                     <a href="https://rightsupplier.eu">
                         <img style="width: 100px; height: auto;"
-                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png" alt="RightSupplier Logo"
+                             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png"
+                             alt="RightSupplier Logo"
                              width="100" height="100"
                         >
                     </a>

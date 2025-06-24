@@ -22,10 +22,6 @@
             </header>
 
             <main>
-                <img style="width: 100%; height: 50%; border-radius: 8px;"
-                     src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/campaigns/20-credits.webp"
-                     alt="">
-
                 <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">
                     {{ __('company_details_bonus.greeting') }}, {{ $user->first_name }},
                 </h2>
