@@ -43,7 +43,7 @@
                 </div>
             </div>
             <div class="flex-1 hidden lg:flex justify-end">
-                <img src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/landing/hero_1.webp" alt="hero image"
+                <img src="https://rightsupplier-prod.s3.eu-central-1.amazonaws.com/home/hero.png" alt="hero image"
                      class="rounded-3xl shadow-2xl w-[420px] h-auto object-cover ring-4 ring-blue-100 dark:ring-blue-900">
             </div>
         </div>
