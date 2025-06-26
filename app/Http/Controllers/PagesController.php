@@ -29,15 +29,21 @@ class PagesController extends Controller
 
     public function showDashboard(PagesServiceInterface $service): View
     {
-        $view    = $service->getDashboardViewNameByUserRole($this->authUser()->getRoleNames()->first());
-        $user    = $this->authUser();
-        $company = $this->authUserCompany();
+        try {
+            $view    = $service->getDashboardViewNameByUserRole($this->authUser()->getRoleNames()->first());
+            $user    = $this->authUser();
+            $company = $this->authUserCompany();
 
 
-        return view($view, [
-            'user'    => $user,
-            'company' => $company ?? null,
-        ]);
+            return view($view, [
+                'user'    => $user,
+                'company' => $company ?? null,
+            ]);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not render dashboard: %s', $e->getMessage()));
+
+            return view('errors.generic');
+        }
     }
 
     public function showCredits(): View
