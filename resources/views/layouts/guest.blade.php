@@ -84,11 +84,11 @@
                     style="display:none;visibility:hidden">
             </iframe>
         </noscript>
-        @include('layouts.nav-menu')
+        <x-nav-menu />
         <main>
             {{ $slot }}
         </main>
-        @include('layouts.footer')
+        <x-footer />
         @livewireScriptConfig
     </body>
 </html>

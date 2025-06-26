@@ -22,4 +22,9 @@ trait AuthUser
 
         return $authUser?->company;
     }
+
+    public function hasCompany(): bool
+    {
+        return !is_null($this->authUserCompany());
+    }
 }
