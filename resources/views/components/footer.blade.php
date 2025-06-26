@@ -1,10 +1,3 @@
-@php
-    // This block is just for context and is not part of the footer itself.
-    use App\Models\Company;
-    use App\Models\Country;
-    use Illuminate\Support\Facades\Auth;
-@endphp
-
 <footer class="bg-gray-50 dark:bg-gray-900">
     <div class="mx-auto w-full max-w-screen-2xl p-8 lg:p-12">
         <div class="grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
@@ -13,7 +6,7 @@
                 <a href="{{ route('pages.home') }}" class="flex items-center mb-6">
                     <img src="{{ url('images/logo.png') }}" class="h-8 me-3" alt="RightSupplier Logo" />
                     <span
-                            class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">RightSupplier</span>
+                        class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">RightSupplier</span>
                 </a>
                 <p class="text-gray-600 dark:text-gray-400 mb-6">{{ __('footer.headline') }}</p>
                 <h3 class="font-semibold text-gray-900 dark:text-white mb-2">{{ __('newsletter.stay_up_to_date') }}</h3>
