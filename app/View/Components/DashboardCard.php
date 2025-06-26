@@ -12,12 +12,10 @@ class DashboardCard extends Component
      * Create a new component instance.
      */
     public function __construct(
-        private string  $title,
-        private string  $description,
-        private string  $linkUrl,
-        private string  $linkText,
-        private ?string $infoLabel = null,
-        private ?string $infoText = null
+        private string $title,
+        private string $description,
+        private string $linkUrl,
+        private string $linkText
     )
     {
     }
@@ -35,8 +33,6 @@ class DashboardCard extends Component
                 'linkUrl'     => $this->linkUrl,
                 'linkText'    => $this->linkText,
                 'emoji'       => $this->titleEmojiMap()[$this->title] ?? '🔗',
-                'infoLabel'   => $this->infoLabel,
-                'infoText'    => $this->infoText,
             ]
         );
     }
