@@ -47,21 +47,15 @@ class SearchService implements SearchServiceInterface
 
     public function getSearchResults(User $user, string $keyword): array
     {
-        $company                   = $user->company ?? null;
-        $categories                = Category::search($keyword)->get();
-        $subCategories             = Subcategory::search($keyword)->get()->groupBy('category_id');
-        $demandsSubcategoriesIds   = $company->demands()->pluck('subcategory_id')->toArray();
-        $offeringsSubcategoriesIds = $company->offerings()->pluck('subcategory_id')->toArray();
+        $categories = Category::search($keyword)->get();
+        $subcategories = Subcategory::search($keyword)->get();
+        $subcategories->load('category');
+        $groupedSubcategories = $subcategories->groupBy('category_id');
 
         return [
-            'isSeller'                  => $user->hasRole(UserServiceInterface::ROLE_SELLER),
-            'isBuyer'                   => $user->hasRole(UserServiceInterface::ROLE_BUYER),
-            'company'                   => $company,
-            'categories'                => $categories,
-            'subCategories'             => $subCategories,
-            'keyword'                   => $keyword,
-            'demandsSubcategoriesIds'   => $demandsSubcategoriesIds,
-            'offeringsSubcategoriesIds' => $offeringsSubcategoriesIds,
+            'matchingCategories'    => $categories,
+            'groupedSubcategories' => $groupedSubcategories,
+            'keyword'              => $keyword,
         ];
     }
 }
