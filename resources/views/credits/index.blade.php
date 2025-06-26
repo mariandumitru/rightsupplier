@@ -1,5 +1,4 @@
 <x-guest-layout>
-    <!-- Page Header -->
     <section class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
         <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('messages.maximize_reach_with_flexible_credits') }}</h1>
@@ -9,7 +8,6 @@
         </div>
     </section>
 
-    <!-- Redesigned Credit Packages Section -->
     <section class="bg-white dark:bg-gray-900 py-12 md:py-20">
         <div class="px-4 mx-auto max-w-screen-xl">
             <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
