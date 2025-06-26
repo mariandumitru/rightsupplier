@@ -44,17 +44,26 @@ class SearchController extends Controller
 
     public function showResults(Request $request, SearchServiceInterface $service): View|RedirectResponse
     {
-        try {
-            $keyword = $request->query('keyword');
-            $data    = $service->getSearchResults($this->authUser(), $keyword);
+        $user    = $this->authUser();
+        $keyword = trim($request->query('keyword'));
 
-            if ($data['categories']->count() === 0) {
-                $service->create($keyword, $this->authUser()?->company->id);
-            }
+        if (!$keyword) {
+            return redirect()->route('categories.index');
+        }
+
+        try {
+            $data = $service->getSearchResults($user, $keyword);
 
             return view('search.results', $data);
-        } catch (\Exception $e) {
-            Log::error(sprintf('Show search results ERROR: %s', $e->getMessage()));
+        } catch (\Throwable $e) {
+            Log::error(
+                sprintf(
+                    'Show search results ERROR: %s | User: %s | Keyword: %s',
+                    $e->getMessage(),
+                    $user?->id ?? 'guest',
+                    $keyword
+                )
+            );
 
             return redirect()->route('error.generic');
         }

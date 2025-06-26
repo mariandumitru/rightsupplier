@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
 use Laravel\Scout\Searchable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -69,5 +70,15 @@ class Category extends Model implements Sitemapable, HasMedia
                   ->setLastModificationDate(Carbon::create($this->updated_at))
                   ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
                   ->setPriority(0.1);
+    }
+
+    public function displayName(): string
+    {
+        return App::isLocale('ro') ? $this->name_ro : $this->name;
+    }
+
+    public function displayDescription(): string
+    {
+        return App::isLocale('ro') ? $this->description_ro : $this->description;
     }
 }

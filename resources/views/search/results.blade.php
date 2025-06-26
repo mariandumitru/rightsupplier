@@ -1,52 +1,76 @@
 <x-app-layout>
-    @if($categories->count() === 0)
-        <div class="text-center mb-16">
-            <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">No results found for <span
-                        class="italic font-bold">"{{ $keyword }}"</span></h1>
-            <p class="text-2xl text-blue-500"><a
-                        href="{{ route('categories.index') }}">{{ __('categories.go_to_all_categories') }}</a></p>
+    <section class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+        <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
+            <h1 class="mb-4 text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">
+                Search results for <span class="italic font-bold">"{{ $keyword }}"</span>
+            </h1>
         </div>
-    @else
-        <div class="text-center mb-16">
-            <h1 class="mb-4 text-3xl tracking-tight font-bold text-gray-900 dark:text-white">Search results for <span
-                        class="italic font-bold">"{{ $keyword }}"</span></h1>
-            <p class="text-2xl text-blue-500"><a
-                        href="{{ route('categories.index') }}">{{ __('categories.go_to_all_categories') }}</a></p>
-        </div>
-        @foreach($subCategories as $categoryId => $subcategoryCollection)
-            <div class="bg-white">
+    </section>
 
-                <div class="mx-auto max-w-2xl lg:max-w-7xl mb-10">
-                    @php $category = \App\Models\Category::find($categoryId); @endphp
-                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-center">{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $category->name_ro : $category->name }}</h1>
-                    <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
-                        @foreach($subcategoryCollection as $subcategory)
-                            <div class="mb-6">
-                                <div class="aspect-h-1 aspect-w-1 w-full rounded-md bg-gray-200 lg:aspect-none lg:h-80">
-                                    <img src="{{ url($subcategory->image_url) }}"
-                                         alt="{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->category->name_ro : $subcategory->category->name }} image"
-                                         class="h-full w-full object-cover object-center lg:h-full lg:w-full">
-                                </div>
-                                <div class="mt-4 flex justify-between">
-                                    <div>
-                                        <p class="mt-1 text-sm text-gray-500">
-                                            {{ __('categories.category') }}:{{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->category->name_ro : $subcategory->category->name }}
-                                        </p>
-                                        <h3 class="text-md font-bold text-gray-700">
-                                            {{ \Illuminate\Support\Facades\App::isLocale('ro') ? $subcategory->name_ro : $subcategory->name }}
-                                        </h3>
-                                        <p class="mt-1 text-sm text-gray-500">{{ \Illuminate\Support\Facades\App::isLocale('ro')  ? $subcategory->description_ro : $subcategory->description }}</p>
-                                    </div>
-                                </div>
-
-                                @include('search._buttons', ['isSeller' => $isSeller, 'isBuyer' => $isBuyer, 'company' => $company])
-
+    @if($matchingCategories->isNotEmpty())
+        <section class="bg-white dark:bg-gray-900 py-8">
+            <div class="px-4 mx-auto max-w-screen-2xl">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+                    @foreach($matchingCategories as $category)
+                        <a href="{{ route('categories.show', ['slug' => $category->slug]) }}"
+                           class="group block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="aspect-w-16 aspect-h-9">
+                                <img class="w-full h-full object-cover"
+                                     src="{{ url($category->image_url ?? '/images/placeholder.png') }}"
+                                     alt="Image for {{ $category->displayName() }}">
                             </div>
-                        @endforeach
-                    </div>
+                            <div class="p-4 md:p-5">
+                                <h2 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    <x-highlight :text="$category->displayName()" :keyword="$keyword"/>
+                                </h2>
+                                <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
+                                    <x-highlight :text="$category->displayDescription()" :keyword="$keyword"/>
+                                </p>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
-
             </div>
-        @endforeach
+        </section>
+    @endif
+
+    @foreach($groupedSubcategories as $categoryId => $subcatCollection)
+        @php $category = $subcatCollection->first()->category; @endphp
+        <section class="bg-white dark:bg-gray-900 py-8">
+            <div class="px-4 mx-auto max-w-screen-2xl">
+                <h2 class="mb-6 text-lg font-bold text-gray-700 dark:text-white">
+                    {{ $category?->displayName() }}
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+                    @foreach($subcatCollection as $subcategory)
+                        <div class="group block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="aspect-w-16 aspect-h-9">
+                                <img class="w-full h-full object-cover"
+                                     src="{{ url($subcategory->image_url ?? '/images/placeholder.png') }}"
+                                     alt="Image for {{ $subcategory->displayName() }}">
+                            </div>
+                            <div class="p-4 md:p-5">
+                                <h3 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    <x-highlight :text="$subcategory->displayName()" :keyword="$keyword"/>
+                                </h3>
+                                <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
+                                    <x-highlight :text="$subcategory->displayDescription()" :keyword="$keyword"/>
+                                </p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endforeach
+
+    @if($matchingCategories->isEmpty() && $groupedSubcategories->isEmpty())
+        <section class="bg-white dark:bg-gray-900 py-24">
+            <div class="text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-700 dark:text-white mb-4">
+                    No results found for <span class="italic">"{{ $keyword }}"</span>
+                </h2>
+            </div>
+        </section>
     @endif
 </x-app-layout>
