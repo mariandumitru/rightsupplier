@@ -55,7 +55,9 @@
                                 {{ $search->company->email }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $search->company->phone ?? ' - '}}
+                                <a href="tel:{{ $search->company->phone ?? ''}}">
+                                    {{ $search->company->phone ?? ' - '}}
+                                </a>
                             </td>
                             <td class="px-6 py-4">
                                 {{ $search->company->address?->country ?? ' - '}}

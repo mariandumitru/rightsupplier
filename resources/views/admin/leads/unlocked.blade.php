@@ -30,7 +30,14 @@
                                 <td class="px-4 py-3">{{ $lead->buyer->name }}</td>
                                 <td class="px-4 py-3">{{ $lead->buyer->locations ?? '-'}}</td>
                                 <td class="px-4 py-3">{{ $lead->buyer->email }}</td>
-                                <td class="px-4 py-3">{{ $lead->buyer->phone }}</td>
+                                <td class="px-4 py-3">
+                                    <a href="tel:{{ $lead->buyer->phone }}">
+                                        {{ $lead->buyer->phone }}
+                                    </a>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <a href="tel:{{ $lead->buyer->phone ?? ''}}">{{ $lead->buyer->phone ?? ' - '}}</a>
+                                </td>
                                 <td class="px-4 py-3">
                                     @if($lead->buyer?->address)
                                         {{ $lead->buyer?->address?->country }},

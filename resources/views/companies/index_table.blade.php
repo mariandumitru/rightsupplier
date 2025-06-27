@@ -29,7 +29,7 @@
             <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                 <td class="px-6 py-4 text-indigo-500">
                     <a href="{{ route('company.show', $company->slug) }}">
-                    {{ $company->name ?? '' }}
+                        {{ $company->name ?? '' }}
                     </a>
                 </td>
                 <td class="px-6 py-4">
@@ -39,7 +39,9 @@
                     {{ $company->email ?? '' }}
                 </td>
                 <td class="px-6 py-4">
-                    {{ $company->phone ?? '' }}
+                    <a href="tel:{{ $company->phone ?? ''}}">
+                        {{ $company->phone ?? '' }}
+                    </a>
                 </td>
                 <td class="px-6 py-4">
                     {{ $company->addresses->first()->country ?? '' }}

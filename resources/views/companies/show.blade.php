@@ -135,7 +135,9 @@
 
                     <h2 class="mt-4 text-base font-medium text-gray-800 dark:text-white">{{ __('company.phone') }}</h2>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('company.phone_reason') }}</p>
-                    <p class="mt-2 text-sm text-blue-500 dark:text-blue-400">{{ $company->phone }}</p>
+                    <p class="mt-2 text-sm text-blue-500 dark:text-blue-400">
+                        <a href="tel:{{ $company->phone }}">{{ $company->phone }}</a>
+                    </p>
                 </div>
             </div>
         </div>
