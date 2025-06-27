@@ -150,5 +150,7 @@ return [
 
     'subcategories_count' => 'Numar de subcategorii',
     'view_subcategories'  => 'Vizualizeaza subcategoriile',
+
+    'explore' => 'Explorează categoriile de produse și servicii disponibile pentru a adăuga în oferta sau cererea ta',
 ];
 

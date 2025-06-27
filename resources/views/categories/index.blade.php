@@ -10,7 +10,7 @@
         <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('categories.title') }}</h1>
             <p class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
-                Explore a wide range of categories to find the exact suppliers your business needs.
+                {{ __('categories.explore') }}
             </p>
         </div>
     </section>
@@ -26,23 +26,22 @@
                         <!-- Category Image -->
                         <div class="aspect-w-16 aspect-h-9">
                             <img class="w-full h-full object-cover" src="{{ url($category->image_url) }}"
-                                 alt="Image for {{ App::isLocale('ro') ? $category->name_ro : $category->name}}">
+                                 alt="Image for {{ $category->displayName() }}">
                         </div>
 
                         <!-- Category Content -->
                         <div class="p-4 md:p-5">
                             <h2 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                {{ App::isLocale('ro') ? $category->name_ro : $category->name }}
+                                {{ $category->displayName() }}
                             </h2>
                             <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
-                                {{ App::isLocale('ro') ? $category->description_ro : $category->description }}
+                                {{ $category->displayDescription() }}
                             </p>
                         </div>
                     </a>
                 @endforeach
             </div>
 
-            <!-- Pagination Links -->
             <div class="mt-12 md:mt-16">
                 {{ $allCategories->links() }}
             </div>
