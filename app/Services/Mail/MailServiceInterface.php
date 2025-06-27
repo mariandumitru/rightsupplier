@@ -12,6 +12,7 @@ interface MailServiceInterface
     public const string ADD_DEMAND_REMINDER            = 'mail.add_demand_reminder';
 
     public const string CONTACT_MESSAGE_RECEIVED = 'mail.admin.contact_message_received';
+    public const string NEW_USER                 = 'mail.admin.new_user';
 
     public function getValidatedEmails(array $validated): array;
 
