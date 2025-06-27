@@ -50,9 +50,10 @@ class RegisterController extends Controller
             if ($user instanceof User) {
                 Bus::chain(
                     [
-                        new NotifyAdmins(
-                            subject: 'We have a new user',
-                            content: sprintf(sprintf('%s just registered', $user->getFullName()))
+                        NotifyAdmins::dispatch(
+                            subject:  sprintf('New %s registered', $user->roles->last()->name),
+                            template: MailServiceInterface::NEW_USER,
+                            params:   ['user' => $user]
                         ),
                         new SendEmail(
                             user:     $user,
