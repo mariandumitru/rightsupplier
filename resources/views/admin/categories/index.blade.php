@@ -14,7 +14,7 @@
                     </a>
                 </div>
             </section>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap- md:gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
                 @foreach($categories as $category)
                     @if(request('is_demand') == 1)
                         <a href="{{ route('admin.demands.create', ['categoryId' => $category->id, 'companyId' => request('company_id')]) }}">
