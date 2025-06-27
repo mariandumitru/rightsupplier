@@ -95,4 +95,9 @@ class Category extends Model implements Sitemapable, HasMedia
     {
         return $this->hasManyThrough(Demand::class, Subcategory::class);
     }
+
+    public function hasSubcategories(): bool
+    {
+        return $this->subcategories()->exists();
+    }
 }

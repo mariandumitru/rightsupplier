@@ -28,21 +28,42 @@
         <div class="px-4 mx-auto max-w-screen-2xl">
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
                 @foreach($allCategories as $category)
-                    <a href="{{ route('demands.create', ['categorySlug' => $category->slug]) }}"
-                       class="group block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <div class="aspect-w-16 aspect-h-9">
-                            <img class="w-full h-full object-cover" src="{{ url($category->image_url) }}"
-                                 alt="Image for {{ $category->displayName() }}">
-                        </div>
-                        <div class="p-4 md:p-5">
-                            <h2 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                {{ $category->displayName() }}
-                            </h2>
-                            <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
-                                {{ $category->displayDescription() }}
-                            </p>
-                        </div>
-                    </a>
+                    @if(!$category->hasSubcategories())
+                        <a href="#"
+                           class="group block bg-gray-300 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden">
+                            <div class="aspect-w-16 aspect-h-9 relative">
+                                <img class="w-full h-full object-cover"
+                                     src="{{ url($category->image_url) }}"
+                                     alt="Image for {{ $category->displayName() }}">
+                                <div class="absolute inset-0 bg-white bg-opacity-40 cursor-not-allowed"></div>
+                            </div>
+
+                            <div class="p-4 md:p-5">
+                                <h2 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate">
+                                    {{ $category->displayName() }}
+                                </h2>
+                                <p class="mt-1 text-lg font-bold italic text-gray-500 dark:text-gray-400 line-clamp-2">
+                                    {{ __('common.coming_soon') }}
+                                </p>
+                            </div>
+                        </a>
+                    @else
+                        <a href="{{ route('demands.create', ['categorySlug' => $category->slug]) }}"
+                           class="group block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="aspect-w-16 aspect-h-9">
+                                <img class="w-full h-full object-cover" src="{{ url($category->image_url) }}"
+                                     alt="Image for {{ $category->displayName() }}">
+                            </div>
+                            <div class="p-4 md:p-5">
+                                <h2 class="text-blue-500 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+                                    {{ $category->displayName() }}
+                                </h2>
+                                <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
+                                    {{ $category->displayDescription() }}
+                                </p>
+                            </div>
+                        </a>
+                    @endif
                 @endforeach
             </div>
         </div>

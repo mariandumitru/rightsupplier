@@ -19,4 +19,5 @@ return [
     'last_update'      => 'Ultima  actualizare',
     'added_at'         => 'Data adăugării',
     'date'             => 'Data',
+    'coming_soon'      => 'În curând',
 ];
