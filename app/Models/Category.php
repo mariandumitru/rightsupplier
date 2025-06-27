@@ -75,6 +75,14 @@ class Category extends Model implements Sitemapable, HasMedia
 
     public function displayDescription(): string
     {
+        if (App::isLocale('ro') && is_null($this->description_ro)) {
+            return '';
+        }
+
+        if (!App::isLocale('ro') && is_null($this->description)) {
+            return '';
+        }
+
         return App::isLocale('ro') ? $this->description_ro : $this->description;
     }
 
@@ -86,5 +94,10 @@ class Category extends Model implements Sitemapable, HasMedia
     public function demands(): HasManyThrough
     {
         return $this->hasManyThrough(Demand::class, Subcategory::class);
+    }
+
+    public function hasSubcategories(): bool
+    {
+        return $this->subcategories()->exists();
     }
 }

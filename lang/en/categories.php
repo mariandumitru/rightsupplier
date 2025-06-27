@@ -191,5 +191,6 @@ return [
 
     'subcategories_count' => 'Subcategories count',
     'view_subcategories'  => 'View subcategories',
+    'explore'             => 'Explore a wide range of categories to find the exact suppliers your business needs.',
 ];
 
