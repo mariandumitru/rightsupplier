@@ -47,23 +47,21 @@ class RegisterController extends Controller
             $user     = $userService->create($validated);
             $language = App::getLocale();
 
-            if ($user instanceof User) {
-                Bus::chain(
-                    [
-                        NotifyAdmins::dispatch(
-                            subject:  sprintf('New %s registered', $user->roles->last()->name),
-                            template: MailServiceInterface::NEW_USER,
-                            params:   ['user' => $user]
-                        ),
-                        new SendEmail(
-                            user:     $user,
-                            params:   ['user' => $user, 'language' => $language],
-                            template: MailServiceInterface::WELCOME_TEMPLATE,
-                        ),
-                        new CreateLanguageSetting($user, $language),
-                    ]
-                )->dispatch();
-            }
+            Bus::chain(
+                [
+                    new NotifyAdmins(
+                        subject:  sprintf('New %s registered', $user->roles->last()->name),
+                        params:   ['user' => $user],
+                        template: MailServiceInterface::NEW_USER
+                    ),
+                    new SendEmail(
+                        user:     $user,
+                        params:   ['user' => $user, 'language' => $language],
+                        template: MailServiceInterface::WELCOME_TEMPLATE,
+                    ),
+                    new CreateLanguageSetting($user, $language),
+                ]
+            )->dispatch();
 
             Auth::login($user);
 
