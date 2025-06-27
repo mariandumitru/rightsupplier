@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Models\Offering;
 use App\Services\Category\CategoryServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\File\FileServiceInterface;
@@ -147,6 +148,29 @@ class CategoryController extends Controller
             Log::error(sprintf('Could not update category: %s', $e->getMessage()));
 
             return redirect()->route('error.generic');
+        }
+    }
+
+    public function delete(Category $category): RedirectResponse
+    {
+        try {
+            if ($category->offerings()->exists()) {
+                return redirect()->back()->with('error', 'Cannot delete category with existing offerings.');
+            }
+
+            if ($category->demands()->exists()) {
+                return redirect()->back()->with('error', 'Cannot delete category with existing demands.');
+            }
+
+            $category->subcategories()->delete();
+
+            $category->delete();
+
+            return redirect()->route('admin.categories.index');
+        } catch (\Exception $e) {
+            Log::error(sprintf('Could not delete category: %s', $e->getMessage()));
+
+            return redirect()->back()->with('error', 'Could not delete category. Please try again later.');
         }
     }
 }

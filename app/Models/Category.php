@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Laravel\Scout\Searchable;
@@ -54,11 +55,6 @@ class Category extends Model implements Sitemapable, HasMedia
         return $this->hasMany(Subcategory::class);
     }
 
-    public function demands(): HasMany
-    {
-        return $this->hasMany(Demand::class);
-    }
-
     public function pendingSubcategories(): HasMany
     {
         return $this->hasMany(PendingSubcategory::class);
@@ -80,5 +76,15 @@ class Category extends Model implements Sitemapable, HasMedia
     public function displayDescription(): string
     {
         return App::isLocale('ro') ? $this->description_ro : $this->description;
+    }
+
+    public function offerings(): HasManyThrough
+    {
+        return $this->hasManyThrough(Offering::class, Subcategory::class);
+    }
+
+    public function demands(): HasManyThrough
+    {
+        return $this->hasManyThrough(Demand::class, Subcategory::class);
     }
 }
