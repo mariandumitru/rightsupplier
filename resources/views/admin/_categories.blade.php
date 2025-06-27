@@ -3,7 +3,7 @@
     <a href="{{ route('admin.categories.index') }}">
         <h1 class="text-gray-900 dark:text-white md:text-xl sm:text-xs font-bold m-2 p-2">Categories</h1>
         <img class="w-full h-auto object-cover"
-             src="https://rightsupplier.fra1.cdn.digitaloceanspaces.com/categories/categories.webp"
+             src="https://rightsupplier-prod.s3.eu-central-1.amazonaws.com/admin/categories.jpg"
              alt="categories">
     </a>
 </div>
