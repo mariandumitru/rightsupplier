@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
-use App\Models\Offering;
 use App\Services\Category\CategoryServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\File\FileServiceInterface;
