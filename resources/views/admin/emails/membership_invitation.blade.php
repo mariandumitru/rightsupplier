@@ -78,7 +78,8 @@
                                 {{ $invitation->receiver_email }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $invitation->phone }}
+                                <a href="tel:{{ $invitation->phone ?? ''}}">{{ $invitation->phone }}</a>
+
                             </td>
                             <td class="px-6 py-4">
                                 {{ $invitation->country }}

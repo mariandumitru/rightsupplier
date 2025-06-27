@@ -4,7 +4,10 @@
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">{{ __('lead.name') }}: {{ $lead->buyer->name }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.locations') }}: {{ $lead->buyer->locations }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.description') }}: {{ $lead->buyer->description }}</h2>
-        <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.email') }}: {{ $lead->buyer->email }}, Phone: {{ $lead->buyer->phone }}</h2>
+        <h2 class="text-xl font-bold tracking-tight text-gray-500">
+            {{ __('lead.email') }}: {{ $lead->buyer->email }}, Phone: <a
+                href="tel:{{ $lead->buyer->phone ?? '' }}">{{ $lead->buyer->phone }}</a>
+        </h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
     @else

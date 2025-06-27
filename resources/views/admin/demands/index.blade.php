@@ -17,7 +17,9 @@
                         class="text-md md:text-xl font-bold tracking-tight text-grey-900">{{ $company->name }}</span>
                 </h1>
                 <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">Phone: <span
-                        class="text-md md:text-xl font-bold tracking-tight">{{ $company->phone ?? ' - ' }}</span>
+                        class="text-md md:text-xl font-bold tracking-tight">
+                        <a href="tel:{{ $company->phone ?? ''}}">{{ $company->phone ?? ' - '}}</a>
+                    </span>
                 </h1>
                 <h1 class="text-md md:text-2xl font-bold tracking-tight text-indigo-500">Email: <span
                         class="text-md md:text-xl font-bold tracking-tight">{{ $company->email }}</span>
