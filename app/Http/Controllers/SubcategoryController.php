@@ -85,6 +85,7 @@ class SubcategoryController extends Controller
     {
         $validated   = $request->validated();
         $subcategory = Subcategory::findOrFail($validated['id']);
+        $oldCategory = $subcategory->category;
 
         if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
             $validated['image_url'] = $fileService->getSubcategoryImageUrl($subcategory);
@@ -92,7 +93,7 @@ class SubcategoryController extends Controller
 
         $subcategory->update($validated);
 
-        return redirect()->route('category.show', ['slug' => $subcategory->category->slug]);
+        return redirect()->route('category.show', ['slug' => $oldCategory->slug]);
     }
 
     public function delete(int $id): RedirectResponse
