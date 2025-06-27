@@ -10,7 +10,7 @@
     <body>
         <section style="max-width: 640px; padding: 24px; margin: auto; background-color: white;">
             <main>
-                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">We have a new {{ $user->roles->first() }}.</h2>
+                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">We have a new {{ $user->roles->first()->name }}.</h2>
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">Name: {{ $user->getFullName() }}</p>
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">Email: {{$user->email}} </p>
