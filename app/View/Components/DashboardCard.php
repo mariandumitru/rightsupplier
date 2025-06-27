@@ -46,6 +46,7 @@ class DashboardCard extends Component
             __('dashboard.top_up_credit')            => '💶',
             __('dashboard.bonus_credits')            => '🎁',
             __('dashboard.my_transactions')          => '💳',
+            __('dashboard.my_demands')               => '📋🛒',
         ];
     }
 }

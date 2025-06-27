@@ -18,8 +18,18 @@
             <div class="flex justify-center">
                 <div class="grid grid-cols-2 md:grid-cols-4 col-start-2 gap-4 justify-items-center">
                     <div class="hidden md:block"></div>
-                    @include('dashboard.company',['company' => $company])
-                    @include('dashboard.demands',['company' => $company])
+                    <x-dashboard-card
+                        title="{{ __('dashboard.my_company') }}"
+                        description="{{ __('dashboard.company_description') }}"
+                        linkUrl="{{ is_null($company) ? route('companies.create') : route('company.show', ['id' => $company->id]) }}"
+                        linkText="{{ is_null($company) ? __('company.add_company_details') : __('dashboard.see_more') }}"
+                    />
+                    <x-dashboard-card
+                        title="{{ __('dashboard.my_demands') }}"
+                        description="{{ is_null($company) ? __('dashboard.no_company_demands') : __('dashboard.demands_description') }}"
+                        linkUrl="{{ is_null($company) ? '#' : route('demands.index') }}"
+                        linkText="{{ is_null($company) ? '' : __('dashboard.see_more') }}"
+                    />
                     <div class="hidden md:block"></div>
                 </div>
             </div>
