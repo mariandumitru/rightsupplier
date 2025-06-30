@@ -12,6 +12,7 @@ use App\Http\Controllers\NewsLetterSubscriberController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,6 +25,9 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+// routes/web.php
+Route::post('stripe/webhook', [StripeWebhookController::class, 'handleWebhook'])->name('stripe.webhook');
 
 Route::get('/send-sendgrid-email', [MailController::class, 'sendSendgridEmail']);
 Route::post('/language-switch', [LanguageController::class, 'switchLanguage'])->name('language.switch');

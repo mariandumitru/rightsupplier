@@ -13,12 +13,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use Stripe\Exception\CardException;
 
 class PaymentController extends Controller
 {
     use AuthUser;
 
-    public function payForLead(PayPerLeadRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function payForLead(PayPerLeadRequest $request, PaymentServiceInterface $paymentService): RedirectResponse|View
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
@@ -33,14 +34,32 @@ class PaymentController extends Controller
             }
 
             return redirect()->route($result['route'], $result['params'])->with([$result['with'] => $result['message']]);
-        } catch (Exception $e) {
-            Log::error('Payment failed : ' . $e->getMessage());
+        } catch (CardException $ce) {
+            $error = [
+                'error'         => $ce->getMessage(),
+                'trace'         => $ce->getTraceAsString(),
+                'user_id'       => $user->id,
+                'request_data'  => $validated,
+                'purchase_type' => 'leads',
+            ];
+            Log::error('Payment failed : ' . json_encode($error));
 
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
+            return view('errors.payments.fail', ['error' => __('payment.card_declined')]);
+        } catch (Exception $e) {
+            $error = [
+                'error'         => $e->getMessage(),
+                'trace'         => $e->getTraceAsString(),
+                'user_id'       => $user->id,
+                'request_data'  => $validated,
+                'purchase_type' => 'leads',
+            ];
+            Log::error('Payment failed : ' . json_encode($error));
+
+            return view('errors.payments.fail', ['error' => __('payment.something_wrong')]);
         }
     }
 
-    public function payForCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function payForCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse|View
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
@@ -53,10 +72,28 @@ class PaymentController extends Controller
             }
 
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
-        } catch (Exception $e) {
-            Log::error('Payment failed : ' . $e->getMessage());
+        } catch (CardException $ce) {
+            $error = [
+                'error'         => $ce->getMessage(),
+                'trace'         => $ce->getTraceAsString(),
+                'user_id'       => $user->id,
+                'request_data'  => $validated,
+                'purchase_type' => 'leads',
+            ];
+            Log::error('Payment failed : ' . json_encode($error));
 
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
+            return view('errors.payments.fail', ['error' => __('payment.card_declined')]);
+        } catch (Exception $e) {
+            $error = [
+                'error'         => $e->getMessage(),
+                'trace'         => $e->getTraceAsString(),
+                'user_id'       => $user->id,
+                'request_data'  => $validated,
+                'purchase_type' => 'credits',
+            ];
+            Log::error('Payment failed : ' . json_encode($error));
+
+            return view('errors.payments.fail', ['error' => __('payment.something_wrong')]);
         }
     }
 
