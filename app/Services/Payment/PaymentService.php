@@ -128,9 +128,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         );
     }
 
-    /**
-     * @throws ApiErrorException
-     */
     public function executePayment(array $validated): array
     {
         $paymentIntent = $this->createPaymentIntent($validated);

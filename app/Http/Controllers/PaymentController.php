@@ -36,19 +36,17 @@ class PaymentController extends Controller
             return redirect()->route($result['route'], $result['params'])->with([$result['with'] => $result['message']]);
         } catch (CardException $ce) {
             $error = [
-                'error'         => $ce->getMessage(),
-                'trace'         => $ce->getTraceAsString(),
+                'error'         => $this->getCardDeclinedErrorMessage($ce),
                 'user_id'       => $user->id,
                 'request_data'  => $validated,
                 'purchase_type' => 'leads',
             ];
             Log::error('Payment failed : ' . json_encode($error));
 
-            return view('errors.payments.fail', ['error' => __('payment.card_declined')]);
+            return view('errors.payments.fail', ['error' => $this->getCardDeclinedErrorMessage($ce)]);
         } catch (Exception $e) {
             $error = [
                 'error'         => $e->getMessage(),
-                'trace'         => $e->getTraceAsString(),
                 'user_id'       => $user->id,
                 'request_data'  => $validated,
                 'purchase_type' => 'leads',
@@ -74,19 +72,17 @@ class PaymentController extends Controller
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
         } catch (CardException $ce) {
             $error = [
-                'error'         => $ce->getMessage(),
-                'trace'         => $ce->getTraceAsString(),
+                'error'         => $this->getCardDeclinedErrorMessage($ce),
                 'user_id'       => $user->id,
                 'request_data'  => $validated,
                 'purchase_type' => 'leads',
             ];
             Log::error('Payment failed : ' . json_encode($error));
 
-            return view('errors.payments.fail', ['error' => __('payment.card_declined')]);
+            return view('errors.payments.fail', ['error' => $this->getCardDeclinedErrorMessage($ce)]);
         } catch (Exception $e) {
             $error = [
                 'error'         => $e->getMessage(),
-                'trace'         => $e->getTraceAsString(),
                 'user_id'       => $user->id,
                 'request_data'  => $validated,
                 'purchase_type' => 'credits',
@@ -149,5 +145,23 @@ class PaymentController extends Controller
         $session = $paymentService->createPortalSession($this->authUser());
 
         return redirect($session->url);
+    }
+
+    private function getCardDeclinedErrorMessage(CardException $ce): string
+    {
+        if ($ce->getStripeCode() === 'card_declined') {
+            return match ($ce->getDeclineCode()) {
+                'generic_decline' => __('payment.generic_decline'),
+                'insufficient_funds' => __('payment.insufficient_funds'),
+                'lost_card' => __('payment.lost_card'),
+                'stolen_card' => __('payment.stolen_card'),
+                'expired_card' => __('payment.expired_card'),
+                'incorrect_number' => __('payment.incorrect_cvc'),
+                'card_velocity_exceeded' => __('payment.card_velocity_exceeded'),
+                default => __('payment.card_declined'),
+            };
+        }
+
+        return __('payment.card_declined');
     }
 }
