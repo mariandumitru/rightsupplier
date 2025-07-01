@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Support\Facades\Log;
+use SendGrid\Mail\Mail;
 use SendGrid\Mail\TypeException;
 use SendGrid\Response as SendGridResponse;
 
@@ -19,7 +20,7 @@ class SendgridEmailClient implements MailNotificationServiceInterface
         ?string $filePath = null,
     ): SendGridResponse
     {
-        $email = new \SendGrid\Mail\Mail();
+        $email = new Mail();
         $email->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
         $email->setSubject($subject);
         $email->addTo($recipientEmail);

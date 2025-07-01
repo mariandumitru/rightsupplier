@@ -137,4 +137,9 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->hasOne(BillingProfile::class);
     }
+
+    public static function admin(): ?User
+    {
+        return User::where('email', env('ADMIN_EMAIL'))->first();
+    }
 }

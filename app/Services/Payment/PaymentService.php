@@ -18,6 +18,8 @@ use Stripe\PaymentMethod;
 
 class PaymentService extends StripeService implements PaymentServiceInterface
 {
+    use AuthUser;
+
     public function __construct(
         private readonly LeadsServiceInterface    $leadsService,
         private readonly FileServiceInterface     $fileService,
@@ -162,8 +164,14 @@ class PaymentService extends StripeService implements PaymentServiceInterface
 
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
+                    $route = 'leads.unlocked.index';
+
+                    if (!$this->authUser()->billingProfile()->exists()) {
+                        $route = 'billing-profile.create';
+                    }
+
                     return [
-                        'route'   => 'leads.unlocked.index',
+                        'route'   => $route,
                         'params'  => [],
                         'with'    => 'success',
                         'message' => 'Credits purchased successfully.',

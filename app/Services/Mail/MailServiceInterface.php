@@ -11,8 +11,10 @@ interface MailServiceInterface
     public const string PENDING_OFFER_CREATED          = 'pending_offer_created';
     public const string ADD_DEMAND_REMINDER            = 'mail.add_demand_reminder';
 
-    public const string CONTACT_MESSAGE_RECEIVED = 'mail.admin.contact_message_received';
-    public const string NEW_USER                 = 'mail.admin.new_user';
+    public const string CONTACT_MESSAGE_RECEIVED    = 'mail.admin.contact_message_received';
+    public const string NEW_USER                    = 'mail.admin.new_user';
+    public const string PENDING_SUBCATEGORY_CREATED = 'mail.admin.pending_subcategory_created';
+    public const string NEW_DEMAND                  = 'mail.admin.new_demand';
 
     public function getValidatedEmails(array $validated): array;
 

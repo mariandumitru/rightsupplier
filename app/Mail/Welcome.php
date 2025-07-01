@@ -30,10 +30,10 @@ class Welcome extends Mailable
 
         /** @var  User $user */
         $user = $this->params['user'];
-
         $subject = $user->isSupplier() ? __('welcome_email_supplier.subject') : __('welcome_email_client.subject');
+
         return new Envelope(
-            from:    'support@rightsupplier.eu',
+            from:    env('MAIL_FROM_ADDRESS'),
             subject: $subject,
         );
     }
@@ -49,6 +49,7 @@ class Welcome extends Mailable
         $user = $this->params['user'];
 
         $view = $user->isSupplier() ? 'mail.welcome_supplier' : 'mail.welcome_client';
+
         return new Content(
             view: $view,
             with: ['user' => $user]

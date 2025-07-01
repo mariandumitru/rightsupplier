@@ -7,7 +7,6 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
-use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\Mail\MailServiceInterface;
@@ -50,9 +49,8 @@ class RegisterController extends Controller
             Bus::chain(
                 [
                     new NotifyAdmins(
-                        subject:  sprintf('New %s registered', $user->roles->last()->name),
+                        template: MailServiceInterface::NEW_USER,
                         params:   ['user' => $user],
-                        template: MailServiceInterface::NEW_USER
                     ),
                     new SendEmail(
                         user:     $user,

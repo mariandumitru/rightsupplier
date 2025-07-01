@@ -5,6 +5,7 @@ namespace Tests\Unit\Services\Demand;
 use App\Jobs\DeleteTempDemands;
 use App\Models\Category;
 use App\Models\TempDemand;
+use App\Services\Mail\MailServiceInterface;
 use Exception;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Session;
@@ -48,13 +49,8 @@ class DemandServiceTest extends TestCase
             [
                 new CreateLeadFromDemand($demand),
                 new NotifyAdmins(
-                    subject: 'New demand added',
-                    content: sprintf(
-                                 '%s company just added a demand for %s with this description: %s',
-                                 $company->name,
-                                 $subcategory->name,
-                                 $validated['description']
-                             )
+                    template: MailServiceInterface::NEW_DEMAND,
+                    params:   ['demand' => $demand]
                 ),
             ]
         );
