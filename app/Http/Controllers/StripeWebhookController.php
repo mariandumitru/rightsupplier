@@ -2,18 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewPayment;
+use App\Traits\AuthUser;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Stripe\Event;
 use Stripe\Exception\SignatureVerificationException;
 use UnexpectedValueException;
 
 class StripeWebhookController extends Controller
 {
-    public function handleWebhook(Request $request): Response
+    use AuthUser;
+
+    public function handleWebhook(Request $request): Response|RedirectResponse
     {
-        $payload = $request->getContent();
+        $payload   = $request->getContent();
         $sigHeader = $request->server('HTTP_STRIPE_SIGNATURE');
 
         try {
@@ -23,27 +29,32 @@ class StripeWebhookController extends Controller
             );
         } catch (UnexpectedValueException $e) {
             Log::error('Stripe Webhook Error: Invalid payload.', ['exception' => $e]);
+
             return response('Invalid payload', 400);
         } catch (SignatureVerificationException $e) {
             Log::error('Stripe Webhook Error: Invalid signature.', ['exception' => $e]);
+
             return response('Invalid signature', 400);
         }
 
         // Handle the event
         switch ($event->type) {
             case 'payment_intent.succeeded':
-                $paymentIntent = $event->data->object;
+                try {
+                    $paymentIntent = $event->data->object;
+                    $data          = [
+                        'price'          => $paymentIntent->amount_received / 100,
+                        'description'    => $paymentIntent->description,
+                        'lead_id'        => $paymentIntent->metadata->lead_id ?? null,
+                        'supplier_email' => $paymentIntent->receipt_email,
+                    ];
 
-                Log::error('PaymentIntent Succeeded:', ['id' => $paymentIntent->id]);
+                    Log::error('Payment Intent Succeeded', $data);
 
-//                $user = User::where('stripe_id', $paymentIntent->customer)->first();
-//
-//                if ($user) {
-//                    Mail::to($user)->send(new PaymentSucceeded($paymentIntent));
-//
-//                } else {
-//                    Log::error('Stripe Webhook: User not found for customer ID.', ['customer_id' => $paymentIntent->customer]);
-//                }
+                    Mail::to(env('ADMIN_EMAIL'))->send(new NewPayment($data));
+                } catch (\Throwable $t) {
+                    Log::error('Unable to send email from StripeWebhookCOntroller: ' . $t->getMessage());
+                }
 
                 break;
             default:

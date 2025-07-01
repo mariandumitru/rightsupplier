@@ -10,6 +10,7 @@ use App\Services\Mail\MailServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use SendGrid\Mail\Mail;
 
 class ContactMessageController extends Controller
 {
@@ -46,9 +47,8 @@ class ContactMessageController extends Controller
 
             $message = ContactMessage::create($validated);
             NotifyAdmins::dispatch(
-                subject: 'New contact message',
                 template: MailServiceInterface::CONTACT_MESSAGE_RECEIVED,
-                params: ['message' => $message]
+                params:   ['message' => $message]
             );
 
             return redirect()->route('contact.message.sent');

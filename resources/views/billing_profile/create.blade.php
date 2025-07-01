@@ -44,7 +44,7 @@
                     <x-input-label for="legal_representative"
                                    value="{{ __('billing_profile.legal_representative') }}" />
                     <x-text-input id="legal_representative" type="text" name="legal_representative"
-                                  value="{{ old('legal_representative') }}" class="w-full" />
+                                  value="{{ $user->getFullName() }}" class="w-full" />
                     <x-input-error :messages="$errors->get('legal_representative')" class="mt-2" />
                 </div>
 

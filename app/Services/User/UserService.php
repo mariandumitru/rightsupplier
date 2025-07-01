@@ -168,8 +168,8 @@ class UserService implements UserServiceInterface
         Bus::chain(
             [
                 new NotifyAdmins(
-                    subject: 'we have a new user',
-                    content: sprintf('%s just registered', $user->getFullName())
+                    template: MailServiceInterface::NEW_USER,
+                    params:   ['user' => $user],
                 ),
                 new SendEmail(
                     user:     $user,
