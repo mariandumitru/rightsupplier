@@ -10,7 +10,7 @@
     <body>
         <section style="max-width: 640px; padding: 24px; margin: auto; background-color: white;">
             <main>
-                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">We have a new lead payment.</h2>
+                <h2 style="color: #374151; font-size: 24px; font-weight: bold; margin-top: 24px;">We have a demand.</h2>
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">Client: {{ $client }}</p>
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">Subcategory: {{ $subcategory }} </p>
