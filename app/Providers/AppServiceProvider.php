@@ -20,6 +20,8 @@ use App\Services\Demand\DemandService;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\File\FileService;
 use App\Services\File\FileServiceInterface;
+use App\Services\Invoice\InvoicingServiceInterface;
+use App\Services\Invoice\OblioClient;
 use App\Services\Lead\LeadsService;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Mail\MailService;
@@ -52,6 +54,8 @@ use App\Services\Subcategory\SubcategoryService;
 use App\Services\Subcategory\SubcategoryServiceInterface;
 use App\Services\User\UserService;
 use App\Services\User\UserServiceInterface;
+use App\Services\Verification\AnafClient;
+use App\Services\Verification\CompanyVerificationServiceInterface;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -87,6 +91,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(BonusServiceInterface::class, BonusService::class);
         $this->app->bind(OpportunityServiceInterface::class, OpportunityService::class);
         $this->app->bind(ContactServiceInterface::class, ContactService::class);
+        $this->app->bind(InvoicingServiceInterface::class, OblioClient::class);
+        $this->app->bind(CompanyVerificationServiceInterface::class, AnafClient::class);
     }
 
     /**

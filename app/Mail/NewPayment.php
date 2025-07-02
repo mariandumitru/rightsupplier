@@ -26,7 +26,7 @@ class NewPayment extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Lead Payment',
+            subject: 'New Payment',
         );
     }
 

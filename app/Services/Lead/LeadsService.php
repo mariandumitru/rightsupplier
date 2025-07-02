@@ -218,6 +218,11 @@ class LeadsService implements LeadsServiceInterface
         return false;
     }
 
+    public function getPurchasedLeadType(int $amount): string
+    {
+        return self::PRICE_NAME_MAP[$amount];
+    }
+
     private function getLeadsByDemandId(int $demandId): ?Collection
     {
         try {

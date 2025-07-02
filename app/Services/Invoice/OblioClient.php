@@ -1,0 +1,147 @@
+<?php
+
+namespace App\Services\Invoice;
+
+use App\Dto\Invoice\RequestInvoiceDto;
+use App\Dto\Invoice\OblioAuthTokenDto;
+use App\Dto\Invoice\Partials\CollectInvoiceDto;
+use App\Dto\Invoice\Partials\ProductDto;
+use App\Dto\Invoice\Partials\SupplierDto;
+use App\Dto\Invoice\ResponseInvoiceDto;
+use App\Enums\Product;
+use App\Models\AdminInvoice;
+use App\Models\Company;
+use App\Services\Verification\CompanyVerificationServiceInterface;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+class OblioClient implements InvoicingServiceInterface
+{
+    private OblioAuthTokenDto $token;
+
+    public function __construct(private CompanyVerificationServiceInterface $verificationService)
+    {
+        $this->token = $this->buildAuthToken();
+    }
+
+    public function createInvoice(Company $supplier, string $productType): ResponseInvoiceDto
+    {
+        try {
+            $cui               = $supplier->user->billingProfile->registration_number;
+            $billingDetailsDto = $this->verificationService->getPublicDetails($cui);
+            $supplierDto       = new SupplierDto($billingDetailsDto);
+
+            $lastAdminInvoice = AdminInvoice::last();
+            $collectDto       = new CollectInvoiceDto($lastAdminInvoice->last_number);
+
+            $productData = Product::getProductDetails($productType);
+            $productDto  = new ProductDto($productData);
+            $products    = [$productDto];
+
+            $dto           = new RequestInvoiceDto();
+            $dto->cif      = $cui;
+            $dto->products = $products;
+            $dto->collect  = $collectDto->toArray();
+            $dto->client   = $supplierDto->toArray();
+
+            $requestBody = $dto->toArray();
+
+            $token        = $this->token->getAccessToken();
+            $url          = sprintf('%s/docs/invoice', config('oblio.base_url'));
+            $response     = Http::withToken($token)->post($url, $requestBody);
+            $responseBody = json_decode($response->body(), true);
+
+            if ($responseBody['status'] !== 200) {
+                Log::error('OblioClient Error when creating invoice: ' . $response->body());
+
+                return new ResponseInvoiceDto(
+                    [
+                        'status'        => $responseBody['status'],
+                        'statusMessage' => $responseBody['statusMessage'],
+                    ]
+                );
+            }
+
+            $responseBody['cif'] = $cui;
+            $responseInvoiceDto  = new ResponseInvoiceDto($responseBody);
+
+            $sendToSpvStatus = $this->sendToSpv($responseInvoiceDto);
+
+            if ($sendToSpvStatus === false) {
+                return new ResponseInvoiceDto(
+                    [
+                        'status'        => 500,
+                        'statusMessage' => 'Failed to send invoice to SPV',
+                    ]
+                );
+            }
+
+            //NotifyAdmins::dispatch('new invoice created and sent to SPV');
+
+            return $responseInvoiceDto;
+        } catch (\Exception $e) {
+            Log::error('OblioClient Error when creating invoice: ' . $e->getMessage());
+
+            return new ResponseInvoiceDto(
+                [
+                    'status'        => $e->getCode(),
+                    'statusMessage' => 'Fail',
+                ]
+            );
+        }
+    }
+
+    public function sendToSpv(ResponseInvoiceDto $dto): bool
+    {
+        $token       = $this->token->getAccessToken();
+        $url         = sprintf('%s/docs/invoice', config('oblio.base_url'));
+        $requestBody = [
+            'seriesName' => $dto->seriesName,
+            'number'     => $dto->number,
+            'link'       => $dto->link,
+            'cif'        => $dto->cif,
+        ];
+
+        $response     = Http::withToken($token)->post($url, $requestBody);
+        $responseBody = json_decode($response->body(), true);
+
+        if ($responseBody['status'] !== 200) {
+            Log::error('OblioClient Error when sending to SPV: ' . $response->body());
+
+            return false;
+        }
+
+        return true;
+
+    }
+
+    private function buildAuthToken(): ?OblioAuthTokenDto
+    {
+        if (!is_null($this->token) && !$this->token->isExpired()) {
+            return $this->token;
+        }
+
+        $baseUrl  = config('oblio.base_url');
+        $url      = sprintf('%s/authorize/token', $baseUrl);
+        $clientId = config('oblio.client_id');
+        $secret   = config('oblio.secret');
+
+        try {
+            $response = Http::post($url, ['client_id' => $clientId, 'secret' => $secret]);
+            $data     = json_decode($response->body(), true);
+
+            return new OblioAuthTokenDto(
+                $data["access_token"],
+                (int) $data["expires_in"],
+                $data["token_type"],
+                $data["scope"],
+                (int) $data["request_time"],
+            );
+        } catch (\Exception $e) {
+            Log::error('OblioClient Error when generating token: ' . $e->getMessage());
+
+            return null;
+        }
+    }
+
+}

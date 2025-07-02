@@ -2,6 +2,7 @@
 
 namespace App\Services\Lead;
 
+use App\Enums\Product;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
@@ -14,7 +15,20 @@ interface LeadsServiceInterface
     public const STATUS_LEAD_UNLOCKED = 'unlocked';
     public const STATUS_LEAD_LOCKED   = 'locked';
 
-    const MAX_COMPANIES_LIMIT = 500;
+    public const MAX_COMPANIES_LIMIT = 500;
+
+    public const int LEAD_1_3     = 10;
+    public const int LEAD_4_6     = 18;
+    public const int LEAD_7_10    = 25;
+    public const int LEAD_OVER_10 = 30;
+
+
+    public const array PRICE_NAME_MAP = [
+        self::LEAD_1_3     => Product::LEAD_1_3,
+        self::LEAD_4_6     => Product::Lead_4_6,
+        self::LEAD_7_10    => Product::Lead_7_10,
+        self::LEAD_OVER_10 => Product::Lead_OVER_10,
+    ];
 
 
     public function create(Demand $demand, int $supplierId): Lead;
@@ -32,4 +46,6 @@ interface LeadsServiceInterface
     public function getPricePerTier(int $categoriesCount): int;
 
     public function checkIfTempOfferingCouldHaveLeads(Collection $tempOfferings): bool;
+
+    public function getPurchasedLeadType(int $amount): string;
 }

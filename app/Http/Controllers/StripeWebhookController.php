@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Mail\NewPayment;
+use App\Models\Lead;
+use App\Services\Invoice\InvoicingServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,7 +19,10 @@ class StripeWebhookController extends Controller
 {
     use AuthUser;
 
-    public function handleWebhook(Request $request): Response|RedirectResponse
+    public function handleWebhook(
+        InvoicingServiceInterface $invoicingService,
+        Request                   $request
+    ): Response|RedirectResponse
     {
         $payload   = $request->getContent();
         $sigHeader = $request->server('HTTP_STRIPE_SIGNATURE');
@@ -51,9 +56,14 @@ class StripeWebhookController extends Controller
 
                     Log::error('Payment Intent Succeeded', $data);
 
+                    $lead     = Lead::find($data['lead_id']);
+                    $supplier = $lead?->supplier;
+
+                    $invoicingService->createInvoice($supplier, $data['description']);
+
                     Mail::to(env('ADMIN_EMAIL'))->send(new NewPayment($data));
                 } catch (\Throwable $t) {
-                    Log::error('Unable to send email from StripeWebhookCOntroller: ' . $t->getMessage());
+                    Log::error('Unable to send email from StripeWebhookController: ' . $t->getMessage());
                 }
 
                 break;
