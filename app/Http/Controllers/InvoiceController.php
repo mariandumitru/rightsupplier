@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Product;
+use App\Http\Requests\CallInvoicingToolRequest;
+use App\Models\User;
+use App\Services\Invoice\InvoicingServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class InvoiceController extends Controller
@@ -11,8 +16,27 @@ class InvoiceController extends Controller
 
     public function index(): View
     {
-        $invoices = $this->authUser()->getMedia('invoices')->sortByDesc('created_at')->slice(0,5);
+        $invoices = $this->authUser()->getMedia('invoices')->sortByDesc('created_at')->slice(0, 5);
 
         return view('invoices.index', ['invoices' => $invoices]);
+    }
+
+    public function createForSpv(): View
+    {
+        $suppliers    = User::role('seller')->with(['billingProfile'])->get();
+        $productTypes = Product::cases();
+
+        return view('admin.invoice.create', compact('suppliers', 'productTypes'));
+    }
+
+    public function callOblioClient(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request)
+    {
+        $validated = $request->validated();
+
+        try {
+            $invoicingService->createInvoice($validated['registration_number'], $validated['product_type']);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
     }
 }

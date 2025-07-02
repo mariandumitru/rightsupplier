@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\CreditController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImpersonationController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\SearchController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,9 @@ Route::group(
         Route::post('impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
 
         Route::patch('add-credit', [CreditController::class, 'allocateCredit'])->name('admin.users.add-credits');
+
+        Route::get('invoices/create', [InvoiceController::class, 'createForSpv'])->name('invoice.create-for-spv');
+        Route::post('invoices/call-oblio', [InvoiceController::class, 'callOblioClient'])->name('invoice.call-oblio');
 
         require __DIR__ . '/admin_campaigns.php';
 

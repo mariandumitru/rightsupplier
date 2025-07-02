@@ -10,24 +10,23 @@ use App\Dto\Invoice\Partials\SupplierDto;
 use App\Dto\Invoice\ResponseInvoiceDto;
 use App\Enums\Product;
 use App\Models\AdminInvoice;
-use App\Models\Company;
 use App\Services\Verification\CompanyVerificationServiceInterface;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class OblioClient implements InvoicingServiceInterface
 {
-    private OblioAuthTokenDto $token;
+    private ?OblioAuthTokenDto $token = null;
 
     public function __construct(private CompanyVerificationServiceInterface $verificationService)
     {
         $this->token = $this->buildAuthToken();
     }
 
-    public function createInvoice(Company $supplier, string $productType): ResponseInvoiceDto
+    public function createInvoice(string $registrationNumber, string $productType): ResponseInvoiceDto
     {
         try {
-            $cui               = $supplier->user->billingProfile->registration_number;
+            $cui               = $registrationNumber;
             $billingDetailsDto = $this->verificationService->getPublicDetails($cui);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 

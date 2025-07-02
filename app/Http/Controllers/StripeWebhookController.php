@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\NewPayment;
+use App\Models\Company;
 use App\Models\Lead;
 use App\Services\Invoice\InvoicingServiceInterface;
 use App\Traits\AuthUser;
@@ -56,10 +57,11 @@ class StripeWebhookController extends Controller
 
                     Log::error('Payment Intent Succeeded', $data);
 
-                    $lead     = Lead::find($data['lead_id']);
+                    $lead = Lead::find($data['lead_id']);
+                    /** @var Company $supplier */
                     $supplier = $lead?->supplier;
 
-                    $invoicingService->createInvoice($supplier, $data['description']);
+                    $invoicingService->createInvoice($supplier->user->billingProfile->registration_number, $data['description']);
 
                     Mail::to(env('ADMIN_EMAIL'))->send(new NewPayment($data));
                 } catch (\Throwable $t) {

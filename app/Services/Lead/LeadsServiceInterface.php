@@ -24,10 +24,10 @@ interface LeadsServiceInterface
 
 
     public const array PRICE_NAME_MAP = [
-        self::LEAD_1_3     => Product::LEAD_1_3,
-        self::LEAD_4_6     => Product::Lead_4_6,
-        self::LEAD_7_10    => Product::Lead_7_10,
-        self::LEAD_OVER_10 => Product::Lead_OVER_10,
+        self::LEAD_1_3     => Product::LEAD_1_3->value,
+        self::LEAD_4_6     => Product::Lead_4_6->value,
+        self::LEAD_7_10    => Product::Lead_7_10->value,
+        self::LEAD_OVER_10 => Product::Lead_OVER_10->value,
     ];
 
 
