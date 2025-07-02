@@ -53,7 +53,7 @@ class StripeWebhookController extends Controller
 
                     Mail::to(env('ADMIN_EMAIL'))->send(new NewPayment($data));
                 } catch (\Throwable $t) {
-                    Log::error('Unable to send email from StripeWebhookCOntroller: ' . $t->getMessage());
+                    Log::error('Unable to send email from StripeWebhookController: ' . $t->getMessage());
                 }
 
                 break;
