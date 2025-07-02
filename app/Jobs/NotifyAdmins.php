@@ -7,7 +7,6 @@ use App\Mail\NewDemand;
 use App\Mail\NewUser;
 use App\Mail\PendingSubcategoryCreated;
 use App\Models\User;
-use App\Notifications\SendContactMessageCreatedNotification;
 use App\Services\Mail\MailServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
