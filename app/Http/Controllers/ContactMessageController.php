@@ -10,7 +10,6 @@ use App\Services\Mail\MailServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
-use SendGrid\Mail\Mail;
 
 class ContactMessageController extends Controller
 {

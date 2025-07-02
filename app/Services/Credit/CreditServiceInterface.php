@@ -2,33 +2,30 @@
 
 namespace App\Services\Credit;
 
+use App\Enums\Product;
 use App\Models\Company;
 
 interface CreditServiceInterface
 {
-    public const CREDITS_PRICE_45  = 45;
-    public const CREDITS_PRICE_80  = 80;
-    public const CREDITS_PRICE_350 = 350;
+    public const int CREDITS_PRICE_45  = 45;
+    public const int CREDITS_PRICE_80  = 80;
+    public const int CREDITS_PRICE_350 = 350;
 
     public const int PRICE_10 = 10;
     public const int PRICE_18 = 18;
     public const int PRICE_25 = 25;
     public const int PRICE_30 = 30;
 
-    public const STARTER_PACK = 'Starter Pack';
-    public const GROWTH_PACK  = 'Growth Pack';
-    public const PRO_PACK     = 'Pro Pack';
-
-    public const PRICE_CREDITS_MAP = [
+    public const array PRICE_CREDITS_MAP = [
         self::CREDITS_PRICE_45  => 50,
         self::CREDITS_PRICE_80  => 100,
         self::CREDITS_PRICE_350 => 500,
     ];
 
-    public const PRICE_NAME_MAP = [
-        self::CREDITS_PRICE_45  => self::STARTER_PACK,
-        self::CREDITS_PRICE_80  => self::GROWTH_PACK,
-        self::CREDITS_PRICE_350 => self::PRO_PACK,
+    public const array PRICE_NAME_MAP = [
+        self::CREDITS_PRICE_45  => Product::Starter_Pack->value,
+        self::CREDITS_PRICE_80  => Product::GROWTH_PACK->value,
+        self::CREDITS_PRICE_350 => Product::Pro_Pack->value,
     ];
 
     public function pay(array $validated): void;

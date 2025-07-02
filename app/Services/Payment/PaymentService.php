@@ -24,7 +24,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         private readonly LeadsServiceInterface    $leadsService,
         private readonly FileServiceInterface     $fileService,
         private readonly PurchaseServiceInterface $purchaseService,
-        private readonly CreditServiceInterface   $creditService
+        private readonly CreditServiceInterface   $creditService,
     )
     {
         parent::__construct();
@@ -268,7 +268,9 @@ class PaymentService extends StripeService implements PaymentServiceInterface
      */
     private function createIntent(User $stripeCustomer, array $validated): PaymentIntent
     {
-        $description = $validated['purchase_type'] === 'credits' ? $this->creditService->getPurchasedCreditPack($validated['price']) : 'Lead purchase';
+        $description = $validated['purchase_type'] === 'credits' ?
+            $this->creditService->getPurchasedCreditPack($validated['price']) :
+            $this->leadsService->getPurchasedLeadType($validated['price']);
 
         return $this->stripeClient->paymentIntents->create(
             [
