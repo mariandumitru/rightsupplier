@@ -8,7 +8,6 @@ use App\Mail\NewUser;
 use App\Mail\PendingSubcategoryCreated;
 use App\Models\User;
 use App\Services\Mail\MailServiceInterface;
-use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -26,7 +25,7 @@ class NotifyAdmins implements ShouldQueue
     /**
      * @throws TypeException
      */
-    public function handle(MailNotificationServiceInterface $maiService): void
+    public function handle(): void
     {
 //        if (env('APP_ENV') === 'local' && $this->subject === 'We have a new user') {
 //            return;
