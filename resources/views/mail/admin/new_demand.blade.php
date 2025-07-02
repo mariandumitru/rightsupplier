@@ -14,7 +14,7 @@
 
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px;">Client: {{ $client }}</p>
                 <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">Subcategory: {{ $subcategory }} </p>
-                <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">Description: {{ $demand->$description }} </p>
+                <p style="margin-top: 8px; color: #4b5563; line-height: 24px; font-weight: bold">Description: {{ $demand->description }} </p>
             </main>
         </section>
     </body>
