@@ -23,28 +23,28 @@ class BillingDetailsDto
     public function __construct(private array $data)
     {
         $data         = $this->data['found'];
-        $generalData  = $data['date_generale'];
-        $supplierData = $data['supplier'];
-        $vatData      = $data['inregistrare_scop_Tva'];
-        $addressData  = $data['adresa_sediu_social'];
+        $generalData  = $data['date_generale'] ?? [];
+        $supplierData = $data['supplier'] ?? [];
+        $vatData      = $data['inregistrare_scop_Tva'] ?? [];
+        $addressData  = $data['adresa_sediu_social'] ?? [];
 
-        $this->cui          = $generalData["cui"] ?? null;
-        $this->company_name = $generalData["denumire"] ?? null;
-        $this->full_address = $generalData["adresa"] ?? null;
-        $this->post_code    = $generalData["codPostal"] ?? null;
-        $this->reg_com      = $generalData["nrRegCom"] ?? null;
-        $this->caen         = $generalData["cod_CAEN"] ?? null;
-        $this->iban         = $generalData["iban"] ?? null;
+        $this->cui          = $generalData["cui"] ?? '';
+        $this->company_name = $generalData["denumire"] ?? '';
+        $this->full_address = $generalData["adresa"] ?? '';
+        $this->post_code    = $generalData["codPostal"] ?? '';
+        $this->reg_com      = $generalData["nrRegCom"] ?? '';
+        $this->caen         = $generalData["cod_CAEN"] ?? '';
+        $this->iban         = $generalData["iban"] ?? '';
 
-        $this->phone   = $supplierData["phone"] ?? null;
-        $this->email   = $supplierData["email"] ?? null;
-        $this->contact = $supplierData["contact"] ?? null;
+        $this->phone   = $supplierData["phone"] ?? '';
+        $this->email   = $supplierData["email"] ?? '';
+        $this->contact = $supplierData["contact"] ?? '';
 
-        $this->vatPayer = $vatData['scpTVA'];
+        $this->vatPayer = $vatData['scpTVA'] ?? false;
 
         $this->country = 'Romania';
-        $this->city    = $addressData['sdenumire_Localitate'];
-        $this->state   = $addressData['sdenumire_Judet'] ?? null;
-        $this->address = sprintf('%s, %s', $addressData['sdenumire_Strada'], $addressData['snumar_Strada'] ?? '');
+        $this->city    = $addressData['sdenumire_Localitate'] ?? '';
+        $this->state   = $addressData['sdenumire_Judet'] ?? '';
+        $this->address = sprintf('%s, %s', $addressData['sdenumire_Strada'] ?? '', $addressData['snumar_Strada'] ?? '');
     }
 }

@@ -6,5 +6,5 @@ use App\Dto\BillingDetailsDto;
 
 interface CompanyVerificationServiceInterface
 {
-    public function getPublicDetails(int $cui): BillingDetailsDto;
+    public function getPublicDetailsFromAnaf(int $cui): ?BillingDetailsDto;
 }

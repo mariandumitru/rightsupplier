@@ -35,10 +35,10 @@ class OblioClient implements InvoicingServiceInterface
             $token = $this->token->getAccessToken();
 
             $cui               = $registrationNumber;
-            $billingDetailsDto = $this->verificationService->getPublicDetails($cui);
+            $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($cui);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
-            $lastAdminInvoice = AdminInvoice::last();
+            $lastAdminInvoice = AdminInvoice::latest()->first();
             $collectDto       = new CollectInvoiceDto($lastAdminInvoice->last_number);
 
             $productData = Product::getProductDetails($productType);
