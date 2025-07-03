@@ -35,8 +35,12 @@ class InvoiceController extends Controller
 
         try {
             $invoicingService->createInvoice($validated['registration_number'], $validated['product_type']);
+
+            return response()->json(['message' => 'Invoice created successfully.'], 200);
         } catch (\Exception $e) {
-            Log::error($e->getMessage());
+            Log::error('Invoice creation failed: ' . $e->getMessage());
+
+            return response()->json(['message' => 'Invoice creation failed.'], 500);
         }
     }
 }

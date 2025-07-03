@@ -23,9 +23,17 @@ class OblioClient implements InvoicingServiceInterface
         $this->token = $this->buildAuthToken();
     }
 
-    public function createInvoice(string $registrationNumber, string $productType): ResponseInvoiceDto
+    public function createInvoice(string $registrationNumber, string $productType): ?ResponseInvoiceDto
     {
         try {
+            if (is_null($this->token)) {
+                Log::error('OblioClient Error: Token is null. Cannot create invoice.');
+
+                return null;
+            }
+
+            $token = $this->token->getAccessToken();
+
             $cui               = $registrationNumber;
             $billingDetailsDto = $this->verificationService->getPublicDetails($cui);
             $supplierDto       = new SupplierDto($billingDetailsDto);
@@ -45,7 +53,6 @@ class OblioClient implements InvoicingServiceInterface
 
             $requestBody = $dto->toArray();
 
-            $token        = $this->token->getAccessToken();
             $url          = sprintf('%s/docs/invoice', config('oblio.base_url'));
             $response     = Http::withToken($token)->post($url, $requestBody);
             $responseBody = json_decode($response->body(), true);
@@ -127,20 +134,27 @@ class OblioClient implements InvoicingServiceInterface
 
         try {
             $response = Http::post($url, ['client_id' => $clientId, 'secret' => $secret]);
-            $data     = json_decode($response->body(), true);
-
-            return new OblioAuthTokenDto(
-                $data["access_token"],
-                (int) $data["expires_in"],
-                $data["token_type"],
-                $data["scope"],
-                (int) $data["request_time"],
-            );
         } catch (\Exception $e) {
             Log::error('OblioClient Error when generating token: ' . $e->getMessage());
 
             return null;
         }
+
+        $data = json_decode($response->body(), true);
+
+        if (empty($data['access_token'])) {
+            Log::error('OblioClient Error: Access token is empty.');
+
+            return null;
+        }
+
+        return new OblioAuthTokenDto(
+            $data["access_token"],
+            (int) $data["expires_in"],
+            $data["token_type"],
+            $data["scope"],
+            (int) $data["request_time"],
+        );
     }
 
 }
