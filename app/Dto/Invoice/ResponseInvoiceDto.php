@@ -19,7 +19,6 @@ class ResponseInvoiceDto
         $this->seriesName    = $this->data['data']['seriesName'] ?? '';
         $this->number        = $this->data['data']['number'] ?? '';
         $this->link          = $this->data['data']['link'] ?? '';
-        $this->cif           = $this->data['cif'];
         $this->einvoice      = $this->data['data']['einvoice'] ?? null;
     }
 }
