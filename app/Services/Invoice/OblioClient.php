@@ -42,8 +42,19 @@ class OblioClient implements InvoicingServiceInterface
             $collectDto       = new CollectInvoiceDto($lastAdminInvoice->number);
 
             $productData = Product::getProductDetails($productType);
-            $productDto  = new ProductDto($productData);
-            $products    = [$productDto];
+
+            if (!in_array($productData['name'], Product::allValues())) {
+                Log::error('OblioClient Error: Invalid product type provided.');
+
+                return new ResponseInvoiceDto(
+                    [
+                        'status'        => 400,
+                        'statusMessage' => 'ERROR: Invalid product type',
+                    ]
+                );
+            }
+            $productDto = new ProductDto($productData);
+            $products   = [$productDto];
 
             $dto           = new RequestInvoiceDto();
             $dto->cif      = $cui;
@@ -63,7 +74,7 @@ class OblioClient implements InvoicingServiceInterface
                 return new ResponseInvoiceDto(
                     [
                         'status'        => $responseBody['status'],
-                        'statusMessage' => $responseBody['statusMessage'],
+                        'statusMessage' => 'ERROR: ' . $responseBody['statusMessage'],
                     ]
                 );
             }
@@ -77,7 +88,7 @@ class OblioClient implements InvoicingServiceInterface
                 return new ResponseInvoiceDto(
                     [
                         'status'        => 500,
-                        'statusMessage' => 'Failed to send invoice to SPV',
+                        'statusMessage' => 'ERROR: Failed to send invoice to SPV',
                     ]
                 );
             }
@@ -91,7 +102,7 @@ class OblioClient implements InvoicingServiceInterface
             return new ResponseInvoiceDto(
                 [
                     'status'        => $e->getCode(),
-                    'statusMessage' => 'Fail',
+                    'statusMessage' => 'ERROR: Failed to create invoice',
                 ]
             );
         }

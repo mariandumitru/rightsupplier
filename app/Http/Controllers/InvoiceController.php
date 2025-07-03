@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Dto\Invoice\ResponseInvoiceDto;
 use App\Enums\Product;
 use App\Http\Requests\CallInvoicingToolRequest;
 use App\Models\User;
@@ -34,7 +35,14 @@ class InvoiceController extends Controller
         $validated = $request->validated();
 
         try {
-            $invoicingService->createInvoice($validated['registration_number'], $validated['product_type']);
+            /** @var ResponseInvoiceDto $responseInvoiceDto */
+            $responseInvoiceDto = $invoicingService->createInvoice($validated['registration_number'], $validated['product_type']);
+
+            if ($responseInvoiceDto->status !== 200) {
+                Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);
+
+                return response()->json(['message' => $responseInvoiceDto->statusMessage], $responseInvoiceDto->status);
+            }
 
             return response()->json(['message' => 'Invoice created successfully.'], 200);
         } catch (\Exception $e) {

@@ -12,6 +12,19 @@ enum Product: string
     case Lead_7_10 = "Lead 7-10";
     case Lead_OVER_10 = "Lead 10+";
 
+    public static function allValues(): array
+    {
+        return [
+            self::GROWTH_PACK->value,
+            self::Pro_Pack->value,
+            self::Starter_Pack->value,
+            self::LEAD_1_3->value,
+            self::Lead_4_6->value,
+            self::Lead_7_10->value,
+            self::Lead_OVER_10->value,
+        ];
+    }
+
     public static function getProductDetails(string $product): array
     {
         return match ($product) {
