@@ -8,6 +8,7 @@ use App\Http\Requests\CallInvoicingToolRequest;
 use App\Models\User;
 use App\Services\Invoice\InvoicingServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -30,13 +31,13 @@ class InvoiceController extends Controller
         return view('admin.invoice.create', compact('suppliers', 'productTypes'));
     }
 
-    public function callOblioClient(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request)
+    public function callOblioClient(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request): JsonResponse
     {
         $validated = $request->validated();
 
         try {
             /** @var ResponseInvoiceDto $responseInvoiceDto */
-            $responseInvoiceDto = $invoicingService->createInvoice($validated['registration_number'], $validated['product_type']);
+            $responseInvoiceDto = $invoicingService->createInvoice($validated['vat_number'], $validated['product_type']);
 
             if ($responseInvoiceDto->status !== 200) {
                 Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);
