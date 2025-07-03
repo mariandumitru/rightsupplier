@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Dto\Invoice\ResponseInvoiceDto;
 use App\Enums\Product;
 use App\Http\Requests\CallInvoicingToolRequest;
+use App\Models\BillingProfile;
 use App\Models\User;
 use App\Services\Invoice\InvoicingServiceInterface;
 use App\Traits\AuthUser;
@@ -33,11 +34,12 @@ class InvoiceController extends Controller
 
     public function callOblioClient(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request): JsonResponse
     {
-        $validated = $request->validated();
+        $validated      = $request->validated();
+        $billingProfile = BillingProfile::find($validated['billing_profile_id']);
 
         try {
             /** @var ResponseInvoiceDto $responseInvoiceDto */
-            $responseInvoiceDto = $invoicingService->createInvoice($validated['vat_number'], $validated['product_type']);
+            $responseInvoiceDto = $invoicingService->createInvoice($billingProfile, $validated['product_type']);
 
             if ($responseInvoiceDto->status !== 200) {
                 Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);

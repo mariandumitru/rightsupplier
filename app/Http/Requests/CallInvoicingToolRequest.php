@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CallInvoicingToolRequest extends FormRequest
 {
@@ -31,8 +32,8 @@ class CallInvoicingToolRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'vat_number'   => 'required|string',
-            'product_type' => 'required|string',
+            'billing_profile_id' => ['required', 'integer', Rule::exists('billing_profiles', 'id')],
+            'product_type'       => 'required|string',
         ];
     }
 }

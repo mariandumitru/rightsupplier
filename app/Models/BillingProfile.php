@@ -5,13 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string $registration_number
+ * @property string $vat_number
+ */
 class BillingProfile extends Model
 {
     protected $fillable = [
         'user_id',
         'entity_type', // 'individual' or 'company'
-        'registration_number', //CUI, CIF etc
-        'vat_number',
+        'registration_number', //CIF
+        'vat_number', //CUI
         'company_name',
         'legal_representative',
         'iban',
