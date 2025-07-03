@@ -13,7 +13,7 @@ class AnafClient implements CompanyVerificationServiceInterface
     public function getPublicDetailsFromAnaf(int $cui): ?BillingDetailsDto
     {
         try {
-            $response = Http::post(env('ANAF_API_URL'), ['cui' => $cui, 'data' => Carbon::today()->format('Y-m-d')]);
+            $response = Http::acceptJson()->post(env('ANAF_API_URL'), ['cui' => $cui, 'data' => Carbon::today()->format('Y-m-d')]);
         } catch (\Exception $e) {
             Log::error('AnafClient Error: ' . $e->getMessage(), ['cui' => $cui]);
         }
