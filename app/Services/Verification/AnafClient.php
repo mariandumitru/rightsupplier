@@ -4,7 +4,6 @@ namespace App\Services\Verification;
 
 use App\Dto\BillingDetailsDto;
 use App\Models\BillingProfile;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -15,11 +14,17 @@ class AnafClient implements CompanyVerificationServiceInterface
     public function getPublicDetailsFromAnaf(BillingProfile $billingProfile): ?BillingDetailsDto
     {
         try {
-            $payload  = [['cui' => $billingProfile->vat_number, 'data' => Carbon::today()->format('Y-m-d')]];
+            $cui = $billingProfile->vat_number;
+
+            if (str_starts_with($cui, 'RO')) {
+                $cui = substr($cui, 2);
+            }
+
+            $payload  = [['cui' => $cui, 'data' => Carbon::today()->format('Y-m-d')]];
             $url      = sprintf('%s//PlatitorTvaRest/v9/tva', config('anaf.base_url'));
             $response = Http::acceptJson()->post($url, $payload);
         } catch (\Exception $e) {
-            Log::error('AnafClient Error: ' . $e->getMessage(), ['cui' => $billingProfile->vat_number]);
+            Log::error('AnafClient Error: ' . $e->getMessage(), ['cui' => $cui]);
 
         }
 
@@ -27,15 +32,15 @@ class AnafClient implements CompanyVerificationServiceInterface
         $anafData     = $responseBody['found'][0];
 
         if (!empty($responseBody['error'])) {
-            Log::error('AnafClient Error: ' . $responseBody['error'], ['cui' => $billingProfile->vat_number]);
+            Log::error('AnafClient Error: ' . $responseBody['error'], ['cui' => $cui]);
         }
 
         $user    = $billingProfile->user;
         $company = $user->company;
-        $dto     = $this->buildBillingDetailsDto($user, $anafData);
+        $dto     = $this->buildBillingDetailsDto($billingProfile, $anafData);
 
         if (!empty($dto->cui)) {
-            $dto->cui = $billingProfile->vat_number;
+            $dto->cui = $cui;
         }
 
         if (!empty($dto->company_name)) {
@@ -53,8 +58,9 @@ class AnafClient implements CompanyVerificationServiceInterface
         return $dto;
     }
 
-    private function buildBillingDetailsDto(User $user, array $anafData): BillingDetailsDto
+    private function buildBillingDetailsDto(BillingProfile $billingProfile, array $anafData): BillingDetailsDto
     {
+        $user        = $billingProfile->user;
         $generalData = $anafData['date_generale'];
         $vatData     = $anafData['inregistrare_scop_Tva'];
         $addressData = $anafData['adresa_sediu_social'];
@@ -67,7 +73,7 @@ class AnafClient implements CompanyVerificationServiceInterface
             "post_code"    => $generalData["codPostal"],
             "reg_com"      => $generalData["nrRegCom"],
             "caen"         => $generalData["cod_CAEN"],
-            "iban"         => $generalData["iban"],
+            "iban"         => $billingProfile->iban ?? $generalData["iban"],
             "email"        => $user->email,
             "contact"      => $user->getFullName(),
             "vatPayer"     => $vatData['scpTVA'],
