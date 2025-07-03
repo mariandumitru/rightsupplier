@@ -63,7 +63,7 @@ class StripeWebhookController extends Controller
                     $supplier = $lead?->supplier;
 
                     /** @var ResponseInvoiceDto $responseInvoiceDto */
-                    $responseInvoiceDto = $invoicingService->createInvoice($supplier->user->billingProfile->registration_number, $data['description']);
+                    $responseInvoiceDto = $invoicingService->createInvoice($supplier->user->billingProfile->vat_number, $data['description']);
 
                     if ($responseInvoiceDto->status !== 200) {
                         Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);

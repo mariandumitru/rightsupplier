@@ -31,8 +31,8 @@ class CallInvoicingToolRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'registration_number' => 'required|string',
-            'product_type'        => 'required|string',
+            'vat_number'   => 'required|string',
+            'product_type' => 'required|string',
         ];
     }
 }

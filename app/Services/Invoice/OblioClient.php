@@ -23,7 +23,7 @@ class OblioClient implements InvoicingServiceInterface
         $this->token = $this->buildAuthToken();
     }
 
-    public function createInvoice(string $registrationNumber, string $productType): ?ResponseInvoiceDto
+    public function createInvoice(string $vatNumber, string $productType): ?ResponseInvoiceDto
     {
         try {
             if (is_null($this->token)) {
@@ -34,7 +34,7 @@ class OblioClient implements InvoicingServiceInterface
 
             $token = $this->token->getAccessToken();
 
-            $cui               = $registrationNumber;
+            $cui               = $vatNumber;
             $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($cui);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
