@@ -10,6 +10,7 @@ use App\Dto\Invoice\Partials\SupplierDto;
 use App\Dto\Invoice\ResponseInvoiceDto;
 use App\Enums\Product;
 use App\Models\AdminInvoice;
+use App\Models\BillingProfile;
 use App\Services\Verification\CompanyVerificationServiceInterface;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -23,7 +24,7 @@ class OblioClient implements InvoicingServiceInterface
         $this->token = $this->buildAuthToken();
     }
 
-    public function createInvoice(string $vatNumber, string $productType): ?ResponseInvoiceDto
+    public function createInvoice(BillingProfile $billingProfile, string $productType): ?ResponseInvoiceDto
     {
         try {
             if (is_null($this->token)) {
@@ -34,7 +35,7 @@ class OblioClient implements InvoicingServiceInterface
 
             $token = $this->token->getAccessToken();
 
-            $cui               = $vatNumber;
+            $cui               = (int) $billingProfile->registration_number;
             $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($cui);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
@@ -57,7 +58,7 @@ class OblioClient implements InvoicingServiceInterface
             $products   = [$productDto];
 
             $dto           = new RequestInvoiceDto();
-            $dto->cif      = $cui;
+            $dto->cif      = $billingProfile->vat_number;
             $dto->products = $products;
             $dto->collect  = $collectDto->toArray();
             $dto->client   = $supplierDto->toArray();
@@ -79,7 +80,7 @@ class OblioClient implements InvoicingServiceInterface
                 );
             }
 
-            $responseBody['cif'] = $cui;
+            $responseBody['cif'] = $billingProfile->vat_number;
             $responseInvoiceDto  = new ResponseInvoiceDto($responseBody);
 
             $sendToSpvStatus = $this->sendToSpv($responseInvoiceDto);

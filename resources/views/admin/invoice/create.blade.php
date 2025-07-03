@@ -37,11 +37,11 @@
                     <label for="supplier" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                         Supplier
                     </label>
-                    <select id="supplier" name="vat_number" required
+                    <select id="supplier" name="billing_profile_id" required
                             class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
                         <option value="" disabled selected>Select supplier…</option>
                         @foreach($suppliers as $user)
-                            <option value="{{ $user->billingProfile->vat_number ?? '' }}">
+                            <option value="{{ $user->billingProfile->id ?? 0 }}">
                                 {{ $user->getFullName() }}
                             </option>
                         @endforeach
