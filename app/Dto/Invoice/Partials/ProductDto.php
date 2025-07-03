@@ -36,6 +36,26 @@ class ProductDto
         $this->vatPercentage = $this->data["vatPercentage"] ?? '';
         $this->vatIncluded   = $this->data["vatIncluded"] ?? '';
     }
+
+    public function toArray(): array
+    {
+        return [
+            'name'          => $this->name,
+            'code'          => $this->code,
+            'description'   => $this->description,
+            'measuringUnit' => $this->measuringUnit,
+            'active'        => $this->active,
+            'group'         => $this->group,
+            'hasSgr'        => $this->hasSgr,
+            'image'         => $this->image,
+            'productType'   => $this->productType,
+            'price'         => $this->price,
+            'currency'      => $this->currency,
+            'vatName'       => $this->vatName,
+            'vatPercentage' => $this->vatPercentage,
+            'vatIncluded'   => $this->vatIncluded,
+        ];
+    }
 }
 
 

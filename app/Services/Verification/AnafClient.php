@@ -29,11 +29,11 @@ class AnafClient implements CompanyVerificationServiceInterface
 
         $dto = new BillingDetailsDto($anafData);
 
-        if (is_null($dto->cui)) {
+        if ($dto->cui === "") {
             $dto->cui = $cui;
         }
 
-        if (is_null($dto->company_name)) {
+        if ($dto->company_name === "") {
             $billingProfile    = BillingDetailsDto::where('registration_number', $cui)->first();
             $companyName       = $billingProfile->user->company->name;
             $dto->company_name = $companyName;

@@ -55,18 +55,18 @@ class OblioClient implements InvoicingServiceInterface
                 );
             }
             $productDto = new ProductDto($productData);
-            $products   = [$productDto];
+            $products   = [$productDto->toArray()];
 
             $dto           = new RequestInvoiceDto();
-            $dto->cif      = $cui;
+            $dto->cif      = env('RS_CUI');
             $dto->products = $products;
             $dto->collect  = $collectDto->toArray();
             $dto->client   = $supplierDto->toArray();
 
-            $requestBody = $dto->toArray();
+            $payload = $dto->toArray();
 
             $url          = sprintf('%s/docs/invoice', config('oblio.base_url'));
-            $response     = Http::withToken($token)->post($url, $requestBody);
+            $response     = Http::withToken($token)->post($url, $payload);
             $responseBody = json_decode($response->body(), true);
 
             if ($responseBody['status'] !== 200) {
