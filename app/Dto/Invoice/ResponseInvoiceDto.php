@@ -10,6 +10,7 @@ class ResponseInvoiceDto
     public ?string $number        = null;
     public ?string $link          = null;
     public int     $cif           = 0;
+    public ?string $einvoice      = null;
 
     public function __construct(private array $data)
     {
@@ -18,6 +19,7 @@ class ResponseInvoiceDto
         $this->seriesName    = $this->data['data']['seriesName'] ?? '';
         $this->number        = $this->data['data']['number'] ?? '';
         $this->link          = $this->data['data']['link'] ?? '';
-        $this->cif           = $this->data['cif'] ?? 0;
+        $this->cif           = $this->data['cif'];
+        $this->einvoice      = $this->data['data']['einvoice'] ?? null;
     }
 }

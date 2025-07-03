@@ -35,7 +35,7 @@ class OblioClient implements InvoicingServiceInterface
 
             $token = $this->token->getAccessToken();
 
-            $cui               = (int) $billingProfile->registration_number;
+            $cui               = (int) $billingProfile->vat_number;
             $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($billingProfile);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
@@ -70,6 +70,7 @@ class OblioClient implements InvoicingServiceInterface
 
             $response     = Http::withToken($token)->post($url, $payload);
             $responseBody = json_decode($response->body(), true);
+
 
             if ($responseBody['status'] !== 200) {
 
