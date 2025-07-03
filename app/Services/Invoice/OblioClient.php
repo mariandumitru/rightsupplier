@@ -39,7 +39,7 @@ class OblioClient implements InvoicingServiceInterface
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
             $lastAdminInvoice = AdminInvoice::latest()->first();
-            $collectDto       = new CollectInvoiceDto($lastAdminInvoice->last_number);
+            $collectDto       = new CollectInvoiceDto($lastAdminInvoice->number);
 
             $productData = Product::getProductDetails($productType);
             $productDto  = new ProductDto($productData);
