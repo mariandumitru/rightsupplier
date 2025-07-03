@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Dto\Invoice\ResponseInvoiceDto;
 use App\Mail\NewPayment;
 use App\Models\Company;
 use App\Models\Lead;
@@ -61,7 +62,12 @@ class StripeWebhookController extends Controller
                     /** @var Company $supplier */
                     $supplier = $lead?->supplier;
 
-                    $invoicingService->createInvoice($supplier->user->billingProfile->registration_number, $data['description']);
+                    /** @var ResponseInvoiceDto $responseInvoiceDto */
+                    $responseInvoiceDto = $invoicingService->createInvoice($supplier->user->billingProfile->registration_number, $data['description']);
+
+                    if ($responseInvoiceDto->status !== 200) {
+                        Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);
+                    }
 
                     Mail::to(env('ADMIN_EMAIL'))->send(new NewPayment($data));
                 } catch (\Throwable $t) {
