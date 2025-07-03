@@ -75,7 +75,7 @@ class AnafClient implements CompanyVerificationServiceInterface
             "caen"         => $generalData["cod_CAEN"],
             "iban"         => $billingProfile->iban ?? $generalData["iban"],
             "email"        => $user->email,
-            "contact"      => $user->getFullName(),
+            "contact"      => $billingProfile->legal_representative ?? $user->getFullName(),
             "vatPayer"     => $vatData['scpTVA'],
             "address"      => sprintf('%s, %s', $addressData["sdenumire_Strada"] ?? '', $addressData["snumar_Strada"] ?? ''),
             "state"        => $addressData["sdenumire_Judet"],
