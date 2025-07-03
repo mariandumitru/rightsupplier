@@ -89,8 +89,7 @@ class OblioClient implements InvoicingServiceInterface
                 );
             }
 
-            $responseInvoiceDto      = new ResponseInvoiceDto($responseBody);
-            $responseInvoiceDto->cif = (int) $cui;
+            $responseInvoiceDto = new ResponseInvoiceDto($responseBody);
 
             $lastAdminInvoice->number = $newNumber;
             $lastAdminInvoice->save();
@@ -129,7 +128,7 @@ class OblioClient implements InvoicingServiceInterface
         $payload = [
             'seriesName' => $dto->seriesName,
             'number'     => $dto->number,
-            'cif'        => $dto->cif,
+            'cif'        => env('RS_CUI'),
         ];
 
         try {
