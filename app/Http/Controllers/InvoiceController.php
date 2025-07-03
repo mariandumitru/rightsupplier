@@ -45,11 +45,11 @@ class InvoiceController extends Controller
                 return response()->json(['message' => $responseInvoiceDto->statusMessage], $responseInvoiceDto->status);
             }
 
-            return response()->json(['message' => 'Invoice created successfully.'], 200);
+            return response()->json(['message' => 'Invoice created successfully.']);
         } catch (\Exception $e) {
             Log::error('Invoice creation failed: ' . $e->getMessage());
 
-            return response()->json(['message' => 'Invoice creation failed.'], 500);
+            return response()->json(['message' => 'Invoice creation failed: ' . $e->getMessage()], 500);
         }
     }
 }
