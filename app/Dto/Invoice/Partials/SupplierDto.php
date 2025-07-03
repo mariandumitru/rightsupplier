@@ -23,22 +23,22 @@ class SupplierDto
     public bool   $save; //	Sa schimbe sau nu datele clientului, ia valorile 0 sau 1. Valoarea implicita este 0
     public bool   $autocomplete; //	Daca este completat parametrul "cif" cu o firma din Romania, datele se preiau automat, ia valorile 0 sau 1. Valoarea implicita este 0
 
-    public function __construct(private BillingDetailsDto $billingDetailsDto)
+    public function __construct(private ?BillingDetailsDto $billingDetailsDto = null)
     {
-        $this->cif          = $this->billingDetailsDto->cui ?? '';
-        $this->name         = $this->billingDetailsDto->company_name ?? '';
-        $this->rc           = $this->billingDetailsDto->reg_com ?? '';
+        $this->cif          = $this->billingDetailsDto?->cui ?? '';
+        $this->name         = $this->billingDetailsDto?->company_name ?? '';
+        $this->rc           = $this->billingDetailsDto?->reg_com ?? '';
         $this->code         = '';
-        $this->address      = $this->billingDetailsDto->address ?? '';
-        $this->state        = $this->billingDetailsDto->state ?? '';
-        $this->city         = $this->billingDetailsDto->city ?? '';
-        $this->country      = $this->billingDetailsDto->country ?? 'Romania';
-        $this->iban         = $this->billingDetailsDto->iban ?? '';
+        $this->address      = $this->billingDetailsDto?->address ?? '';
+        $this->state        = $this->billingDetailsDto?->state ?? '';
+        $this->city         = $this->billingDetailsDto?->city ?? '';
+        $this->country      = $this->billingDetailsDto?->country ?? 'Romania';
+        $this->iban         = $this->billingDetailsDto?->iban ?? '';
         $this->bank         = '';
-        $this->email        = $this->billingDetailsDto->email ?? '';
-        $this->phone        = $this->billingDetailsDto->phone ?? '';
-        $this->contact      = $this->billingDetailsDto->contact ?? '';
-        $this->vatPayer     = $this->billingDetailsDto->vatPayer;
+        $this->email        = $this->billingDetailsDto?->email ?? '';
+        $this->phone        = $this->billingDetailsDto?->phone ?? '';
+        $this->contact      = $this->billingDetailsDto?->contact ?? '';
+        $this->vatPayer     = $this->billingDetailsDto?->vatPayer;
         $this->save         = true;
         $this->autocomplete = true;
     }
