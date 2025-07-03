@@ -42,7 +42,7 @@
                         <option value="" disabled selected>Select supplier…</option>
                         @foreach($suppliers as $user)
                             <option value="{{ $user->billingProfile->id ?? 0 }}">
-                                {{ $user->getFullName() }}
+                                {{ $user->getFullName() }} - {{ $user->company?->name ?? 'No Company' }}
                             </option>
                         @endforeach
                     </select>
