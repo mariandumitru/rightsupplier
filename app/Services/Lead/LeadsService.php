@@ -131,7 +131,7 @@ class LeadsService implements LeadsServiceInterface
 
         Bus::chain(
             [
-                SendEmail::dispatch(
+                new SendEmail(
                     user:     $company->user,
                     params:   ['user' => $company->user, 'language' => $language],
                     template: MailServiceInterface::NEW_LEAD_TEMPLATE,
