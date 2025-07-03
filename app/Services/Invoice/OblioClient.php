@@ -35,7 +35,12 @@ class OblioClient implements InvoicingServiceInterface
 
             $token = $this->token->getAccessToken();
 
-            $cui               = (int) $billingProfile->vat_number;
+            $cui = $billingProfile->vat_number;
+
+            if (str_starts_with($cui, 'RO')) {
+                $cui = substr($cui, 2);
+            }
+
             $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($billingProfile);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
@@ -84,8 +89,8 @@ class OblioClient implements InvoicingServiceInterface
                 );
             }
 
-            $responseBody['cif'] = $cui;
-            $responseInvoiceDto  = new ResponseInvoiceDto($responseBody);
+            $responseInvoiceDto      = new ResponseInvoiceDto($responseBody);
+            $responseInvoiceDto->cif = (int) $cui;
 
             $lastAdminInvoice->number = $newNumber;
             $lastAdminInvoice->save();
@@ -118,8 +123,9 @@ class OblioClient implements InvoicingServiceInterface
 
     public function sendToSpv(ResponseInvoiceDto $dto): bool
     {
-        $token   = $this->token->getAccessToken();
-        $url     = sprintf('%s/docs/invoice', config('oblio.base_url'));
+        $token = $this->token->getAccessToken();
+        $url   = sprintf('%s/docs/invoice', config('oblio.base_url'));
+
         $payload = [
             'seriesName' => $dto->seriesName,
             'number'     => $dto->number,
