@@ -9,5 +9,5 @@ interface InvoicingServiceInterface
 {
     public function createInvoice(BillingProfile $billingProfile, string $productType): ?ResponseInvoiceDto;
 
-    public function sendToSpv(ResponseInvoiceDto $dto): bool;
+//    public function sendToSpv(ResponseInvoiceDto $dto): bool;
 }
