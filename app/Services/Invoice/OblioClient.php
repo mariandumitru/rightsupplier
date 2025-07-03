@@ -85,7 +85,7 @@ class OblioClient implements InvoicingServiceInterface
             //NotifyAdmins::dispatch('new invoice created and sent to SPV');
 
             return $responseInvoiceDto;
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             Log::error('OblioClient Error when creating invoice: ' . $e->getMessage());
 
             return new ResponseInvoiceDto(
@@ -108,7 +108,12 @@ class OblioClient implements InvoicingServiceInterface
             'cif'        => $dto->cif,
         ];
 
-        $response     = Http::withToken($token)->post($url, $requestBody);
+        try {
+            $response = Http::withToken($token)->post($url, $requestBody);
+        } catch (\Exception $e) {
+            Log::error('OblioClient Error sending invoice to SPV: ' . $e->getMessage());
+        }
+
         $responseBody = json_decode($response->body(), true);
 
         if ($responseBody['status'] !== 200) {
@@ -133,7 +138,7 @@ class OblioClient implements InvoicingServiceInterface
         $secret   = config('oblio.secret');
 
         try {
-            $response = Http::post($url, ['client_id' => $clientId, 'secret' => $secret]);
+            $response = Http::post($url, ['client_id' => $clientId, 'client_secret' => $secret]);
         } catch (\Exception $e) {
             Log::error('OblioClient Error when generating token: ' . $e->getMessage());
 
@@ -156,5 +161,4 @@ class OblioClient implements InvoicingServiceInterface
             (int) $data["request_time"],
         );
     }
-
 }
