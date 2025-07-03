@@ -147,8 +147,8 @@ class OblioClient implements InvoicingServiceInterface
 
         $data = json_decode($response->body(), true);
 
-        if (empty($data['access_token'])) {
-            Log::error('OblioClient Error: Access token is empty.');
+        if (!empty($data['error'])) {
+            Log::error(sprintf('OblioClient Error: %s', $data['error_description']));
 
             return null;
         }
