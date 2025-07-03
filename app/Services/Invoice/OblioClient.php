@@ -40,7 +40,8 @@ class OblioClient implements InvoicingServiceInterface
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
             $lastAdminInvoice = AdminInvoice::latest()->first();
-            $collectDto       = new CollectInvoiceDto($lastAdminInvoice->number);
+            $newNumber        = $lastAdminInvoice->number + 1;
+            $collectDto       = new CollectInvoiceDto($newNumber);
 
             $productData = Product::getProductDetails($productType);
 
@@ -85,6 +86,9 @@ class OblioClient implements InvoicingServiceInterface
             $responseBody['cif'] = $cui;
             $responseInvoiceDto  = new ResponseInvoiceDto($responseBody);
 
+            $lastAdminInvoice->number = $newNumber;
+            $lastAdminInvoice->save();
+
             $sendToSpvStatus = $this->sendToSpv($responseInvoiceDto);
 
             if ($sendToSpvStatus === false) {
@@ -113,17 +117,16 @@ class OblioClient implements InvoicingServiceInterface
 
     public function sendToSpv(ResponseInvoiceDto $dto): bool
     {
-        $token       = $this->token->getAccessToken();
-        $url         = sprintf('%s/docs/invoice', config('oblio.base_url'));
-        $requestBody = [
+        $token   = $this->token->getAccessToken();
+        $url     = sprintf('%s/docs/invoice', config('oblio.base_url'));
+        $payload = [
             'seriesName' => $dto->seriesName,
             'number'     => $dto->number,
-            'link'       => $dto->link,
             'cif'        => $dto->cif,
         ];
 
         try {
-            $response = Http::withToken($token)->post($url, $requestBody);
+            $response = Http::withToken($token)->post($url, $payload);
         } catch (\Exception $e) {
             Log::error('OblioClient Error sending invoice to SPV: ' . $e->getMessage());
         }
@@ -131,7 +134,7 @@ class OblioClient implements InvoicingServiceInterface
         $responseBody = json_decode($response->body(), true);
 
         if ($responseBody['status'] !== 200) {
-            Log::error('OblioClient Error when sending to SPV: ' . $response->body());
+            Log::error('OblioClient Error when sending to SPV: ' . $responseBody['statusMessage']);
 
             return false;
         }

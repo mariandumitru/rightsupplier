@@ -7,10 +7,10 @@ class CollectInvoiceDto
     public string $type;
     public string $documentNumber;
 
-    public function __construct(int $lastNumber)
+    public function __construct(int $newNumber)
     {
         $this->type           = 'Card';
-        $this->documentNumber = sprintf('RS %d', $lastNumber + 1);
+        $this->documentNumber = sprintf('RS %d', $newNumber);
     }
 
     public function toArray(): array
