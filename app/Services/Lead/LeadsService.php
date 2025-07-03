@@ -26,15 +26,6 @@ class LeadsService implements LeadsServiceInterface
     {
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
 
-        Log::info('Lead create() called', [
-            'supplier_id'          => $supplierId,
-            'buyer_id'             => $demand->buyer->id,
-            'demand_id'            => $demand->id,
-            'existing_lead_id'     => $lead->id ?? null,
-            'existing_demands_ids' => isset($lead) ? $lead->demands_ids : null,
-            'trace'                => debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 10),
-        ]);
-
         if ($lead instanceof Lead) {
             $demandsIds        = $lead->demands_ids ?? [];
             $demandsIds[]      = $demand->id;
