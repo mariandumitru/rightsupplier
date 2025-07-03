@@ -13,7 +13,9 @@ class AnafClient implements CompanyVerificationServiceInterface
     public function getPublicDetailsFromAnaf(int $cui): ?BillingDetailsDto
     {
         try {
-            $response = Http::acceptJson()->post(env('ANAF_API_URL'), ['cui' => $cui, 'data' => Carbon::today()->format('Y-m-d')]);
+            $payload  = ['cui' => $cui, 'data' => Carbon::today()->format('Y-m-d')];
+            $url      = sprintf('%s//PlatitorTvaRest/v9/tva', config('anaf.base_url'));
+            $response = Http::acceptJson()->post($url, $payload);
         } catch (\Exception $e) {
             Log::error('AnafClient Error: ' . $e->getMessage(), ['cui' => $cui]);
         }
