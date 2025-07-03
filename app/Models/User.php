@@ -17,18 +17,19 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * @property boolean      $is_admin
- * @property int          $company_id
- * @property string       $first_name
- * @property string       $last_name
- * @property int          $id
- * @property string       $email
- * @property Company|null $company
- * @property string       $fullName
- * @property bool         $is_active
- * @property string       $stripe_id
- * @property Collection   $settings
- * @property string|null  $deleted_at
+ * @property boolean             $is_admin
+ * @property int                 $company_id
+ * @property string              $first_name
+ * @property string              $last_name
+ * @property int                 $id
+ * @property string              $email
+ * @property Company|null        $company
+ * @property string              $fullName
+ * @property bool                $is_active
+ * @property string              $stripe_id
+ * @property Collection          $settings
+ * @property string|null         $deleted_at
+ * @property BillingProfile|null $billingProfile
  * @method static create(array $validated)
  */
 class User extends Authenticatable implements HasMedia
