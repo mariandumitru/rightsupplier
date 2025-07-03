@@ -69,11 +69,6 @@ class OblioClient implements InvoicingServiceInterface
             $response     = Http::withToken($token)->post($url, $payload);
             $responseBody = json_decode($response->body(), true);
 
-            dump($payload);
-            dump($url);
-            dump($responseBody);
-            die();
-
             if ($responseBody['status'] !== 200) {
                 Log::error('OblioClient Error when creating invoice: ' . $response->body());
 
