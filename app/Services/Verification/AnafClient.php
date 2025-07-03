@@ -3,6 +3,8 @@
 namespace App\Services\Verification;
 
 use App\Dto\BillingDetailsDto;
+use App\Models\BillingProfile;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -10,35 +12,71 @@ use Illuminate\Support\Facades\Log;
 class AnafClient implements CompanyVerificationServiceInterface
 {
 
-    public function getPublicDetailsFromAnaf(int $cui): ?BillingDetailsDto
+    public function getPublicDetailsFromAnaf(BillingProfile $billingProfile): ?BillingDetailsDto
     {
         try {
-            $payload  = [['cui' => $cui, 'data' => Carbon::today()->format('Y-m-d')]];
+            $payload  = [['cui' => $billingProfile->vat_number, 'data' => Carbon::today()->format('Y-m-d')]];
             $url      = sprintf('%s//PlatitorTvaRest/v9/tva', config('anaf.base_url'));
             $response = Http::acceptJson()->post($url, $payload);
         } catch (\Exception $e) {
-            Log::error('AnafClient Error: ' . $e->getMessage(), ['cui' => $cui]);
+            Log::error('AnafClient Error: ' . $e->getMessage(), ['cui' => $billingProfile->vat_number]);
+
         }
 
-        $anafData = json_decode($response->getBody(), true);
+        $responseBody = json_decode($response->getBody(), true);
+        $anafData     = $responseBody['found'][0];
 
-        if (!empty($anafData['error'])) {
-            Log::error('AnafClient Error: ' . $anafData['error'], ['cui' => $cui]);
+        if (!empty($responseBody['error'])) {
+            Log::error('AnafClient Error: ' . $responseBody['error'], ['cui' => $billingProfile->vat_number]);
         }
 
+        $user    = $billingProfile->user;
+        $company = $user->company;
+        $dto     = $this->buildBillingDetailsDto($user, $anafData);
 
-        $dto = new BillingDetailsDto($anafData);
-
-        if ($dto->cui === "") {
-            $dto->cui = $cui;
+        if (!empty($dto->cui)) {
+            $dto->cui = $billingProfile->vat_number;
         }
 
-        if ($dto->company_name === "") {
-            $billingProfile    = BillingDetailsDto::where('registration_number', $cui)->first();
-            $companyName       = $billingProfile->user->company->name;
-            $dto->company_name = $companyName;
+        if (!empty($dto->company_name)) {
+            $dto->company_name = $company->name;
+        }
+
+        $billingProfile->registration_number = $dto->reg_com;
+        $billingProfile->save();
+
+        if (!empty($dto->phone)) {
+            $company->phone = $dto->phone;
+            $company->save();
         }
 
         return $dto;
+    }
+
+    private function buildBillingDetailsDto(User $user, array $anafData): BillingDetailsDto
+    {
+        $generalData = $anafData['date_generale'];
+        $vatData     = $anafData['inregistrare_scop_Tva'];
+        $addressData = $anafData['adresa_sediu_social'];
+
+        $data = [
+            "cui"          => $generalData['cui'],
+            "company_name" => $generalData["denumire"],
+            "full_address" => $generalData["adresa"],
+            "phone"        => $generalData["telefon"],
+            "post_code"    => $generalData["codPostal"],
+            "reg_com"      => $generalData["nrRegCom"],
+            "caen"         => $generalData["cod_CAEN"],
+            "iban"         => $generalData["iban"],
+            "email"        => $user->email,
+            "contact"      => $user->getFullName(),
+            "vatPayer"     => $vatData['scpTVA'],
+            "address"      => sprintf('%s, %s', $addressData["sdenumire_Strada"] ?? '', $addressData["snumar_Strada"] ?? ''),
+            "state"        => $addressData["sdenumire_Judet"],
+            "city"         => $addressData["sdenumire_Localitate"],
+            "country"      => 'Romania',
+        ];
+
+        return new BillingDetailsDto($data);
     }
 }

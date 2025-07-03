@@ -22,29 +22,20 @@ class BillingDetailsDto
 
     public function __construct(private array $data)
     {
-        $data         = $this->data['found'];
-        $generalData  = $data['date_generale'] ?? [];
-        $supplierData = $data['supplier'] ?? [];
-        $vatData      = $data['inregistrare_scop_Tva'] ?? [];
-        $addressData  = $data['adresa_sediu_social'] ?? [];
-
-        $this->cui          = $generalData["cui"] ?? '';
-        $this->company_name = $generalData["denumire"] ?? '';
-        $this->full_address = $generalData["adresa"] ?? '';
-        $this->post_code    = $generalData["codPostal"] ?? '';
-        $this->reg_com      = $generalData["nrRegCom"] ?? '';
-        $this->caen         = $generalData["cod_CAEN"] ?? '';
-        $this->iban         = $generalData["iban"] ?? '';
-
-        $this->phone   = $supplierData["phone"] ?? '';
-        $this->email   = $supplierData["email"] ?? '';
-        $this->contact = $supplierData["contact"] ?? '';
-
-        $this->vatPayer = $vatData['scpTVA'] ?? false;
-
-        $this->country = 'Romania';
-        $this->city    = $addressData['sdenumire_Localitate'] ?? '';
-        $this->state   = $addressData['sdenumire_Judet'] ?? '';
-        $this->address = sprintf('%s, %s', $addressData['sdenumire_Strada'] ?? '', $addressData['snumar_Strada'] ?? '');
+        $this->cui          = $this->data['cui'];
+        $this->company_name = $this->data['company_name'];
+        $this->full_address = $this->data['full_address'];
+        $this->phone        = $this->data['phone'];
+        $this->post_code    = $this->data['post_code'];
+        $this->reg_com      = $this->data['reg_com'];
+        $this->caen         = $this->data['caen'];
+        $this->iban         = $this->data['iban'];
+        $this->email        = $this->data['email'];
+        $this->contact      = $this->data['contact'];
+        $this->vatPayer     = $this->data['vatPayer'];
+        $this->address      = $this->data['address'];
+        $this->state        = $this->data['state'];
+        $this->city         = $this->data['city'];
+        $this->country      = $this->data['country'];
     }
 }

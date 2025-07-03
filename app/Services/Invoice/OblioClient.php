@@ -36,7 +36,7 @@ class OblioClient implements InvoicingServiceInterface
             $token = $this->token->getAccessToken();
 
             $cui               = (int) $billingProfile->registration_number;
-            $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($cui);
+            $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($billingProfile);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
             $lastAdminInvoice = AdminInvoice::latest()->first();
@@ -65,12 +65,14 @@ class OblioClient implements InvoicingServiceInterface
 
             $payload = $dto->toArray();
 
-            $url          = sprintf('%s/docs/invoice', config('oblio.base_url'));
+            $url = sprintf('%s/docs/invoice', config('oblio.base_url'));
+
             $response     = Http::withToken($token)->post($url, $payload);
             $responseBody = json_decode($response->body(), true);
 
             if ($responseBody['status'] !== 200) {
-                Log::error('OblioClient Error when creating invoice: ' . $response->body());
+
+                Log::error('OblioClient Error when creating invoice: ' . $responseBody['statusMessage']);
 
                 return new ResponseInvoiceDto(
                     [
