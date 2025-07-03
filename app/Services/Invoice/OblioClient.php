@@ -58,7 +58,7 @@ class OblioClient implements InvoicingServiceInterface
             $products   = [$productDto];
 
             $dto           = new RequestInvoiceDto();
-            $dto->cif      = $billingProfile->vat_number;
+            $dto->cif      = $cui;
             $dto->products = $products;
             $dto->collect  = $collectDto->toArray();
             $dto->client   = $supplierDto->toArray();
@@ -80,7 +80,7 @@ class OblioClient implements InvoicingServiceInterface
                 );
             }
 
-            $responseBody['cif'] = $billingProfile->vat_number;
+            $responseBody['cif'] = $cui;
             $responseInvoiceDto  = new ResponseInvoiceDto($responseBody);
 
             $sendToSpvStatus = $this->sendToSpv($responseInvoiceDto);
