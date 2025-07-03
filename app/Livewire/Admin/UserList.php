@@ -25,6 +25,9 @@ class UserList extends Component
     public ?User $managingCreditsFor    = null;
     public ?User $confirmingDeletionFor = null;
 
+    public ?User $invoiceFor   = null;    // user for whom to create invoice
+    public array $productTypes = [];
+
     public function updatedRole(string $value): void
     {
         $this->sortBy  = 'first_name';
@@ -32,6 +35,12 @@ class UserList extends Component
 
         $this->resetPage();
     }
+
+    public function mount()
+    {
+        $this->productTypes = \App\Enums\Product::cases(); // Or adjust as needed
+    }
+
 
     public function setSortBy(string $field): void
     {
@@ -63,6 +72,16 @@ class UserList extends Component
     {
         $this->managingCreditsFor    = null;
         $this->confirmingDeletionFor = null;
+    }
+
+    public function openInvoiceModal(User $user): void
+    {
+        $this->invoiceFor = $user;
+    }
+
+    public function closeInvoiceModal(): void
+    {
+        $this->invoiceFor = null;
     }
 
     public function render(): View

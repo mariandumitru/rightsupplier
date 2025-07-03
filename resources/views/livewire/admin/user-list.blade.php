@@ -111,10 +111,21 @@
                                                           d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                                                 </svg>
                                                 <span>Login as</span></button>
-                                        </form>@if($user->company)
+                                        </form>
+                                        @if($user->company)
                                             <button wire:click="openAddCreditsModal({{ $user->id }})" type="button"
                                                     class="p-2 text-green-500 bg-green-100 hover:bg-green-200 dark:bg-green-800 dark:text-green-200 dark:hover:bg-green-700 rounded-lg"
                                                     title="Add Credits">💳
+                                            </button>
+                                        @endif
+
+                                        @if(!is_null($user->billingProfile))
+                                            <button
+                                                wire:click="openInvoiceModal({{ $user->id }})"
+                                                type="button"
+                                                class="p-2 text-indigo-500 bg-indigo-100 hover:bg-indigo-200 dark:bg-indigo-800 dark:text-indigo-200 dark:hover:bg-indigo-700 rounded-lg"
+                                                title="Create Invoice">
+                                                📄
                                             </button>
                                         @endif
                                         <button wire:click="openDeleteModal({{ $user->id }})" type="button"
@@ -297,6 +308,67 @@
                                     class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
                                 {{ __('messages.cancel') }}
                             </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    @if($invoiceFor)
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-50 z-40" aria-hidden="true"
+             wire:click="closeInvoiceModal"></div>
+        <div class="fixed top-0 right-0 left-0 z-50 flex justify-center items-center w-full h-full">
+            <div class="relative p-4 w-full max-w-md">
+                <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                    <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                            Create Invoice for {{ $invoiceFor->company->name ?? 'Supplier' }}
+                        </h3>
+                        <button type="button" wire:click="closeInvoiceModal"
+                                class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white">
+                            <svg class="w-3 h-3" aria-hidden="true" fill="none" viewBox="0 0 14 14">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                      stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5">
+                        <form action="{{ route('invoice.call-oblio') }}" method="POST" class="space-y-6">
+                            @csrf
+                            <input type="hidden" name="billing_profile_id"
+                                   value="{{ $invoiceFor->billingProfile->id ?? 0 }}">
+
+                            <div>
+                                <label for="product_type"
+                                       class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    Product Type
+                                </label>
+                                <select id="product_type" name="product_type" required
+                                        class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                    <option value="" disabled selected>Select product type…</option>
+                                    @foreach($productTypes as $product)
+                                        <option value="{{ $product->value }}">{{ $product->value }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="flex justify-end pt-4">
+                                <button type="submit"
+                                        class="inline-flex items-center px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-600 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
+                                         viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                              d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    Create Invoice
+                                </button>
+                                <button type="button" wire:click="closeInvoiceModal"
+                                        class="ml-2 text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                    Cancel
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>
