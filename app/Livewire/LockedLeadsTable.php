@@ -17,6 +17,7 @@ class LockedLeadsTable extends Component
     public ?User $billingProfileFor        = null;
     public array $billingProfileFields     = [];
     public bool  $billingProfileAutofilled = false;
+    public int   $leadId                   = 0;
 
     public array $billingProfileFieldsOrder = [
         ['entity_type', 'Entity Type'],
@@ -37,9 +38,10 @@ class LockedLeadsTable extends Component
         ['country', 'Country'],
     ];
 
-    public function openBillingProfileModal(User $user): void
+    public function openBillingProfileModal(User $user, int $leadId): void
     {
         $this->billingProfileFor = $user;
+        $this->leadId            = $leadId;
 
         if ($user->billingProfile) {
             $this->billingProfileFields = $user->billingProfile->toArray();
@@ -98,8 +100,9 @@ class LockedLeadsTable extends Component
 
         BillingProfile::create($fields);
 
-        $this->dispatch('notify', type: 'success', message: 'Billing profile created.');
         $this->closeBillingProfileModal();
+
+        $this->redirectRoute('lead.checkout', ['leadId' => $this->leadId]);
     }
 
     public function updateBillingProfile(): void

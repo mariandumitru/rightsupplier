@@ -121,7 +121,7 @@ class AnafClient implements CompanyVerificationServiceInterface
             'iban'                 => $billingProfile->iban ?? $generalData["iban"],
             'email'                => $user->email,
             'legal_representative' => $billingProfile->legal_representative ?? $user->getFullName(),
-            'vat_payer'            => $vatData['scpTVA'],
+            'vat_payer'            => (bool) $vatData['scpTVA'],
             'address'              => sprintf('%s, %s', $addressData["sdenumire_Strada"] ?? '', $addressData["snumar_Strada"] ?? ''),
             'state'                => $addressData["sdenumire_Judet"],
             'city'                 => $addressData["sdenumire_Localitate"],
