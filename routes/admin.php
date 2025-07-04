@@ -26,7 +26,7 @@ Route::group(
         Route::patch('add-credit', [CreditController::class, 'allocateCredit'])->name('admin.users.add-credits');
 
         Route::get('invoices/create', [InvoiceController::class, 'createForSpv'])->name('invoice.create-for-spv');
-        Route::post('invoices/call-oblio', [InvoiceController::class, 'callOblioClient'])->name('invoice.call-oblio');
+        Route::post('invoices/call-oblio', [InvoiceController::class, 'createInvoice'])->name('invoice.call-oblio');
 
         require __DIR__ . '/admin_campaigns.php';
 
