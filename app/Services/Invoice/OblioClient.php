@@ -9,11 +9,13 @@ use App\Dto\Invoice\Partials\ProductDto;
 use App\Dto\Invoice\Partials\SupplierDto;
 use App\Dto\Invoice\ResponseInvoiceDto;
 use App\Enums\Product;
+use App\Mail\InvoiceCreated;
 use App\Models\AdminInvoice;
 use App\Models\BillingProfile;
 use App\Services\Verification\CompanyVerificationServiceInterface;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class OblioClient implements InvoicingServiceInterface
 {
@@ -87,6 +89,14 @@ class OblioClient implements InvoicingServiceInterface
 
             $lastAdminInvoice->number = $newNumber;
             $lastAdminInvoice->save();
+
+            $responseInvoiceDto->companyName = $billingProfile->company_name;
+
+            try {
+                Mail::to(env('ADMIN_EMAIL'))->send(new InvoiceCreated($responseInvoiceDto));
+            } catch (\Exception $e) {
+
+            }
 
             return $responseInvoiceDto;
         } catch (\Throwable $e) {
