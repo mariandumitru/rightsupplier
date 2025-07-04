@@ -10,7 +10,7 @@ use App\Models\BillingProfile;
 use App\Models\User;
 use App\Services\Invoice\InvoicingServiceInterface;
 use App\Traits\AuthUser;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -38,7 +38,7 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function callOblioClient(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request): JsonResponse
+    public function createInvoice(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request): RedirectResponse
     {
         $validated      = $request->validated();
         $billingProfile = BillingProfile::find($validated['billing_profile_id']);
@@ -50,14 +50,15 @@ class InvoiceController extends Controller
             if ($responseInvoiceDto->status !== 200) {
                 Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);
 
-                return response()->json(['message' => $responseInvoiceDto->statusMessage], $responseInvoiceDto->status);
+                return redirect()->route('error.generic');
             }
 
-            return response()->json(['message' => 'Invoice created successfully.']);
+            return redirect()->route('admin.users.index')
+                             ->with('success', sprintf('Invoice created successfully for %s', $billingProfile->company_name));
         } catch (\Exception $e) {
             Log::error('Invoice creation failed: ' . $e->getMessage());
 
-            return response()->json(['message' => 'Invoice creation failed: ' . $e->getMessage()], 500);
+            return redirect()->route('error.generic');
         }
     }
 }

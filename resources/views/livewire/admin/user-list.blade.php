@@ -1,4 +1,28 @@
 <div class="py-10">
+    @if(session('success'))
+        <div
+            x-data="{ show: true }"
+            x-show="show"
+            x-transition
+            class="mb-6 bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-2xl flex items-center justify-between shadow"
+            style="min-height:3rem;"
+            role="alert"
+        >
+            <span class="font-semibold">
+                {{ session('success') }}
+            </span>
+            <button
+                @click="show = false"
+                class="ml-4 text-green-700 hover:text-green-900 rounded-full focus:outline-none"
+                aria-label="Dismiss"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    @endif
+
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header and Search/Filter section is unchanged and works for both roles -->
         <header class="mb-8">
