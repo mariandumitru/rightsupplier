@@ -89,7 +89,19 @@ class LockedLeadsTable extends Component
             }
             $this->billingProfileAutofilled = true;
         } catch (\Throwable $e) {
+
+            $fields['user_id']              = $this->billingProfileFor->id;
+            $fields['vat_number']           = $cui;
+            $fields['entity_type']          = 'company';
+            $fields['company_name']         = $this->billingProfileFor->company->name ?? '';
+            $fields['legal_representative'] = $this->billingProfileFor->getFullName();
+
+            BillingProfile::create($fields);
+            $this->closeBillingProfileModal();
+
             $this->dispatch('notify', type: 'error', message: 'Autofill failed: ' . $e->getMessage());
+
+            $this->redirectRoute('lead.checkout', ['leadId' => $this->leadId]);
         }
     }
 
