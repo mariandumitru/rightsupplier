@@ -54,6 +54,7 @@ class StripeWebhookController extends Controller
                         'description'    => $paymentIntent->description,
                         'lead_id'        => $paymentIntent->metadata->lead_id ?? null,
                         'supplier_email' => $paymentIntent->receipt_email,
+                        'currency'       => $paymentIntent->currency,
                     ];
 
                     Log::error('Payment Intent Succeeded', $data);
@@ -63,7 +64,7 @@ class StripeWebhookController extends Controller
                     $supplier = $lead?->supplier;
 
                     /** @var ResponseInvoiceDto $responseInvoiceDto */
-                    $responseInvoiceDto = $invoicingService->createInvoice($supplier->user->billingProfile, $data['description']);
+                    $responseInvoiceDto = $invoicingService->createInvoice($supplier->user->billingProfile, $data);
 
                     if ($responseInvoiceDto->status !== 200) {
                         Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);

@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin;
 
+use App\Enums\Currency;
+use App\Enums\Product;
 use Livewire\Attributes\Url;
 use App\Models\User;
 use App\Services\User\UserServiceInterface;
@@ -27,6 +29,7 @@ class UserList extends Component
 
     public ?User $invoiceFor   = null;    // user for whom to create invoice
     public array $productTypes = [];
+    public array $currencies   = [];
 
     public function updatedRole(string $value): void
     {
@@ -36,9 +39,10 @@ class UserList extends Component
         $this->resetPage();
     }
 
-    public function mount()
+    public function mount(): void
     {
-        $this->productTypes = \App\Enums\Product::cases(); // Or adjust as needed
+        $this->productTypes = Product::cases();
+        $this->currencies   = Currency::allValues();
     }
 
 
@@ -110,7 +114,8 @@ class UserList extends Component
         $users = $query->orderBy($this->sortBy, $this->sortDir)->paginate($this->perPage);
 
         return view('livewire.admin.user-list', [
-            'users' => $users,
+            'users'      => $users,
+            'currencies' => $this->currencies,
         ]);
     }
 }

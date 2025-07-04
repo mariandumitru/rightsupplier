@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Dto\Invoice\ResponseInvoiceDto;
+use App\Enums\Currency;
 use App\Enums\Product;
 use App\Http\Requests\CallInvoicingToolRequest;
 use App\Models\BillingProfile;
@@ -28,8 +29,13 @@ class InvoiceController extends Controller
     {
         $suppliers    = User::role('seller')->with(['billingProfile'])->get();
         $productTypes = Product::cases();
+        $currencies   = Currency::allValues();
 
-        return view('admin.invoice.create', compact('suppliers', 'productTypes'));
+        return view('admin.invoice.create', [
+            'currencies'   => $currencies,
+            'suppliers'    => $suppliers,
+            'productTypes' => $productTypes,
+        ]);
     }
 
     public function callOblioClient(InvoicingServiceInterface $invoicingService, CallInvoicingToolRequest $request): JsonResponse
@@ -39,7 +45,7 @@ class InvoiceController extends Controller
 
         try {
             /** @var ResponseInvoiceDto $responseInvoiceDto */
-            $responseInvoiceDto = $invoicingService->createInvoice($billingProfile, $validated['product_type']);
+            $responseInvoiceDto = $invoicingService->createInvoice($billingProfile, $validated);
 
             if ($responseInvoiceDto->status !== 200) {
                 Log::error('OblioClient Error: ' . $responseInvoiceDto->statusMessage);

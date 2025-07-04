@@ -25,21 +25,21 @@ enum Product: string
         ];
     }
 
-    public static function getProductDetails(string $product): array
+    public static function getProductDetails(array $data): array
     {
-        return match ($product) {
-            self::GROWTH_PACK->value => self::getGrowthPack(),
-            self::Pro_Pack->value => self::getProPack(),
-            self::Starter_Pack->value => self::getStarterPack(),
-            self::LEAD_1_3->value => self::getLeadOneThree(),
-            self::Lead_4_6->value => self::getLeadFourSix(),
-            self::Lead_7_10->value => self::getLeadSevenTen(),
-            self::Lead_OVER_10->value => self::getLeadOverTen(),
+        return match ($data['product_type']) {
+            self::GROWTH_PACK->value => self::getGrowthPack($data),
+            self::Pro_Pack->value => self::getProPack($data),
+            self::Starter_Pack->value => self::getStarterPack($data),
+            self::LEAD_1_3->value => self::getLeadOneThree($data),
+            self::Lead_4_6->value => self::getLeadFourSix($data),
+            self::Lead_7_10->value => self::getLeadSevenTen($data),
+            self::Lead_OVER_10->value => self::getLeadOverTen($data),
             default => [],
         };
     }
 
-    private static function getStarterPack(): array
+    private static function getStarterPack(array $data): array
     {
         return [
             "name"          => "Starter Pack",
@@ -51,15 +51,15 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "45.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
         ];
     }
 
-    private static function getGrowthPack(): array
+    private static function getGrowthPack(array $data): array
     {
         return [
             "name"          => "Growth Pack",
@@ -71,15 +71,15 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "80.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
         ];
     }
 
-    private static function getProPack(): array
+    private static function getProPack(array $data): array
     {
         return [
             "name"          => "Pro Pack",
@@ -91,15 +91,15 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "350.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
         ];
     }
 
-    private static function getLeadOneThree(): array
+    private static function getLeadOneThree(array $data): array
     {
         return [
             "name"          => "Lead 1-3",
@@ -111,15 +111,15 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "10.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
         ];
     }
 
-    private static function getLeadFourSix(): array
+    private static function getLeadFourSix(array $data): array
     {
         return [
             "name"          => "Lead 4-6",
@@ -131,15 +131,15 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "18.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
         ];
     }
 
-    private static function getLeadSevenTen(): array
+    private static function getLeadSevenTen(array $data): array
     {
         return [
             "name"          => "Lead 7-10",
@@ -151,15 +151,15 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "25.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
         ];
     }
 
-    private static function getLeadOverTen(): array
+    private static function getLeadOverTen(array $data): array
     {
         return [
             "name"          => "Lead 10+",
@@ -171,8 +171,8 @@ enum Product: string
             "hasSgr"        => 0,
             "image"         => "",
             "productType"   => "-",
-            "price"         => "30.0000",
-            "currency"      => "EUR",
+            "price"         => (float) $data["price"],
+            "currency"      => $data["currency"],
             "vatName"       => null,
             "vatPercentage" => 0,
             "vatIncluded"   => false,
