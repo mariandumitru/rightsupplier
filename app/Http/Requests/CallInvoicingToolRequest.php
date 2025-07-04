@@ -34,6 +34,8 @@ class CallInvoicingToolRequest extends FormRequest
         return [
             'billing_profile_id' => ['required', 'integer', Rule::exists('billing_profiles', 'id')],
             'product_type'       => 'required|string',
+            'price'              => 'required|numeric|min:0',
+            'currency'           => 'required|string|size:3',
         ];
     }
 }

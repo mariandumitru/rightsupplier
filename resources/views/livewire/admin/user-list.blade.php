@@ -354,6 +354,37 @@
                                 </select>
                             </div>
 
+                            <div>
+                                <label for="price"
+                                       class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    Price
+                                </label>
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    min="0"
+                                    name="price"
+                                    id="price"
+                                    required
+                                    class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                                    placeholder="Enter price..."
+                                >
+                            </div>
+
+                            <div>
+                                <label for="currency"
+                                       class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                    Currency
+                                </label>
+                                <select id="currency" name="currency" required
+                                        class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-blue-500 focus:border-blue-500">
+                                    <option value="" disabled selected>Select currency…</option>
+                                    @foreach($currencies as $label => $value)
+                                        <option value="{{ $value }}">{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
                             <div class="flex justify-end pt-4">
                                 <button type="submit"
                                         class="inline-flex items-center px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-600 transition-colors">

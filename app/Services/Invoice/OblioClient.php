@@ -24,7 +24,7 @@ class OblioClient implements InvoicingServiceInterface
         $this->token = $this->buildAuthToken();
     }
 
-    public function createInvoice(BillingProfile $billingProfile, string $productType): ?ResponseInvoiceDto
+    public function createInvoice(BillingProfile $billingProfile, array $data): ?ResponseInvoiceDto
     {
         try {
             if (is_null($this->token)) {
@@ -42,7 +42,7 @@ class OblioClient implements InvoicingServiceInterface
             $newNumber        = $lastAdminInvoice->number + 1;
             $collectDto       = new CollectInvoiceDto($newNumber);
 
-            $productData = Product::getProductDetails($productType);
+            $productData = Product::getProductDetails($data);
 
             if (!in_array($productData['name'], Product::allValues())) {
                 Log::error('OblioClient Error: Invalid product type provided.');
