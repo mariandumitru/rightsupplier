@@ -136,14 +136,15 @@
                                                 </svg>
                                                 <span>Login as</span></button>
                                         </form>
-                                        @if($user->company)
-                                            <button wire:click="openAddCreditsModal({{ $user->id }})" type="button"
-                                                    class="p-2 text-green-500 bg-green-100 hover:bg-green-200 dark:bg-green-800 dark:text-green-200 dark:hover:bg-green-700 rounded-lg"
-                                                    title="Add Credits">💳
+                                        @if($user->billingProfile)
+                                            <button
+                                                wire:click="openBillingProfileModal({{ $user->id }})"
+                                                type="button"
+                                                class="inline-flex items-center gap-2 text-white bg-green-600 hover:bg-green-700 transition-colors font-semibold rounded-lg text-xs px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:focus:ring-green-600 shadow-sm"
+                                                title="Update Billing Profile">
+                                                ✍🏼
+                                                <span>Update Billing Profile</span>
                                             </button>
-                                        @endif
-
-                                        @if(!is_null($user->billingProfile))
                                             <button
                                                 wire:click="openInvoiceModal({{ $user->id }})"
                                                 type="button"
@@ -151,7 +152,29 @@
                                                 title="Create Invoice">
                                                 📄
                                             </button>
+                                        @else
+                                            <button
+                                                wire:click="openBillingProfileModal({{ $user->id }})"
+                                                type="button"
+                                                class="inline-flex items-center gap-2 text-white bg-yellow-600 hover:bg-yellow-700 transition-colors font-semibold rounded-lg text-xs px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400 dark:focus:ring-yellow-600 shadow-sm"
+                                                title="Create Billing Profile">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                                     viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M12 4v16m8-8H4" />
+                                                </svg>
+                                                <span>Create Billing Profile</span>
+                                            </button>
                                         @endif
+
+                                        @if($user->company)
+                                            <button wire:click="openAddCreditsModal({{ $user->id }})" type="button"
+                                                    class="p-2 text-green-500 bg-green-100 hover:bg-green-200 dark:bg-green-800 dark:text-green-200 dark:hover:bg-green-700 rounded-lg"
+                                                    title="Add Credits">💳
+                                            </button>
+                                        @endif
+
                                         <button wire:click="openDeleteModal({{ $user->id }})" type="button"
                                                 class="p-2 text-red-500 bg-red-100 hover:bg-red-200 dark:bg-red-800 dark:text-red-200 dark:hover:bg-red-700 rounded-lg"
                                                 title="Delete User">🗑️
@@ -430,4 +453,94 @@
             </div>
         </div>
     @endif
+
+    @if($billingProfileFor)
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-50 z-40" aria-hidden="true"
+             wire:click="closeBillingProfileModal"></div>
+        <div class="fixed top-0 right-0 left-0 z-50 flex justify-center items-center w-full h-full">
+            <div class="relative p-4 w-full max-w-xl">
+                <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                    <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                            {{ $billingProfileFor->billingProfile ? 'Update' : 'Create' }} Billing Profile for {{ $billingProfileFor->company->name ?? $billingProfileFor->getFullName() }}
+                        </h3>
+
+                        <button type="button" wire:click="closeBillingProfileModal"
+                                class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white">
+                            <svg class="w-3 h-3" aria-hidden="true" fill="none" viewBox="0 0 14 14">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                      stroke-width="2" d="m1 1 6 6m0 0l6 6M7 7l6-6M7 7l-6 6" />
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+                    <div class="p-4 md:p-5 max-h-[80vh] overflow-y-auto">
+                        <form
+                            wire:submit.prevent="{{ $billingProfileFor->billingProfile ? 'updateBillingProfile' : 'saveBillingProfile' }}"
+                            class="space-y-6">
+
+                            @if(!$billingProfileAutofilled)
+                                <div class="space-y-4">
+                                    <div>
+                                        <label for="vat_number"
+                                               class="block text-sm font-semibold mb-2">VAT Number (CUI)</label>
+                                        <input id="vat_number" type="text"
+                                               wire:model.defer="billingProfileFields.vat_number"
+                                               class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Company Name</label>
+                                        <input type="text"
+                                               class="w-full p-3 rounded-lg border bg-gray-100 dark:bg-gray-800"
+                                               value="{{ $billingProfileFor->company->name ?? '' }}" disabled>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Legal Representative</label>
+                                        <input type="text"
+                                               class="w-full p-3 rounded-lg border bg-gray-100 dark:bg-gray-800"
+                                               value="{{ $billingProfileFor->getFullName() }}" disabled>
+                                    </div>
+                                    <div class="flex justify-between mt-6 gap-2">
+                                        <button type="button"
+                                                class="inline-flex items-center px-6 py-2 bg-yellow-400 hover:bg-yellow-500 text-white font-semibold rounded-lg shadow-sm focus:outline-none"
+                                                wire:click="autofillBillingProfile">
+                                            Autofill from ANAF
+                                        </button>
+                                        <button type="button" wire:click="closeBillingProfileModal"
+                                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            @else
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    @foreach($billingProfileFieldsOrder as [$field, $label])
+                                        <div>
+                                            <label for="billingProfileFields_{{ $field }}"
+                                                   class="block text-sm font-semibold mb-2">{{ $label }}</label>
+                                            <input id="billingProfileFields_{{ $field }}" type="text"
+                                                   wire:model.defer="billingProfileFields.{{ $field }}"
+                                                   class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700" />
+                                        </div>
+                                    @endforeach
+                                </div>
+                                <div class="flex justify-between mt-6 gap-2">
+                                    <button type="submit"
+                                            class="inline-flex items-center px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm focus:outline-none">
+                                        Save
+                                    </button>
+                                    <button type="button" wire:click="closeBillingProfileModal"
+                                            class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                        Cancel
+                                    </button>
+                                </div>
+                            @endif
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
 </div>
