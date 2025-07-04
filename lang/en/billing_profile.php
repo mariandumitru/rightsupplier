@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'headline'             => 'We Need Your Billing Details to Complete Your Purchase',
+    'sub_headline'         => 'Just enter your VAT number—we’ll autofill the rest to save you time.',
     'billing_information'  => 'We need your billing information for invoicing purposes.',
     'entity_type'          => 'Entity Type',
     "select_entity"        => "Select entity type",
@@ -13,5 +15,17 @@ return [
     'iban'                 => 'IBAN',
     'bank_name'            => 'Bank Name',
     'save'                 => 'Save',
+    'vat_payer'            => 'VAT Payer',
+    'full_address'         => 'Full Address',
+    'phone'                => 'Phone',
+    'post_code'            => 'Post Code',
+    'caen'                 => 'CAEN',
+    'address'              => 'Address',
+    'state'                => 'State',
+    'city'                 => 'City',
+    'country'              => 'Country',
+    'autofill'             => 'Autofill',
+    'cancel'               => 'Cancel',
+    'save_and_continue'    => 'Save and Continue to Payment',
 ];
 
