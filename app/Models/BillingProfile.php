@@ -20,8 +20,17 @@ class BillingProfile extends Model
         'vat_number', //CUI
         'company_name',
         'legal_representative',
+        'vat_payer',
         'iban',
         'bank_name',
+        'full_address',
+        'phone',
+        'post_code',
+        'caen',
+        'address',
+        'state',
+        'city',
+        'country',
     ];
 
     public function user(): BelongsTo

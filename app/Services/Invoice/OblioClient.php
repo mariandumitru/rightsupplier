@@ -37,7 +37,7 @@ class OblioClient implements InvoicingServiceInterface
 
             $token = $this->token->getAccessToken();
 
-            $billingDetailsDto = $this->verificationService->getPublicDetailsFromAnaf($billingProfile);
+            $billingDetailsDto = $this->verificationService->getPublicDetailsByBillingProfile($billingProfile);
             $supplierDto       = new SupplierDto($billingDetailsDto);
 
             $lastAdminInvoice = AdminInvoice::latest()->first();
