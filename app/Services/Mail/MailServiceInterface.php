@@ -15,6 +15,7 @@ interface MailServiceInterface
     public const string NEW_USER                    = 'mail.admin.new_user';
     public const string PENDING_SUBCATEGORY_CREATED = 'mail.admin.pending_subcategory_created';
     public const string NEW_DEMAND                  = 'mail.admin.new_demand';
+    public const string INVOICE_CREATED             = 'mail.admin.invoice_created';
 
     public function getValidatedEmails(array $validated): array;
 

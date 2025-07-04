@@ -11,6 +11,7 @@ class ResponseInvoiceDto
     public ?string $link          = null;
     public int     $cif           = 0;
     public ?string $einvoice      = null;
+    public ?string $companyName   = null;
 
     public function __construct(private array $data)
     {

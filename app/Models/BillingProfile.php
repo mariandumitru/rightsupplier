@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $registration_number
  * @property string $vat_number
  * @property User   $user
+ * @property string $company_name
  */
 class BillingProfile extends Model
 {
