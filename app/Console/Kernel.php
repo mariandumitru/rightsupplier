@@ -15,7 +15,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        Schedule::command('sitemap:generate')
+        $schedule->command('sitemap:generate')
                 ->daily()
                 ->environments('production');
     }
