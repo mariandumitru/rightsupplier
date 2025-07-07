@@ -25,15 +25,23 @@ class MenuLinks extends Component
      */
     public function render(): View|Closure|string
     {
-        $user = $this->authUser();
+        $user          = $this->authUser();
         $authenticated = Auth::check();
-        $isAdmin = $authenticated && $user->isAdmin();
+        $isAdmin       = $authenticated && $user->isAdmin();
+        $links         = [
+            'categories.index'    => __('nav.categories'),
+            'pages.credits'       => __('nav.buy_credits'),
+            'pricing'             => __('nav.lead_cost'),
+            'how_it_works.buyers' => __('nav.how_it_works'),
+            'contact'             => __('nav.contact'),
+        ];
 
         return view(
             'components.menu-links',
             [
                 'authenticated' => $authenticated,
                 'isAdmin'       => $isAdmin,
+                'links'         => $links,
             ]
         );
     }
