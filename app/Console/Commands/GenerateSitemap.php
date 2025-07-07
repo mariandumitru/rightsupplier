@@ -60,11 +60,6 @@ class GenerateSitemap extends Command
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
                           )
                           ->add(
-                              Url::create('https://rightsupplier.eu/about')
-                                 ->setPriority(0.5)
-                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
-                          )
-                          ->add(
                               Url::create('https://rightsupplier.eu/contact')
                                  ->setPriority(0.5)
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
