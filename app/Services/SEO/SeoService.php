@@ -12,7 +12,7 @@ class SeoService implements SeoServiceInterface
         $metaDescription = $this->getIndexDescription();
         $metaKeywords    = $this->getIndexKeywords();
         $metaTitle       = $this->getIndexTitle($title);
-        $ogImage         = 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/categories/catgeories.webp';
+        $ogImage         = 'https://rightsupplier-prod.s3.eu-central-1.amazonaws.com/categories/categories.png';
         $ogUrl           = 'https://rightsupplier.eu/categories';
 
         return [
@@ -43,13 +43,13 @@ class SeoService implements SeoServiceInterface
 
     public function getShowTitle(Category $category): string
     {
-        return sprintf('Best suppliers for %s - Cei mai buni furnizori pentru %s | RightSupplier', $category->name, $category->name_ro);
+        return sprintf('Find %s suppliers for your restaurant, hotel, café, or catering business in Romania or Europe | Gaseste furnizori de %s pentru restaurantul, hotelul sau cafeneaua ta pe RightSupplier', $category->name, $category->name_ro);
     }
 
     public function getShowDescription(Category $category): string
     {
         return sprintf(
-            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pentru %s pe RightSupplier. Te conectam cu furnizori de top pentru restaurantul hotelul sau cafeneaua ta.',
+            'Find the best %s suppliers for Restaurants, Hotels, Cafés in Romania & Europe on RightSupplier. Gaseste cei mai buni furnizori de %s pentru restaurant, hoteluri si cafenele pe RightSupplier',
             $category->name,
             $category->name_ro,
         );
