@@ -15,4 +15,6 @@ interface SeoServiceInterface
     public function getCategoryShowMetaTags(Category $category): array;
 
     public function getCreditsMetaTags(): array;
+
+    public function getLeadCostsMetaTags(): array;
 }
