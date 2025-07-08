@@ -1,4 +1,4 @@
-<x-guest-layout :metaTitle="$metaTitle" :metaDescription="$metaDescription" :metaKeywords="$metaKeywords">
+<x-guest-layout :metaTitle="$metaTitle" :metaDescription="$metaDescription">
 
     @include('pages.landing._hero')
 

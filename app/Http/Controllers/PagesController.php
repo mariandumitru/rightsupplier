@@ -17,7 +17,7 @@ class PagesController extends Controller
     {
         try {
             $categories = Category::orderBy('position', 'asc')->limit(8)->get();
-            $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
+            $data       = array_merge($seoService->getHomepageMetaTags(), ['categories' => $categories]);
 
             return view('pages.landing.index', $data);
         } catch (\Exception $e) {
@@ -119,14 +119,6 @@ class PagesController extends Controller
     public function showGenericError(): View
     {
         return view('errors.generic');
-    }
-
-    public function showLandingPage(SeoServiceInterface $seoService): View
-    {
-        $categories = Category::orderBy('position', 'asc')->limit(6)->get();
-        $data       = array_merge($seoService->getIndexMetaTags(), ['categories' => $categories]);
-
-        return view('pages.landing.index', $data);
     }
 
     #TEST

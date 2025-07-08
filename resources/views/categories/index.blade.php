@@ -1,7 +1,6 @@
 <x-guest-layout
     :metaTitle="$metaTitle"
     :metaDescription="$metaDescription"
-    :metaKeywords="$metaKeywords"
     :ogImage="$ogImage"
     :ogUrl="$ogUrl"
 >

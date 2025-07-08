@@ -1,9 +1,8 @@
 @props([
-    'metaTitle' => 'RightSupplier - Best Suppliers for HoReCa and Hospitality Businesses',
-    'metaDescription' => 'Right Suppliers for hotels, restaurants, coffee shops and stores owners',
-    'metaKeywords' => 'default, supplier, horeca, hotels, restaurants, cafes',
-    'ogUrl' => 'https://rightsupplier.eu',
-    'ogImage' => 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png'
+    'metaDescription' => __('seo.homepage.description'),
+    'metaTitle'       => __('seo.homepage.title'),
+    'ogImage'         => sprintf('%s/seo/homepage_og_image.png', config('filesystems.disks.s3.base_url')),
+    'ogUrl'           => config('app.url'),
 ])
 
     <!DOCTYPE html>
@@ -57,7 +56,6 @@
         @endif
 
         <meta name="description" content="{!! $metaDescription !!}">
-        <meta name="keywords" content="{!! $metaKeywords !!}">
 
         <meta property="og:locale" content="ro_RO" />
         <meta property="og:locale:alternate" content="en_GB" />
