@@ -113,11 +113,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     'invoice'  => $invoice->id,
                 ]
             );
-
-        $finalizedInvoice = $this->stripeClient
-            ->invoices
-            ->finalizeInvoice($invoice->id, []);
-
     }
 
     public function createPortalSession(User $user): Session
@@ -151,7 +146,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     $price = $validated['price'];
 
                     return [
-                        'route'   => sprintf('credits.checkout-%s', $price),
+                        'route'   => 'credits.checkout',
                         'with'    => 'price',
                         'message' => $price,
                     ];
@@ -216,7 +211,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
 
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
             $this->leadsService->updateStatus($leadId);
-            $paymentMethod = $this->retrievePaymentMethod($paymentIntent->payment_method);
 
             //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
@@ -234,20 +228,13 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         ];
     }
 
-    /**
-     * @throws ApiErrorException
-     */
-    public function finishCreditPayment(string $paymentIntentId, int $price): array
+    public function finishCreditPayment(PaymentIntent $paymentIntent): array
     {
-        $paymentIntent = $this->retrievePaymentIntent($paymentIntentId);
-
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
             $company = $this->authUserCompany();
-            $amount  = $this->getCreditsAmount($price);
+            $amount  = $this->getCreditsAmount($paymentIntent->amount / 100);
             $this->creditService->addCredits($company, $amount);
             $this->retrievePaymentMethod($paymentIntent->payment_method);
-
-            //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
                 'route'   => 'leads.locked.index',

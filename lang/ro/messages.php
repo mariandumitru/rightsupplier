@@ -42,28 +42,17 @@ return [
     "ten_plus_categories"             => "Peste 10 Categorii",
     "lead_with_extensive_needs"       => "Un lead care solicită mai mult de zece categorii este probabil să aibă nevoi extinse și oferă un potențial cuprinzător pe care îl aduce afacerii tale.",
 
-    "maximize_reach_with_flexible_credits" => "Maximizeaza-ti acoperirea cu pachete flexibile de credite",
-    "invest_in_credits"                    => "Investeste în credite pentru a te conecta eficient cu potențialii clienți. Alege un pachet care se potrivește nevoilor afacerii tale și bucura-te de o experiență de cumpărare fără probleme chiar aici.",
-    "starter_pack"                         => "Pachet de Început",
-    "starter_pack_description"             => "Ideal pentru angajamente la scară mică.",
-    "invest"                               => "Investeste",
-    "and_receive"                          => "și primesti",
-    "begin_acquisition_journey"            => "pentru a demara achiziția de clienți.",
-    "starter_pack_example"                 => "Cumpăra lead-uri cu 10% mai puțin. De exemplu: în loc să plătesti 20€ pentru un lead, cu 20 de credite vei plăti doar 18€",
-    "credits"                              => "credite",
-    'get_credits'                          => 'Obtine :credits credite pentru :amount eur',
-
     "growth_pack"                         => "Pachet de Creștere",
     "growth_pack_description"             => "Extinde-ți acoperirea cu pachetul nostru de creștere.",
-    "for_just"                            => "Pentru doar ",
-    "you_will_gain"                       => "vei castiga ",
+
+
     "and_explore_opportunities"           => " si vei putea exploata noi oportunitati.",
-    "growth_pack_example"                 => "Cumpăra lead-uri cu 20% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti doar 16Є.",
+
     "fifty_credits_for_twenty_euros"      => "Primești 50 de credite pentru €20",
     "pro_pack"                            => "Pachet Pro",
     "pro_pack_description"                => "Dezlănțuie-ți întregul potențial al rețelei tale cu Pachetul nostru Pro.",
     "for"                                 => "Pentru ",
-    "you_will_secure"                     => " iti vei asigura ",
+
     "engage_with_leads"                   => "si vei putea interactiona cu o gama vasta de potentiali clienti.",
     "pro_pack_example"                    => "Cumpărați clienți potențiali cu 30% mai puțin. De exemplu: în loc să plătiți 20Є pentru un lead, cu 20 de credite veți plăti 14Є.",
     "two_hundred_credits_for_fifty_euros" => "Primești 200 de credite pentru €50",

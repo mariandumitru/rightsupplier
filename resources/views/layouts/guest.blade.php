@@ -1,8 +1,8 @@
 @props([
-    'metaTitle' => 'RightSupplier | Find HoReCa Suppliers for Your Restaurant, Hotel or Café',
-    'metaDescription' => 'RightSupplier connects HoReCa businesses with trusted suppliers for food, drinks, equipment, and more.',
-    'ogUrl' => 'https://rightsupplier.eu',
-    'ogImage' => 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png'
+    'metaDescription' => __('seo.homepage.description'),
+    'metaTitle'       => __('seo.homepage.title'),
+    'ogImage'         => sprintf('%s/seo/homepage_og_image.png', config('filesystems.disks.s3.base_url')),
+    'ogUrl'           => config('app.url'),
 ])
 
     <!DOCTYPE html>

@@ -3,34 +3,31 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
+use App\Services\Credit\CreditServiceInterface;
 use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
     use AuthUser;
 
-    public function showCreditsCheckout45(): View
+    public function showCreditsCheckout(Request $request): View
     {
-        $user = $this->authUser();
+        $user          = $this->authUser();
+        $price         = (int) $request->price;
+        $creditsAmount = CreditServiceInterface::PRICE_CREDITS_MAP[$price];
 
-        return view('credits.checkout_45', ['user' => $user]);
-    }
-
-    public function showCreditsCheckout80(): View
-    {
-        $user = $this->authUser();
-
-        return view('credits.checkout_80', ['user' => $user]);
-    }
-
-    public function showCreditsCheckout350(): View
-    {
-        $user = $this->authUser();
-
-        return view('credits.checkout_350', ['user' => $user]);
+        return view(
+            'checkout.credits',
+            [
+                'user'          => $user,
+                'price'         => $price,
+                'creditsAmount' => $creditsAmount,
+            ]
+        );
     }
 
     public function showLeadCheckout(

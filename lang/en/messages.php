@@ -1,12 +1,8 @@
 <?php
 
 use App\Services\Campaign\CampaignServiceInterface;
-use App\Services\Company\CompanyServiceInterface;
 
 return [
-    "why_choose_platform"             => "Why choose RightSupplier",
-    "diverse_network"                 => "Diverse Network",
-    "connect_business_with_suppliers" => "Connect your HORECA business with dedicated suppliers.",
     "list_demands"                    => "List your needs, let the best offers find you.",
     "discover_suppliers"              => "Discover, connect, and collaborate with the best suppliers tailored to your unique needs.",
     "get_started"                     => "Get Started",
@@ -45,23 +41,12 @@ return [
     "ten_plus_categories"             => "10+ Categories",
     "lead_with_extensive_needs"       => "A lead demanding more than ten categories is likely to have extensive needs and offers a comprehensive potential they bring to your business.",
 
-    "maximize_reach_with_flexible_credits" => "Maximize Your Reach with Flexible Credit Packages",
-    "invest_in_credits"                    => "Invest in credits to connect with leads efficiently. Choose a package that suits your business needs and enjoy a seamless purchasing experience right here.",
-    "starter_pack"                         => "Starter Pack",
-    "starter_pack_description"             => "Ideal for small-scale engagements.",
-    "invest"                               => "Invest",
-    "and_receive"                          => "and receive",
-    "begin_acquisition_journey"            => "to begin your lead acquisition journey.",
-    "starter_pack_example"                 => "Buy leads for 10% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є18",
-    "credits"                              => "credits",
-    'get_credits'                          => 'Get :credits credits for :amount eur',
-
     "growth_pack"                         => "Growth Pack",
     "growth_pack_description"             => "Scale up your outreach with our Growth Pack.",
-    "for_just"                            => "For just ",
-    "you_will_gain"                       => "you'll gain ",
+
+
     "and_explore_opportunities"           => " and explore new opportunities.",
-    "growth_pack_example"                 => "Buy leads for 20% less. Eg: instead of paying Є20 for a lead, with 20 credits you will pay Є16",
+
     "fifty_credits_for_twenty_euros"      => "Get 50 credits for €20",
     "pro_pack"                            => "Pro Pack",
     "pro_pack_description"                => "Unleash the full potential of your network with our Pro Pack.",

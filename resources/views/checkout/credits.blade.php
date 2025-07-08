@@ -3,33 +3,32 @@
 
     <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row gap-6">
-            <!-- Order Items (Left Part) -->
             <div class="flex-1 bg-white p-6 rounded-lg shadow-md">
                 <h2 class="text-lg font-medium mb-4">Your Order</h2>
-                <h2 class="text-lg font-medium mb-4">Buy 100 credits for 80 eur</h2>
+                <h2 class="text-lg font-medium mb-4">Buy {{ $creditsAmount }} credits for {{ $price }}</h2>
             </div>
 
-            <!-- Payment Form (Right Part) -->
             <div class="flex-1 bg-white p-6 rounded-lg shadow-md">
                 <h2 class="text-lg font-medium mb-4">Payment</h2>
 
                 <form method="post" action="{{ route('process-credits-payment') }}" id="credits-payment-form">
                     @csrf
                     <div>
-                        <input id="card_holder_name" type="text" name="card_holder_name" value="{{ $user->getFullName() }}"
+                        <input id="card_holder_name" type="text" name="card_holder_name"
+                               value="{{ $user->getFullName() }}"
                                placeholder="Card holder name"
                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white">
                     </div>
-                    <input type="hidden" name="price" value="80">
+                    <input type="hidden" name="price" value="{{ $price }}">
                     <input type="hidden" name="payment_method" class="payment-method">
-                    <!-- Card Payment Input -->
+
                     <div class="mb-4">
                         <div id="card-element" class="p-2 border rounded"></div>
                         <div id="card-errors" role="alert" class="text-red-500 mt-2"></div>
                     </div>
 
                     <x-primary-button class="w-full mt-6">
-                        Buy now for 80 eur
+                        Buy now for {{ $price }} eur
                     </x-primary-button>
                 </form>
             </div>
@@ -83,7 +82,7 @@
                         document.getElementById('card-errors').textContent = result.error.message;
                     } else {
                         if ( result.paymentIntent.status === 'succeeded' ) {
-                            window.location.href = "/credits/complete/80?payment_intent=" + result.paymentIntent.id;
+                            window.location.href = "/credits/complete?payment_intent=" + result.paymentIntent.id;
                         }
                     }
                 });

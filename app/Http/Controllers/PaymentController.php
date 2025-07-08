@@ -69,6 +69,10 @@ class PaymentController extends Controller
                 return redirect()->route('billing-profile.create');
             }
 
+            if ($result['route'] === 'credits.checkout') {
+                return redirect()->route('credits.checkout', ['price' => (int) $validated['price']])->with([$result['with'] => $result['message']]);
+            }
+
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
         } catch (CardException $ce) {
             $error = [
@@ -93,21 +97,6 @@ class PaymentController extends Controller
         }
     }
 
-    public function payWithCredit(PayWithCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
-    {
-        $validated = $request->validated();
-
-        try {
-            $service->pay($validated);
-
-            return redirect()->route('leads.unlocked.index');
-        } catch (Exception $e) {
-            Log::error('Payment with credit failed: ' . $e->getMessage());
-
-            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
-        }
-    }
-
     public function finishLeadPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
         try {
@@ -119,14 +108,11 @@ class PaymentController extends Controller
         }
     }
 
-    public function finishCreditPayment(Request $request, PaymentServiceInterface $paymentService, int $price): RedirectResponse
+    public function finishCreditPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
     {
-        if (!$price) {
-            return redirect()->route(sprintf('credits.checkout-%s', $price))->with('error', 'Invalid price value.');
-        }
-
         try {
-            $result = $paymentService->finishCreditPayment($request->query('payment_intent'), $price);
+            $paymentIntent = $paymentService->retrievePaymentIntent($request->payment_intent);
+            $result        = $paymentService->finishCreditPayment($paymentIntent);
 
             return redirect()->route($result['route'])->with($result['with'], $result['message']);
 
@@ -145,6 +131,21 @@ class PaymentController extends Controller
         $session = $paymentService->createPortalSession($this->authUser());
 
         return redirect($session->url);
+    }
+
+    public function payWithCredit(PayWithCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        try {
+            $service->pay($validated);
+
+            return redirect()->route('leads.unlocked.index');
+        } catch (Exception $e) {
+            Log::error('Payment with credit failed: ' . $e->getMessage());
+
+            return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
+        }
     }
 
     private function getCardDeclinedErrorMessage(CardException $ce): string

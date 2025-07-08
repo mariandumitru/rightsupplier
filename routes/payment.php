@@ -7,7 +7,7 @@ Route::post('/process-pay-per-lead', [PaymentController::class, 'payForLead'])->
 
 Route::post('/process-payment', [PaymentController::class, 'payForCredits'])->name('process-credits-payment');
 
-Route::get('/credits/complete/{price}', [PaymentController::class, 'finishCreditPayment'])->name('credits.complete');
+Route::get('/credits/complete', [PaymentController::class, 'finishCreditPayment'])->name('credits.complete');
 
 Route::get('/payment/complete', [PaymentController::class, 'finishLeadPayment'])->name('payment.complete');
 
