@@ -15,4 +15,8 @@ return [
             'description' => 'Conecteaza-te cu furnizori de :category pentru restaurante, hoteluri, cafenele si firme de catering din Romania si Europa. Compara oferte pentru :subcategories. RightSupplier ajuta afacerile HoReCa sa gaseasca parteneri de încredere pentru orice nevoie.',
         ],
     ],
+    'credits'    => [
+        'title'       => 'Cumpara credite pentru lead-uri HoReCa – Atrage mai multi clienti | RightSupplier',
+        'description' => 'Cumpara credite si conecteaza-te cu cumparatori verificati din industria ospitalitatii. Pachete flexibile de lead-uri pentru furnizori HoReCa care deservesc restaurante, hoteluri, cafenele si firme de catering din Romania si Europa. Platesti doar cand gasesti clienti reali pe RightSupplier.',
+    ],
 ];

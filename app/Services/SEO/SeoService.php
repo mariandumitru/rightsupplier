@@ -84,4 +84,14 @@ class SeoService implements SeoServiceInterface
     {
         return __('seo.categories.index.description');
     }
+
+    public function getCreditsMetaTags(): array
+    {
+        return [
+            'metaDescription' => __('seo.credits.description'),
+            'metaTitle'       => __('seo.credits.title'),
+            'ogImage'         => sprintf('%s/seo/credits_og_image.png', config('filesystems.disks.s3.base_url')),
+            'ogUrl'           => sprintf('%s/credits', config('app.url')),
+        ];
+    }
 }

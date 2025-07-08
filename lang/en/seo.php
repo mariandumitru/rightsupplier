@@ -15,4 +15,8 @@ return [
             'description' => 'Connect with :category suppliers for restaurants, hotels, cafés, and catering businesses in Romania and Europe. Find and compare offers for :subcategories. RightSupplier helps HoReCa businesses discover trusted partners for every need.',
         ],
     ],
+    'credits'    => [
+        'title'       => 'Buy HoReCa Lead Credits – Reach More Hospitality Buyers | RightSupplier',
+        'description' => 'Purchase credits to connect with verified buyers in the hospitality industry. Buy flexible HoReCa lead packages for suppliers serving restaurants, hotels, cafés, and catering companies in Romania and Europe. Only pay when you connect with real clients on RightSupplier.',
+    ],
 ];
