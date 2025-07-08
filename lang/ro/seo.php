@@ -19,4 +19,8 @@ return [
         'title'       => 'Cumpara credite pentru lead-uri HoReCa – Atrage mai multi clienti | RightSupplier',
         'description' => 'Cumpara credite si conecteaza-te cu cumparatori verificati din industria ospitalitatii. Pachete flexibile de lead-uri pentru furnizori HoReCa care deservesc restaurante, hoteluri, cafenele si firme de catering din Romania si Europa. Platesti doar cand gasesti clienti reali pe RightSupplier.',
     ],
+    'lead_costs' => [
+        'title'       => 'Preturi pentru lead-uri HoReCa – Afla costurile deblocarii contactelor | RightSupplier',
+        'description' => 'Vezi cum sunt stabilite preturile pentru lead-uri HoReCa si cum se calculeaza costul deblocarii contactelor. Descopera cum functioneaza imperecherile intre furnizori si antreprenori HoReCa pe RightSupplier.',
+    ],
 ];

@@ -1,30 +1,27 @@
 <?php
 
 return [
-    "title" => "Our pricing is based on provided value",
-    "subtitle" => "The cost for unlocking the contact details of a lead is determined by the number of product categories that match between the products offered by the supplier and the products demanded by HORECA owners.",
+    "headline"           => "Transparent Pricing Based on Real Matches. Pay Only for Qualified HoReCa Leads",
+    "subheadline"        => "The cost for unlocking a lead depends on how many of your offered categories match what the buyer needs. The more overlap, the more value you get.",
+    'payment_disclaimer' => "You pay only when your offer matches a real HoReCa buyer’s needs. Pricing is automatic—no hidden fees or complicated rules.",
 
-    "matches_count" => ":min - :max matches",
-    "max_matches_count" => ":max+ matches",
-    "price" => ":amount eur",
+    "matches_simple" => "How Matching Works",
 
-    "matches_simple" => "Matches Made Simple",
+    "single_match"             => "A single match",
+    "single_match_description" => "A “single match” occurs when only one product subcategory from your offer matches a subcategory requested by a hospitality buyer—such as a restaurant, hotel, café, or catering business.",
+    "single_match_example"     => 'Eg: You supply “beds.” The buyer is looking for “beds.” This hotel lead is a single-subcategory match and the price to unlock contact details is €10.',
 
-    "single_match" => "A single match",
-    "single_match_description" => " occurs when one of the product subcategories in your offer aligns with one of the product subcategories requested by a HoReCa owner.",
-    "single_match_example" => "Eg: Your offer includes beds and the owner of a hotel is also looking for beds.",
-    "single_match_example_2" => "This hotel is a lead with a single match and the price for unlocking its contact details is 10 EUR.",
+    "multiple_matches"             => "Multiple matches",
+    "multiple_matches_description" => "A “multiple match” happens when two or more product subcategories in your offer align with the subcategories requested by the hospitality buyer. The more your offer matches the buyer’s demand, the higher the lead value.",
+    "multiple_matches_example"     => "Eg: You supply “professional ovens, meat processing equipment, and bar utensils.” The restaurant buyer requests all these subcategories. This restaurant lead has three matches and the price to unlock contact details is €18.",
 
-    "multiple_matches" => "Multiple matches",
-    "multiple_matches_description" => " occur when several of the product subcategories in your offer align with several of the product subcategories requested by a HoReCa owner.",
-    "multiple_matches_example" => "Eg: Among other subcategories, both in your offer and in the request of a restaurant owner, there are professional ovens, meat processing equipment, table service accessories and bar utensils.",
-    "multiple_matches_example_2" => "his restaurant is a lead with 4 matches and the price for unlocking its contact details is 18 EUR.",
-
-    "1-3" => "Between 1 and 3 categories = 10 EUR",
-    "4-6" => "Between 4 and 6 categories = 18 EUR",
-    "7-10" => "Between 1 and 3 categories = 25 EUR",
-    "10+" => "Over 10 categories = 30 EUR",
+    "1-3"         => "Between 1 and 3 categories = 10 EUR",
+    "4-6"         => "Between 4 and 6 categories = 18 EUR",
+    "7-10"        => "Between 1 and 3 categories = 25 EUR",
+    "10+"         => "Over 10 categories = 30 EUR",
     "see_details" => "See more details in Leads costs page",
+
+    'matches' => 'matches',
 ];
 
 
