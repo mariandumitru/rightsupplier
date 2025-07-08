@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\SEO\SeoServiceInterface;
 use App\Traits\AuthUser;
@@ -75,7 +76,9 @@ class PagesController extends Controller
 
     public function showLeadCost(): View
     {
-        return view('pages.lead_cost');
+        $pricing = LeadsServiceInterface::MATCH_PRICE_MAP;
+
+        return view('pages.lead_cost', ['pricing' => $pricing]);
     }
 
     public function showAbout(): \Illuminate\Contracts\View\View

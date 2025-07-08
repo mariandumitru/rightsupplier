@@ -1,30 +1,28 @@
 <?php
 
 return [
-    "title" => "Preturile noastre sunt bazate pe valoarea oferita",
-    "subtitle" => "Costul pentru deblocarea datelor de contact ale unui lead este determinat de numarul de imperecheri ce au loc intre subcategoriile de produse sau servicii adaugate de un furnizor si cele adaugate de un antreprenor HoReCa.",
+    "headline"    => "Prețuri transparente. Plătești doar pentru leaduri HoReCa relevante.",
+    "subheadline" => "Costul pentru deblocarea unui lead depinde de câte subcategorii din oferta ta se potrivesc cu ce caută clientul HoReCa. Cu cât ai mai multe potriviri, cu atât leadul are mai multă valoare.",
 
-    "matches_count" => ":min - :max imperecheri",
-    "max_matches_count" => ":max+ imperecheri",
-    "price" => ":amount eur",
+    "payment_disclaimer" => "Plătești doar când oferta ta se potrivește cu nevoile reale ale unui client HoReCa. Prețurile se calculează automat—fără taxe ascunse sau reguli complicate.",
 
-    "matches_simple" => "Imperecheri simplificate",
+    "matches_simple" => "Cum funcționează potrivirea",
 
-    "single_match" => "O singura imperechere",
-    "single_match_description" => " are loc atunci când una dintre subcategoriile de produse din oferta ta se aliniază cu una dintre subcategoriile de produse solicitate de un proprietar HoReCa.",
-    "single_match_example" => "Ex: Ofertele tale includ paturi, iar proprietarul unui hotel caută și el paturi.",
-    "single_match_example_2" => "Acest hotel este lead cu o singura imperechere, iar prețul pentru deblocarea datelor de contact este de 10 EUR.",
+    "single_match"             => "Potrivire unică",
+    "single_match_description" => "O „potrivire unică” apare atunci când doar o singură subcategorie de produs din oferta ta se aliniază cu o subcategorie solicitată de un clientul HoReCa, de exemplu restaurant, hotel, cafenea sau firmă de catering.",
+    "single_match_example"     => 'Ex: Tu oferi „paturi”, un hotel caută „paturi”. Acest lead de hotel este o potrivire unică și prețul pentru deblocarea contactului este €10.',
 
-    "multiple_matches" => "Imperecheri multiple",
-    "multiple_matches_description" => " apar atunci când mai multe dintre subcategoriile de produse din ofertele tale se aliniază cu mai multe dintre subcategoriile de produse solicitate de un proprietar HoReCa.",
-    "multiple_matches_example" => "Ex: Printre alte subcategorii, atât în ofertele tale, cât și in solicitarea unui proprietar de restaurant, se numără cuptoare profesionale, echipamentele de prelucrare a cărnii, accesorii pentru servirea mesei și ustensilele de bar.",
-    "multiple_matches_example_2" => "Acest restaurant este lead cu 4 imperecheri și prețul pentru deblocarea datelor de contact este de 18 EUR.",
+    "multiple_matches"             => "Potriviri multiple",
+    "multiple_matches_description" => "O „potrivire multiplă” apare atunci când două sau mai multe subcategorii din oferta ta se potrivesc cu cele solicitate de antreprenorul HoReCa. Cu cât ai mai multe potriviri, cu atât lead-ul este mai valoros.",
+    "multiple_matches_example"     => 'Ex: Tu oferi „cuptoare profesionale, echipamente procesare carne și ustensile bar”. Restaurantul caută exact aceste subcategorii. Acest lead de restaurant are trei potriviri și prețul pentru contact este €18.',
 
-    "1-3" => "Intre 1 si 3 categorii = 10 EURO",
-    "4-6" => "Intre 4 si 6 categorii = 18 EURO",
-    "7-10" => "Intre 1 si 3 categorii = 25 EURO",
-    "10+" => "Peste 10 categorii = 30 EURO",
-    "see_details" => "Vezi mai multe detalii",
+    "1-3"         => "Între 1 și 3 potriviri = 10 EUR",
+    "4-6"         => "Între 4 și 6 potriviri = 18 EUR",
+    "7-10"        => "Între 7 și 10 potriviri = 25 EUR",
+    "10+"         => "Peste 10 potriviri = 30 EUR",
+    "see_details" => "Vezi detalii pe pagina Costuri Lead-uri",
+
+    'matches' => 'potriviri',
 ];
 
 
