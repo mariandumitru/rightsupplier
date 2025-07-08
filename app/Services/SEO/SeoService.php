@@ -3,89 +3,85 @@
 namespace App\Services\SEO;
 
 use App\Models\Category;
-use App\Services\Category\CategoryService;
+use Illuminate\Support\Facades\App;
 
 class SeoService implements SeoServiceInterface
 {
-    public function getIndexMetaTags(?string $title = null): array
+    public function getHomepageMetaTags(): array
     {
-        $metaDescription = $this->getIndexDescription();
-        $metaKeywords    = $this->getIndexKeywords();
-        $metaTitle       = $this->getIndexTitle($title);
-        $ogImage         = 'https://rightsupplier-prod.s3.eu-central-1.amazonaws.com/categories/categories.png';
-        $ogUrl           = 'https://rightsupplier.eu/categories';
+        return [
+            'metaDescription' => __('seo.homepage.description'),
+            'metaTitle'       => __('seo.homepage.title'),
+            'ogImage'         => sprintf('%s/seo/homepage_og_image.png', config('filesystems.disks.s3.base_url')),
+            'ogUrl'           => config('app.url'),
+        ];
+    }
+
+    public function getCategoriesIndexMetaTags(): array
+    {
+        $metaDescription = $this->getCategoriesIndexDescription();
+        $metaTitle       = $this->getCategoriesIndexTitle();
+        $ogImage         = sprintf('%s/seo/categories_og_image.png', config('filesystems.disks.s3.base_url'));
+        $ogUrl           = sprintf('%s/categories', config('app.url'));
 
         return [
             'metaDescription' => $metaDescription,
-            'metaKeywords'    => $metaKeywords,
             'metaTitle'       => $metaTitle,
             'ogImage'         => $ogImage,
             'ogUrl'           => $ogUrl,
         ];
     }
 
-    public function getShowMetaTags(Category $category): array
+    public function getCategoryShowMetaTags(Category $category): array
     {
-        $metaDescription = $this->getShowDescription($category);
-        $metaKeywords    = $this->getShowKeywords($category);
-        $metaTitle       = $this->getShowTitle($category);
+        $metaDescription = $this->getCategoryShowDescription($category);
+        $metaTitle       = $this->getCategoryShowTitle($category);
         $ogImage         = $category->image_url;
-        $ogUrl           = sprintf('https://rightsupplier.eu/categories/%s', $category->slug);
+        $ogUrl           = sprintf('%s/categories/%s', config('app.url'), $category->slug);
 
         return [
             'metaDescription' => $metaDescription,
-            'metaKeywords'    => $metaKeywords,
             'metaTitle'       => $metaTitle,
             'ogImage'         => $ogImage,
             'ogUrl'           => $ogUrl,
         ];
     }
 
-    public function getShowTitle(Category $category): string
+    public function getCategoryShowTitle(Category $category): string
     {
-        return sprintf('Find %s suppliers for your restaurant, hotel, café, or catering business in Romania or Europe | Gaseste furnizori de %s pentru restaurantul, hotelul sau cafeneaua ta pe RightSupplier', $category->name, $category->name_ro);
+        return __('seo.categories.show.title', ['category' => $category->displayName()]);
     }
 
-    public function getShowDescription(Category $category): string
+    public function getCategoryShowDescription(Category $category): string
     {
-        return sprintf(
-            'Find the best %s suppliers for Restaurants, Hotels, Cafés in Romania & Europe on RightSupplier. Gaseste cei mai buni furnizori de %s pentru restaurant, hoteluri si cafenele pe RightSupplier',
-            $category->name,
-            $category->name_ro,
-        );
-    }
+        $categoryName = $category->displayName();
 
-    public function getShowKeywords(Category $category): string
-    {
-        return sprintf(
-            '%s, %s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
-            $category->name,
-            $category->name_ro,
-        );
-    }
+        $subcategoryNames = $category->subcategories
+            ->map(fn($subcategory) => $subcategory->displayName())
+            ->toArray();
 
-    public function getIndexTitle(?string $title = null): string
-    {
-        if (empty($title)) {
-            return 'RightSupplier - Best Suppliers for HoReCa and Hospitality Businesses';
+        $allSubcategories = implode(', ', $subcategoryNames);
+        $ending           = App::isLocale('ro') ? ' si altele' : ' and more';
+
+        $description = __('seo.categories.show.description', [
+            'category'      => $categoryName,
+            'subcategories' => sprintf('%s', $allSubcategories),
+        ]);
+
+        if (mb_strlen($description) > self::DESCRIPTION_MAX_LENGTH) {
+            $description = mb_substr($description, 0, self::DESCRIPTION_MAX_LENGTH);
         }
 
-        return sprintf('RightSupplier %s', $title);
+        return sprintf('%s%s', $description, $ending);
     }
 
-    public function getIndexDescription(): string
+    public function getCategoriesIndexTitle(): string
     {
-        return sprintf(
-            'Find the best suppliers for %s on RightSupplier. We connect you with top suppliers for your business. Gaseste cei mai buni furnizori pe RightSupplier. Te conectam cu furnizori de top pentru afacerea ta HoReCa.',
-            CategoryService::getAllNamesAsString()
-        );
+        return __('seo.categories.index.title');
     }
 
-    public function getIndexKeywords(): string/**/
+    public function getCategoriesIndexDescription(): string
     {
-        return sprintf(
-            '%s, suppliers, horeca suppliers, products, furnizori, produse, restaurant, hotel, coffee shop, cafenea',
-            CategoryService::getAllNamesAsString()
-        );
+        return __('seo.categories.index.description');
     }
 }

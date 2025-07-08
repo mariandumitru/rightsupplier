@@ -6,12 +6,11 @@ use App\Models\Category;
 
 interface SeoServiceInterface
 {
-    public function getIndexMetaTags(?string $title = null): array;
-    public function getIndexTitle(string $title): string;
-    public function getIndexDescription(): string;
-    public function getIndexKeywords(): string;
-    public function getShowMetaTags(Category $category): array;
-    public function getShowTitle(Category $category): string;
-    public function getShowDescription(Category $category): string;
-    public function getShowKeywords(Category $category): string;
+    const int DESCRIPTION_MAX_LENGTH = 145;
+
+    public function getHomepageMetaTags(): array;
+
+    public function getCategoriesIndexMetaTags(): array;
+
+    public function getCategoryShowMetaTags(Category $category): array;
 }

@@ -1,7 +1,6 @@
 @props([
-    'metaTitle' => 'RightSupplier - Best Suppliers for HoReCa and Hospitality Businesses',
-    'metaDescription' => 'Right Suppliers for hotels, restaurants, coffee shops and stores owners',
-    'metaKeywords' => 'default, supplier, horeca, hotels, restaurants, cafes',
+    'metaTitle' => 'RightSupplier | Find HoReCa Suppliers for Your Restaurant, Hotel or Café',
+    'metaDescription' => 'RightSupplier connects HoReCa businesses with trusted suppliers for food, drinks, equipment, and more.',
     'ogUrl' => 'https://rightsupplier.eu',
     'ogImage' => 'https://rightsupplier.fra1.cdn.digitaloceanspaces.com/logo_1.png'
 ])
@@ -57,7 +56,6 @@
         @endif
 
         <meta name="description" content="{!! $metaDescription !!}">
-        <meta name="keywords" content="{!! $metaKeywords !!}">
 
         <meta property="og:locale" content="ro_RO" />
         <meta property="og:locale:alternate" content="en_GB" />

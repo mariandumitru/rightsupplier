@@ -3,8 +3,6 @@
 use App\Http\Controllers\PagesController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/landing', [PagesController::class, 'showLandingPage']);
-
 Route::get('/test_page', [PagesController::class, 'testPage']);
 
 Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');

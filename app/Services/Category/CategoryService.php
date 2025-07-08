@@ -14,7 +14,7 @@ class CategoryService implements CategoryServiceInterface
 
     public function getIndexData(): array
     {
-        $seoData    = $this->seoService->getIndexMetaTags('Categories');
+        $seoData    = $this->seoService->getCategoriesIndexMetaTags();
         $categories = Category::orderBy('position', 'asc')->paginate(100);
 
         return array_merge($seoData, ['allCategories' => $categories]);
@@ -22,7 +22,7 @@ class CategoryService implements CategoryServiceInterface
 
     public function getShowData(Category $category, string $slug): array
     {
-        $seoData = $this->seoService->getShowMetaTags($category);
+        $seoData = $this->seoService->getCategoryShowMetaTags($category);
 
         return array_merge($seoData, ['category' => $category]);
     }
