@@ -94,4 +94,14 @@ class SeoService implements SeoServiceInterface
             'ogUrl'           => sprintf('%s/credits', config('app.url')),
         ];
     }
+
+    public function getLeadCostsMetaTags(): array
+    {
+        return [
+            'metaDescription' => __('seo.lead_costs.description'),
+            'metaTitle'       => __('seo.lead_costs.title'),
+            'ogImage'         => sprintf('%s/seo/pricing.png', config('filesystems.disks.s3.base_url')),
+            'ogUrl'           => sprintf('%s/pricing', config('app.url')),
+        ];
+    }
 }

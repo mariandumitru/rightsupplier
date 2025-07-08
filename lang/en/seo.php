@@ -19,4 +19,8 @@ return [
         'title'       => 'Buy HoReCa Lead Credits – Reach More Hospitality Buyers | RightSupplier',
         'description' => 'Purchase credits to connect with verified buyers in the hospitality industry. Buy flexible HoReCa lead packages for suppliers serving restaurants, hotels, cafés, and catering companies in Romania and Europe. Only pay when you connect with real clients on RightSupplier.',
     ],
+    'lead_costs' => [
+        'title'       => 'HoReCa Lead Pricing – Transparent Costs for Hospitality Suppliers | RightSupplier',
+        'description' => 'See transparent lead pricing for HoReCa suppliers on RightSupplier. Discover how much it costs to unlock qualified leads for restaurants, hotels, cafés, and catering businesses in Romania and Europe. Pay only when your offer matches a real hospitality buyer’s needs. Flexible pricing, no hidden fees.',
+    ],
 ];
