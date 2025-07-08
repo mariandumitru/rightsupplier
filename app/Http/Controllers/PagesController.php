@@ -46,9 +46,11 @@ class PagesController extends Controller
         }
     }
 
-    public function showCredits(): View
+    public function showCredits(SeoServiceInterface $seoService): View
     {
-        return view('credits.index');
+        $data = $seoService->getCreditsMetaTags();
+
+        return view('credits.index', $data);
     }
 
     public function showRegisterError(): View

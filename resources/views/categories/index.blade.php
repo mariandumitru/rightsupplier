@@ -4,7 +4,6 @@
     :ogImage="$ogImage"
     :ogUrl="$ogUrl"
 >
-    <!-- Page Header -->
     <section class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
         <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('categories.title') }}</h1>
@@ -14,7 +13,6 @@
         </div>
     </section>
 
-    <!-- Categories Grid Section -->
     <section class="bg-white dark:bg-gray-900 py-12 md:py-20">
         <div class="px-4 mx-auto max-w-screen-2xl">
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
@@ -28,7 +26,6 @@
                                  alt="Image for {{ $category->displayName() }}">
                         </div>
 
-                        <!-- Category Content -->
                         <div class="p-4 md:p-5">
                             <h2 class="text-blue-500 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
                                 {{ $category->displayName() }}

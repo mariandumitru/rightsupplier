@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout :metaTitle="$metaTitle" :metaDescription="$metaDescription" :ogImage="$ogImage" :ogUrl="$ogUrl">
     <section class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
         <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
