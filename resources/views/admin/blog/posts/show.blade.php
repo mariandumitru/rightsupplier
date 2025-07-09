@@ -25,7 +25,7 @@
                 <p>{{ $post->first_paragraph }}</p>
                 <p>{{ $post->second_paragraph }}</p>
                 <p>{{ $post->third_paragraph }}</p>
-                
+
                 <figure><img src="{{ $post->image_url }}"></figure>
 
                 @foreach($post->sections as $section)
