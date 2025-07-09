@@ -10,9 +10,9 @@
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
                 {{ $category->displayName() }}
             </h1>
-            <p class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400 max-w-3xl mx-auto">
+            <h2 class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400 max-w-3xl mx-auto">
                 {{ $category->displayDescription() }}
-            </p>
+            </h2>
             <a href="{{ route('categories.index') }}"
                class="mt-8 inline-flex items-center justify-center text-lg font-medium text-blue-600 dark:text-blue-400 hover:underline">
                 <svg class="w-4 h-4 me-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"

@@ -15,9 +15,9 @@
             <h1 class="mb-6 text-4xl md:text-6xl font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white drop-shadow-xl">
                 {{ __('landing.headline') }}
             </h1>
-            <p class="mb-10 text-lg md:text-2xl font-light text-gray-700 dark:text-gray-300 max-w-2xl">
+            <h2 class="mb-10 text-lg md:text-2xl font-light text-gray-700 dark:text-gray-300 max-w-2xl">
                 {{ __('landing.subheadline') }}
-            </p>
+            </h2>
             <div class="flex flex-wrap gap-4">
                 <a href="{{ route('demand_categories') }}"
                    class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-blue-600 text-white font-bold text-base shadow-xl hover:bg-blue-700 hover:scale-105 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900 transition-all duration-300">
