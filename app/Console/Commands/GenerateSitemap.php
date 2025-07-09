@@ -88,6 +88,6 @@ class GenerateSitemap extends Command
                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
             );
         }
-        $sitemap->writeToFile(public_path('sitemap.xml'));
+        $sitemap->writeToFile(public_path('sitemap-v4.xml'));
     }
 }
