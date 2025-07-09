@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Category;
+use App\Models\Post;
 use Illuminate\Console\Command;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -63,6 +64,11 @@ class GenerateSitemap extends Command
                               Url::create('https://rightsupplier.eu/contact')
                                  ->setPriority(0.5)
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
+                          )
+                          ->add(
+                              Url::create('https://rightsupplier.eu/blog/posts')
+                                 ->setPriority(0.5)
+                                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
                           );
 
         foreach (Category::all() as $category) {
@@ -73,6 +79,15 @@ class GenerateSitemap extends Command
                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
             );
         }
-        $sitemap->writeToFile(public_path('rs-sitemap-v3.xml'));
+
+        foreach (Post::all() as $post) {
+            $sitemap->add(
+                Url::create(sprintf('https://rightsupplier.eu/blog/posts/%s', $post->slug))
+                   ->setLastModificationDate($post->updated_at)
+                   ->setPriority(1)
+                   ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
+            );
+        }
+        $sitemap->writeToFile(public_path('sitemap.xml'));
     }
 }

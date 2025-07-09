@@ -11,9 +11,6 @@
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
                 {{ __('blog.title') }}
             </h1>
-            <h2 class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
-                {{ __('blog.intro') }}
-            </h2>
         </div>
     </section>
 

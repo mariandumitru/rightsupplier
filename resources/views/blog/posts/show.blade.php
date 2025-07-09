@@ -44,22 +44,21 @@
             <article>
                 @if($post->first_paragraph)
                     <section
-                        class="bg-white dark:bg-gray-800 rounded-2xl shadow mb-10 px-6 py-6 border border-gray-100 dark:border-gray-800">
+                        class="bg-white dark:bg-gray-800 rounded-2xl shadow mb-10 px-6 py-2 border border-gray-100 dark:border-gray-800">
                         <p class="text-gray-700 dark:text-gray-300 text-lg">{!! $post->first_paragraph !!}</p>
                     </section>
                 @endif
 
                 @if($post->second_paragraph)
                     <section
-                        class="bg-white dark:bg-gray-800 rounded-2xl shadow mb-10 px-6 py-6 border border-gray-100 dark:border-gray-800">
+                        class="bg-white dark:bg-gray-800 rounded-2xl shadow mb-10 px-6 py-2 border border-gray-100 dark:border-gray-800">
                         <p class="text-gray-700 dark:text-gray-300 text-lg">{!! $post->second_paragraph !!}</p>
                     </section>
                 @endif
 
                 @if($post->third_paragraph)
                     <section
-                        class="bg-white dark:bg-gray-800 rounded-2xl shadow mb-10 px-6 py-6 border border-gray-100 dark:border-gray-800">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Sfaturi pentru {{ $post->title }}</h2>
+                        class="bg-white dark:bg-gray-800 rounded-2xl shadow mb-10 px-6 py-2 border border-gray-100 dark:border-gray-800">
                         <p class="text-gray-700 dark:text-gray-300 text-lg">{!! $post->third_paragraph !!}</p>
                     </section>
                 @endif
@@ -75,7 +74,7 @@
                 @if($post->conclusion)
                     <section
                         class="bg-blue-50 dark:bg-blue-900/40 rounded-2xl shadow-lg px-6 py-8 border-l-4 border-blue-600 dark:border-blue-400 mb-10">
-                        <h2 class="text-2xl font-bold text-blue-800 dark:text-blue-200 mb-3">{{ __('Conclusion') }}</h2>
+                        <h2 class="text-2xl font-bold text-blue-800 dark:text-blue-200 mb-3">{{ __('blog.conclusion') }}</h2>
                         <p class="text-blue-900 dark:text-blue-100 text-lg">{!! $post->conclusion !!}</p>
                     </section>
                 @endif
