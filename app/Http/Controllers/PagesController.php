@@ -20,7 +20,7 @@ class PagesController extends Controller
             $categories = Category::orderBy('position', 'asc')->limit(8)->get();
             $data       = array_merge($seoService->getHomepageMetaTags(), ['categories' => $categories]);
 
-            return view('pages.landing.index', $data);
+            return view('pages.home.index', $data);
         } catch (\Exception $e) {
             Log::error(sprintf('Could not render home page: %s', $e->getMessage()));
 
@@ -59,11 +59,6 @@ class PagesController extends Controller
         return view('errors.register');
     }
 
-    public function showHowItWorks(): View
-    {
-        return view('pages.how_it_works.index');
-    }
-
     public function showHowItWorksForSuppliers(): View
     {
         return view('pages.how_it_works.suppliers');
@@ -71,7 +66,7 @@ class PagesController extends Controller
 
     public function showHowItWorksForOwners(): View
     {
-        return view('pages.how_it_works.owners');
+        return view('pages.how_it_works.clients');
     }
 
     public function showLeadCost(): View

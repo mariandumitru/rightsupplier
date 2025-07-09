@@ -1,12 +1,11 @@
 <x-guest-layout>
-    <!-- Page Header -->
     <section
         class="bg-gradient-to-tr from-white via-blue-50 to-blue-100 dark:from-gray-900 dark:via-gray-950 dark:to-blue-950 border-b border-gray-200 dark:border-gray-800">
         <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
             <h1 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('lead_costs.headline') }}</h1>
-            <p class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400 max-w-3xl mx-auto">
+            <h2 class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400 max-w-3xl mx-auto">
                 {{ __('lead_costs.subheadline') }}
-            </p>
+            </h2>
         </div>
     </section>
 

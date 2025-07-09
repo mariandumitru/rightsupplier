@@ -7,9 +7,9 @@
     <section class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
         <div class="py-16 px-4 mx-auto max-w-screen-2xl text-center">
             <h1 class="mb-4 text-3xl md:text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">{{ __('categories.title') }}</h1>
-            <p class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
+            <h2 class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
                 {{ __('categories.explore') }}
-            </p>
+            </h2>
         </div>
     </section>
 
