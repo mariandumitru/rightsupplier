@@ -6,7 +6,7 @@
                 <p class="font-light text-orange-300 lg:mb-16 sm:text-xl">This is where we push buttons to run the hospitality world</p>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-8">
                 @include('admin._stats')
                 @include('admin._users')
                 @include('admin._campaigns')
@@ -15,6 +15,7 @@
                 @include('admin._search_results')
                 @include('admin._pending_subcategories')
                 @include('admin._categories')
+                @include('admin._blog')
             </div>
         </div>
     </section>

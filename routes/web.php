@@ -11,6 +11,7 @@ use App\Http\Controllers\MailController;
 use App\Http\Controllers\NewsLetterSubscriberController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PendingSubcategoryController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +47,14 @@ require __DIR__ . '/guest_demands.php';
 
 Route::post('/newsletter/subscribe', [NewsLetterSubscriberController::class, 'storeSubscriber'])->name('store.newsletter.subscriber');
 Route::get('/newsletter/subscribe-success', [NewsLetterSubscriberController::class, 'showSubscribedSuccess'])->name('newsletter.subscribe.success');
+
+Route::group(['prefix' => '/blog'], function () {
+    Route::group(['prefix' => '/posts'], function () {
+        Route::get('/', [PostController::class, 'index'])->name('blog.posts.index');
+        Route::get('/{slug}', [PostController::class, 'show'])->name('blog.posts.show');
+    });
+});
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [PagesController::class, 'showDashboard'])->name('pages.dashboard');
