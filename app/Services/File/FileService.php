@@ -3,6 +3,7 @@
 namespace App\Services\File;
 
 use App\Models\Category;
+use App\Models\Post;
 use App\Models\Subcategory;
 use App\Models\User;
 use App\Notifications\PaymentSucceededNotification;
@@ -13,7 +14,6 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use Spatie\MediaLibrary\MediaCollections\Exceptions\FileDoesNotExist;
 use Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig;
@@ -130,6 +130,13 @@ class FileService implements FileServiceInterface
         $image = $subcategory->addMediaFromRequest('image_url')->toMediaCollection('subcategory_images');
 
         return $image->getUrl();
+    }
+
+    public function uploadPostImage(Post $post): void
+    {
+        $image           = $post->addMediaFromRequest('post_image')->toMediaCollection('post_image');
+        $post->image_url = $image->getUrl();
+        $post->save();
     }
 
     private function buildInvoiceData(PaymentIntent $paymentIntent, PaymentMethod $paymentMethod): array

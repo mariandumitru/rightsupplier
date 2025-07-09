@@ -1,12 +1,15 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\CreditController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SectionController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -41,5 +44,27 @@ Route::group(
         require __DIR__ . '/admin_demands.php';
 
         require __DIR__ . '/admin_stats.php';
+
+        Route::group(['prefix' => 'blog'], function () {
+            Route::group(['prefix' => 'posts'], function () {
+                Route::get('/', [PostController::class, 'adminIndex'])->name('admin.posts');
+                Route::get('/create', [PostController::class, 'create'])->name('posts.create');
+                Route::get('/create-conclusion/{id}', [PostController::class, 'creteConclusion'])->name('posts.create_conclusion');
+                Route::post('/', [PostController::class, 'store'])->name('posts.store');
+                Route::get('/{id}/edit', [PostController::class, 'edit'])->name('posts.edit');
+                Route::patch('/store-conclusion', [PostController::class, 'storeConclusion'])->name('posts.store_conclusion');
+                Route::patch('/', [PostController::class, 'update'])->name('posts.update');
+                Route::get('/{slug}', [PostController::class, 'adminShow'])->name('admin.posts.show');
+                Route::delete('/{id}', [PostController::class, 'delete'])->name('posts.delete');
+
+                Route::group(['prefix' => '/sections'], function () {
+                    Route::get('/create/{postId}', [SectionController::class, 'create'])->name('sections.create');
+                    Route::post('/', [SectionController::class, 'storeBatch'])->name('sections.store');
+                    Route::get('/{id}/edit', [SectionController::class, 'edit'])->name('sections.edit');
+                    Route::patch('/', [SectionController::class, 'update'])->name('sections.update');
+                    Route::delete('/{id}', [SectionController::class, 'delete'])->name('sections.delete');
+                });
+            });
+        });
     }
 );

@@ -33,6 +33,6 @@ Schedule::command('add-demand:remind')
 
 Schedule::command('send:membership-invitations')->cron('0,30 2-5 * * *');
 
-Schedule::command('sitemap:generate')
+Schedule::command('app:generate-sitemap')
         ->daily()
         ->environments('production');
