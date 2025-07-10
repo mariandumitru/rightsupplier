@@ -34,17 +34,20 @@
                             <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
                                 {{ $post->summary }}
                             </p>
-                            <div class="mt-4 flex justify-between items-center text-xs text-gray-400 dark:text-gray-500">
+                            <div
+                                class="mt-4 flex justify-between items-center text-xs text-gray-400 dark:text-gray-500">
                                 <span>
                                     {{ $post->created_at->format('M d, Y') }}
                                 </span>
                                 <span class="inline-flex items-center gap-1">
-                                    <img class="w-6 h-6 rounded-full" src="{{ url('images/rightsupplier_logo.png') }}" alt="RightSupplier" />
+                                    <img class="h-6 rounded-full" src="{{ url('images/logo.png') }}"
+                                         alt="RightSupplier" />
                                     RightSupplier
                                 </span>
                             </div>
                             <div class="mt-5">
-                                <span class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold hover:underline">
+                                <span
+                                    class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold hover:underline">
                                     {{ __('blog.read_more') }}
                                     <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd"
