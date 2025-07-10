@@ -32,10 +32,7 @@
                         <li><a href="{{ route('blog.posts.index') }}" target="_blank"
                                class="hover:underline">{{ __('footer.blog') }}</a></li>
                         <li><a href="{{ route('categories.index') }}"
-                               class="hover:underline">{{ __('categories.nav_title') }}</a></li>
-                        <li>
-                            <p class="cursor-not-allowed text-gray-400 dark:text-gray-500">{{ __('footer.careers') }}</p>
-                        </li>
+                               class="hover:underline">{{ __('nav.categories') }}</a></li>
                     </ul>
                 </div>
                 <div>

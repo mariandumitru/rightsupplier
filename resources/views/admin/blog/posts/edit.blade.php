@@ -19,8 +19,7 @@
                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Description (optional)</label>
                     <textarea id="summary" name="summary" rows="6"
                               class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                        {{ $post->summary }}
-                    </textarea>
+                        {{ $post->summary }}</textarea>
                     @include('components.error', ['field' => 'summary'])
                 </div>
                 <div class="sm:col-span-2">
@@ -28,8 +27,7 @@
                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">First Paragraph (optional)</label>
                     <textarea id="first_paragraph" name="first_paragraph" rows="6"
                               class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                        {{ $post->first_paragraph }}
-                    </textarea>
+                        {{ $post->first_paragraph }}</textarea>
                     @include('components.error', ['field' => 'first_paragraph'])
                 </div>
                 <div class="sm:col-span-2">
@@ -37,8 +35,7 @@
                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Second Paragraph (Optional)</label>
                     <textarea id="second_paragraph" name="second_paragraph" rows="6"
                               class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                        {{ $post->second_paragraph }}
-                    </textarea>
+                        {{ $post->second_paragraph }}</textarea>
                     @include('components.error', ['field' => 'second_paragraph'])
                 </div>
                 <div class="sm:col-span-2">
@@ -46,8 +43,7 @@
                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Third Paragraph (Optional)</label>
                     <textarea id="third_paragraph" name="third_paragraph" rows="6"
                               class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                        {{ $post->third_paragraph }}
-                    </textarea>
+                        {{ $post->third_paragraph }}</textarea>
                     @include('components.error', ['field' => 'third_paragraph'])
                 </div>
                 <div class="sm:col-span-2">
@@ -55,8 +51,7 @@
                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Conclusion (optional)</label>
                     <textarea id="conclusion" name="conclusion" rows="6"
                               class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
-                        {{ $post->conclusion }}
-                    </textarea>
+                        {{ $post->conclusion }}</textarea>
                     @include('components.error', ['field' => 'conclusion'])
                 </div>
                 <div class="mb-6">
