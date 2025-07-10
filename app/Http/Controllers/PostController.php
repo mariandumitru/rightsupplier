@@ -17,26 +17,28 @@ class PostController extends Controller
     public function index(SeoServiceInterface $seoService): View
     {
         $posts = Post::paginate(10);
-        //$meta  = $seoService->getIndexMetaTags();
-        //$data  = array_merge($meta, ['posts' => $posts, 'blog' => $blog, 'meta' => $meta]);
+        $meta  = $seoService->getBlogIndexMetaTags();
+        $data  = array_merge($meta, ['posts' => $posts, 'meta' => $meta]);
 
-        return view('blog.posts.index', ['posts' => $posts]);
-    }
-
-    public function adminIndex(): View
-    {
-        $posts = Post::paginate(10);
-
-        return view('admin.blog.posts.index', ['posts' => $posts]);
+        return view('blog.posts.index', $data);
     }
 
     public function show(SeoServiceInterface $seoService, string $slug): View
     {
         $post = Post::where('slug', $slug)->firstOrFail();
-        //$meta = $seoService->getShowMetaTags($post);
-        //$data = array_merge($meta, ['post' => $post]);
+        $meta = $seoService->getPostMetaTags($post);
+        $data = array_merge($meta, ['post' => $post]);
 
-        return view('blog.posts.show', ['post' => $post]);
+        return view('blog.posts.show', $data);
+    }
+
+
+    // -------------------------- ADMIN ----------------------------------------------
+    public function adminIndex(): View
+    {
+        $posts = Post::paginate(10);
+
+        return view('admin.blog.posts.index', ['posts' => $posts]);
     }
 
     public function adminShow(string $slug): View
