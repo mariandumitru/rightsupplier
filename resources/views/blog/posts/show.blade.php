@@ -85,7 +85,7 @@
                 <div class="block md:hidden mt-12 space-y-10">
                     @if(isset($recentPosts) && $recentPosts->count())
                         <div>
-                            <h3 class="text-lg font-bold mb-2">Articole recente</h3>
+                            <h3 class="text-lg font-bold mb-2">{{ __('blog.recent') }}</h3>
                             <ul>
                                 @foreach($recentPosts as $recent)
                                     <li class="mb-4">
