@@ -75,7 +75,7 @@
                     @if($post->conclusion)
                         <section
                             class="bg-blue-50 dark:bg-blue-900/40 rounded-2xl shadow-lg px-6 py-8 border-l-4 border-blue-600 dark:border-blue-400 mb-10">
-                            <h2 class="text-2xl font-bold text-blue-800 dark:text-blue-200 mb-3">{{ __('blog.conclusion') }}</h2>
+                            <h2 class="text-2xl font-bold text-blue-800 dark:text-blue-200 mb-3">Concluzie</h2>
                             <p class="text-blue-900 dark:text-blue-100 text-lg">{!! $post->conclusion !!}</p>
                         </section>
                     @endif
