@@ -29,7 +29,7 @@
                     <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">{{ __('footer.company') }}</h2>
                     <ul class="text-gray-500 dark:text-gray-400 font-medium space-y-4">
                         <li><a href="{{ route('about') }}" class="hover:underline">{{ __('footer.about') }}</a></li>
-                        <li><a href="https://blog.rightsupplier.eu/" target="_blank"
+                        <li><a href="{{ route('blog.posts.index') }}" target="_blank"
                                class="hover:underline">{{ __('footer.blog') }}</a></li>
                         <li><a href="{{ route('categories.index') }}"
                                class="hover:underline">{{ __('categories.nav_title') }}</a></li>

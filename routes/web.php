@@ -49,10 +49,8 @@ Route::post('/newsletter/subscribe', [NewsLetterSubscriberController::class, 'st
 Route::get('/newsletter/subscribe-success', [NewsLetterSubscriberController::class, 'showSubscribedSuccess'])->name('newsletter.subscribe.success');
 
 Route::group(['prefix' => '/blog'], function () {
-    Route::group(['prefix' => '/posts'], function () {
-        Route::get('/', [PostController::class, 'index'])->name('blog.posts.index');
-        Route::get('/{slug}', [PostController::class, 'show'])->name('blog.posts.show');
-    });
+    Route::get('/', [PostController::class, 'index'])->name('blog.posts.index');
+    Route::get('/{slug}', [PostController::class, 'show'])->name('blog.posts.show');
 });
 
 

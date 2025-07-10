@@ -31,12 +31,12 @@ class GenerateSitemap extends Command
     {
         $sitemap = Sitemap::create()
                           ->add(
-                              Url::create('https://rightsupplier.eu/categories')
+                              Url::create('https://rightsupplier.eu')
                                  ->setPriority(1)
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
                           )
                           ->add(
-                              Url::create('https://rightsupplier.eu')
+                              Url::create('https://rightsupplier.eu/categories')
                                  ->setPriority(1)
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
                           )
@@ -66,7 +66,7 @@ class GenerateSitemap extends Command
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
                           )
                           ->add(
-                              Url::create('https://rightsupplier.eu/blog/posts')
+                              Url::create('https://rightsupplier.eu/blog')
                                  ->setPriority(0.5)
                                  ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
                           );
@@ -82,7 +82,7 @@ class GenerateSitemap extends Command
 
         foreach (Post::all() as $post) {
             $sitemap->add(
-                Url::create(sprintf('https://rightsupplier.eu/blog/posts/%s', $post->slug))
+                Url::create(sprintf('https://rightsupplier.eu/blog/%s', $post->slug))
                    ->setLastModificationDate($post->updated_at)
                    ->setPriority(1)
                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_ALWAYS)
