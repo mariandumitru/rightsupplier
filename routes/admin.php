@@ -58,6 +58,7 @@ Route::group(
                 Route::delete('/{id}', [PostController::class, 'delete'])->name('posts.delete');
 
                 Route::group(['prefix' => '/sections'], function () {
+                    Route::get('/{postId}', [SectionController::class, 'index'])->name('sections.index');
                     Route::get('/create/{postId}', [SectionController::class, 'create'])->name('sections.create');
                     Route::post('/', [SectionController::class, 'storeBatch'])->name('sections.store');
                     Route::get('/{id}/edit', [SectionController::class, 'edit'])->name('sections.edit');

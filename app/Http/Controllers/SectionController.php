@@ -11,6 +11,13 @@ use Illuminate\Http\RedirectResponse;
 
 class SectionController extends Controller
 {
+    public function index(int $postId): View
+    {
+        $post = Post::findOrFail($postId);
+
+        return view('sections.index', ['post' => $post]);
+    }
+
     public function create(int $postId): View
     {
         $post = Post::findOrFail($postId);
