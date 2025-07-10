@@ -13,8 +13,8 @@
             <div
                 class="bg-white dark:bg-gray-800/80 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-700 mb-10 px-6 py-8">
                 <div class="flex items-center gap-4 mb-6">
-                    <img class="w-14 h-14 rounded-full bg-white border border-gray-200 dark:border-gray-700"
-                         src="{{ url('images/rightsupplier_logo.png') }}" alt="RightSupplier">
+                    <img class="h-14 rounded-full bg-white border border-gray-200 dark:border-gray-700"
+                         src="{{ url('images/logo.png') }}" alt="RightSupplier">
                     <div>
                         <div class="text-lg font-semibold text-gray-900 dark:text-white">RightSupplier</div>
                         <div class="text-xs text-gray-500 dark:text-gray-400">
