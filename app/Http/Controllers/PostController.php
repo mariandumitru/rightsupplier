@@ -25,9 +25,13 @@ class PostController extends Controller
 
     public function show(SeoServiceInterface $seoService, string $slug): View
     {
-        $post = Post::where('slug', $slug)->firstOrFail();
-        $meta = $seoService->getPostMetaTags($post);
-        $data = array_merge($meta, ['post' => $post]);
+        $post        = Post::where('slug', $slug)->firstOrFail();
+        $recentPosts = Post::where('id', '!=', $post->id)
+                           ->orderBy('created_at', 'desc')
+                           ->take(5)
+                           ->get();
+        $meta        = $seoService->getPostMetaTags($post);
+        $data        = array_merge($meta, ['post' => $post, 'recentPosts' => $recentPosts]);
 
         return view('blog.posts.show', $data);
     }
