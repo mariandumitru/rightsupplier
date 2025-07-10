@@ -34,7 +34,7 @@ class MenuLinks extends Component
             'pricing'             => __('nav.lead_cost'),
             'how_it_works.buyers' => __('nav.how_it_works'),
             'contact'             => __('nav.contact'),
-            'blog'                => 'Blog',
+            'blog.posts.index'    => 'Blog',
         ];
 
         return view(
