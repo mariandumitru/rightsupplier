@@ -3,6 +3,7 @@
 namespace App\Services\SEO;
 
 use App\Models\Category;
+use App\Models\Post;
 use Illuminate\Support\Facades\App;
 
 class SeoService implements SeoServiceInterface
@@ -52,29 +53,6 @@ class SeoService implements SeoServiceInterface
         return __('seo.categories.show.title', ['category' => $category->displayName()]);
     }
 
-    public function getCategoryShowDescription(Category $category): string
-    {
-        $categoryName = $category->displayName();
-
-        $subcategoryNames = $category->subcategories
-            ->map(fn($subcategory) => $subcategory->displayName())
-            ->toArray();
-
-        $allSubcategories = implode(', ', $subcategoryNames);
-        $ending           = App::isLocale('ro') ? ' si altele' : ' and more';
-
-        $description = __('seo.categories.show.description', [
-            'category'      => $categoryName,
-            'subcategories' => sprintf('%s', $allSubcategories),
-        ]);
-
-        if (mb_strlen($description) > self::DESCRIPTION_MAX_LENGTH) {
-            $description = mb_substr($description, 0, self::DESCRIPTION_MAX_LENGTH);
-        }
-
-        return sprintf('%s%s', $description, $ending);
-    }
-
     public function getCategoriesIndexTitle(): string
     {
         return __('seo.categories.index.title');
@@ -103,5 +81,54 @@ class SeoService implements SeoServiceInterface
             'ogImage'         => sprintf('%s/seo/pricing.png', config('filesystems.disks.s3.base_url')),
             'ogUrl'           => sprintf('%s/pricing', config('app.url')),
         ];
+    }
+
+    public function getBlogIndexMetaTags(): array
+    {
+        return [
+            'metaDescription' => __('seo.blog.description'),
+            'metaTitle'       => __('seo.blog.title'),
+            'ogImage'         => sprintf('%s/seo/right_supplier_blog.png', config('filesystems.disks.s3.base_url')),
+            'ogUrl'           => sprintf('%s/blog', config('app.url')),
+        ];
+    }
+
+    public function getPostMetaTags(Post $post): array
+    {
+        $description = $post->summary;
+
+        if (mb_strlen($description) > self::POST_SUMMARY_MAX_LENGTH) {
+            $description = mb_substr($description, 0, self::POST_SUMMARY_MAX_LENGTH);
+        }
+
+        return [
+            'metaDescription' => __('seo.post.description', ['summary' => $description]),
+            'metaTitle'       => __('seo.post.title', ['title' => $post->title]),
+            'ogImage'         => $post->image_url,
+            'ogUrl'           => sprintf('%s/blog/%s', config('app.url'), $post->slug),
+        ];
+    }
+
+    private function getCategoryShowDescription(Category $category): string
+    {
+        $categoryName = $category->displayName();
+
+        $subcategoryNames = $category->subcategories
+            ->map(fn($subcategory) => $subcategory->displayName())
+            ->toArray();
+
+        $allSubcategories = implode(', ', $subcategoryNames);
+        $ending           = App::isLocale('ro') ? ' si altele' : ' and more';
+
+        $description = __('seo.categories.show.description', [
+            'category'      => $categoryName,
+            'subcategories' => sprintf('%s', $allSubcategories),
+        ]);
+
+        if (mb_strlen($description) > self::DESCRIPTION_MAX_LENGTH) {
+            $description = mb_substr($description, 0, self::DESCRIPTION_MAX_LENGTH);
+        }
+
+        return sprintf('%s%s', $description, $ending);
     }
 }

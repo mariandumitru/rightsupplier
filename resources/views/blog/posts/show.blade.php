@@ -9,7 +9,6 @@
 
         <div class="mx-auto max-w-3xl md:max-w-4xl px-4">
 
-            <!-- META & HERO BLOCK -->
             <div
                 class="bg-white dark:bg-gray-800/80 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-700 mb-10 px-6 py-8">
                 <div class="flex items-center gap-4 mb-6">
@@ -40,7 +39,6 @@
                 @endif
             </div>
 
-            <!-- MAIN CONTENT BLOCKS -->
             <article>
                 @if($post->first_paragraph)
                     <section
@@ -80,7 +78,6 @@
                 @endif
             </article>
 
-            <!-- RELATED POSTS -->
             @if(isset($relatedPosts) && $relatedPosts->count())
                 <div class="mt-16">
                     <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">{{ __('Related articles') }}</h2>
