@@ -13,6 +13,7 @@ use App\Services\Mail\MailServiceInterface;
 use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -23,6 +24,11 @@ class SendEmail implements ShouldQueue
 
     public function __construct(private User $user, private array $params, private string $template)
     {
+    }
+
+    public function middleware(): array
+    {
+        return [new RateLimited('resend-api')];
     }
 
     public function handle(MailNotificationServiceInterface $maiService): void
