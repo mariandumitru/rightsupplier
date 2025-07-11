@@ -56,6 +56,8 @@ use App\Services\User\UserService;
 use App\Services\User\UserServiceInterface;
 use App\Services\Verification\AnafClient;
 use App\Services\Verification\CompanyVerificationServiceInterface;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -102,5 +104,9 @@ class AppServiceProvider extends ServiceProvider
     {
         URL::forceRootUrl(config('app.url'));
         URL::forceScheme('https');
+
+        RateLimiter::for('resend-api', function () {
+            return Limit::perMinute(30)->by('resend-api');
+        });
     }
 }
