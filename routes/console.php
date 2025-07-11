@@ -31,7 +31,7 @@ Schedule::command('add-demand:remind')
         ->timezone('Europe/Bucharest')
         ->sentryMonitor();
 
-Schedule::command('send:membership-invitations')->cron('0,30 2-5 * * *');
+//Schedule::command('send:membership-invitations')->cron('0,30 2-5 * * *');
 
 Schedule::command('app:generate-sitemap')
         ->daily()
