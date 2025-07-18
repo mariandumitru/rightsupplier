@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\CreateLanguageSetting;
+use App\Jobs\ExecutePostRegisterActions;
 use App\Jobs\NotifyAdmins;
 use App\Jobs\SendEmail;
 use App\Providers\RouteServiceProvider;
@@ -46,20 +47,7 @@ class RegisterController extends Controller
             $user     = $userService->create($validated);
             $language = App::getLocale();
 
-            Bus::chain(
-                [
-                    new NotifyAdmins(
-                        template: MailServiceInterface::NEW_USER,
-                        params:   ['user' => $user],
-                    ),
-                    new SendEmail(
-                        user:     $user,
-                        params:   ['user' => $user, 'language' => $language],
-                        template: MailServiceInterface::WELCOME_TEMPLATE,
-                    ),
-                    new CreateLanguageSetting($user, $language),
-                ]
-            )->dispatch();
+            ExecutePostRegisterActions::dispatch($user, $language);
 
             Auth::login($user);
 
