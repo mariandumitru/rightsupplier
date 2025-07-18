@@ -42,9 +42,6 @@ class NotifyAdmins implements ShouldQueue
                 case MailServiceInterface::PENDING_OFFER_CREATED:
                     Mail::to($admin->email)->send(new PendingSubcategoryCreated($this->params['pending_subcategory']));
                     break;
-                case MailServiceInterface::NEW_USER:
-                    Mail::to($admin->email)->send(new NewUser($this->params['user']));
-                    break;
                 case MailServiceInterface::NEW_DEMAND:
                     Mail::to($admin->email)->send(new NewDemand($this->params['demand']));
                     break;

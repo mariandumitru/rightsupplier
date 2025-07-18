@@ -6,7 +6,6 @@ use App\Mail\AddDemandReminder;
 use App\Mail\CompanyDetailsBonus;
 use App\Mail\NewLead;
 use App\Mail\PendingOfferCreated;
-use App\Mail\Welcome;
 use App\Models\Offering;
 use App\Models\User;
 use App\Services\Mail\MailServiceInterface;
@@ -51,9 +50,6 @@ class SendEmail implements ShouldQueue
     private function sendEmail(User $user, array $params, string $templateName): void
     {
         switch ($templateName) {
-            case MailServiceInterface::WELCOME_TEMPLATE:
-                Mail::to($user->email)->send(new Welcome($params));
-                break;
             case MailServiceInterface::COMPANY_DETAILS_BONUS_TEMPLATE:
                 Mail::to($user->email)->send(new CompanyDetailsBonus($params));
                 break;
