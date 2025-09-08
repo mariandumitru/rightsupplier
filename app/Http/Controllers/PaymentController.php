@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PurchaseType;
 use App\Http\Requests\PayPerLeadRequest;
 use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PurchaseCreditsRequest;
@@ -23,7 +24,7 @@ class PaymentController extends Controller
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
-        $validated['purchase_type'] = 'leads';
+        $validated['purchase_type'] = PurchaseType::Lead->value;
 
         try {
             $result = $paymentService->executePayment($validated);
@@ -49,8 +50,9 @@ class PaymentController extends Controller
                 'error'         => $e->getMessage(),
                 'user_id'       => $user->id,
                 'request_data'  => $validated,
-                'purchase_type' => 'leads',
+                'purchase_type' => PurchaseType::Lead->value,
             ];
+
             Log::error('Payment failed : ' . json_encode($error));
 
             return view('errors.payments.fail', ['error' => __('payment.something_wrong')]);
@@ -61,7 +63,7 @@ class PaymentController extends Controller
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
-        $validated['purchase_type'] = 'credits';
+        $validated['purchase_type'] = PurchaseType::CreditPack->value;
         try {
             $result = $paymentService->executePayment($validated);
 
@@ -89,7 +91,7 @@ class PaymentController extends Controller
                 'error'         => $e->getMessage(),
                 'user_id'       => $user->id,
                 'request_data'  => $validated,
-                'purchase_type' => 'credits',
+                'purchase_type' => PurchaseType::CreditPack->value,
             ];
             Log::error('Payment failed : ' . json_encode($error));
 

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\LeadStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,14 +10,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property Company $supplier
  * @property Company $buyer
- * @property string $status
- * @property array $demand_ids
+ * @property string  $status
+ * @property array   $demand_ids
  */
 class Lead extends Model
 {
     use HasFactory;
 
-    protected $casts = ['demands_ids' => 'array'];
+    protected $casts = [
+        'demands_ids' => 'array',
+        'status'      => LeadStatus::class,
+    ];
 
     protected $fillable = [
         'supplier_id',

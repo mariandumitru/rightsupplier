@@ -1,0 +1,1 @@
+<a href="https://rightsupplier.eu/" style="color:#2563eb;text-decoration:none;font-weight:500;transition:color 0.2s,border-bottom-color 0.2s;border-bottom:2px solid transparent;padding-bottom:2px;" onmouseover="this.style.color='#1e40af';this.style.borderBottomColor='#1e40af';" onmouseout="this.style.color='#2563eb';this.style.borderBottomColor='transparent';">RightSupplier</a>

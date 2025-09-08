@@ -2,8 +2,6 @@
 
 namespace App\Services\Purchase;
 
-use App\Models\Company;
-
 interface PurchaseServiceInterface
 {
     public const EURO_UNIT   = 'euro';

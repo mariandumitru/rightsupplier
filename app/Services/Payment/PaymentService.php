@@ -2,6 +2,7 @@
 
 namespace App\Services\Payment;
 
+use App\Enums\PurchaseType;
 use App\Models\Company;
 use App\Models\User;
 use App\Services\Credit\CreditServiceInterface;
@@ -133,7 +134,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             case PaymentIntent::STATUS_REQUIRES_ACTION:
                 session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
 
-                if ($validated['purchase_type'] === 'leads') {
+                if ($validated['purchase_type'] === PurchaseType::Lead->value) {
                     return [
                         'route'   => 'lead.checkout',
                         'params'  => ['leadId' => $validated['lead_id']],
@@ -142,7 +143,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     ];
                 }
 
-                if ($validated['purchase_type'] === 'credits') {
+                if ($validated['purchase_type'] === PurchaseType::CreditPack->value) {
                     $price = $validated['price'];
 
                     return [
