@@ -1,11 +1,13 @@
 <?php
 
+use App\Enums\Currency;
+use App\Enums\PaymentType;
+use App\Enums\PurchaseType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -19,6 +21,8 @@ return new class extends Migration
                 $table->string('currency')->default(Currency::Credit->value);
                 $table->string('payment_type')->default(PaymentType::Credit->value);
                 $table->dropColumn('categories');
+                $table->string('lead')->nullable()->change();
+                $table->string('unit')->nullable()->change();
             });
         });
     }

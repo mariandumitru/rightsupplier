@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Currency;
+use App\Enums\PurchaseType;
 use App\Http\Requests\PayPerLeadRequest;
 use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PurchaseCreditsRequest;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\Payment\PaymentServiceInterface;
+use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -57,7 +60,11 @@ class PaymentController extends Controller
         }
     }
 
-    public function payForCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse|View
+    public function payForCredits(
+        PurchaseCreditsRequest   $request,
+        PaymentServiceInterface  $paymentService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse|View
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
@@ -72,6 +79,11 @@ class PaymentController extends Controller
             if ($result['route'] === 'credits.checkout') {
                 return redirect()->route('credits.checkout', ['price' => (int) $validated['price']])->with([$result['with'] => $result['message']]);
             }
+
+            $validated['company_id'] = $this->authUserCompany()->id;
+            $validated['type']       = PurchaseType::CreditPack->value;
+            $validated['currency']   = Currency::Eur->value;
+            $purchaseService->createForCreditPack($validated);
 
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
         } catch (CardException $ce) {
@@ -108,11 +120,22 @@ class PaymentController extends Controller
         }
     }
 
-    public function finishCreditPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function finishCreditPayment(
+        Request                  $request,
+        PaymentServiceInterface  $paymentService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse
     {
         try {
             $paymentIntent = $paymentService->retrievePaymentIntent($request->payment_intent);
             $result        = $paymentService->finishCreditPayment($paymentIntent);
+
+            $validated['company_id'] = $this->authUserCompany()->id;
+            $validated['type']       = PurchaseType::CreditPack->value;
+            $validated['currency']   = Currency::Eur->value;
+            $validated['price']      = $paymentIntent->amount / 100;
+
+            $purchaseService->createForCreditPack($validated);
 
             return redirect()->route($result['route'])->with($result['with'], $result['message']);
 

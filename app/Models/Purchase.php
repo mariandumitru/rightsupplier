@@ -20,7 +20,6 @@ class Purchase extends Model
         'price',
         'payment_type',
         'currency',
-        'categories',
         'purchased_at',
     ];
 

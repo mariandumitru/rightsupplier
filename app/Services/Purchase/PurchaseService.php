@@ -2,6 +2,9 @@
 
 namespace App\Services\Purchase;
 
+use App\Enums\Currency;
+use App\Enums\PaymentType;
+use App\Enums\PurchaseType;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Purchase;
@@ -28,5 +31,12 @@ class PurchaseService implements PurchaseServiceInterface
                 'purchased_at' => Carbon::now(),
             ]
         );
+    }
+
+    public function createForCreditPack(array $data): void
+    {
+        $data['purchased_at'] = Carbon::now();
+        $data['payment_type'] = PaymentType::Card->value;
+        Purchase::create($data);
     }
 }
