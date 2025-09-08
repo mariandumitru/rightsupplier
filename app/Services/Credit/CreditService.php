@@ -36,7 +36,7 @@ class CreditService implements CreditServiceInterface
 
         $this->leadsService->updateStatus($validated['lead_id']);
 
-        $this->purchaseService->create($validated);
+        $this->purchaseService->createForLead($validated);
 
         $this->bonusService->create($this->authUser()->id, $validated['lead_id'], $validated['sum']);
     }

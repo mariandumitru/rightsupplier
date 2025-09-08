@@ -155,8 +155,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 $this->retrievePaymentMethod($paymentIntent->payment_method);
                 if ($validated['purchase_type'] === 'leads') {
                     $this->leadsService->updateStatus($validated['lead_id']);
-                    $this->purchaseService->create($validated);
-
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     $route = 'leads.unlocked.index';
@@ -205,10 +203,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     /**
      * @throws Exception
      */
-    public function finishLeadPayment(string $paymentIntentId, int $leadId): array
+    public function finishLeadPayment(PaymentIntent $paymentIntent, int $leadId): array
     {
-        $paymentIntent = $this->retrievePaymentIntent($paymentIntentId);
-
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
             $this->leadsService->updateStatus($leadId);
 

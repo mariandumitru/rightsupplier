@@ -11,7 +11,7 @@ Route::get('/credits/complete', [PaymentController::class, 'finishCreditPayment'
 
 Route::get('/payment/complete', [PaymentController::class, 'finishLeadPayment'])->name('payment.complete');
 
-Route::post('/pay-with-credits', [PaymentController::class, 'payWithCredit'])->name('pay_with_credits');
+Route::post('/pay-with-credits', [PaymentController::class, 'payForLeadWithCredit'])->name('pay_with_credits');
 
 Route::get('/fail', [PaymentController::class, 'showPaymentFailedPage'])->name('process-payment.fail');
 
