@@ -91,29 +91,34 @@ class LeadsService implements LeadsServiceInterface
     public function bulkCreateFromOffering(Offering $offering): void
     {
         $company = $offering->company;
-        $demands = Demand::where('subcategory_id', $offering->subcategory->id)->get();
 
-        if ($demands->count() === 0) {
+        $demands = Demand::query()
+                         ->where('subcategory_id', $offering->subcategory->id)
+                         ->with('buyer:id')
+                         ->get();
+
+        if ($demands->isEmpty()) {
             return;
         }
 
         foreach ($demands as $demand) {
-            if ($demand->buyer->id === $company->id) {
+            if ($demand->buyer?->id === $company->id) {
                 continue;
             }
 
-            if (!is_null(
-                Lead::where(['supplier_id' => $company->id, 'buyer_id' => $demand->buyer->id])
-                    ->whereRaw('JSON_CONTAINS(demands_ids, ?)', ['"' . $demand->id . '"'])
-                    ->first()
-            )) {
+            $alreadyExists = Lead::query()
+                                 ->where('supplier_id', $company->id)
+                                 ->where('buyer_id', $demand->buyer->id)
+                                 ->whereHas('demands', fn($q) => $q->where('demands.id', $demand->id))
+                                 ->exists();
+
+            if ($alreadyExists) {
                 continue;
             }
 
             $this->create($demand, $company->id);
         }
 
-        // avoid exceeding sendgrid free limit by sending multiple emails to test users
         if (env('APP_ENV') === 'local' && $company->user->email !== env('ADMIN_EMAIL')) {
             return;
         }
@@ -128,16 +133,14 @@ class LeadsService implements LeadsServiceInterface
             type:        'New lead',
         );
 
-        Bus::chain(
-            [
-                new SendEmail(
-                    user:     $company->user,
-                    params:   ['user' => $company->user, 'language' => $language],
-                    template: MailServiceInterface::NEW_LEAD_TEMPLATE,
-                ),
-                new CreateNotification($notificationDto),
-            ]
-        )->dispatch();
+        Bus::chain([
+                       new SendEmail(
+                           user:     $company->user,
+                           params:   ['user' => $company->user, 'language' => $language],
+                           template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+                       ),
+                       new CreateNotification($notificationDto),
+                   ])->dispatch();
     }
 
     public function getLeadsByStatus(Company $company, string $status): LengthAwarePaginator
@@ -214,9 +217,11 @@ class LeadsService implements LeadsServiceInterface
     private function getLeadsByDemandId(int $demandId): ?Collection
     {
         try {
-            return Lead::whereJsonContains('demands_ids', $demandId)->get();
+            return Lead::query()
+                       ->whereHas('demands', fn($q) => $q->where('demands.id', $demandId))
+                       ->get();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             Log::error('Unable to get leads by demand id: ' . $e->getMessage());
 
             return null;
