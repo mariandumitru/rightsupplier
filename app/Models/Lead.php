@@ -19,12 +19,9 @@ class Lead extends Model
 {
     use HasFactory;
 
-    protected $casts = ['demands_ids' => 'array'];
-
     protected $fillable = [
         'supplier_id',
         'buyer_id',
-        'demands_ids',
         'status',
     ];
 
