@@ -31,15 +31,12 @@ class CheckoutController extends Controller
     }
 
     public function showLeadCheckout(
-        LeadsServiceInterface  $leadsService,
-        DemandServiceInterface $demandService,
-        int                    $leadId
+        LeadsServiceInterface $leadsService,
+        Lead                  $lead
     ): View
     {
-        $lead             = Lead::find($leadId);
-        $price            = $leadsService->getPricePerTier(count($lead->demands_ids));
-        $demands          = $demandService->getDemands($lead->demands_ids);
-        $subCategoriesIds = $demands->pluck('subcategory_id');
+        $price            = $leadsService->getPricePerTier($lead->demands->count());
+        $subCategoriesIds = $lead->subcategories()->pluck('id');
 
         return view(
             'leads.checkout',

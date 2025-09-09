@@ -16,6 +16,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class LeadsService implements LeadsServiceInterface
@@ -27,19 +28,17 @@ class LeadsService implements LeadsServiceInterface
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
 
         if ($lead instanceof Lead) {
-            $demandsIds        = $lead->demands_ids ?? [];
-            $demandsIds[]      = $demand->id;
-            $lead->demands_ids = $demandsIds;
-            $lead->save();
+            DB::table('demand_lead')->insert(['demand_id' => $demand->id, 'lead_id' => $lead->id]);
         } else {
             $lead = Lead::create(
                 [
                     'supplier_id' => $supplierId,
                     'buyer_id'    => $demand->buyer->id,
-                    'demands_ids' => [$demand->id],
                     'status'      => LeadsServiceInterface::STATUS_LEAD_LOCKED,
                 ]
             );
+
+            DB::table('demand_lead')->insert(['demand_id' => $demand->id, 'lead_id' => $lead->id]);
         }
 
         return $lead;
@@ -145,26 +144,15 @@ class LeadsService implements LeadsServiceInterface
     {
         $leads = $company->leads()
                          ->where('status', $status)
-                         ->orderBy('created_at', 'desc')
+                         ->with(['demands.subcategory'])
+                         ->withCount('demands')
+                         ->latest()
                          ->paginate(20);
 
-        $allDemandIds = $leads->getCollection()
-                              ->pluck('demands_ids')
-                              ->flatten()
-                              ->unique()
-                              ->values();
-
-        $demands = Demand::with('subcategory')
-                         ->whereIn('id', $allDemandIds)
-                         ->get()
-                         ->keyBy('id');
-
-        $leads->getCollection()->transform(function ($lead) use ($demands) {
-            $cost              = $this->getPricePerTier(count($lead->demands_ids));
+        $leads->getCollection()->transform(function (Lead $lead) {
+            $cost              = $this->getPricePerTier($lead->demands_count);
             $lead->price       = $cost;
             $lead->creditsCost = $cost;
-
-            $lead->demands = collect($lead->demands_ids)->map(fn($id) => $demands->get($id))->filter();
 
             return $lead;
         });

@@ -34,6 +34,11 @@ class Purchase extends Model
         return $this->belongsTo(Company::class);
     }
 
+    public function lead(): BelongsTo
+    {
+        return $this->belongsTo(Lead::class);
+    }
+
     public function isLeadType(): bool
     {
         return $this->type === PurchaseType::Lead;

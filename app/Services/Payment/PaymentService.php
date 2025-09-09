@@ -136,7 +136,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 if ($validated['purchase_type'] === 'leads') {
                     return [
                         'route'   => 'lead.checkout',
-                        'params'  => ['leadId' => $validated['lead_id']],
+                        'params'  => ['lead' => $validated['lead_id']],
                         'with'    => 'price',
                         'message' => 'Payment intent needs additional action to be finished.',
                     ];

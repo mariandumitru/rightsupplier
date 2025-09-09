@@ -1,3 +1,4 @@
+@php use Carbon\Carbon; @endphp
 <x-app-layout>
     @if($purchases->count() === 0)
         <section class="bg-white dark:bg-gray-900">
@@ -11,19 +12,22 @@
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                     <tr>
                         <th scope="col" class="px-6 py-3">
-                            Lead
+                            {{ __('purchase.type') }}
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Opportunities
+                            {{ __('purchase.lead') }}
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Sum
+                            {{ __('purchase.categories') }}
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Unit
+                            {{ __('purchase.price') }}
                         </th>
                         <th scope="col" class="px-6 py-3">
-                            Purchase Date
+                            {{ __('purchase.currency') }}
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            {{ __('purchase.purchased_at') }}
                         </th>
                     </tr>
                 </thead>
@@ -31,19 +35,27 @@
                     @foreach($purchases as $purchase)
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <td class="px-6 py-4">
-                                {{ $purchase->lead }}
+                                {{ __(sprintf('purchase.%s', $purchase->type->value)) }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $purchase->categories }}
+                                {{ $purchase->lead?->buyer->name }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $purchase->sum }}
+                                @if(App::isLocale('ro'))
+                                    {{ $purchase->lead?->subcategories()->pluck('name_ro')->join(', ') }}
+                                @else
+                                    {{ $purchase->lead?->subcategories()->pluck('name')->join(', ') }}
+                                @endif
                             </td>
                             <td class="px-6 py-4">
-                                {{ $purchase->unit }}
+                                {{ $purchase->price }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {{ $purchase->currency->value }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ \Carbon\Carbon::parse($purchase->purchased_at)->format('Y-m-d H:i:s') }}
+                                {{ Carbon::parse($purchase->purchased_at)->format('Y-m-d H:i:s') }}
                             </td>
                         </tr>
                     @endforeach
