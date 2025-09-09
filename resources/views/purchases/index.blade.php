@@ -47,7 +47,11 @@
                                 @foreach($leadPurchases as $leadPurchase)
                                     <tr class="bg-white dark:bg-gray-900 hover:bg-gray-50/60 dark:hover:bg-gray-800/40 transition-colors">
                                         <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
-                                            {{ $leadPurchase?->lead?->buyer?->name ?? '—' }}
+                                            @if(is_null($leadPurchase->lead_id))
+                                                {{ $leadPurchase->lead_name }}
+                                            @else
+                                                {{ $leadPurchase?->lead?->buyer?->name ?? '—' }}
+                                            @endif
                                         </td>
                                         <td class="px-6 py-4">
                                             @php

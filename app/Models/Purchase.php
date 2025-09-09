@@ -21,6 +21,7 @@ class Purchase extends Model
         'payment_type',
         'currency',
         'purchased_at',
+        'lead_name',
     ];
 
     protected $casts = [
