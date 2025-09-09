@@ -25,7 +25,7 @@
                         <h2 class="text-xl font-bold tracking-tight text-gray-500">{{ __('lead.address') }}: {{ $lead->buyer?->address?->country }}, {{ $lead->buyer?->address?->state }}, {{ $lead->buyer?->address->city }}, {{ $lead->buyer?->address->address }}</h2>
                     @else
                         <div class="flex">
-                            <a href="{{ route('lead.checkout', ['leadId' => $lead->id]) }}"
+                            <a href="{{ route('lead.checkout', ['lead' => $lead]) }}"
                                class="block mr-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 mb-6"
                                type="button">
                                 {{ __('lead.purchase_lead_eur', ['amount' => $lead->price]) }}

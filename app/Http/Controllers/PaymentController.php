@@ -2,24 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Currency;
+use App\Enums\PaymentType;
+use App\Enums\PurchaseType;
 use App\Http\Requests\PayPerLeadRequest;
 use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PurchaseCreditsRequest;
+use App\Models\Company;
+use App\Models\Lead;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\Payment\PaymentServiceInterface;
+use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Stripe\Exception\CardException;
+use Stripe\PaymentIntent;
 
 class PaymentController extends Controller
 {
     use AuthUser;
 
-    public function payForLead(PayPerLeadRequest $request, PaymentServiceInterface $paymentService): RedirectResponse|View
+    public function payForLead(
+        PayPerLeadRequest        $request,
+        PaymentServiceInterface  $paymentService,
+        PurchaseServiceInterface $purchaseService,
+    ): RedirectResponse|View
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
@@ -32,6 +44,8 @@ class PaymentController extends Controller
             if (!$user->billingProfile()->exists()) {
                 return redirect()->route('billing-profile.create');
             }
+
+            $purchaseService->createForLead($validated);
 
             return redirect()->route($result['route'], $result['params'])->with([$result['with'] => $result['message']]);
         } catch (CardException $ce) {
@@ -57,7 +71,11 @@ class PaymentController extends Controller
         }
     }
 
-    public function payForCredits(PurchaseCreditsRequest $request, PaymentServiceInterface $paymentService): RedirectResponse|View
+    public function payForCredits(
+        PurchaseCreditsRequest   $request,
+        PaymentServiceInterface  $paymentService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse|View
     {
         $user                       = $this->authUser();
         $validated                  = $request->validated();
@@ -72,6 +90,8 @@ class PaymentController extends Controller
             if ($result['route'] === 'credits.checkout') {
                 return redirect()->route('credits.checkout', ['price' => (int) $validated['price']])->with([$result['with'] => $result['message']]);
             }
+
+            $purchaseService->createForCreditPack($validated);
 
             return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
         } catch (CardException $ce) {
@@ -97,10 +117,22 @@ class PaymentController extends Controller
         }
     }
 
-    public function finishLeadPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function finishLeadPayment(
+        Request                  $request,
+        PaymentServiceInterface  $paymentService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse
     {
         try {
-            $result = $paymentService->finishLeadPayment($request->query('payment_intent'), $request->query('lead_id'));
+            $leadId          = (int) $request->query('lead_id');
+            $paymentIntentId = $request->query('payment_intent');
+            $paymentIntent   = $paymentService->retrievePaymentIntent($paymentIntentId);
+
+            $result = $paymentService->finishLeadPayment($paymentIntent, $leadId);
+
+            $data['lead_id'] = $leadId;
+            $data['price']   = $paymentIntent->amount / 100;
+            $purchaseService->createForLead($data);
 
             return redirect()->route($result['route'])->with($result['with'], $result['message']);
         } catch (Exception $e) {
@@ -108,11 +140,18 @@ class PaymentController extends Controller
         }
     }
 
-    public function finishCreditPayment(Request $request, PaymentServiceInterface $paymentService): RedirectResponse
+    public function finishCreditPayment(
+        Request                  $request,
+        PaymentServiceInterface  $paymentService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse
     {
         try {
-            $paymentIntent = $paymentService->retrievePaymentIntent($request->payment_intent);
-            $result        = $paymentService->finishCreditPayment($paymentIntent);
+            $paymentIntent      = $paymentService->retrievePaymentIntent($request->payment_intent);
+            $result             = $paymentService->finishCreditPayment($paymentIntent);
+            $validated['price'] = $paymentIntent->amount / 100;
+
+            $purchaseService->createForCreditPack($validated);
 
             return redirect()->route($result['route'])->with($result['with'], $result['message']);
 
@@ -133,12 +172,20 @@ class PaymentController extends Controller
         return redirect($session->url);
     }
 
-    public function payWithCredit(PayWithCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
+    public function payForLeadWithCredit(
+        PayWithCreditsRequest    $request,
+        CreditServiceInterface   $creditService,
+        PurchaseServiceInterface $purchaseService
+    ): RedirectResponse
     {
         $validated = $request->validated();
 
         try {
-            $service->pay($validated);
+            $creditService->pay($validated);
+
+            $validated['price']       = $validated['sum'];
+            $validated['paymentType'] = PaymentType::Credit->value;
+            $purchaseService->createForLead($validated);
 
             return redirect()->route('leads.unlocked.index');
         } catch (Exception $e) {

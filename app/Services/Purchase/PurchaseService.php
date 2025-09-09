@@ -2,8 +2,9 @@
 
 namespace App\Services\Purchase;
 
-use App\Models\Category;
-use App\Models\Company;
+use App\Enums\Currency;
+use App\Enums\PaymentType;
+use App\Enums\PurchaseType;
 use App\Models\Purchase;
 use App\Traits\AuthUser;
 use Carbon\Carbon;
@@ -12,21 +13,25 @@ class PurchaseService implements PurchaseServiceInterface
 {
     use AuthUser;
 
-    public function create(array $data): void
+    public function createForLead(array $data, ?string $paymentType = null): void
     {
-        $categoriesIds   = json_decode($data['categories_ids'], true);
-        $categories      = Category::whereIn('id', $categoriesIds);
-        $categoriesNames = implode(', ', $categories->pluck('name')->toArray());
+        $data['purchased_at'] = Carbon::now();
+        $data['company_id']   = $this->authUserCompany()->id;
+        $data['type']         = PurchaseType::Lead->value;
+        $data['payment_type'] = $paymentType ?? PaymentType::Card->value;
+        $data['currency']     = Currency::Eur->value;
 
-        Purchase::create(
-            [
-                'company_id'   => $this->authUserCompany()->id,
-                'lead'         => Company::find($data['buyer_id'])->name,
-                'categories'   => $categoriesNames,
-                'sum'          => $data['sum'] ?? $data['price'],
-                'unit'         => $data['unit'],
-                'purchased_at' => Carbon::now(),
-            ]
-        );
+        Purchase::create($data);
+    }
+
+    public function createForCreditPack(array $data): void
+    {
+        $data['purchased_at'] = Carbon::now();
+        $data['payment_type'] = PaymentType::Card->value;
+        $data['company_id']   = $this->authUserCompany()->id;
+        $data['type']         = PurchaseType::CreditPack->value;
+        $data['currency']     = Currency::Eur->value;
+
+        Purchase::create($data);
     }
 }

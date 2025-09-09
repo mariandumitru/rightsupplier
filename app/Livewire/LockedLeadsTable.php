@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\BillingProfile;
+use App\Models\Lead;
 use App\Models\User;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Verification\CompanyVerificationServiceInterface;
@@ -101,7 +102,9 @@ class LockedLeadsTable extends Component
 
             $this->dispatch('notify', type: 'error', message: 'Autofill failed: ' . $e->getMessage());
 
-            $this->redirectRoute('lead.checkout', ['leadId' => $this->leadId]);
+            $lead = Lead::find($this->leadId);
+
+            $this->redirectRoute('lead.checkout', ['lead' => $lead]);
         }
     }
 
@@ -113,8 +116,9 @@ class LockedLeadsTable extends Component
         BillingProfile::create($fields);
 
         $this->closeBillingProfileModal();
+        $lead = Lead::find($this->leadId);
 
-        $this->redirectRoute('lead.checkout', ['leadId' => $this->leadId]);
+        $this->redirectRoute('lead.checkout', ['lead' => $lead]);
     }
 
     public function updateBillingProfile(): void

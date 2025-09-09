@@ -5,6 +5,7 @@ namespace App\Jobs;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class DeleteDemandFromLeads implements ShouldQueue
 {
@@ -17,14 +18,9 @@ class DeleteDemandFromLeads implements ShouldQueue
     public function handle(): void
     {
         foreach ($this->leads as $lead) {
-            $demandsIds = $lead->demands_ids;
-            $index      = array_keys($demandsIds, $this->demandId)[0];
-            array_splice($demandsIds, $index, 1);
-
-            $lead->demands_ids = $demandsIds;
-            $lead->save();
-
-            if (count($lead->demands_ids) === 0) {
+            DB::table('demand_lead')->where(['demand_id' => $this->demandId, 'lead_id' => $lead->id])->delete();
+            $existingLeadDemands = DB::table('demand_lead')->where('lead_id', $lead->id)->exists();
+            if (!$existingLeadDemands) {
                 $lead->delete();
             }
         }
