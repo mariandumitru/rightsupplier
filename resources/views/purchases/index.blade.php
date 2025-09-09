@@ -38,17 +38,13 @@
                                 {{ __(sprintf('purchase.%s', $purchase->type->value)) }}
                             </td>
                             <td class="px-6 py-4">
-                                @if($purchase->type->value === \App\Enums\PurchaseType::Lead)
-                                    {{ $purchase->lead?->buyer->name }}
-                                @else
-                                     -
-                                @endif
+                                {{ $purchase->lead ? $purchase->lead->buyer->name : '-' }}
                             </td>
                             <td class="px-6 py-4">
                                 @if(App::isLocale('ro'))
-                                    {{ $purchase->lead?->subcategories()->pluck('name_ro')->join(', ') }}
+                                    {{ $purchase->lead ? $purchase->lead->subcategories()->pluck('name_ro')->join(', ') : ' - ' }}
                                 @else
-                                    {{ $purchase->lead?->subcategories()->pluck('name')->join(', ') }}
+                                    {{ $purchase->lead ? $purchase->lead->subcategories()->pluck('name')->join(', ') : ' - ' }}
                                 @endif
                             </td>
                             <td class="px-6 py-4">
