@@ -38,7 +38,11 @@
                                 {{ __(sprintf('purchase.%s', $purchase->type->value)) }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ $purchase->lead?->buyer->name }}
+                                @if($purchase->type->value === \App\Enums\PurchaseType::Lead)
+                                    {{ $purchase->lead?->buyer->name }}
+                                @else
+                                     -
+                                @endif
                             </td>
                             <td class="px-6 py-4">
                                 @if(App::isLocale('ro'))
