@@ -85,7 +85,6 @@ class LeadsService implements LeadsServiceInterface
         } catch (\Exception $e) {
             throw $e;
         }
-
     }
 
     public function bulkCreateFromOffering(Offering $offering): void

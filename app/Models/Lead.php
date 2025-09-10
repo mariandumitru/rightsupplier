@@ -13,7 +13,6 @@ use Illuminate\Support\Collection;
  * @property Company $supplier
  * @property Company $buyer
  * @property string  $status
- * @property array   $demand_ids
  */
 class Lead extends Model
 {
