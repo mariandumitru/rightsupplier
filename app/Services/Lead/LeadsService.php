@@ -3,6 +3,7 @@
 namespace App\Services\Lead;
 
 use App\Dto\CreateNotificationDto;
+use App\Enums\LeadStatus;
 use App\Jobs\CreateNotification;
 use App\Jobs\DeleteDemandFromLeads;
 use App\Jobs\SendEmail;
@@ -27,19 +28,17 @@ class LeadsService implements LeadsServiceInterface
     {
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
 
-        if ($lead instanceof Lead) {
-            DB::table('demand_lead')->insert(['demand_id' => $demand->id, 'lead_id' => $lead->id]);
-        } else {
+        if (is_null($lead)) {
             $lead = Lead::create(
                 [
                     'supplier_id' => $supplierId,
                     'buyer_id'    => $demand->buyer->id,
-                    'status'      => LeadsServiceInterface::STATUS_LEAD_LOCKED,
+                    'status'      => LeadStatus::Locked->value,
                 ]
             );
-
-            DB::table('demand_lead')->insert(['demand_id' => $demand->id, 'lead_id' => $lead->id]);
         }
+
+        DB::table('demand_lead')->insert(['demand_id' => $demand->id, 'lead_id' => $lead->id]);
 
         return $lead;
     }
