@@ -22,7 +22,7 @@ class PayWithCreditsRequest extends FormRequest
             'lead_id'        => ['required', 'integer', Rule::exists(Lead::class, 'id')],
             'buyer_id'       => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'categories_ids' => ['required', 'json'],
-            'sum'            => ['required', 'integer', 'min:1'],
+            'price'          => ['required', 'integer', 'min:1'],
             'unit'           => ['required', 'string', Rule::in(PurchaseServiceInterface::UNIT_TYPES)],
         ];
     }

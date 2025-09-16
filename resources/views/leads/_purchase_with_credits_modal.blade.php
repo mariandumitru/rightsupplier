@@ -39,7 +39,7 @@
                         @csrf
                         <input type="hidden" name="lead_id" value="{{ $lead->id }}">
                         <input type="hidden" name="buyer_id" value="{{ $lead->buyer->id }}">
-                        <input type="hidden" name="sum" value="{{ $lead->creditsCost }}">
+                        <input type="hidden" name="price" value="{{ $lead->creditsCost }}">
                         <input type="hidden" name="categories_ids"
                                value="{{ json_encode($lead->demands->pluck('subcategory_id')) }}">
 

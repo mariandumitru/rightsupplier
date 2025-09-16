@@ -2,14 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\Currency;
 use App\Enums\PaymentType;
-use App\Enums\PurchaseType;
 use App\Http\Requests\PayPerLeadRequest;
 use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PurchaseCreditsRequest;
-use App\Models\Company;
-use App\Models\Lead;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\Payment\PaymentServiceInterface;
 use App\Services\Purchase\PurchaseServiceInterface;
@@ -18,10 +14,8 @@ use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Stripe\Exception\CardException;
-use Stripe\PaymentIntent;
 
 class PaymentController extends Controller
 {
@@ -183,9 +177,8 @@ class PaymentController extends Controller
         try {
             $creditService->pay($validated);
 
-            $validated['price']       = $validated['sum'];
             $validated['paymentType'] = PaymentType::Credit->value;
-            $purchaseService->createForLead($validated);
+            $purchaseService->createForLead($validated, PaymentType::Credit->value);
 
             return redirect()->route('leads.unlocked.index');
         } catch (Exception $e) {

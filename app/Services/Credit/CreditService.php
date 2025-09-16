@@ -28,17 +28,15 @@ class CreditService implements CreditServiceInterface
     {
         $company = $this->authUserCompany();
 
-        if ($company->credits < $validated['sum']) {
+        if ($company->credits < $validated['price']) {
             throw new Exception("You don't have enough credits to unlock this lead.");
         }
 
-        $company->update(['credits' => $company->credits - $validated['sum']]);
+        $company->update(['credits' => $company->credits - $validated['price']]);
 
         $this->leadsService->updateStatus($validated['lead_id']);
 
-        $this->purchaseService->createForLead($validated);
-
-        $this->bonusService->create($this->authUser()->id, $validated['lead_id'], $validated['sum']);
+        $this->bonusService->create($this->authUser()->id, $validated['lead_id'], $validated['price']);
     }
 
     public function getCreditsAmount(int $price): int

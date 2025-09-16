@@ -4,18 +4,13 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
-use App\Jobs\CreateLanguageSetting;
 use App\Jobs\ExecutePostRegisterActions;
-use App\Jobs\NotifyAdmins;
-use App\Jobs\SendEmail;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
-use App\Services\Mail\MailServiceInterface;
 use App\Services\User\UserServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
