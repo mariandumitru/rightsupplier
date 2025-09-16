@@ -42,4 +42,12 @@ class Demand extends Model
     {
         return $this->belongsTo(Company::class, 'company_id');
     }
+
+    public static function listForLeadsCreation(Offering $offering): Collection
+    {
+        return self::query()
+                   ->where('subcategory_id', $offering->subcategory_id)
+                   ->with('buyer:id')
+                   ->get();
+    }
 }

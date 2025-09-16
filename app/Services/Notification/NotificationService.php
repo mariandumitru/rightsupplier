@@ -2,7 +2,7 @@
 
 namespace App\Services\Notification;
 
-use App\Dto\CreateNotificationDto;
+use App\Dto\SaveNotificationHistoryDto;
 use App\Dto\MembershipInvitationDto;
 use App\Jobs\SendSignupInvitations;
 use App\Models\MembershipInvitation;
@@ -69,7 +69,7 @@ class NotificationService implements NotificationServiceInterface
         }
     }
 
-    public function createNotification(CreateNotificationDto $dto): void
+    public function saveNotificationHistory(SaveNotificationHistoryDto $dto): void
     {
         Notification::create($dto->toArray());
     }

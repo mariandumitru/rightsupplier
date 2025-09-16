@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Http\Middleware\ThrottleResend;
 use App\Mail\AddDemandReminder;
 use App\Mail\CompanyDetailsBonus;
 use App\Mail\NewLead;
@@ -9,10 +10,8 @@ use App\Mail\PendingOfferCreated;
 use App\Models\Offering;
 use App\Models\User;
 use App\Services\Mail\MailServiceInterface;
-use App\Services\Notification\MailNotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -27,16 +26,16 @@ class SendEmail implements ShouldQueue
 
     public function middleware(): array
     {
-        return [new RateLimited('resend-api')];
+        return [new ThrottleResend()];
     }
 
-    public function handle(MailNotificationServiceInterface $maiService): void
+    public function handle(): void
     {
-//        if (env('APP_ENV') === 'local') {
-//            Log::info(sprintf('Sending email for %s', $this->template));
-//
-//            return;
-//        }
+        if (env('APP_ENV') === 'local') {
+            Log::info(sprintf('Sending email for %s', $this->template));
+
+            return;
+        }
 
         App::setLocale($this->params['language']);
 
@@ -77,5 +76,4 @@ class SendEmail implements ShouldQueue
             default:
         }
     }
-
 }

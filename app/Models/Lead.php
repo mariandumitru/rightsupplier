@@ -52,5 +52,14 @@ class Lead extends Model
     {
         return $this->hasMany(Purchase::class);
     }
+
+    public static function alreadyExists(Demand $demand, int $supplierId): bool
+    {
+        return self::query()
+                   ->where('supplier_id', $supplierId)
+                   ->where('buyer_id', $demand->company_id)
+                   ->whereHas('demands', fn($q) => $q->where('demands.id', $demand->id))
+                   ->exists();
+    }
 }
 

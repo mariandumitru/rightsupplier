@@ -128,4 +128,9 @@ class Company extends Model
     {
         $this->update(['credits' => $this->credits + $amount]);
     }
+
+    public function isSameCompany(int $companyId): bool
+    {
+        return $this->id === $companyId;
+    }
 }

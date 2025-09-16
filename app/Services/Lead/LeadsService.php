@@ -2,15 +2,17 @@
 
 namespace App\Services\Lead;
 
-use App\Dto\CreateNotificationDto;
+use App\Dto\SaveNotificationHistoryDto;
 use App\Enums\LeadStatus;
-use App\Jobs\CreateNotification;
+use App\Enums\NotificationHistoryType;
+use App\Jobs\SaveNotificationHistory;
 use App\Jobs\DeleteDemandFromLeads;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Demand;
 use App\Models\Lead;
 use App\Models\Offering;
+use App\Models\User;
 use App\Services\Mail\MailServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -24,7 +26,7 @@ class LeadsService implements LeadsServiceInterface
 {
     use AuthUser;
 
-    public function create(Demand $demand, int $supplierId): Lead
+    public function createLead(Demand $demand, int $supplierId): Lead
     {
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
 
@@ -45,100 +47,104 @@ class LeadsService implements LeadsServiceInterface
 
     public function bulkCreateFromDemand(Demand $demand): void
     {
-        try {
-            $subcategoryId = $demand->subcategory->id;
-            Company::whereHas('offerings', function ($query) use ($subcategoryId) {
-                $query->where('subcategory_id', $subcategoryId);
-            })->with(['offerings'])
-                   ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($demand) {
-                       /** @var Company $supplier */
-                       foreach ($suppliers as $supplier) {
-                           if ($supplier->id === $demand->buyer->id) {
-                               continue;
-                           }
+        $subcategoryId = $demand->subcategory->id;
+        Company::whereHas('offerings', function ($query) use ($subcategoryId) {
+            $query->where('subcategory_id', $subcategoryId);
+        })->with(['offerings'])
+               ->chunk(self::MAX_COMPANIES_LIMIT, function ($suppliers) use ($demand) {
+                   /** @var Company $supplier */
+                   foreach ($suppliers as $supplier) {
+                       if ($supplier->isSameCompany($demand->buyer->id)) {
+                           continue;
+                       }
 
-                           $this->create($demand, $supplier->id);
-                           $notificationDto = new CreateNotificationDto(
-                               userId:      $supplier->user->id,
-                               title:       __('lead_notification.subject', ['company' => $supplier->name]),
-                               description: __('lead_notification.buyer_identified'),
-                               url:         'leads.locked.index',
-                               type:        'New lead',
+                       try {
+                           $this->createLead($demand, $supplier->id);
+                       } catch (\Exception $e) {
+                           Log::error(
+                               sprintf(
+                                   'Error creating lead from demand #%d for supplier #%d. Got: %s',
+                                   $demand->id,
+                                   $supplier->id,
+                                   $e->getMessage()
+                               )
                            );
 
-                           $language = App::getLocale();
-
-                           Bus::chain(
-                               [
-                                   new SendEmail(
-                                       user:     $supplier->user,
-                                       params:   ['user' => $supplier->user, 'language' => $language],
-                                       template: MailServiceInterface::NEW_LEAD_TEMPLATE,
-
-                                   ),
-                                   new CreateNotification($notificationDto),
-                               ]
-                           )->dispatch();
+                           continue;
                        }
-                   });
-        } catch (\Exception $e) {
-            throw $e;
-        }
+
+                       try {
+                           $this->dispatchSaveNotificationHistory($supplier);
+                           $this->dispatchNewLeadEmailNotification($supplier->user);
+                       } catch (\Exception $e) {
+                           Log::error(
+                               sprintf(
+                                   'Error dispatching jobs while creating leads from demand #%d for supplier #%d. Got: %s',
+                                   $demand->id,
+                                   $supplier->id,
+                                   $e->getMessage()
+                               )
+                           );
+
+                           continue;
+                       }
+                   }
+               });
     }
 
     public function bulkCreateFromOffering(Offering $offering): void
     {
-        $company = $offering->company;
-
-        $demands = Demand::query()
-                         ->where('subcategory_id', $offering->subcategory->id)
-                         ->with('buyer:id')
-                         ->get();
-
+        $demands = Demand::listForLeadsCreation($offering);
         if ($demands->isEmpty()) {
             return;
         }
 
+        $supplier = $offering->company;
+
         foreach ($demands as $demand) {
-            if ($demand->buyer?->id === $company->id) {
+            if ($demand->buyer->isSameCompany($supplier->id)) {
                 continue;
             }
 
-            $alreadyExists = Lead::query()
-                                 ->where('supplier_id', $company->id)
-                                 ->where('buyer_id', $demand->buyer->id)
-                                 ->whereHas('demands', fn($q) => $q->where('demands.id', $demand->id))
-                                 ->exists();
-
-            if ($alreadyExists) {
+            if (Lead::alreadyExists($demand, $supplier->id)) {
                 continue;
             }
 
-            $this->create($demand, $company->id);
+            try {
+                $this->createLead($demand, $supplier->id);
+            } catch (\Exception $e) {
+                Log::error(
+                    sprintf(
+                        'Error creating lead from offering #%d, demand #%d, for supplier #%d. Got: %s',
+                        $offering->id,
+                        $demand->id,
+                        $supplier->id,
+                        $e->getMessage()
+                    )
+                );
+
+                continue;
+            }
         }
 
-        if (env('APP_ENV') === 'local' && $company->user->email !== env('ADMIN_EMAIL')) {
+        if (env('APP_ENV') === 'local' && $supplier->user->email !== env('ADMIN_EMAIL')) {
             return;
         }
 
-        $language = App::getLocale();
+        try {
+            $this->dispatchSaveNotificationHistory($supplier);
+            $this->dispatchNewLeadEmailNotification($supplier->user);
+        } catch (\Exception $e) {
+            Log::error(
+                sprintf(
+                    'Error dispatching jobs while creating leads from offering #%d for supplier #%d. Got: %s',
+                    $offering->id,
+                    $supplier->id,
+                    $e->getMessage()
+                )
+            );
 
-        $notificationDto = new CreateNotificationDto(
-            userId:      $company->user->id,
-            title:       __('lead_notification.subject', ['company' => $company->name]),
-            description: __('lead_notification.buyer_identified'),
-            url:         'leads.locked.index',
-            type:        'New lead',
-        );
-
-        Bus::chain([
-                       new SendEmail(
-                           user:     $company->user,
-                           params:   ['user' => $company->user, 'language' => $language],
-                           template: MailServiceInterface::NEW_LEAD_TEMPLATE,
-                       ),
-                       new CreateNotification($notificationDto),
-                   ])->dispatch();
+        }
     }
 
     public function getLeadsByStatus(Company $company, string $status): LengthAwarePaginator
@@ -224,5 +230,27 @@ class LeadsService implements LeadsServiceInterface
 
             return null;
         }
+    }
+
+    private function dispatchSaveNotificationHistory(Company $supplier): void
+    {
+        $notificationDto = new SaveNotificationHistoryDto(
+            userId:      $supplier->user->id,
+            title:       __('lead_notification.subject', ['company' => $supplier->name]),
+            description: __('lead_notification.buyer_identified'),
+            url:         'leads.locked.index',
+            type:        NotificationHistoryType::NewLead->value,
+        );
+
+        SaveNotificationHistory::dispatch($notificationDto);
+    }
+
+    private function dispatchNewLeadEmailNotification(User $user): void
+    {
+        SendEmail::dispatch(
+            user:     $user,
+            params:   ['user' => $user, 'language' => App::getLocale()],
+            template: MailServiceInterface::NEW_LEAD_TEMPLATE,
+        );
     }
 }
