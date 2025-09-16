@@ -29,7 +29,6 @@ class LeadsService implements LeadsServiceInterface
     public function createLead(Demand $demand, int $supplierId): Lead
     {
         $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
-
         if (is_null($lead)) {
             $lead = Lead::create(
                 [
