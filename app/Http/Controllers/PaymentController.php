@@ -176,16 +176,19 @@ class PaymentController extends Controller
 
         try {
             $creditService->pay($validated);
-
-            $validated['paymentType'] = PaymentType::Credit->value;
-            $purchaseService->createForLead($validated, PaymentType::Credit->value);
-
-            return redirect()->route('leads.unlocked.index');
         } catch (Exception $e) {
             Log::error('Payment with credit failed: ' . $e->getMessage());
 
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
         }
+
+        try {
+            $purchaseService->createForLead($validated, PaymentType::Credit->value);
+        } catch (\Exception $e) {
+            Log::error('Payment with credit failed: ' . $e->getMessage());
+        }
+
+        return redirect()->route('leads.unlocked.index');
     }
 
     private function getCardDeclinedErrorMessage(CardException $ce): string

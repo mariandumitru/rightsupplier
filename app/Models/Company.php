@@ -118,4 +118,14 @@ class Company extends Model
     {
         return $this->leads()->where('status', 'unlocked')->get();
     }
+
+    public function subtractCredits(int $amount): void
+    {
+        $this->update(['credits' => $this->credits - $amount]);
+    }
+
+    public function addCredits(int $amount): void
+    {
+        $this->update(['credits' => $this->credits + $amount]);
+    }
 }

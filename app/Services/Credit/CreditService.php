@@ -32,7 +32,7 @@ class CreditService implements CreditServiceInterface
             throw new Exception("You don't have enough credits to unlock this lead.");
         }
 
-        $company->update(['credits' => $company->credits - $validated['price']]);
+        $company->subtractCredits($validated['price']);
 
         $this->leadsService->updateStatus($validated['lead_id']);
 
