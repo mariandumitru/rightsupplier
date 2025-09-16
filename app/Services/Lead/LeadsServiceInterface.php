@@ -43,7 +43,7 @@ interface LeadsServiceInterface
     ];
 
 
-    public function create(Demand $demand, int $supplierId): Lead;
+    public function createLead(Demand $demand, int $supplierId): Lead;
 
     public function bulkCreateFromDemand(Demand $demand): void;
 

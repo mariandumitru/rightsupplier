@@ -104,9 +104,5 @@ class AppServiceProvider extends ServiceProvider
     {
         URL::forceRootUrl(config('app.url'));
         URL::forceScheme('https');
-
-        RateLimiter::for('resend-api', function () {
-            return Limit::perMinute(30)->by('resend-api');
-        });
     }
 }

@@ -2,20 +2,19 @@
 
 namespace App\Jobs;
 
-use App\Dto\CreateNotificationDto;
-use App\Models\Lead;
+use App\Dto\SaveNotificationHistoryDto;
 use App\Services\Notification\NotificationServiceInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
-class CreateNotification implements ShouldQueue
+class SaveNotificationHistory implements ShouldQueue
 {
     use Queueable;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(private readonly CreateNotificationDto $dto)
+    public function __construct(private readonly SaveNotificationHistoryDto $dto)
     {
     }
 
@@ -24,6 +23,6 @@ class CreateNotification implements ShouldQueue
      */
     public function handle(NotificationServiceInterface $notificationService): void
     {
-        $notificationService->createNotification($this->dto);
+        $notificationService->saveNotificationHistory($this->dto);
     }
 }

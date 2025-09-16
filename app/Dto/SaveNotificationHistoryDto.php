@@ -2,7 +2,7 @@
 
 namespace App\Dto;
 
-class CreateNotificationDto
+class SaveNotificationHistoryDto
 {
     public function __construct(
         private readonly int    $userId,
