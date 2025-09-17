@@ -28,11 +28,6 @@ class DemandService implements DemandServiceInterface
     {
         try {
             $demand = Demand::create($validated);
-            CreateLeadFromDemand::dispatch($demand);
-            NotifyAdmins::dispatch(
-                template: MailServiceInterface::NEW_DEMAND,
-                params:   ['demand' => $demand]
-            );
             Bus::chain(
                 [
                     new CreateLeadFromDemand($demand),
@@ -157,4 +152,3 @@ class DemandService implements DemandServiceInterface
         Session::remove(self::TEMP_DEMAND_SESSION_KEY);
     }
 }
-
