@@ -2,9 +2,9 @@
 
 namespace App\Jobs;
 
+use App\Http\Middleware\ThrottleResend;
 use App\Mail\ContactMessageReceived;
 use App\Mail\NewDemand;
-use App\Mail\NewUser;
 use App\Mail\PendingSubcategoryCreated;
 use App\Models\User;
 use App\Services\Mail\MailServiceInterface;
@@ -22,15 +22,17 @@ class NotifyAdmins implements ShouldQueue
     {
     }
 
+
+    public function middleware(): array
+    {
+        return [new ThrottleResend()];
+    }
+
     /**
      * @throws TypeException
      */
     public function handle(): void
     {
-//        if (env('APP_ENV') === 'local' && $this->subject === 'We have a new user') {
-//            return;
-//        }
-
         /** @var User $admin */
         $admin = User::where('email', env('ADMIN_EMAIL'))->first();
 
