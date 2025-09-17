@@ -28,13 +28,20 @@ class DemandService implements DemandServiceInterface
     {
         try {
             $demand = Demand::create($validated);
-
             CreateLeadFromDemand::dispatch($demand);
             NotifyAdmins::dispatch(
                 template: MailServiceInterface::NEW_DEMAND,
                 params:   ['demand' => $demand]
             );
-
+            Bus::chain(
+                [
+                    new CreateLeadFromDemand($demand),
+                    new NotifyAdmins(
+                        template: MailServiceInterface::NEW_DEMAND,
+                        params:   ['demand' => $demand]
+                    ),
+                ]
+            )->dispatch();
         } catch (\Exception $e) {
             Log::error(sprintf('ERROR: could not create demand. Got: %s', $e->getMessage()));
 
