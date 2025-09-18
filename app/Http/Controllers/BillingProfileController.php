@@ -24,8 +24,6 @@ class BillingProfileController extends Controller
         $validated            = $request->validated();
         $user                 = $this->authUser();
         $validated['user_id'] = $user->id;
-
-
         BillingProfile::create($validated);
 
         return redirect()->route('pages.dashboard');

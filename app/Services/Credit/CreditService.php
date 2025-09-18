@@ -3,6 +3,8 @@
 namespace App\Services\Credit;
 
 use App\Models\Company;
+use App\Models\CreditsHistory;
+use App\Models\User;
 use App\Services\Bonus\BonusServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Purchase\PurchaseServiceInterface;
@@ -24,7 +26,7 @@ class CreditService implements CreditServiceInterface
     /**
      * @throws Exception
      */
-    public function pay(array $validated): void
+    public function payForLead(array $validated): void
     {
         $company = $this->authUserCompany();
 
@@ -52,5 +54,21 @@ class CreditService implements CreditServiceInterface
     public function getPurchasedCreditPack(int $amount): string
     {
         return self::PRICE_NAME_MAP[$amount];
+    }
+
+    public function createHistory(User $user, int $amount, string $reason, ?int $leadId = null): void
+    {
+        $existingHistory = $user->creditsHistory;
+        $balanceAfter    = $existingHistory->isEmpty() ? $amount : $existingHistory->last()->balance_after + $amount;
+
+        CreditsHistory::create(
+            [
+                'user_id'       => $user->id,
+                'lead_id'       => $leadId,
+                'amount'        => $amount,
+                'reason'        => $reason,
+                'balance_after' => $balanceAfter,
+            ]
+        );
     }
 }

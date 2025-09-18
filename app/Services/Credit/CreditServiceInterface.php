@@ -4,6 +4,7 @@ namespace App\Services\Credit;
 
 use App\Enums\Product;
 use App\Models\Company;
+use App\Models\User;
 
 interface CreditServiceInterface
 {
@@ -28,11 +29,13 @@ interface CreditServiceInterface
         self::CREDITS_PRICE_350 => Product::Pro_Pack->value,
     ];
 
-    public function pay(array $validated): void;
+    public function payForLead(array $validated): void;
 
     public function getCreditsAmount(int $price): int;
 
     public function addCredits(Company $company, int $amount): void;
 
     public function getPurchasedCreditPack(int $amount): string;
+
+    public function createHistory(User $user, int $amount, string $reason, ?int $leadId = null): void;
 }
