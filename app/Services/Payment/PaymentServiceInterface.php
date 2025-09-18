@@ -49,7 +49,7 @@ interface PaymentServiceInterface
 
     public function createPortalSession(User $user): Session;
 
-    public function executePayment(array $validated): array;
+    public function executePayment(array $data, string $productType): array;
 
     public function finishLeadPayment(PaymentIntent $paymentIntent, int $leadId): array;
 

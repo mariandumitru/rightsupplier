@@ -78,6 +78,18 @@ class Subcategory extends Model implements HasMedia
 
     public function displayDescription(): string
     {
+        if (is_null($this->description_ro) && is_null($this->description)) {
+            return '';
+        }
+
+        if (App::isLocale('ro') && !is_null($this->description_ro)) {
+            return '';
+        }
+
+        if (is_null($this->description)) {
+            return '';
+        }
+
         return App::isLocale('ro') ? $this->description_ro : $this->description;
     }
 }

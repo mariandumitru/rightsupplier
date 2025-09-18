@@ -12,6 +12,9 @@ enum Product: string
     case Lead_7_10 = "Lead 7-10";
     case Lead_OVER_10 = "Lead 10+";
 
+    case Credits = "Credits";
+    case Lead = "Lead";
+
     public static function allValues(): array
     {
         return [

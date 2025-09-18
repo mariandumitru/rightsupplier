@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CreditsAmount;
 use App\Models\Lead;
-use App\Services\Credit\CreditServiceInterface;
-use App\Services\Demand\DemandServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
 use Illuminate\Http\Request;
@@ -18,7 +17,7 @@ class CheckoutController extends Controller
     {
         $user          = $this->authUser();
         $price         = (int) $request->price;
-        $creditsAmount = CreditServiceInterface::PRICE_CREDITS_MAP[$price];
+        $creditsAmount = CreditsAmount::getByPrice($price);
 
         return view(
             'checkout.credits',

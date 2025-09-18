@@ -2,22 +2,19 @@
 
 namespace App\Services\Credit;
 
+use App\Enums\Bonus;
+use App\Enums\CreditsHistoryReasonType;
 use App\Models\Company;
 use App\Models\CreditsHistory;
 use App\Models\User;
-use App\Services\Bonus\BonusServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
-use App\Services\Purchase\PurchaseServiceInterface;
 use App\Traits\AuthUser;
 use Exception;
+use Illuminate\Support\Facades\Log;
 
 class CreditService implements CreditServiceInterface
 {
-    public function __construct(
-        private readonly LeadsServiceInterface    $leadsService,
-        private readonly PurchaseServiceInterface $purchaseService,
-        private readonly BonusServiceInterface    $bonusService,
-    )
+    public function __construct(private readonly LeadsServiceInterface $leadsService)
     {
     }
 
@@ -26,34 +23,88 @@ class CreditService implements CreditServiceInterface
     /**
      * @throws Exception
      */
-    public function payForLead(array $validated): void
+    public function payForLead(array $validated): array
     {
         $company = $this->authUserCompany();
+        $price   = $validated['price'];
 
-        if ($company->credits < $validated['price']) {
+        if ($company->credits < $price) {
             throw new Exception("You don't have enough credits to unlock this lead.");
         }
 
-        $company->subtractCredits($validated['price']);
+        $amountToSubtract = $price;
+        $bonusAmount      = 0;
+
+        if ($price > 10) {
+            $bonusAmount      = Bonus::getBySpentAmount($price);
+            $amountToSubtract = $price - $bonusAmount;
+        }
+
+        $company->subtractCredits($amountToSubtract);
 
         $this->leadsService->updateStatus($validated['lead_id']);
 
-        $this->bonusService->create($this->authUser()->id, $validated['lead_id'], $validated['price']);
+        return [
+            'spent_amount' => $price,
+            'bonus_amount' => $bonusAmount,
+        ];
     }
 
-    public function getCreditsAmount(int $price): int
+    public function handleSuccessfulCreditsPurchase(int $purchasedAmount): void
     {
-        return self::PRICE_CREDITS_MAP[$price];
+        $user    = $this->authUser();
+        $company = $this->authUserCompany();
+        $company->addCredits($purchasedAmount);
+
+        try {
+            $this->createHistory(
+                $user,
+                $purchasedAmount,
+                CreditsHistoryReasonType::Purchase->value
+            );
+        } catch (Exception $e) {
+            Log::error(sprintf('Create credits history failed : %s', $e->getMessage()));
+        }
     }
 
-    public function addCredits(Company $company, int $amount): void
+    public function createHistoryForLeadPurchaseWithCredits(int $spentAmount, int $bonusAmount): void
     {
-        $company->update(['credits' => $company->credits + $amount]);
+        $user = $this->authUser();
+
+        try {
+            $this->createHistory(
+                $user,
+                -$spentAmount,
+                CreditsHistoryReasonType::Purchase->value
+            );
+        } catch (Exception $e) {
+            Log::error(sprintf('Create credits history failed for spent amount: %s', $e->getMessage()));
+        }
+
+        try {
+            $this->createHistory(
+                $user,
+                $bonusAmount,
+                CreditsHistoryReasonType::getBonusReasonBySpentAmount($spentAmount),
+            );
+        } catch (Exception $e) {
+            Log::error(sprintf('Create credits history failed for bonus amount: %s', $e->getMessage()));
+        }
     }
 
-    public function getPurchasedCreditPack(int $amount): string
+    public function handleCreditsAllocationByRSAdmin(Company $company, int $allocatedAmount): void
     {
-        return self::PRICE_NAME_MAP[$amount];
+        $company->addCredits($allocatedAmount);
+
+        try {
+            $this->createHistory(
+                $company->user,
+                $allocatedAmount,
+                CreditsHistoryReasonType::AllocatedByAdmin->value
+            );
+        } catch (Exception $e) {
+            Log::error(sprintf('Create credits history failed for spent amount: %s', $e->getMessage()));
+        }
     }
 
     public function createHistory(User $user, int $amount, string $reason, ?int $leadId = null): void
