@@ -9,14 +9,15 @@ use Illuminate\Http\RedirectResponse;
 
 class CreditController extends Controller
 {
-    public function allocateCredit(
-        CreditServiceInterface $creditService,
-        AddCreditsRequest      $request
-    ): RedirectResponse
+    public function allocateCredit(AddCreditsRequest $request, CreditServiceInterface $service): RedirectResponse
     {
         $validated = $request->validated();
-        $company   = Company::findOrFail($validated['company_id']);
-        $creditService->addCredits($company, $validated['amount']);
+
+        /** @var Company $company */
+        $company = Company::findOrFail($validated['company_id']);
+        $amount  = $validated['amount'];
+
+        $service->handleCreditsAllocationByRSAdmin($company, $amount);
 
         return redirect()->back();
     }

@@ -12,6 +12,9 @@ enum Product: string
     case Lead_7_10 = "Lead 7-10";
     case Lead_OVER_10 = "Lead 10+";
 
+    case Credits = "Credits";
+    case Lead = "Lead";
+
     public static function allValues(): array
     {
         return [
@@ -36,6 +39,16 @@ enum Product: string
             self::Lead_7_10->value => self::getLeadSevenTen($data),
             self::Lead_OVER_10->value => self::getLeadOverTen($data),
             default => [],
+        };
+    }
+
+    public static function getLeadTypeByPrice(int $price): string
+    {
+        return match ($price) {
+            LeadPrice::Tier1->value => self::LEAD_1_3->value,
+            LeadPrice::Tier2->value => self::Lead_4_6->value,
+            LeadPrice::Tier3->value => self::Lead_7_10->value,
+            LeadPrice::Tier4->value => self::Lead_OVER_10->value,
         };
     }
 

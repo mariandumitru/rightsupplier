@@ -121,12 +121,14 @@ class Company extends Model
 
     public function subtractCredits(int $amount): void
     {
-        $this->update(['credits' => $this->credits - $amount]);
+        $currentBalance = $this->credits - $amount;
+        $this->update(['credits' => $currentBalance]);
     }
 
     public function addCredits(int $amount): void
     {
-        $this->update(['credits' => $this->credits + $amount]);
+        $currentBalance = $this->credits + $amount;
+        $this->update(['credits' => $currentBalance]);
     }
 
     public function isSameCompany(int $companyId): bool

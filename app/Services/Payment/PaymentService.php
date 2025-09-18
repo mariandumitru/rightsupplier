@@ -2,7 +2,12 @@
 
 namespace App\Services\Payment;
 
+use App\Enums\CreditsAmount;
+use App\Enums\CreditsPack;
+use App\Enums\LeadStatus;
+use App\Enums\Product;
 use App\Models\Company;
+use App\Models\Lead;
 use App\Models\User;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\File\FileServiceInterface;
@@ -125,25 +130,28 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         );
     }
 
-    public function executePayment(array $validated): array
+    /**
+     * @throws ApiErrorException
+     */
+    public function executePayment(array $data, string $productType): array
     {
-        $paymentIntent = $this->createPaymentIntent($validated);
+        $paymentIntent = $this->createPaymentIntent($data);
 
         switch ($paymentIntent->status) {
             case PaymentIntent::STATUS_REQUIRES_ACTION:
                 session()->flash('trigger_3d_secure', $paymentIntent->client_secret);
 
-                if ($validated['purchase_type'] === 'leads') {
+                if ($productType === Product::Lead->value) {
                     return [
                         'route'   => 'lead.checkout',
-                        'params'  => ['lead' => $validated['lead_id']],
+                        'params'  => ['lead' => $data['lead_id']],
                         'with'    => 'price',
                         'message' => 'Payment intent needs additional action to be finished.',
                     ];
                 }
 
-                if ($validated['purchase_type'] === 'credits') {
-                    $price = $validated['price'];
+                if ($productType === Product::Credits->value) {
+                    $price = $data['price'];
 
                     return [
                         'route'   => 'credits.checkout',
@@ -153,8 +161,9 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 }
             case PaymentIntent::STATUS_SUCCEEDED:
                 $this->retrievePaymentMethod($paymentIntent->payment_method);
-                if ($validated['purchase_type'] === 'leads') {
-                    $this->leadsService->updateStatus($validated['lead_id']);
+                if ($productType === Product::Lead->value) {
+                    $lead = Lead::find($data['lead_id']);
+                    $lead->update(['status' => LeadStatus::Unlocked->value]);
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     $route = 'leads.unlocked.index';
@@ -171,13 +180,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                     ];
                 }
 
-                if ($validated['purchase_type'] === 'credits') {
-                    $price  = $validated['price'];
-                    $amount = $this->creditService->getCreditsAmount($price);
-                    $this->creditService->addCredits($this->authUserCompany(), $amount);
-
+                if ($productType === Product::Credits->value) {
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
-
                     return [
                         'route'   => 'leads.unlocked.index',
                         'with'    => 'success',
@@ -206,7 +210,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     public function finishLeadPayment(PaymentIntent $paymentIntent, int $leadId): array
     {
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
-            $this->leadsService->updateStatus($leadId);
+            $lead = Lead::find($leadId);
+            $lead->update(['status' => LeadStatus::Unlocked->value]);
 
             //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
@@ -227,9 +232,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     public function finishCreditPayment(PaymentIntent $paymentIntent): array
     {
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
-            $company = $this->authUserCompany();
-            $amount  = $this->getCreditsAmount($paymentIntent->amount / 100);
-            $this->creditService->addCredits($company, $amount);
             $this->retrievePaymentMethod($paymentIntent->payment_method);
 
             return [
@@ -252,8 +254,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     private function createIntent(User $stripeCustomer, array $validated): PaymentIntent
     {
         $description = $validated['purchase_type'] === 'credits' ?
-            $this->creditService->getPurchasedCreditPack($validated['price']) :
-            $this->leadsService->getPurchasedLeadType($validated['price']);
+            CreditsPack::getByPrice($validated['price']) :
+            Product::getLeadTypeByPrice($validated['price']);
 
         return $this->stripeClient->paymentIntents->create(
             [

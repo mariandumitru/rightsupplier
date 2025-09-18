@@ -21,10 +21,10 @@
                             </div>
                             <div class="p-4 md:p-5">
                                 <h2 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                    <x-highlight :text="$category->displayName()" :keyword="$keyword"/>
+                                    <x-highlight :text="$category->displayName()" :keyword="$keyword" />
                                 </h2>
                                 <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
-                                    <x-highlight :text="$category->displayDescription()" :keyword="$keyword"/>
+                                    <x-highlight :text="$category->displayDescription()" :keyword="$keyword" />
                                 </p>
                             </div>
                         </a>
@@ -43,7 +43,8 @@
                 </h2>
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
                     @foreach($subcatCollection as $subcategory)
-                        <div class="group block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <div
+                            class="group block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <div class="aspect-w-16 aspect-h-9">
                                 <img class="w-full h-full object-cover"
                                      src="{{ url($subcategory->image_url ?? '/images/placeholder.png') }}"
@@ -51,10 +52,10 @@
                             </div>
                             <div class="p-4 md:p-5">
                                 <h3 class="text-gray-900 dark:text-white text-base md:text-lg font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                    <x-highlight :text="$subcategory->displayName()" :keyword="$keyword"/>
+                                    <x-highlight :text="$subcategory->displayName()" :keyword="$keyword" />
                                 </h3>
                                 <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400 line-clamp-2">
-                                    <x-highlight :text="$subcategory->displayDescription()" :keyword="$keyword"/>
+                                    <x-highlight :text="$subcategory->displayDescription()" :keyword="$keyword" />
                                 </p>
                             </div>
                         </div>

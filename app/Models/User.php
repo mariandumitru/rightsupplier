@@ -30,6 +30,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Collection          $settings
  * @property string|null         $deleted_at
  * @property BillingProfile|null $billingProfile
+ * @property Collection          $creditsHistory
  * @method static create(array $validated)
  */
 class User extends Authenticatable implements HasMedia
@@ -142,5 +143,10 @@ class User extends Authenticatable implements HasMedia
     public static function admin(): ?User
     {
         return User::where('email', env('ADMIN_EMAIL'))->first();
+    }
+
+    public function creditsHistory(): HasMany
+    {
+        return $this->hasMany(CreditsHistory::class);
     }
 }
