@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\MatchType;
 use App\Models\Category;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Pages\PagesServiceInterface;
@@ -71,7 +72,7 @@ class PagesController extends Controller
 
     public function showLeadCost(): View
     {
-        $pricing = LeadsServiceInterface::MATCH_PRICE_MAP;
+        $pricing = MatchType::getMatchPriceMap();
 
         return view('pages.lead_cost', ['pricing' => $pricing]);
     }

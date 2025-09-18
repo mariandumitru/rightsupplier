@@ -1,12 +1,11 @@
 <?php
 
-use App\Services\Lead\LeadsServiceInterface;
+use App\Enums\LeadStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -16,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('company_id');
             $table->foreignId('demand_id');
-            $table->string('status')->default(LeadsServiceInterface::STATUS_LEAD_LOCKED);
+            $table->string('status')->default(LeadStatus::Locked->value);
             $table->timestamps();
         });
     }

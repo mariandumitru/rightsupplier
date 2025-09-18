@@ -4,8 +4,10 @@ namespace App\Services\Payment;
 
 use App\Enums\CreditsAmount;
 use App\Enums\CreditsPack;
+use App\Enums\LeadStatus;
 use App\Enums\Product;
 use App\Models\Company;
+use App\Models\Lead;
 use App\Models\User;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\File\FileServiceInterface;
@@ -160,7 +162,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             case PaymentIntent::STATUS_SUCCEEDED:
                 $this->retrievePaymentMethod($paymentIntent->payment_method);
                 if ($productType === Product::Lead->value) {
-                    $this->leadsService->updateStatus($data['lead_id']);
+                    $lead = Lead::find($data['lead_id']);
+                    $lead->update(['status' => LeadStatus::Unlocked->value]);
                     //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
                     $route = 'leads.unlocked.index';
@@ -207,7 +210,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     public function finishLeadPayment(PaymentIntent $paymentIntent, int $leadId): array
     {
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
-            $this->leadsService->updateStatus($leadId);
+            $lead = Lead::find($leadId);
+            $lead->update(['status' => LeadStatus::Unlocked->value]);
 
             //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
@@ -251,7 +255,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     {
         $description = $validated['purchase_type'] === 'credits' ?
             CreditsPack::getByPrice($validated['price']) :
-            $this->leadsService->getPurchasedLeadType($validated['price']);
+            Product::getLeadTypeByPrice($validated['price']);
 
         return $this->stripeClient->paymentIntents->create(
             [

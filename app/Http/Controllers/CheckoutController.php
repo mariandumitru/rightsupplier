@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CreditsAmount;
+use App\Enums\LeadPrice;
 use App\Models\Lead;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
@@ -29,12 +30,9 @@ class CheckoutController extends Controller
         );
     }
 
-    public function showLeadCheckout(
-        LeadsServiceInterface $leadsService,
-        Lead                  $lead
-    ): View
+    public function showLeadCheckout(Lead $lead): View
     {
-        $price            = $leadsService->getPricePerTier($lead->demands->count());
+        $price            = LeadPrice::getPricePerTier($lead->demands->count());
         $subCategoriesIds = $lead->subcategories()->pluck('id');
 
         return view(

@@ -3,6 +3,7 @@
 namespace App\Services\Lead;
 
 use App\Dto\SaveNotificationHistoryDto;
+use App\Enums\LeadPrice;
 use App\Enums\LeadStatus;
 use App\Enums\NotificationHistoryType;
 use App\Jobs\SaveNotificationHistory;
@@ -156,7 +157,7 @@ class LeadsService implements LeadsServiceInterface
                          ->paginate(20);
 
         $leads->getCollection()->transform(function (Lead $lead) {
-            $cost              = $this->getPricePerTier($lead->demands_count);
+            $cost              = LeadPrice::getPricePerTier($lead->demands_count);
             $lead->price       = $cost;
             $lead->creditsCost = $cost;
 
@@ -164,12 +165,6 @@ class LeadsService implements LeadsServiceInterface
         });
 
         return $leads;
-    }
-
-    public function updateStatus(int $leadId): void
-    {
-        $lead = Lead::find($leadId);
-        $lead->update(['status' => LeadsServiceInterface::STATUS_LEAD_UNLOCKED]);
     }
 
     public function deleteDemandFromLeads(int $demandId): void
@@ -184,18 +179,6 @@ class LeadsService implements LeadsServiceInterface
         } catch (\Exception $e) {
             Log::error('Unable to delete demands from leads: ' . $e->getMessage());
         }
-
-    }
-
-    public function getPricePerTier(int $categoriesCount): int
-    {
-        return match (true) {
-            $categoriesCount >= 1 && $categoriesCount <= 3 => 10,
-            $categoriesCount >= 4 && $categoriesCount <= 6 => 18,
-            $categoriesCount >= 7 && $categoriesCount <= 10 => 25,
-            $categoriesCount >= 11 => 30,
-            default => 0,
-        };
     }
 
     public function checkIfTempOfferingCouldHaveLeads(Collection $tempOfferings): bool
@@ -210,11 +193,6 @@ class LeadsService implements LeadsServiceInterface
         }
 
         return false;
-    }
-
-    public function getPurchasedLeadType(int $amount): string
-    {
-        return self::PRICE_NAME_MAP[$amount];
     }
 
     private function getLeadsByDemandId(int $demandId): ?Collection

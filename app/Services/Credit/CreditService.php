@@ -4,8 +4,10 @@ namespace App\Services\Credit;
 
 use App\Enums\Bonus;
 use App\Enums\CreditsHistoryReasonType;
+use App\Enums\LeadStatus;
 use App\Models\Company;
 use App\Models\CreditsHistory;
+use App\Models\Lead;
 use App\Models\User;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Traits\AuthUser;
@@ -42,7 +44,8 @@ class CreditService implements CreditServiceInterface
 
         $company->subtractCredits($amountToSubtract);
 
-        $this->leadsService->updateStatus($validated['lead_id']);
+        $lead = Lead::find($validated['lead_id']);
+        $lead->update(['status' => LeadStatus::Unlocked->value]);
 
         return [
             'spent_amount' => $price,
