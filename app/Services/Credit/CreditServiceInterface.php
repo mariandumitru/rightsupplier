@@ -13,7 +13,7 @@ interface CreditServiceInterface
 
     public function handleSuccessfulCreditsPurchase(int $purchasedAmount): void;
 
-    public function createHistoryForLeadPurchaseWithCredits(int $spentAmount, int $bonusAmount): void;
+    public function createHistoryForLeadPurchaseWithCredits(int $spentAmount, int $bonusAmount = 0): void;
 
     public function handleCreditsAllocationByRSAdmin(Company $company, int $allocatedAmount): void;
 }

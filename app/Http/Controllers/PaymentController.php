@@ -173,7 +173,12 @@ class PaymentController extends Controller
         $spentAmount = $creditsData['spent_amount'];
         $bonusAmount = $creditsData['bonus_amount'];
 
-        $creditService->createHistoryForLeadPurchaseWithCredits($spentAmount, $bonusAmount);
+        try {
+            $creditService->createHistoryForLeadPurchaseWithCredits($spentAmount, $bonusAmount);
+        } catch (\Exception $e) {
+            Log::error(sprintf('Create credits history failed: %s', $e->getMessage()));
+        }
+
 
         return redirect()->route('leads.unlocked.index');
     }

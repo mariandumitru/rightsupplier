@@ -70,28 +70,22 @@ class CreditService implements CreditServiceInterface
         }
     }
 
-    public function createHistoryForLeadPurchaseWithCredits(int $spentAmount, int $bonusAmount): void
+    public function createHistoryForLeadPurchaseWithCredits(int $spentAmount, int $bonusAmount = 0): void
     {
         $user = $this->authUser();
 
-        try {
-            $this->createHistory(
-                $user,
-                -$spentAmount,
-                CreditsHistoryReasonType::Purchase->value
-            );
-        } catch (Exception $e) {
-            Log::error(sprintf('Create credits history failed for spent amount: %s', $e->getMessage()));
-        }
+        $this->createHistory(
+            $user,
+            -$spentAmount,
+            CreditsHistoryReasonType::Purchase->value
+        );
 
-        try {
+        if ($bonusAmount > 0) {
             $this->createHistory(
                 $user,
                 $bonusAmount,
                 CreditsHistoryReasonType::getBonusReasonBySpentAmount($spentAmount),
             );
-        } catch (Exception $e) {
-            Log::error(sprintf('Create credits history failed for bonus amount: %s', $e->getMessage()));
         }
     }
 

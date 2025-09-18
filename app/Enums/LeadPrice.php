@@ -12,11 +12,10 @@ enum LeadPrice: int
     public static function getPricePerTier(int $subcategoriesCount): int
     {
         return match (true) {
-            $subcategoriesCount >= 1 && $subcategoriesCount <= 3 => self::Tier1,
-            $subcategoriesCount >= 4 && $subcategoriesCount <= 6 => self::Tier2,
-            $subcategoriesCount >= 7 && $subcategoriesCount <= 10 => self::Tier3,
-            $subcategoriesCount >= 11 => self::Tier4,
-            default => 0,
+            $subcategoriesCount >= 1 && $subcategoriesCount <= 3 => self::Tier1->value,
+            $subcategoriesCount >= 4 && $subcategoriesCount <= 6 => self::Tier2->value,
+            $subcategoriesCount >= 7 && $subcategoriesCount <= 10 => self::Tier3->value,
+            $subcategoriesCount >= 11 => self::Tier4->value,
         };
     }
 }
