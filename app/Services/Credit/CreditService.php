@@ -45,11 +45,11 @@ class CreditService implements CreditServiceInterface
         $company->subtractCredits($amountToSubtract);
 
         $leadId = $validated['lead_id'];
-        $lead   = Lead::find($validated['lead_id']);
+        $lead   = Lead::find($leadId);
         $lead->update(['status' => LeadStatus::Unlocked->value]);
 
         return [
-            'lead_id'      => $lead,
+            'lead_id'      => $leadId,
             'spent_amount' => $price,
             'bonus_amount' => $bonusAmount,
         ];
