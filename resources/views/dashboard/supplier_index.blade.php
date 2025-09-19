@@ -21,46 +21,46 @@
             <div class="flex justify-center">
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-4 justify-items-center">
                     <x-dashboard-card
-                        title="{{ __('dashboard.my_company') }}"
-                        description="{{ __('dashboard.company_description') }}"
-                        linkUrl="{{ is_null($company) ? route('companies.create') : route('company.show', ['id' => $company->id]) }}"
-                        linkText="{{ is_null($company) ? __('company.add_company_details') : __('dashboard.see_more') }}"
+                            title="{{ __('dashboard.my_company') }}"
+                            description="{{ __('dashboard.company_description') }}"
+                            linkUrl="{{ is_null($company) ? route('companies.create') : route('company.show', ['id' => $company->id]) }}"
+                            linkText="{{ is_null($company) ? __('company.add_company_details') : __('dashboard.see_more') }}"
                     />
 
                     <x-dashboard-card
-                        title="{{ __('dashboard.my_products_and_services') }}"
-                        description="{{ is_null($company) ? __('dashboard.no_company_offerings') : __('dashboard.offerings_description') }}"
-                        linkUrl="{{ is_null($company) ? '#' : route('offerings.index') }}"
-                        linkText="{{ is_null($company) ? '' : __('dashboard.see_more') }}"
+                            title="{{ __('dashboard.my_products_and_services') }}"
+                            description="{{ is_null($company) ? __('dashboard.no_company_offerings') : __('dashboard.offerings_description') }}"
+                            linkUrl="{{ is_null($company) ? '#' : route('offerings.index') }}"
+                            linkText="{{ is_null($company) ? '' : __('dashboard.see_more') }}"
                     />
 
                     <x-dashboard-card
-                        title="{{ __('dashboard.my_leads') }}"
-                        description="{{ is_null($company) ? __('dashboard.no_company_leads') : __('dashboard.leads_description') }}"
-                        linkUrl="{{ is_null($company) ? '#' : route('leads.locked.index') }}"
-                        linkText="{{ is_null($company) ? '' : __('dashboard.see_more') }}"
+                            title="{{ __('dashboard.my_leads') }}"
+                            description="{{ is_null($company) ? __('dashboard.no_company_leads') : __('dashboard.leads_description') }}"
+                            linkUrl="{{ is_null($company) ? '#' : route('leads.locked.index') }}"
+                            linkText="{{ is_null($company) ? '' : __('dashboard.see_more') }}"
                     />
 
                     <x-dashboard-card
-                        title="{{ __('dashboard.top_up_credit') }}"
-                        description="{{ is_null($company) ? __('dashboard.no_company_credits_bonus') : __('dashboard.top_up_credit_description') }}"
-                        linkUrl="{{ is_null($company) ? '#' : route('pages.credits') }}"
-                        linkText="{{ is_null($company) ? __('dashboard.no_company_leads') : __('dashboard.see_more') }}"
+                            title="{{ __('dashboard.top_up_credit') }}"
+                            description="{{ is_null($company) ? __('dashboard.no_company_credits_bonus') : __('dashboard.top_up_credit_description') }}"
+                            linkUrl="{{ is_null($company) ? '#' : route('pages.credits') }}"
+                            linkText="{{ is_null($company) ? __('dashboard.no_company_leads') : __('dashboard.see_more') }}"
                     />
 
                     @if($company)
                         <x-dashboard-card
-                            title="{{ __('dashboard.credits_history') }}"
-                            description="{{  __('dashboard.credits_history_description') }}"
-                            linkUrl="{{ route('user.credits-history') }}"
-                            linkText="{{ __('dashboard.see_more') }}"
+                                title="{{ __('dashboard.credits_history') }}"
+                                description="{{  __('dashboard.credits_history_description') }}"
+                                linkUrl="{{ route('user.credits-history') }}"
+                                linkText="{{ __('dashboard.see_more') }}"
                         />
 
                         <x-dashboard-card
-                            title="{{ __('dashboard.my_transactions') }}"
-                            description="{{  __('dashboard.my_transactions_description') }}"
-                            linkUrl="{{ route('purchases.index') }}"
-                            linkText="{{ __('dashboard.see_more') }}"
+                                title="{{ __('dashboard.my_transactions') }}"
+                                description="{{  __('dashboard.my_transactions_description') }}"
+                                linkUrl="{{ route('user.transactions-history') }}"
+                                linkText="{{ __('dashboard.see_more') }}"
                         />
                     @endif
                 </div>

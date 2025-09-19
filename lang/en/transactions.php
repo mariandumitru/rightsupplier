@@ -16,4 +16,8 @@ return [
     'categories'            => 'Categories',
     'credit_pack'           => 'Credit Pack',
     'currency'              => 'Currency',
+    'transactions_history'  => 'Transactions History',
+    'date'                  => 'Date',
+    'rows'                  => 'Rows',
+    'demand'                => 'Demand',
 ];

@@ -10,6 +10,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SectionController;
+use App\Http\Controllers\TransactionsHistoryController;
 use App\Http\Middleware\RedirectIfUserNotAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,9 @@ Route::group(
         Route::patch('add-credit', [CreditController::class, 'allocateCredit'])->name('admin.users.add-credits');
         Route::get('{user}/credits-history', [CreditsHistoryController::class, 'adminIndex'])
              ->name('admin.users.credits-history');
+
+        Route::get('{user}/transactions-history', [TransactionsHistoryController::class, 'adminIndex'])
+             ->name('admin.users.transactions-history');
 
         Route::get('invoices/create', [InvoiceController::class, 'createForSpv'])->name('invoice.create-for-spv');
         Route::post('invoices/call-oblio', [InvoiceController::class, 'createInvoice'])->name('invoice.call-oblio');

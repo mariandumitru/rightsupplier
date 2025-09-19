@@ -171,12 +171,17 @@
                                         @if($user->company)
                                             <button wire:click="openAddCreditsModal({{ $user->id }})" type="button"
                                                     class="p-2 text-green-500 bg-green-100 hover:bg-green-200 dark:bg-green-800 dark:text-green-200 dark:hover:bg-green-700 rounded-lg"
-                                                    title="Add Credits">💳
+                                                    title="Add Credits">💰
                                             </button>
                                             <a href="{{ route('admin.users.credits-history', ['user' => $user->id]) }}"
                                                class="p-2 text-amber-600 bg-amber-100 hover:bg-amber-200 dark:bg-amber-800 dark:text-amber-200 dark:hover:bg-amber-700 rounded-lg"
                                                title="Credits History">
                                                 🧾
+                                            </a>
+                                            <a href="{{ route('admin.users.transactions-history', ['user' => $user->id]) }}"
+                                               class="p-2 text-amber-600 bg-amber-100 hover:bg-amber-200 dark:bg-amber-800 dark:text-amber-200 dark:hover:bg-amber-700 rounded-lg"
+                                               title="Transactions History">
+                                                💳
                                             </a>
                                         @endif
 
