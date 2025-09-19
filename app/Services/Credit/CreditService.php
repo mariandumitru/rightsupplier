@@ -44,10 +44,12 @@ class CreditService implements CreditServiceInterface
 
         $company->subtractCredits($amountToSubtract);
 
-        $lead = Lead::find($validated['lead_id']);
+        $leadId = $validated['lead_id'];
+        $lead   = Lead::find($validated['lead_id']);
         $lead->update(['status' => LeadStatus::Unlocked->value]);
 
         return [
+            'lead_id'      => $lead,
             'spent_amount' => $price,
             'bonus_amount' => $bonusAmount,
         ];
@@ -70,7 +72,7 @@ class CreditService implements CreditServiceInterface
         }
     }
 
-    public function createHistoryForLeadPurchaseWithCredits(int $spentAmount, int $bonusAmount = 0): void
+    public function createHistoryForLeadPurchaseWithCredits(int $leadId, int $spentAmount, int $bonusAmount = 0): void
     {
         $user = $this->authUser();
 

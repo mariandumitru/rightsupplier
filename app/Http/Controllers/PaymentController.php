@@ -170,11 +170,12 @@ class PaymentController extends Controller
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage() . $e->getTraceAsString()]);
         }
 
+        $leadId      = $creditsData['lead_id'];
         $spentAmount = $creditsData['spent_amount'];
         $bonusAmount = $creditsData['bonus_amount'];
 
         try {
-            $creditService->createHistoryForLeadPurchaseWithCredits($spentAmount, $bonusAmount);
+            $creditService->createHistoryForLeadPurchaseWithCredits($leadId, $spentAmount, $bonusAmount);
         } catch (\Exception $e) {
             Log::error(sprintf('Create credits history failed: %s', $e->getMessage()));
         }

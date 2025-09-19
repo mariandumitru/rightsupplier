@@ -65,7 +65,7 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-center">
                             @if($row->lead)
-                                #{{ $row->lead->id }}
+                                {{ $row->lead->buyer->name }}
                             @else
                                 <span class="text-gray-400 dark:text-gray-500">—</span>
                             @endif
