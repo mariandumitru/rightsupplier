@@ -77,7 +77,7 @@ class CreditService implements CreditServiceInterface
         $this->createHistory(
             $user,
             -$spentAmount,
-            CreditsHistoryReasonType::Purchase->value
+            CreditsHistoryReasonType::Spend->value
         );
 
         if ($bonusAmount > 0) {
