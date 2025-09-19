@@ -30,9 +30,11 @@ return [
     'no_company_credits_bonus'                => sprintf("Adaugă datele companiei și obține un bonus de %d credite.", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'no_company_demands'                      => "Vei putea accesa pagina de cereri după ce îți vei adăuga datele companiei.",
     'back_to_dashboard'                       => 'Înapoi la dashboard',
-    'bonus_credits'                           => 'Credite bonus',
-    'bonus_credit_description'                => 'Vizualizează-ți creditele bonus și folosește-le pentru a contacta lead-uri',
-    'my_account'                              => 'Contul meu',
-    'welcome_back'                            => "Bine ai revenit, :name",
-    'see_more'                                => 'Vezi detalii',
+
+    'credits_history'          => 'Istoricul creditelor',
+    'credits_history_description' => 'Vizualizează-ți istoricul achizițiilor și utilizării creditelor',
+
+    'my_account'   => 'Contul meu',
+    'welcome_back' => "Bine ai revenit, :name",
+    'see_more'     => 'Vezi detalii',
 ];

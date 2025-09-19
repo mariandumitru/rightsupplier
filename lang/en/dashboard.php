@@ -29,11 +29,13 @@ return [
     'no_company_credits_bonus'                => sprintf("Add your company details and get your %d credits signup bonus", CampaignServiceInterface::FIRST_OFFER_FREE_CREDITS_COUNT),
     'no_company_demands'                      => "You will be able to manage your demands once you add your company details",
     'back_to_dashboard'                       => 'back to dashboard',
-    'bonus_credits'                           => 'Bonus Credits',
-    'bonus_credit_description'                => 'See your bonus credits and use them to connect with leads',
-    'my_account'                              => 'My account',
-    'welcome_back'                            => "Welcome back, :name",
-    'account'                                 => ":name's account",
-    'see_more'                                => 'See more',
+
+    'credits_history'          => 'Credits history',
+    'credits_history_description' => 'View your credits purchase and usage history',
+
+    'my_account'   => 'My account',
+    'welcome_back' => "Welcome back, :name",
+    'account'      => ":name's account",
+    'see_more'     => 'See more',
 ];
 
