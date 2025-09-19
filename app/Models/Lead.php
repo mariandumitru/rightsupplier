@@ -48,6 +48,28 @@ class Lead extends Model
             ->values();
     }
 
+    public function getSubcategoriesNames(): string
+    {
+        $subcategoriesNames = $this->demands
+            ->map(fn($d) => $d->subcategory?->displayName())
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        return implode(', ', $subcategoriesNames);
+    }
+
+    public function getDemandsDescriptions(): array
+    {
+        return $this->demands
+            ->pluck('description')
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+    }
+
     public function purchases(): HasMany
     {
         return $this->hasMany(Purchase::class);

@@ -149,4 +149,9 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->hasMany(CreditsHistory::class);
     }
+
+    public function transaction(): HasMany
+    {
+        return $this->hasMany(TransactionsHistory::class);
+    }
 }

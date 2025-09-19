@@ -2,15 +2,14 @@
 
 namespace App\Services\Payment;
 
-use App\Enums\CreditsAmount;
 use App\Enums\CreditsPack;
 use App\Enums\LeadStatus;
+use App\Enums\LeadType;
 use App\Enums\Product;
 use App\Models\Company;
 use App\Models\Lead;
 use App\Models\User;
 use App\Services\Credit\CreditServiceInterface;
-use App\Services\File\FileServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Purchase\PurchaseServiceInterface;
 use App\Services\Stripe\StripeService;
@@ -27,7 +26,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
 
     public function __construct(
         private readonly LeadsServiceInterface    $leadsService,
-        private readonly FileServiceInterface     $fileService,
         private readonly PurchaseServiceInterface $purchaseService,
         private readonly CreditServiceInterface   $creditService,
     )
@@ -40,12 +38,12 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     /**
      * @throws ApiErrorException
      */
-    public function createPaymentIntent(array $validated): PaymentIntent
+    public function createPaymentIntent(array $validated, string $productType): PaymentIntent
     {
         $user           = $this->authUser();
         $stripeCustomer = $this->createStripeCustomer($user);
 
-        return $this->createIntent($stripeCustomer, $validated);
+        return $this->createIntent($stripeCustomer, $validated, $productType);
     }
 
     public function addCredits(Company $company, int $amount): void
@@ -74,52 +72,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         return $this->stripeClient->paymentMethods->retrieve($id);
     }
 
-    /**
-     * @throws ApiErrorException
-     * @throws Exception
-     */
-    public function createInvoice(User $user, PaymentIntent $paymentIntent, string $productName): void
-    {
-        $product = $this->stripeClient
-            ->products
-            ->create(
-                [
-                    'name' => $productName . '-test',
-                ]
-            );
-
-        $price = $this->stripeClient
-            ->prices
-            ->create(
-                [
-                    'product'     => $product->id,
-                    'unit_amount' => $paymentIntent->amount,
-                    'currency'    => 'eur',
-                ]
-            );
-
-        $invoice = $this->stripeClient
-            ->invoices
-            ->create(
-                [
-                    'customer'          => $user->stripe_id,
-                    'auto_advance'      => false,
-                    'collection_method' => 'charge_automatically',
-                    'currency'          => 'eur',
-                ]
-            );
-
-        $this->stripeClient
-            ->invoiceItems
-            ->create(
-                [
-                    'customer' => $user->stripe_id,
-                    'price'    => $price->id,
-                    'invoice'  => $invoice->id,
-                ]
-            );
-    }
-
     public function createPortalSession(User $user): Session
     {
         return $this->stripeClient->billingPortal->sessions->create(
@@ -135,7 +87,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
      */
     public function executePayment(array $data, string $productType): array
     {
-        $paymentIntent = $this->createPaymentIntent($data);
+        $paymentIntent = $this->createPaymentIntent($data, $productType);
 
         switch ($paymentIntent->status) {
             case PaymentIntent::STATUS_REQUIRES_ACTION:
@@ -164,8 +116,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                 if ($productType === Product::Lead->value) {
                     $lead = Lead::find($data['lead_id']);
                     $lead->update(['status' => LeadStatus::Unlocked->value]);
-                    //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
-
                     $route = 'leads.unlocked.index';
 
                     if (!$this->authUser()->billingProfile()->exists()) {
@@ -176,24 +126,17 @@ class PaymentService extends StripeService implements PaymentServiceInterface
                         'route'   => $route,
                         'params'  => [],
                         'with'    => 'success',
-                        'message' => 'Credits purchased successfully.',
+                        'message' => 'Lead purchased successfully.',
                     ];
                 }
 
                 if ($productType === Product::Credits->value) {
-                    //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
                     return [
-                        'route'   => 'leads.unlocked.index',
+                        'route'   => 'pages.dashboard',
                         'with'    => 'success',
                         'message' => 'Credits purchased successfully.',
                     ];
                 }
-
-                return [
-                    'route'   => 'leads.unlocked.index',
-                    'with'    => 'success',
-                    'message' => 'Payment made successfully.',
-                ];
 
             default:
                 return [
@@ -212,8 +155,6 @@ class PaymentService extends StripeService implements PaymentServiceInterface
         if ($paymentIntent->status === PaymentIntent::STATUS_SUCCEEDED) {
             $lead = Lead::find($leadId);
             $lead->update(['status' => LeadStatus::Unlocked->value]);
-
-            //$this->fileService->generateInvoicePdf($paymentIntent, $paymentMethod);
 
             return [
                 'route'   => 'leads.unlocked.index',
@@ -235,7 +176,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $this->retrievePaymentMethod($paymentIntent->payment_method);
 
             return [
-                'route'   => 'leads.locked.index',
+                'route'   => 'pages.dashboard',
                 'with'    => 'success',
                 'message' => 'Credits purchased successfully.',
             ];
@@ -251,11 +192,11 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     /**
      * @throws ApiErrorException
      */
-    private function createIntent(User $stripeCustomer, array $validated): PaymentIntent
+    private function createIntent(User $stripeCustomer, array $validated, string $productType): PaymentIntent
     {
-        $description = $validated['purchase_type'] === 'credits' ?
+        $description = $productType === Product::Credits->value ?
             CreditsPack::getByPrice($validated['price']) :
-            Product::getLeadTypeByPrice($validated['price']);
+            LeadType::getByPrice($validated['price']);
 
         return $this->stripeClient->paymentIntents->create(
             [

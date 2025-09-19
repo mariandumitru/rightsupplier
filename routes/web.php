@@ -15,6 +15,7 @@ use App\Http\Controllers\PendingSubcategoryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\TransactionsHistoryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -77,6 +78,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('credits-history', [CreditsHistoryController::class, 'index'])
          ->name('user.credits-history');
+
+    Route::get('transactions-history', [TransactionsHistoryController::class, 'index'])
+         ->name('user.transactions-history');
 
     require __DIR__ . '/opportunities.php';
 
