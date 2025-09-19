@@ -4,12 +4,9 @@ namespace App\Console\Commands;
 
 use App\Enums\CreditsHistoryReasonType;
 use App\Enums\PaymentType;
-use App\Models\CreditsHistory;
 use App\Models\Purchase;
-use App\Services\Credit\CreditServiceInterface;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class ImportCreditsHistoryFromPurchases extends Command
 {
