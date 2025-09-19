@@ -4,9 +4,9 @@ namespace App\Enums;
 
 enum CreditsPack: string
 {
-    case Starter = 'Growth Pack';
-    case Growth = 'Pro Pack';
-    case Pro = 'Starter Pack';
+    case Starter = 'Starter Pack';
+    case Growth = 'Growth Pack';
+    case Pro = 'Pro Pack';
 
     public static function getByPrice(int $price): string
     {

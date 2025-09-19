@@ -2,21 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Dto\TransactionsHistoryDto;
 use App\Enums\CreditsAmount;
-use App\Enums\Currency;
-use App\Enums\LeadPrice;
-use App\Enums\LeadType;
-use App\Enums\PaymentType;
 use App\Enums\Product;
+use App\Factories\TransactionsHistoryDtoFactory;
 use App\Http\Requests\PayPerLeadRequest;
 use App\Http\Requests\PayWithCreditsRequest;
 use App\Http\Requests\PayForCreditsRequest;
 use App\Services\Credit\CreditServiceInterface;
+use App\Services\Log\PaymentLoggerInterface;
 use App\Services\Payment\PaymentServiceInterface;
 use App\Services\Transaction\TransactionsHistoryServiceInterface;
 use App\Traits\AuthUser;
-use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,7 +27,8 @@ class PaymentController extends Controller
     public function payForLead(
         PayPerLeadRequest                   $request,
         PaymentServiceInterface             $paymentService,
-        TransactionsHistoryServiceInterface $transactionsHistoryService
+        TransactionsHistoryServiceInterface $transactionsHistoryService,
+        PaymentLoggerInterface              $logger
     ): RedirectResponse|View
     {
         $user      = $this->authUser();
@@ -44,19 +41,22 @@ class PaymentController extends Controller
                 return redirect()->route('billing-profile.create');
             }
         } catch (CardException $ce) {
-            $this->logCardExceptionError($ce, $validated, $user->id);
+            $logger->logCardExceptionError($ce, $validated, $user->id);
 
-            return view('errors.payments.fail', ['error' => $this->getCardDeclinedErrorMessage($ce)]);
+            return view('errors.payments.fail', ['error' => $logger->getCardDeclinedErrorMessage($ce)]);
         } catch (Exception $e) {
-            $this->logPaymentError($e, $validated, $user->id);
+            $logger->logPaymentError($e, $validated, $user->id);
 
             return view('errors.payments.fail', ['error' => __('payment.something_wrong')]);
         }
 
         try {
-            $transactionsHistoryDto = $this->buildTransactionsHistoryDtoForLead($validated['lead_id'], $validated['price']);
+            $userId                 = $this->authUser()->id;
+            $leadId                 = $validated['lead_id'];
+            $price                  = $validated['price'];
+            $transactionsHistoryDto = TransactionsHistoryDtoFactory::buildForLead($userId, $leadId, $price);
             $transactionsHistoryService->create($transactionsHistoryDto);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error('Create transaction history failed: ' . $e->getMessage());
         }
 
@@ -64,9 +64,11 @@ class PaymentController extends Controller
     }
 
     public function payForCredits(
-        PayForCreditsRequest    $request,
-        PaymentServiceInterface $paymentService,
-        CreditServiceInterface  $creditService
+        PayForCreditsRequest                $request,
+        PaymentServiceInterface             $paymentService,
+        CreditServiceInterface              $creditService,
+        TransactionsHistoryServiceInterface $transactionsHistoryService,
+        PaymentLoggerInterface              $logger
     ): RedirectResponse|View
     {
         $user      = $this->authUser();
@@ -82,17 +84,30 @@ class PaymentController extends Controller
                 return redirect()->route('credits.checkout', ['price' => (int) $validated['price']])->with([$result['with'] => $result['message']]);
             }
         } catch (CardException $ce) {
-            $this->logCardExceptionError($ce, $validated, $user->id);
+            $logger->logCardExceptionError($ce, $validated, $user->id);
 
-            return view('errors.payments.fail', ['error' => $this->getCardDeclinedErrorMessage($ce)]);
+            return view('errors.payments.fail', ['error' => $logger->getCardDeclinedErrorMessage($ce)]);
         } catch (Exception $e) {
-            $this->logPaymentError($e, $validated, $user->id);
+            $logger->logPaymentError($e, $validated, $user->id);
 
             return view('errors.payments.fail', ['error' => __('payment.something_wrong')]);
         }
 
-        $amount = CreditsAmount::getByPrice($validated['price']);
-        $creditService->handleSuccessfulCreditsPurchase($amount);
+        $price  = $validated['price'];
+        $userId = $this->authUser()->id;
+        try {
+            $amount = CreditsAmount::getByPrice($price);
+            $creditService->handleSuccessfulCreditsPurchase($amount);
+        } catch (Exception $e) {
+            Log::error('Create credits history failed: ' . $e->getMessage());
+        }
+
+        try {
+            $transactionsHistoryDto = TransactionsHistoryDtoFactory::buildForCredits($userId, $price);
+            $transactionsHistoryService->create($transactionsHistoryDto);
+        } catch (Exception $e) {
+            Log::error('Create transaction history failed: ' . $e->getMessage());
+        }
 
         return redirect()->route($result['route'])->with([$result['with'] => $result['message']]);
     }
@@ -115,9 +130,10 @@ class PaymentController extends Controller
     }
 
     public function finishCreditPayment(
-        Request                 $request,
-        PaymentServiceInterface $paymentService,
-        CreditServiceInterface  $creditService
+        Request                             $request,
+        PaymentServiceInterface             $paymentService,
+        CreditServiceInterface              $creditService,
+        TransactionsHistoryServiceInterface $transactionsHistoryService,
     ): RedirectResponse
     {
         try {
@@ -128,12 +144,20 @@ class PaymentController extends Controller
             return redirect()->route('process-payment.fail')->withErrors(['error' => $e->getMessage()]);
         }
 
+        $price  = $paymentIntent->amount / 100;
+        $userId = $this->authUser()->id;
         try {
-            $price  = $paymentIntent->amount / 100;
             $amount = CreditsAmount::getByPrice($price);
             $creditService->handleSuccessfulCreditsPurchase($amount);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error('Create credits history failed: ' . $e->getMessage());
+        }
+
+        try {
+            $transactionsHistoryDto = TransactionsHistoryDtoFactory::buildForCredits($userId, $price);
+            $transactionsHistoryService->create($transactionsHistoryDto);
+        } catch (Exception $e) {
+            Log::error('Create transaction history failed: ' . $e->getMessage());
         }
 
         return redirect()->route($result['route'])->with($result['with'], $result['message']);
@@ -172,68 +196,10 @@ class PaymentController extends Controller
 
         try {
             $creditService->createHistoryForLeadPurchaseWithCredits($leadId, $spentAmount, $bonusAmount);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error(sprintf('Create credits history failed: %s', $e->getMessage()));
         }
 
-
         return redirect()->route('leads.unlocked.index');
-    }
-
-    private function logCardExceptionError(CardException $ce, array $data, int $userId): void
-    {
-        $error = [
-            'error'         => $this->getCardDeclinedErrorMessage($ce),
-            'user_id'       => $userId,
-            'request_data'  => $data,
-            'purchase_type' => 'leads',
-        ];
-
-        Log::error('Payment failed : ' . json_encode($error));
-    }
-
-    private function getCardDeclinedErrorMessage(CardException $ce): string
-    {
-        if ($ce->getStripeCode() === 'card_declined') {
-            return match ($ce->getDeclineCode()) {
-                'generic_decline' => __('payment.generic_decline'),
-                'insufficient_funds' => __('payment.insufficient_funds'),
-                'lost_card' => __('payment.lost_card'),
-                'stolen_card' => __('payment.stolen_card'),
-                'expired_card' => __('payment.expired_card'),
-                'incorrect_number' => __('payment.incorrect_cvc'),
-                'card_velocity_exceeded' => __('payment.card_velocity_exceeded'),
-                default => __('payment.card_declined'),
-            };
-        }
-
-        return __('payment.card_declined');
-    }
-
-    private function logPaymentError(Exception $e, array $data, int $userId): void
-    {
-        $error = [
-            'error'         => $e->getMessage(),
-            'user_id'       => $userId,
-            'request_data'  => $data,
-            'purchase_type' => 'credits',
-        ];
-
-        Log::error('Payment failed : ' . json_encode($error));
-    }
-
-    private function buildTransactionsHistoryDtoForLead(int $leadId, int $price): TransactionsHistoryDto
-    {
-        $productType = LeadType::getByPrice($price);
-
-        return new TransactionsHistoryDto(
-            userId:      $this->authUser()->id,
-            productType: $productType,
-            paymentType: PaymentType::Card->value,
-            price:       $price,
-            currency:    Currency::Eur->value,
-            purchasedAt: Carbon::now(),
-            leadId:      $leadId,
-        );
     }
 }

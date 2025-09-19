@@ -22,6 +22,8 @@ use App\Services\Invoice\InvoicingServiceInterface;
 use App\Services\Invoice\OblioClient;
 use App\Services\Lead\LeadsService;
 use App\Services\Lead\LeadsServiceInterface;
+use App\Services\Log\PaymentLogger;
+use App\Services\Log\PaymentLoggerInterface;
 use App\Services\Mail\MailService;
 use App\Services\Mail\MailServiceInterface;
 use App\Services\Notification\MailNotificationServiceInterface;
@@ -93,6 +95,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(InvoicingServiceInterface::class, OblioClient::class);
         $this->app->bind(CompanyVerificationServiceInterface::class, AnafClient::class);
         $this->app->bind(TransactionsHistoryServiceInterface::class, TransactionsHistoryService::class);
+        $this->app->bind(PaymentLoggerInterface::class, PaymentLogger::class);
     }
 
     /**

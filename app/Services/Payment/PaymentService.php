@@ -132,7 +132,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
 
                 if ($productType === Product::Credits->value) {
                     return [
-                        'route'   => 'leads.unlocked.index',
+                        'route'   => 'pages.dashboard',
                         'with'    => 'success',
                         'message' => 'Credits purchased successfully.',
                     ];
@@ -176,7 +176,7 @@ class PaymentService extends StripeService implements PaymentServiceInterface
             $this->retrievePaymentMethod($paymentIntent->payment_method);
 
             return [
-                'route'   => 'leads.locked.index',
+                'route'   => 'pages.dashboard',
                 'with'    => 'success',
                 'message' => 'Credits purchased successfully.',
             ];
