@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TransactionsHistory extends Model
 {
@@ -13,8 +14,23 @@ class TransactionsHistory extends Model
         'lead_id',
         'product_type',
         'payment_type',
-        'amount',
+        'price',
         'currency',
         'purchased_at',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function lead(): BelongsTo
+    {
+        return $this->belongsTo(Lead::class);
+    }
+
+    public function hasLead(): bool
+    {
+        return $this->lead_id !== null;
+    }
 }

@@ -4,8 +4,6 @@ namespace App\Providers;
 
 use App\Services\Address\AddressService;
 use App\Services\Address\AddressServiceInterface;
-use App\Services\Bonus\BonusService;
-use App\Services\Bonus\BonusServiceInterface;
 use App\Services\Campaign\CampaignService;
 use App\Services\Campaign\CampaignServiceInterface;
 use App\Services\Category\CategoryService;
@@ -52,12 +50,12 @@ use App\Services\Stats\StatsService;
 use App\Services\Stats\StatsServiceInterface;
 use App\Services\Subcategory\SubcategoryService;
 use App\Services\Subcategory\SubcategoryServiceInterface;
+use App\Services\Transaction\TransactionsHistoryService;
+use App\Services\Transaction\TransactionsHistoryServiceInterface;
 use App\Services\User\UserService;
 use App\Services\User\UserServiceInterface;
 use App\Services\Verification\AnafClient;
 use App\Services\Verification\CompanyVerificationServiceInterface;
-use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -90,11 +88,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(StatsServiceInterface::class, StatsService::class);
         $this->app->bind(SettingsServiceInterface::class, SettingsService::class);
         $this->app->bind(MailNotificationServiceInterface::class, SendgridEmailClient::class);
-        $this->app->bind(BonusServiceInterface::class, BonusService::class);
         $this->app->bind(OpportunityServiceInterface::class, OpportunityService::class);
         $this->app->bind(ContactServiceInterface::class, ContactService::class);
         $this->app->bind(InvoicingServiceInterface::class, OblioClient::class);
         $this->app->bind(CompanyVerificationServiceInterface::class, AnafClient::class);
+        $this->app->bind(TransactionsHistoryServiceInterface::class, TransactionsHistoryService::class);
     }
 
     /**

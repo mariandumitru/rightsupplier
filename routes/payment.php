@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/process-pay-per-lead', [PaymentController::class, 'payForLead'])->name('process-payment');
 
-Route::post('/process-payment', [PaymentController::class, 'payForCredits'])->name('process-credits-payment');
+Route::post('/process-credits-payment', [PaymentController::class, 'payForCredits'])->name('process-credits-payment');
 
 Route::get('/credits/complete', [PaymentController::class, 'finishCreditPayment'])->name('credits.complete');
 

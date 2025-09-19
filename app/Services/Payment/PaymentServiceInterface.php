@@ -37,7 +37,7 @@ interface PaymentServiceInterface
         self::PAYMENT_INTENT_STATUS_SUCCEEDED,
     ];
 
-    public function createPaymentIntent(array $validated);
+    public function createPaymentIntent(array $validated, string $productType): PaymentIntent;
 
     public function retrievePaymentIntent(string $intentId): PaymentIntent;
 
