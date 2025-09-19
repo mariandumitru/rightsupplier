@@ -44,7 +44,7 @@ class DashboardCard extends Component
             __('dashboard.my_products_and_services') => '🍽',
             __('dashboard.my_leads')                 => '🤝',
             __('dashboard.top_up_credit')            => '💶',
-            __('dashboard.bonus_credits')            => '🎁',
+            __('dashboard.credits_history')          => '📜',
             __('dashboard.my_transactions')          => '💳',
             __('dashboard.my_demands')               => '📋🛒',
         ];

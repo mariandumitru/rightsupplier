@@ -50,9 +50,9 @@
 
                     @if($company)
                         <x-dashboard-card
-                            title="{{ __('dashboard.bonus_credits') }}"
-                            description="{{  __('dashboard.bonus_credit_description') }}"
-                            linkUrl="{{ route('bonuses.index') }}"
+                            title="{{ __('dashboard.credits_history') }}"
+                            description="{{  __('dashboard.credits_history_description') }}"
+                            linkUrl="{{ route('user.credits-history') }}"
                             linkText="{{ __('dashboard.see_more') }}"
                         />
 

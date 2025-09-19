@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\BillingProfileController;
 use App\Http\Controllers\BonusController;
+use App\Http\Controllers\CreditsHistoryController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\InvoiceController;
@@ -73,6 +74,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('billing-profile', [BillingProfileController::class, 'create'])->name('billing-profile.create');
     Route::post('billing-profile', [BillingProfileController::class, 'store'])->name('billing-profile.store');
+
+    Route::get('credits-history', [CreditsHistoryController::class, 'index'])
+         ->name('user.credits-history');
 
     require __DIR__ . '/opportunities.php';
 

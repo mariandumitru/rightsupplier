@@ -40,32 +40,6 @@ class UserController extends Controller
 
     }
 
-    public function listSuppliers(): View
-    {
-        try {
-            $sellerRoleExists = Role::where('name', 'seller')->exists();
-            $sellers          = $sellerRoleExists ? User::role('seller')->paginate(20) : collect();
-
-            return view('admin.users.suppliers', ['sellers' => $sellers]);
-        } catch (\Exception $e) {
-            return view('errors.detailed', ['exception' => $e]);
-        }
-
-    }
-
-    public function listClients(): View
-    {
-        try {
-            $buyerRoleExists = Role::where('name', 'buyer')->exists();
-            $clients         = $buyerRoleExists ? User::role('buyer')->paginate(20) : collect();
-
-            return view('admin.users.clients', ['clients' => $clients]);
-        } catch (\Exception $e) {
-            return view('errors.detailed', ['exception' => $e]);
-        }
-
-    }
-
     public function uploadProfileImage(Request $request, FileServiceInterface $fileService): RedirectResponse
     {
         try {

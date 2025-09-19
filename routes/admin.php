@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\CreditController;
+use App\Http\Controllers\CreditsHistoryController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\InvoiceController;
@@ -26,6 +27,8 @@ Route::group(
         Route::post('impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
 
         Route::patch('add-credit', [CreditController::class, 'allocateCredit'])->name('admin.users.add-credits');
+        Route::get('{user}/credits-history', [CreditsHistoryController::class, 'adminIndex'])
+             ->name('admin.users.credits-history');
 
         Route::get('invoices/create', [InvoiceController::class, 'createForSpv'])->name('invoice.create-for-spv');
         Route::post('invoices/call-oblio', [InvoiceController::class, 'createInvoice'])->name('invoice.call-oblio');
