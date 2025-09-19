@@ -30,13 +30,12 @@ class UpdateCreditsHistoryInitialReason extends Command
         try {
             DB::table('credits_history')
               ->where('reason', CreditsHistoryReasonType::Initial->value)
-              ->update(['reason' => 'Balance at 19.09.2025']);
+              ->update(['reason' => 'Balance at 18.09.2025']);
             $this->info('Successfully updated credits history initial reason.');
         } catch (\Exception $e) {
             $this->error('Failed to update credits history initial reason: ' . $e->getMessage());
 
             return;
         }
-
     }
 }
