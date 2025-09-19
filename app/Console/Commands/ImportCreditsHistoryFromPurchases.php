@@ -8,6 +8,7 @@ use App\Models\CreditsHistory;
 use App\Models\Purchase;
 use App\Services\Credit\CreditServiceInterface;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class ImportCreditsHistoryFromPurchases extends Command
@@ -42,7 +43,7 @@ class ImportCreditsHistoryFromPurchases extends Command
                 $reason  = CreditsHistoryReasonType::Spend->value;
                 $leadId  = $purchase->lead_id ?? null;
 
-                CreditsHistory::create(
+                DB::table('credits_history')->insert(
                     [
                         'user_id'       => $user->id,
                         'lead_id'       => $leadId,
@@ -53,7 +54,6 @@ class ImportCreditsHistoryFromPurchases extends Command
                         'updated_at'    => $purchase->purchased_at,
                     ]
                 );
-
                 $this->info('Imported credits history for purchase ID ' . $purchase->id);
             } catch (\Exception $e) {
                 $this->error('Failed to import credits history for purchase ID ' . $purchase->id . ': ' . $e->getMessage());
