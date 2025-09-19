@@ -65,10 +65,7 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-center">
                             @if($row->lead)
-                                <a href="{{ route('leads.show', ['lead' => $row->lead->id]) }}"
-                                   class="text-blue-600 dark:text-blue-400 hover:underline">
-                                    #{{ $row->lead->id }}
-                                </a>
+                                #{{ $row->lead->id }}
                             @else
                                 <span class="text-gray-400 dark:text-gray-500">—</span>
                             @endif
