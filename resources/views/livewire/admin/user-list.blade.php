@@ -184,96 +184,88 @@
                                     </span>
                                 </td>
 
-                                {{-- Actions (Flowbite dropdown) --}}
-                                <td class="px-2 md:px-4 lg:px-6 py-2 md:py-3 whitespace-nowrap text-center">
-                                    <div class="inline-block text-left">
-                                        <button id="dropdownActions-{{ $user->id }}"
-                                                data-dropdown-toggle="dropdownActionsMenu-{{ $user->id }}"
-                                                class="text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 font-medium rounded-lg text-[11px] sm:text-xs md:text-sm px-3 py-1.5 inline-flex items-center"
-                                                type="button">
-                                            Actions
-                                            <svg class="w-2.5 h-2.5 ms-2" aria-hidden="true"
-                                                 xmlns="http://www.w3.org/2000/svg"
-                                                 viewBox="0 0 10 6">
-                                                <path stroke="currentColor" stroke-linecap="round"
-                                                      stroke-linejoin="round" stroke-width="2"
-                                                      d="m1 1 4 4 4-4" />
+                                <!-- Actions -->
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
+                                    <div x-data="{ open: false }" class="relative inline-block text-left">
+                                        <!-- Trigger -->
+                                        <button @click="open = !open"
+                                                class="inline-flex items-center justify-center gap-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium">
+                                            <span>Actions</span>
+                                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd"
+                                                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                                      clip-rule="evenodd" />
                                             </svg>
                                         </button>
 
-                                        <div id="dropdownActionsMenu-{{ $user->id }}"
-                                             class="z-20 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700">
-                                            <ul class="py-2 text-xs sm:text-sm text-gray-700 dark:text-gray-200"
-                                                aria-labelledby="dropdownActions-{{ $user->id }}">
-
+                                        <!-- Menu -->
+                                        <div x-show="open" @click.outside="open = false" x-transition.opacity
+                                             class="absolute right-0 mt-2 w-44 sm:w-52 z-20 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden">
+                                            <ul class="py-1 text-xs sm:text-sm text-gray-700 dark:text-gray-200">
                                                 <li>
-                                                    <form action="{{ route('impersonate.start', ['user' => $user]) }}"
-                                                          method="POST">
+                                                    <form action="{{ route('impersonate.start', ['user' => $user]) }}" method="POST">
                                                         @csrf
                                                         <button type="submit"
-                                                                class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            🔐 Login as
+                                                                class="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            🔐 <span>Login as</span>
                                                         </button>
                                                     </form>
                                                 </li>
 
                                                 @if($user->billingProfile)
                                                     <li>
-                                                        <button type="button"
-                                                                wire:click="openBillingProfileModal({{ $user->id }})"
-                                                                class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            ✍🏼 Update Billing
+                                                        <button type="button" wire:click="openBillingProfileModal({{ $user->id }})"
+                                                                class="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            ✍🏼 <span>Update Billing</span>
                                                         </button>
                                                     </li>
                                                     <li>
-                                                        <button type="button"
-                                                                wire:click="openInvoiceModal({{ $user->id }})"
-                                                                class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            📄 Create Invoice
+                                                        <button type="button" wire:click="openInvoiceModal({{ $user->id }})"
+                                                                class="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            📄 <span>Create Invoice</span>
                                                         </button>
                                                     </li>
                                                 @else
                                                     <li>
-                                                        <button type="button"
-                                                                wire:click="openBillingProfileModal({{ $user->id }})"
-                                                                class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            ➕ Create Billing
+                                                        <button type="button" wire:click="openBillingProfileModal({{ $user->id }})"
+                                                                class="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            ➕ <span>Create Billing</span>
                                                         </button>
                                                     </li>
                                                 @endif
 
                                                 @if($user->company)
                                                     <li>
-                                                        <button type="button"
-                                                                wire:click="openAddCreditsModal({{ $user->id }})"
-                                                                class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            💰 Add Credits
+                                                        <button type="button" wire:click="openAddCreditsModal({{ $user->id }})"
+                                                                class="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            💰 <span>Add Credits</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <a href="{{ route('admin.users.credits-history', ['user' => $user->id]) }}"
-                                                           class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            🧾 Credits History
+                                                           class="block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            🧾 <span>Credits History</span>
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a href="{{ route('admin.users.transactions-history', ['user' => $user->id]) }}"
-                                                           class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                            💳 Transactions
+                                                           class="block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2">
+                                                            💳 <span>Transactions</span>
                                                         </a>
                                                     </li>
                                                 @endif
 
                                                 <li>
                                                     <button type="button" wire:click="openDeleteModal({{ $user->id }})"
-                                                            class="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                                                        🗑️ Delete
+                                                            class="w-full text-left px-3 py-2 text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/30 flex items-center gap-2">
+                                                        🗑️ <span>Delete</span>
                                                     </button>
                                                 </li>
                                             </ul>
                                         </div>
                                     </div>
                                 </td>
+
                             </tr>
 
                         @empty
