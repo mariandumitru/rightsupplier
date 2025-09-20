@@ -40,7 +40,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('admin.index');
         }
 
-        return redirect()->intended(RouteServiceProvider::DASHBOARD);
+        return redirect()->route('pages.dashboard');
     }
 
     /**
