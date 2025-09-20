@@ -70,11 +70,6 @@ class Lead extends Model
             ->all();
     }
 
-    public function purchases(): HasMany
-    {
-        return $this->hasMany(Purchase::class);
-    }
-
     public static function alreadyExists(Demand $demand, int $supplierId): bool
     {
         return self::query()

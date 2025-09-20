@@ -84,14 +84,6 @@ class Company extends Model
     }
 
     /**
-     * transactions
-     */
-    public function purchases(): HasMany
-    {
-        return $this->hasMany(Purchase::class);
-    }
-
-    /**
      * only searches without results
      */
     public function searches(): HasMany

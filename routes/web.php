@@ -63,8 +63,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
 
-    Route::get('/purchases', [PurchaseController::class, 'index'])->name('purchases.index');
-
     Route::get('/generate-image/{text}/{width}/{height}', [ImageController::class, 'generateImage'])->name('generate-image');
 
     Route::get('/activate-account', [AccountController::class, 'showActivateAccount'])->name('activate.account');
