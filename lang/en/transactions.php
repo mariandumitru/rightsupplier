@@ -14,10 +14,12 @@ return [
     'lead'                  => 'Lead',
     'credits'               => 'Credits',
     'categories'            => 'Categories',
+    'subcategories'         => 'Subcategories',
     'credit_pack'           => 'Credit Pack',
     'currency'              => 'Currency',
     'transactions_history'  => 'Transactions History',
     'date'                  => 'Date',
     'rows'                  => 'Rows',
     'demand'                => 'Demand',
+    'description'           => 'Description',
 ];
