@@ -16,7 +16,7 @@ class ImpersonationController extends Controller
 
             Auth::login($user);
 
-            return redirect('/')->with('success', 'Now impersonating ' . $user->getFullName());
+            return redirect()->route('pages.dashboard')->with('success', 'Now impersonating ' . $user->getFullName());
         } catch (\Exception $e) {
             Log::error('Cannot impersonate: ' . $e->getMessage());
         }
