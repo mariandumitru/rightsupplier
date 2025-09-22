@@ -20,7 +20,6 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class LeadsService implements LeadsServiceInterface
@@ -29,18 +28,15 @@ class LeadsService implements LeadsServiceInterface
 
     public function createLead(Demand $demand, int $supplierId): Lead
     {
-        $lead = Lead::where(['supplier_id' => $supplierId, 'buyer_id' => $demand->buyer->id])->first();
-        if (is_null($lead)) {
-            $lead = Lead::create(
-                [
-                    'supplier_id' => $supplierId,
-                    'buyer_id'    => $demand->buyer->id,
-                    'status'      => LeadStatus::Locked->value,
-                ]
-            );
-        }
+        $data = [
+            'supplier_id' => $supplierId,
+            'buyer_id'    => $demand->buyer->id,
+            'status'      => LeadStatus::Locked->value,
+        ];
 
-        DB::table('demand_lead')->insert(['demand_id' => $demand->id, 'lead_id' => $lead->id]);
+        $lead = Lead::where($data)->first() ?? Lead::create($data);
+
+        $lead->demands()->syncWithoutDetaching([$demand->id]);
 
         return $lead;
     }
@@ -103,10 +99,6 @@ class LeadsService implements LeadsServiceInterface
 
         foreach ($demands as $demand) {
             if ($demand->buyer->isSameCompany($supplier->id)) {
-                continue;
-            }
-
-            if (Lead::alreadyExists($demand, $supplier->id)) {
                 continue;
             }
 
