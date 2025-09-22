@@ -11,7 +11,6 @@ use App\Models\Lead;
 use App\Models\User;
 use App\Services\Credit\CreditServiceInterface;
 use App\Services\Lead\LeadsServiceInterface;
-use App\Services\Purchase\PurchaseServiceInterface;
 use App\Services\Stripe\StripeService;
 use App\Traits\AuthUser;
 use Exception;
@@ -25,9 +24,8 @@ class PaymentService extends StripeService implements PaymentServiceInterface
     use AuthUser;
 
     public function __construct(
-        private readonly LeadsServiceInterface    $leadsService,
-        private readonly PurchaseServiceInterface $purchaseService,
-        private readonly CreditServiceInterface   $creditService,
+        private readonly LeadsServiceInterface  $leadsService,
+        private readonly CreditServiceInterface $creditService,
     )
     {
         parent::__construct();

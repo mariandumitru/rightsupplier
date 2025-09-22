@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Enums\MatchType;
 use App\Models\Category;
-use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Pages\PagesServiceInterface;
 use App\Services\SEO\SeoServiceInterface;
 use App\Traits\AuthUser;
