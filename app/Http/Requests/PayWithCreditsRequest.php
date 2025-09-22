@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use App\Models\Company;
 use App\Models\Lead;
-use App\Services\Purchase\PurchaseServiceInterface;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -23,7 +22,6 @@ class PayWithCreditsRequest extends FormRequest
             'buyer_id'       => ['required', 'integer', Rule::exists(Company::class, 'id')],
             'categories_ids' => ['required', 'json'],
             'price'          => ['required', 'integer', 'min:1'],
-            'unit'           => ['required', 'string', Rule::in(PurchaseServiceInterface::UNIT_TYPES)],
         ];
     }
 }

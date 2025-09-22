@@ -25,8 +25,6 @@
                     <input type="hidden" name="buyer_id" value="{{ $lead->buyer->id }}">
                     <input type="hidden" name="categories_ids" value="{{ $subCategoriesIds }}">
 
-                    <input type="hidden" name="unit"
-                           value="{{ \App\Services\Purchase\PurchaseServiceInterface::EURO_UNIT }}">
                     <input type="hidden" name="payment_method" class="payment-method">
                     <!-- Card Payment Input -->
                     <div class="mb-4">

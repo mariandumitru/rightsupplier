@@ -43,8 +43,6 @@
                         <input type="hidden" name="categories_ids"
                                value="{{ json_encode($lead->demands->pluck('subcategory_id')) }}">
 
-                        <input type="hidden" name="unit"
-                               value="{{ \App\Services\Purchase\PurchaseServiceInterface::CREDIT_UNIT }}">
                         <button type="submit" data-modal-hide="purchaseWithCreditsModal-{{ $lead->id }}"
                                 class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center me-2">
                             Confirm
