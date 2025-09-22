@@ -2,11 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -16,8 +14,6 @@ use Illuminate\Support\Collection;
  */
 class Lead extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
         'supplier_id',
         'buyer_id',
@@ -69,14 +65,4 @@ class Lead extends Model
             ->values()
             ->all();
     }
-
-    public static function alreadyExists(Demand $demand, int $supplierId): bool
-    {
-        return self::query()
-                   ->where('supplier_id', $supplierId)
-                   ->where('buyer_id', $demand->company_id)
-                   ->whereHas('demands', fn($q) => $q->where('demands.id', $demand->id))
-                   ->exists();
-    }
 }
-
