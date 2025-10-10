@@ -15,6 +15,14 @@ enum Product: string
     case Credits = "Credits";
     case Lead = "Lead";
 
+    public static function generalValues(): array
+    {
+        return [
+            self::Credits->value,
+            self::Lead->value,
+        ];
+    }
+
     public static function allValues(): array
     {
         return [

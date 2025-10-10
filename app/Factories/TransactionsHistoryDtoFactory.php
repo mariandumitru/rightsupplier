@@ -6,7 +6,7 @@ use App\Dto\TransactionsHistoryDto;
 use App\Enums\CreditsPack;
 use App\Enums\Currency;
 use App\Enums\LeadType;
-use App\Enums\PaymentType;
+use App\Enums\PaymentMethod;
 use App\Traits\AuthUser;
 use Carbon\Carbon;
 
@@ -21,7 +21,7 @@ class TransactionsHistoryDtoFactory
         return new TransactionsHistoryDto(
             userId:      $userId,
             productType: $productType,
-            paymentType: PaymentType::Card->value,
+            paymentType: PaymentMethod::Card->value,
             price:       $price,
             currency:    Currency::Eur->value,
             purchasedAt: Carbon::now(),
@@ -36,7 +36,7 @@ class TransactionsHistoryDtoFactory
         return new TransactionsHistoryDto(
             userId:      $userId,
             productType: $productType,
-            paymentType: PaymentType::Card->value,
+            paymentType: PaymentMethod::Card->value,
             price:       $price,
             currency:    Currency::Eur->value,
             purchasedAt: Carbon::now(),

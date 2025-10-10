@@ -38,7 +38,6 @@ class CountryDropdownForCreate extends Component
         $selectedCountry = Country::where('name', $country)->first();
 
         if ($selectedCountry) {
-            logger('Country changed to: ' . $country);
             $this->states = $selectedCountry->states->sortBy('name')->values(); // Ensure array is indexed
             $this->selectedState = $this->states->first()?->name;
 
