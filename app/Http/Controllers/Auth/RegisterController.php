@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Jobs\ExecutePostRegisterActions;
+use App\Models\PaymentRestriction;
 use App\Providers\RouteServiceProvider;
 use App\Services\Company\CompanyServiceInterface;
 use App\Services\User\UserServiceInterface;
@@ -21,9 +23,13 @@ class RegisterController extends Controller
      */
     public function create(): View
     {
-        $roles = [UserServiceInterface::ROLE_SELLER, UserServiceInterface::ROLE_BUYER];
+        if (PaymentRestriction::hasCardRestrictionForCredits()) {
+            $role = Role::Buyer->value;
 
-        return view('auth.register', ['roles' => $roles]);
+            return view('auth.register-without-roles', ['role' => $role]);
+        }
+
+        return view('auth.register', ['roles' => Role::customerRoles()]);
     }
 
     public function store(

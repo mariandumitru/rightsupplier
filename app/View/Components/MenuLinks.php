@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use App\Models\PaymentRestriction;
 use App\Traits\AuthUser;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -30,12 +31,15 @@ class MenuLinks extends Component
         $isAdmin       = $authenticated && $user->isAdmin();
         $links         = [
             'categories.index'    => __('nav.categories'),
-            'pages.credits'       => __('nav.buy_credits'),
             'pricing'             => __('nav.lead_cost'),
             'how_it_works.buyers' => __('nav.how_it_works'),
             'contact'             => __('nav.contact'),
             'blog.posts.index'    => 'Blog',
         ];
+
+        if (!PaymentRestriction::hasCardRestrictionForCredits()) {
+            $links['pages.credits'] = __('nav.buy_credits');
+        }
 
         return view(
             'components.menu-links',

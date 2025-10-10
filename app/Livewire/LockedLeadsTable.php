@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\BillingProfile;
 use App\Models\Lead;
+use App\Models\PaymentRestriction;
 use App\Models\User;
 use App\Services\Lead\LeadsServiceInterface;
 use App\Services\Verification\CompanyVerificationServiceInterface;
