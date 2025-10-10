@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\PaymentMethod;
+use App\Enums\Product;
 use Illuminate\Database\Eloquent\Model;
 
 class PaymentRestriction extends Model
@@ -19,4 +21,12 @@ class PaymentRestriction extends Model
         'start_at'   => 'datetime',
         'end_at'     => 'datetime',
     ];
+
+    public static function hasCardRestrictionForCredits(): bool
+    {
+        return self::where('payment_method', PaymentMethod::Card->value)
+                   ->where('product', Product::Credits->value)
+                   ->where('is_allowed', false)
+                   ->exists();
+    }
 }

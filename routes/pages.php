@@ -1,13 +1,14 @@
 <?php
 
 use App\Http\Controllers\PagesController;
+use App\Http\Middleware\CardRestrictionForCredits;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/test_page', [PagesController::class, 'testPage']);
 
 Route::get('/', [PagesController::class, 'showHomepage'])->name('pages.home');
 Route::get('/pricing', [PagesController::class, 'showLeadCost'])->name('pricing');
-Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.credits');
+Route::get('/credits', [PagesController::class, 'showCredits'])->name('pages.credits')->middleware(CardRestrictionForCredits::class);
 Route::get('/how-it-works/sellers', [PagesController::class, 'showHowItWorksForSuppliers'])->name('how_it_works.sellers');
 Route::get('/how-it-works/buyers', [PagesController::class, 'showHowItWorksForOwners'])->name('how_it_works.buyers');
 

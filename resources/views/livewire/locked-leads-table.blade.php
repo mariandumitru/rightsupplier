@@ -47,11 +47,13 @@
                                     {{ __('lead.purchase_lead_eur', ['amount' => $lead->price]) }}
                                 </a>
                             @endif
-                            <button data-modal-target="purchaseWithCreditsModal-{{ $lead->id }}"
-                                    data-modal-toggle="purchaseWithCreditsModal-{{ $lead->id }}"
-                                    class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded text-xs px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                                {{ __('lead.purchase_lead_credits', ['amount' => $lead->creditCost]) }}
-                            </button>
+                            @if($company->credits > $lead->price)
+                                <button data-modal-target="purchaseWithCreditsModal-{{ $lead->id }}"
+                                        data-modal-toggle="purchaseWithCreditsModal-{{ $lead->id }}"
+                                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded text-xs px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                    {{ __('lead.purchase_lead_credits', ['amount' => $lead->price]) }}
+                                </button>
+                            @endif
                         </div>
                     </td>
                     <td class="px-4 py-3 text-right">
