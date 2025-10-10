@@ -16,6 +16,7 @@
                 @include('admin._pending_subcategories')
                 @include('admin._categories')
                 @include('admin._blog')
+                @include('admin._payment_restrictions')
             </div>
         </div>
     </section>

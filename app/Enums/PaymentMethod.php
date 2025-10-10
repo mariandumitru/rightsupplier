@@ -2,11 +2,20 @@
 
 namespace App\Enums;
 
-enum PaymentType: string
+enum PaymentMethod: string
 {
     case Card = 'card';
     case Credit = 'credit';
     case BankTransfer = 'bank_transfer';
+
+    public static function values(): array
+    {
+        return [
+            self::Card->value,
+            self::Credit->value,
+            self::BankTransfer->value,
+        ];
+    }
 
     public static function labels(): array
     {
