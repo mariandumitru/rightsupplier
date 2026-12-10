@@ -38,4 +38,4 @@ The site is available in English and Romanian.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE.md)
