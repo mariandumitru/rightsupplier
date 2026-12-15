@@ -5,7 +5,7 @@ return [
     'signature'        => [
         'greeting' => "Thank you",
         'from'     => 'The RightSupplier Team',
-        'phone'    => '+40754461659',
+        'phone'    => '***',
         'website'  => 'https://rightsupplier.eu',
     ],
     'rights_reserved'  => 'All Rights Reserved.',
