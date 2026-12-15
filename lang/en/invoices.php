@@ -1,6 +1,0 @@
-<?php
-
-return [
-'invoices' => 'Invoices',
-];
-
